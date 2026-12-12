@@ -15,7 +15,7 @@ export async function haptic(kind: 'light' | 'success' | 'warning' = 'light', en
 export const KEY_STATS: [string, string][] = [['catholicPopulation', 'Faithful'], ['unity', 'Unity'], ['approval', 'Approval'], ['publicTrust', 'Trust'], ['influence', 'Influence'], ['devotionalLife', 'Devotion'], ['vocations', 'Vocations'], ['treasury', 'Treasury']];
 export const snapshot = (s: GameState) => Object.fromEntries(KEY_STATS.map(([k]) => [k, k === 'treasury' ? s.finance.treasury : (s.ind[k] ?? 0)]));
 export function deltas(before: Record<string, number>, s: GameState): { label: string; d: number }[] {
-  const after = snapshot(s); return KEY_STATS.map(([k, label]) => { const raw = after[k] - before[k]; const d = k === 'catholicPopulation' ? Math.round((raw / Math.max(0.001, before[k])) * 1000) / 10 : Math.round(raw); return { label: k === 'catholicPopulation' ? label + ' %' : label, d }; }).filter((x) => x.d !== 0).slice(0, 6);
+  const after = snapshot(s); return KEY_STATS.map(([k, label]) => { const raw = after[k] - before[k]; const d = k === 'catholicPopulation' ? Math.round((raw / Math.max(0.001, before[k])) * 1000) / 10 : Math.round(raw); return { label, d }; }).filter((x) => x.d !== 0).slice(0, 6);
 }
 
 /** Animated +4 / −3 pills after each turn. */
@@ -23,8 +23,8 @@ export function DeltaPills({ t, items }: { t: Theme; items: { label: string; d: 
   const a = useRef(new Animated.Value(0)).current;
   useEffect(() => { if (!items.length) return; a.setValue(0); Animated.sequence([Animated.timing(a, { toValue: 1, duration: 260, useNativeDriver: true }), Animated.delay(2600), Animated.timing(a, { toValue: 0, duration: 400, useNativeDriver: true })]).start(); }, [items]);
   if (!items.length) return null;
-  return (<Animated.View pointerEvents="none" style={{ position: 'absolute', top: 96, left: 0, right: 0, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', opacity: a, transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [-12, 0] }) }] }}>
-    {items.map((x) => <View key={x.label} accessibilityLabel={x.label + ' ' + (x.d > 0 ? 'up ' : 'down ') + Math.abs(x.d)} style={{ backgroundColor: x.d > 0 ? '#1F6B3A' : t.crimson, borderRadius: 14, paddingHorizontal: 10, paddingVertical: 4, margin: 3, shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 3 }}><Text style={{ color: '#FFF8E7', fontWeight: '700', fontSize: 13 }}>{x.label} {x.d > 0 ? '+' : '−'}{Math.abs(x.d)}</Text></View>)}
+  return (<Animated.View pointerEvents="none" style={{ paddingHorizontal: 12, paddingTop: 4, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', opacity: a, transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [-12, 0] }) }] }}>
+    {items.map((x) => <View key={x.label} accessibilityLabel={x.label + ' ' + (x.d > 0 ? 'up ' : 'down ') + Math.abs(x.d)} style={{ backgroundColor: x.d > 0 ? '#1F6B3A' : t.crimson, borderRadius: 14, paddingHorizontal: 10, paddingVertical: 4, margin: 3, shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 3 }}><Text style={{ color: '#FFF8E7', fontWeight: '700', fontSize: 13 }}>{x.label} {x.d > 0 ? '+' : '−'}{Math.abs(x.d)}{x.label === 'Faithful' ? '%' : ''}</Text></View>)}
   </Animated.View>);
 }
 
@@ -41,21 +41,19 @@ export function GazetteBanner({ t, d, onClose }: { t: Theme; d: E.Dispatch | nul
 }
 
 const KIND_ICON: Record<E.Countdown['kind'], IconName> = { jubilee: 'dove', era: 'hourglass', council: 'church', project: 'hammer', policy: 'scroll', story: 'letter', danger: 'alert', conclave: 'key' };
-/** Open loops, stakes and near-misses on the main HUD. */
+/** Open loops, stakes and near-misses, shown under the home KPIs. */
 export function RetentionHud({ db, s, t, profile }: { db: ContentDB; s: GameState; t: Theme; profile: string[] }) {
-  const cds = E.countdowns(db, s); const gauges = E.dangerGauges(s); const near = E.nearMisses(s, profile);
-  const hot = gauges.filter((g) => g.status !== 'safe');
-  return (<View style={{ paddingHorizontal: 12, paddingTop: 4 }}>
-    {cds.length > 0 && <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingVertical: 4 }}>
-      {cds.map((c) => <View key={c.id} accessible accessibilityLabel={c.label + ' in ' + c.turns + ' turns'} style={{ backgroundColor: c.kind === 'danger' ? t.crimson : t.panel, borderColor: t.gilt, borderWidth: 1, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 6, marginRight: 6, maxWidth: 220 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center' }}><Icon name={KIND_ICON[c.kind]} size={13} color={c.kind === 'danger' ? '#FFF8E7' : t.gilt} /><Text numberOfLines={1} style={{ marginLeft: 5, color: c.kind === 'danger' ? '#FFF8E7' : t.ink, fontSize: 12, fontWeight: '600', flexShrink: 1 }}>{c.label}</Text></View>
-        <Text style={{ color: c.kind === 'danger' ? '#FFE9C2' : t.accent, fontSize: 15, fontWeight: '800' }}>{c.turns === 1 ? 'next turn' : 'in ' + c.turns + ' turns'}</Text></View>)}
-    </ScrollView>}
-    <View style={{ flexDirection: 'row', marginTop: 2 }}>{gauges.map((g) => <View key={g.key} style={{ flex: 1, marginRight: 4 }} accessible accessibilityLabel={g.label + ' risk ' + Math.round(g.level * 100) + ' percent. ' + g.detail}>
-      <Text style={{ fontSize: 10, color: g.status === 'safe' ? t.muted : t.crimson, fontWeight: '700' }} numberOfLines={1}>{g.label}</Text>
-      <View style={{ height: 6, backgroundColor: t.bg, borderRadius: 3, borderWidth: 1, borderColor: t.gilt + '55' }}><View style={{ width: (Math.max(4, g.level * 100) + '%') as `${number}%`, height: 4, borderRadius: 3, backgroundColor: g.status === 'danger' ? t.crimson : g.status === 'warning' ? '#C77C1E' : '#3E7D4F' }} /></View></View>)}</View>
-    {hot.length > 0 && <Text style={{ color: t.crimson, fontSize: 12, marginTop: 3 }}>{hot.map((g) => g.detail + (g.turnsLeft ? ' · collapse in ' + g.turnsLeft + ' turns' : '')).join('  ·  ')}</Text>}
-    {near[0] && <Text style={{ color: t.accent, fontSize: 12, marginTop: 3, fontWeight: '600' }} accessibilityRole="text">Almost unlocked: {near[0].a.name} ({Math.round(near[0].progress * 100)}%) · {near[0].a.desc}</Text>}
+  const cds = E.countdowns(db, s).slice(1, 4); const hot = E.dangerGauges(s).filter((g) => g.status !== 'safe'); const near = E.nearMisses(s, profile)[0];
+  if (!cds.length && !hot.length && !near) return null;
+  const label = (x: string) => <Text style={{ color: t.muted, fontSize: 12, fontWeight: '800', letterSpacing: 1, marginBottom: 6 }}>{x}</Text>;
+  return (<View style={{ marginTop: 2 }}>
+    {hot.length > 0 && <Card t={t}>{label('DANGER WATCH')}{hot.map((g) => <View key={g.key} style={{ marginBottom: 8 }} accessible accessibilityLabel={g.label + ' risk ' + Math.round(g.level * 100) + ' percent. ' + g.detail}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}><View style={{ flexDirection: 'row', alignItems: 'center' }}><Icon name="alert" size={15} color={g.status === 'danger' ? t.crimson : '#C77C1E'} /><Text style={{ marginLeft: 6, color: t.ink, fontWeight: '700', fontSize: 15 }}>{g.label}</Text></View><Text style={{ color: g.status === 'danger' ? t.crimson : '#C77C1E', fontWeight: '800', fontSize: 13 }}>{g.turnsLeft ? 'collapse in ' + g.turnsLeft : g.status === 'danger' ? 'critical' : 'rising'}</Text></View>
+      <View style={{ height: 6, backgroundColor: t.bg, borderRadius: 3, marginTop: 5 }}><View style={{ width: (Math.max(4, g.level * 100) + '%') as `${number}%`, height: 6, borderRadius: 3, backgroundColor: g.status === 'danger' ? t.crimson : '#C77C1E' }} /></View>
+      <Text style={{ color: t.muted, fontSize: 12, marginTop: 3 }}>{g.detail}</Text></View>)}</Card>}
+    {cds.length > 0 && <Card t={t}>{label('ON THE HORIZON')}{cds.map((c) => <View key={c.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 6 }}><View style={{ width: 30, height: 30, borderRadius: 15, backgroundColor: t.bg, alignItems: 'center', justifyContent: 'center', marginRight: 10 }}><Icon name={KIND_ICON[c.kind]} size={16} color={c.kind === 'danger' ? t.crimson : t.gilt} /></View><Text style={{ flex: 1, color: t.ink, fontSize: 15 }} numberOfLines={2}>{c.label}</Text><Text style={{ color: t.accent, fontWeight: '800', fontSize: 14, marginLeft: 8 }}>{c.turns === 1 ? 'next turn' : c.turns + ' turns'}</Text></View>)}</Card>}
+    {near && <Card t={t}>{label('ALMOST UNLOCKED')}<View style={{ flexDirection: 'row', alignItems: 'center' }}><Icon name="trophy" size={22} color={t.gilt} /><View style={{ flex: 1, marginLeft: 10 }}><Text style={{ color: t.ink, fontWeight: '700', fontSize: 15 }}>{near.a.name}</Text><Text style={{ color: t.muted, fontSize: 13 }}>{near.a.desc}</Text></View><Text style={{ color: t.accent, fontWeight: '800' }}>{Math.round(near.progress * 100)}%</Text></View>
+      <View style={{ height: 6, backgroundColor: t.bg, borderRadius: 3, marginTop: 8 }}><View style={{ width: (Math.round(near.progress * 100) + '%') as `${number}%`, height: 6, borderRadius: 3, backgroundColor: t.gilt }} /></View></Card>}
   </View>);
 }
 

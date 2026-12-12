@@ -14,7 +14,7 @@ const OK: Gate = { allowed: true };
 export function canStartScenario(ent: Entitlements, scenario: string, difficulty: Difficulty): Gate {
   if (ent.fullUnlock) return OK;
   if (!FREE_SCENARIOS.includes(scenario)) return { allowed: false, reason: 'scenario', message: 'This scenario is part of the Full Game. The free edition includes the Apostolic and Medieval openings.' };
-  if (!FREE_DIFFICULTIES.includes(difficulty)) return { allowed: false, reason: 'difficulty', message: 'Hard difficulty is part of the Full Game.' };
+  if (!FREE_DIFFICULTIES.includes(difficulty)) return { allowed: false, reason: 'difficulty', message: 'Hardcore difficulty is part of the Full Game.' };
   return OK;
 }
 /** Checked before each turn advance. Free play ends at turn 30 or when the opening pontificate ends, whichever comes first. */
@@ -30,4 +30,4 @@ export function parseEntitlements(json: string | null | undefined): Entitlements
   try { const o = JSON.parse(json); return { fullUnlock: o.fullUnlock === true, source: ['purchase', 'restore', 'dev'].includes(o.source) ? o.source : 'none', updatedAt: Number(o.updatedAt) || 0, transactionId: typeof o.transactionId === 'string' ? o.transactionId : undefined }; }
   catch { return { ...FREE_ENTITLEMENTS }; }
 }
-export const FULL_GAME_FEATURES = ['All 8 eras and all 8 scenarios, from the Apostles to the Galactic Church', 'Unlimited turns and multi-pontificate dynasties', 'Hard difficulty', 'Every conclave, council and branching story chain', 'One payment. No ads. No subscriptions.'];
+export const FULL_GAME_FEATURES = ['All 8 eras and all 8 scenarios, from the Apostles to the Galactic Church', 'Unlimited turns and multi-pontificate dynasties', 'Hardcore difficulty', 'Every conclave, council and branching story chain', 'One payment. No ads. No subscriptions.'];

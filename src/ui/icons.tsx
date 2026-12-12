@@ -1,7 +1,7 @@
 import React from 'react';
 import Svg, { Path, Circle, Rect } from 'react-native-svg';
 
-export type IconName = 'sound' | 'mute' | 'save' | 'letter' | 'arrow' | 'crest' | 'people' | 'dove' | 'coins' | 'shield' | 'lock' | 'trophy' | 'alert' | 'close' | 'church' | 'scroll' | 'hourglass' | 'hammer' | 'key' | 'cloud' | 'cross' | 'swords' | 'orbit' | 'star';
+export type IconName = 'sound' | 'mute' | 'save' | 'letter' | 'arrow' | 'crest' | 'people' | 'dove' | 'coins' | 'shield' | 'lock' | 'trophy' | 'alert' | 'close' | 'church' | 'scroll' | 'hourglass' | 'hammer' | 'key' | 'cloud' | 'cross' | 'swords' | 'orbit' | 'star' | 'globe' | 'menu' | 'home' | 'check';
 /** Clean vector icons (no emoji) drawn on a 24-unit grid. */
 export function Icon({ name, size = 20, color = '#15110E' }: { name: IconName; size?: number; color?: string }) {
   const s = { stroke: color, strokeWidth: 2, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
@@ -29,6 +29,10 @@ export function Icon({ name, size = 20, color = '#15110E' }: { name: IconName; s
     case 'cross': return <Path d="M12 3v18M7 8h10" {...s} />;
     case 'swords': return <Path d="M4 4l10 10M14 14l2 4 2-2-4-2M20 4L10 14M10 14l-2 4-2-2 4-2" {...s} />;
     case 'orbit': return <><Circle cx={12} cy={12} r={3} {...s} /><Path d="M3 12c0-3 4-5 9-5s9 2 9 5-4 5-9 5-9-2-9-5z" {...s} /></>;
+    case 'globe': return <><Circle cx={12} cy={12} r={9} {...s} /><Path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" {...s} /></>;
+    case 'menu': return <Path d="M4 7h16M4 12h16M4 17h16" {...s} />;
+    case 'home': return <Path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" {...s} />;
+    case 'check': return <Path d="M4 12l5 5L20 6" {...s} />;
     case 'star': return <Path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" {...s} />;
   } })();
   return <Svg width={size} height={size} viewBox="0 0 24 24" accessibilityElementsHidden importantForAccessibility="no">{body}</Svg>;

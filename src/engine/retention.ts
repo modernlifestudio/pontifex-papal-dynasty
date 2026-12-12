@@ -29,7 +29,7 @@ export function dangerGauges(s: GameState): Gauge[] {
   return [
     mk('schism', 'Schism', (40 - s.ind.unity) / 32, 'Church unity ' + Math.round(s.ind.unity) + ' (schism below 8)'),
     mk('bankrupt', 'Bankruptcy', s.finance.debt / limit, 'Debt ' + Math.round(s.finance.debt) + ' of a ' + Math.round(limit) + ' limit'),
-    mk('authority', 'Loss of authority', (30 - Math.min(s.ind.legitimacy, s.ind.approval + 4)) / 24, 'Legitimacy ' + Math.round(s.ind.legitimacy) + ' · approval ' + Math.round(s.ind.approval)),
+    mk('authority', 'Loss of authority', Math.min((30 - s.ind.legitimacy) / 24, (34 - s.ind.approval) / 24), 'Legitimacy ' + Math.round(s.ind.legitimacy) + ' · approval ' + Math.round(s.ind.approval)),
     mk('rebellion', 'Faction revolt', lowFactions / 3, lowFactions + ' factions near revolt'),
   ];
 }
