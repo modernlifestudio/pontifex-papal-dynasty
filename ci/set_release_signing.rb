@@ -2,7 +2,7 @@
 # for the GitHub Actions build. Not used by local builds.
 require 'xcodeproj'
 proj = Xcodeproj::Project.open(File.join(__dir__, '..', 'ios', 'PontifexThePapalDynasty.xcodeproj'))
-profiles = { 'PontifexThePapalDynasty' => 'GHA Pontifex AppStore' }
+profiles = { 'PontifexThePapalDynasty' => 'GHA Pontifex AppStore iCloud' }
 profiles.each do |name, profile|
   t = proj.targets.find { |x| x.name == name } or abort("target #{name} missing")
   c = t.build_configurations.find { |x| x.name == 'Release' } or abort("#{name} Release missing")
