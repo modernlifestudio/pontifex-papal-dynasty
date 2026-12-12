@@ -1,3 +1,5 @@
+import { evaluateAchievements } from './achievements';
+import { applySurprise } from './retention';
 import type { ContentDB, GameState, MethodId, FactionId, PolicyArea, DocumentType, PendingEvent, EventDef, Choice, Character, SpendCategory } from './types';
 import { clamp, stepIndicators } from './indicators';
 import { econScale, newGame, rand, applyEffects, checkCondition, eraFor, eraDef, regionAvailable, regionName, refreshCharacters, livingElectors, makePope, traitModifiers, syncPowers, recomputeDerived, FACTIONS, SPEND, generateCleric } from './core';
@@ -406,7 +408,7 @@ export function advanceTurn(db: ContentDB, s: GameState): { ok: boolean; reason?
   // scheduled consequences
   for (const se of s.scheduledEffects.filter((x) => x.dueTurn <= s.turn)) { applyEffects(db, s, se.effects, { region: se.region, power: se.power, character: se.character }); lines.push('Consequence: ' + se.note); }
   s.scheduledEffects = s.scheduledEffects.filter((x) => x.dueTurn > s.turn);
-  updateFactions(db, s, lines); recomputeDerived(db, s);
+  updateFactions(db, s, lines); applySurprise(s, lines); recomputeDerived(db, s);
   // milestones
   for (const m of db.milestones) if (!s.milestones.includes(m.id) && s.year >= m.year && s.year < m.year + 60 && (!m.condition || checkCondition(db, s, m.condition))) { s.milestones.push(m.id); if (m.effects) applyEffects(db, s, m.effects, { note: m.title }); log(s, m.title, 'milestone', m.historicity); lines.push('Milestone: ' + m.title); }
   // characters age; Pope ages and may die
@@ -425,17 +427,11 @@ export function advanceTurn(db: ContentDB, s: GameState): { ok: boolean; reason?
 // =============== ACHIEVEMENTS & LEGACY ===============
 /** Diminishing returns on wealth: a rich Church scores more, but hoarding cannot dominate the legacy. */
 export const financialLegacy = (net: number) => (net >= 0 ? 300 * Math.log10(1 + net / 100) : -Math.min(1000, -net / 20));
-const ACH: Record<string, (s: GameState) => boolean> = {
-  'eternal-church': (s) => s.popes.length >= 20, 'great-evangelist': (s) => s.ind.regionalEvangelisation >= 25, peacemaker: (s) => s.chronicle.filter((c) => c.text.startsWith('Signed')).length >= 5,
-  'great-builder': (s) => s.projects.filter((p) => p.status === 'complete').length >= 10, 'defender-of-faith': (s) => s.ind.religiousFreedom >= 75 && s.ind.persecution <= 20, 'educational-reformer': (s) => s.ind.education >= 80 && s.ind.universities >= 70,
-  'missionary-pioneer': (s) => Object.values(s.regions).filter((r) => r.stage === 'diocese' || r.stage === 'province').length >= 15, 'financial-steward': (s) => s.finance.debt === 0 && s.finance.reserves >= 500, 'galactic-papacy': (s) => s.era === 'galactic' && Object.values(s.regions).some((r) => r.id.startsWith('x-exo') && r.stage !== 'none'),
-  'first-martian-bishop': (s) => s.flags.includes('first-martian-bishop'), 'council-father': (s) => s.councils.filter((c) => c.result).length >= 3, 'clean-hands': (s) => s.ind.integrity >= 85 && s.ind.corruption <= 10,
-};
-export function checkAchievements(db: ContentDB, s: GameState): void { for (const a of db.achievements) if (!s.achievements.includes(a.id) && ACH[a.id]?.(s)) { s.achievements.push(a.id); log(s, 'Achievement: ' + a.name, 'milestone'); } }
+export function checkAchievements(db: ContentDB, s: GameState): void { for (const id of evaluateAchievements(s)) { const a = db.achievements.find((x) => x.id === id); log(s, 'Achievement: ' + (a?.name ?? id), 'milestone'); } }
 export function legacyReport(db: ContentDB, s: GameState) {
   const regionsReached = Object.values(s.regions).filter((r) => r.stage !== 'none').length; const est = Object.values(s.regions).filter((r) => r.stage === 'diocese' || r.stage === 'province').length; const completed = s.projects.filter((p) => p.status === 'complete').length;
   const policies = Object.values(s.policies).reduce((a, p) => a + p.history.length, 0); const crises = s.chronicle.filter((c) => c.kind === 'crisis').length; const diplo = s.chronicle.filter((c) => c.kind === 'diplomacy').length;
-  const score = Math.round(s.ind.catholicPopulation * 2 + est * 40 + regionsReached * 10 + completed * 30 + s.milestones.length * 15 + s.achievements.length * 100 + (s.ind.unity + s.ind.publicTrust + s.ind.integrity) * 2 + diplo * 10 + financialLegacy(s.finance.treasury + s.finance.investments + s.finance.reserves - s.finance.debt) - (s.gameOver ? 500 : 0) + s.popes.length * 5);
+  const score = Math.round(s.ind.catholicPopulation * 2 + est * 40 + regionsReached * 10 + completed * 30 + s.milestones.length * 15 + 0 /* achievements are profile rewards, not part of the legacy score */ + (s.ind.unity + s.ind.publicTrust + s.ind.integrity) * 2 + diplo * 10 + financialLegacy(s.finance.treasury + s.finance.investments + s.finance.reserves - s.finance.debt) - (s.gameOver ? 500 : 0) + s.popes.length * 5);
   return { reigns: s.popes.length + 1, achievements: s.achievements, milestones: s.milestones.length, catholicPopulation: s.ind.catholicPopulation, regionsReached, establishedChurches: est, institutions: completed, finances: { treasury: Math.round(s.finance.treasury), debt: Math.round(s.finance.debt), investments: Math.round(s.finance.investments) }, policiesChanged: policies, crises, diplomaticAchievements: diplo, failure: s.gameOver?.reason, score };
 }
 

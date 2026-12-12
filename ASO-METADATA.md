@@ -19,7 +19,7 @@ ASO rules applied (Apple guidance via asoitis.com, Oct 2026):
 | App Name | Pontifex: Pope Simulator | 24/30 |
 | Subtitle | Vatican Church Grand Strategy | 29/30 |
 | Keywords (en-US & en-GB) | papal,catholic,dynasty,history,empire,kingdom,medieval,cardinal,bishop,saint,rome,crusade,faith,4x | 98/100 |
-| Promotional Text | Lead the Church from St Peter to the stars. 1,000+ decisions, 100 story chains, 8 eras and 48 regions. Offline, no ads, no subscriptions. | 137/170 |
+| Promotional Text | Lead the Church from St Peter to the stars. 1,000+ decisions, 100 story chains, 8 eras and 48 regions. Free to start. One-time unlock, no ads, no subscriptions. | 160/170 |
 
 There is no word overlap between the name and the subtitle, and no keyword repeats a word from either. "pope", "simulator", "vatican", "church", "grand" and "strategy" are already indexed from the name and subtitle. Apple combines words across fields, so the listing covers searches such as:
 - pope game, pope simulator, papal strategy
@@ -37,7 +37,7 @@ The first three lines show above the fold:
 
 > Rule the Catholic Church for 3,000 years, from St Peter's Rome to colonies among the stars.
 > Every Pope dies. Every conclave is a gamble. Your dynasty of decisions outlives you.
-> A premium, offline grand strategy game. No ads, no timers, no subscriptions.
+> Free to start, with a one-time Full Game unlock. No ads, no timers, no subscriptions.
 
 **BUILD A CHURCH THAT OUTLASTS EMPIRES**
 - Eight eras: Apostolic, Imperial, Medieval, Renaissance, Modernity, Modern, Interplanetary and Galactic.
@@ -57,6 +57,9 @@ The first three lines show above the fold:
 - Historical events are drawn from the real story of the Church. Future eras are clearly labelled fiction.
 - Treasury, debt, faith, unity and influence are balanced across 74 linked indicators.
 
+**51 ACHIEVEMENTS**
+- Earn achievements across eras, dynasties, councils, missions, diplomacy, conclaves, crises, the treasury, reform and tradition, and rare historic milestones. There are four rarity tiers with points.
+
 **PLAY YOUR WAY**
 - 8 scenarios and Easy, Normal and Hard difficulty.
 - Three save slots plus save export and import.
@@ -70,9 +73,24 @@ The first three lines show above the fold:
   - Infrequent/Mild Mature or Suggestive Themes: historical scandals, and an abuse-safeguarding storyline told in non-graphic text.
   - None for gambling, contests, drugs, nudity and profanity.
   - Reigns, a comparable title, is rated 13+.
-- **Price positioning:** premium one-off purchase at **$4.99 / £4.99**. Launch at **$2.99 / £2.99** for the first week to match Reigns' price and build early ratings.
-  - No in-app purchases, ads or data collection. App Privacy answer: "Data Not Collected".
-  - Conclave, the direct competitor, is free with IAP, so lean on "no ads, no subscriptions" in the promo text.
+- **Price positioning:** **Free download** with one **One-Time Full Game Unlock** in-app purchase. Product ID `com.modernlife.pontifex.fullunlock`, a non-consumable IAP on Apple App ID 6846537971.
+  - Suggested price: **$4.99 / £4.99**, with an optional launch-week price of $2.99 / £2.99.
+  - No ads, no subscriptions, no data collection. App Privacy answer: "Data Not Collected".
+- **Free tier:**
+  - The Apostolic and Medieval starter scenarios, on Easy and Normal.
+  - The first 30 turns of the opening pontificate.
+  - Achievements are earned in the free tier too.
+- **Full Game unlock adds:**
+  - All 8 eras and all 8 scenarios.
+  - Unlimited multi-pontificate dynasty play, with every conclave.
+  - Hard difficulty.
+  - Restore Purchases is on the main menu and on the paywall.
+- **IAP listing:**
+  - Reference name: "Full Game Unlock".
+  - Display name: "Full Game".
+  - Description: "All 8 eras, every scenario, unlimited dynasties and Hard mode. One payment, no ads."
+  - Review screenshot: the paywall sheet.
+- **Competitive angle:** Conclave: Pope Simulator is free with IAP, so matching "free to start" removes the price barrier. "One payment, no subscriptions" remains our differentiator.
 
 ## Screenshot plan (6.9" iPhone first, then 13" iPad)
 
@@ -83,7 +101,7 @@ The first three lines show above the fold:
 | 3 | Win the Conclave | Conclave panel: cardinals, factions, lobbying | cardinal, papal election |
 | 4 | Spread the Faith Worldwide | World map with mission and diocese stages | grand strategy, empire |
 | 5 | 3,000 Years, 8 Eras | Era strip from St Peter to the Galactic era | dynasty, medieval, rome |
-| 6 | Offline. No Ads. Ever. | Treasury/Chronicle screen with a "Premium" badge | premium, offline |
+| 6 | Free to Start. No Ads. | Achievements screen and the Full Game unlock sheet | free, achievements, no ads |
 
 Use high-contrast 2–5 word captions readable on mobile, with the key benefit in the first two screenshots. The app preview video should hook in the first 2 seconds with a dying Pope and conclave smoke.
 

@@ -2,30 +2,30 @@
 
 | scenario | difficulty | final year | popes | distinct cards | start Catholics (M) | end Catholics (M) | treasury-debt | collapses/3 | legacy score |
 |---|---|---|---|---|---|---|---|---|---|
-| apostolic | easy | 464 | 18.7 | 223 | 0.118 | 89.1 | 343 | 0 | 1827 |
-| apostolic | normal | 451 | 22.0 | 220 | 0.118 | 75.4 | 391 | 0 | 1797 |
-| apostolic | hard | 440 | 24.7 | 215 | 0.118 | 53.8 | 190 | 0 | 1476 |
-| arian-crisis | easy | 812 | 27.0 | 182 | 9.691 | 111.1 | 2380 | 0 | 2681 |
-| arian-crisis | normal | 805 | 29.0 | 171 | 9.691 | 103.0 | 393 | 0 | 2195 |
-| arian-crisis | hard | 797 | 31.3 | 169 | 9.691 | 45.7 | 266 | 0 | 1934 |
-| medieval | easy | 1506 | 25.0 | 198 | 34.304 | 140.5 | 1652 | 0 | 3323 |
-| medieval | normal | 1508 | 24.0 | 196 | 34.304 | 134.6 | 238 | 0 | 2572 |
-| medieval | hard | 1495 | 28.3 | 189 | 34.304 | 90.8 | 252 | 0 | 2404 |
-| reformation | easy | 1844 | 17.0 | 207 | 58.681 | 215.4 | 880 | 0 | 3216 |
-| reformation | normal | 1840 | 19.0 | 208 | 58.681 | 162.2 | 173 | 0 | 2488 |
-| reformation | hard | 1842 | 18.3 | 204 | 58.681 | 121.0 | 46 | 0 | 2146 |
-| modern | easy | 2100 | 8.0 | 215 | 436.553 | 1448.4 | 12019 | 0 | 6517 |
-| modern | normal | 2099 | 9.0 | 217 | 436.553 | 1381.0 | 4891 | 0 | 6258 |
-| modern | hard | 2100 | 8.3 | 220 | 436.553 | 1300.9 | 1835 | 0 | 5737 |
-| interplanetary | easy | 2371 | 14.7 | 226 | 1248.189 | 3443.6 | 38477 | 0 | 10881 |
-| interplanetary | normal | 2374 | 13.0 | 233 | 1248.189 | 3332.8 | 23404 | 0 | 10591 |
-| interplanetary | hard | 2373 | 14.0 | 236 | 1248.189 | 2759.3 | 10305 | 0 | 9389 |
-| avignon | easy | 1699 | 19.7 | 221 | 45.515 | 195.9 | 1758 | 0 | 3385 |
-| avignon | normal | 1703 | 18.3 | 221 | 45.515 | 169.8 | 560 | 0 | 2499 |
-| avignon | hard | 1689 | 23.7 | 213 | 45.515 | 133.2 | 251 | 0 | 2392 |
-| galactic | easy | 3160 | 28.7 | 206 | 1248.189 | 3138.9 | 90133 | 0 | 10659 |
-| galactic | normal | 3148 | 30.3 | 215 | 1248.189 | 3048.9 | 53047 | 0 | 10375 |
-| galactic | hard | 3137 | 32.7 | 218 | 1248.189 | 2950.8 | 23598 | 0 | 10045 |
+| apostolic | easy | 462 | 19.3 | 222 | 0.118 | 89.1 | 405 | 0 | 1589 |
+| apostolic | normal | 455 | 21.3 | 220 | 0.118 | 76.8 | 250 | 0 | 1568 |
+| apostolic | hard | 436 | 26.0 | 210 | 0.118 | 41.1 | 172 | 0 | 1227 |
+| arian-crisis | easy | 808 | 28.0 | 178 | 9.691 | 111.5 | 2771 | 0 | 2293 |
+| arian-crisis | normal | 805 | 28.7 | 174 | 9.691 | 107.4 | 447 | 0 | 1923 |
+| arian-crisis | hard | 801 | 29.7 | 172 | 9.691 | 54.4 | 207 | 0 | 1720 |
+| medieval | easy | 1505 | 25.0 | 196 | 34.304 | 140.0 | 1283 | 0 | 2817 |
+| medieval | normal | 1510 | 23.3 | 196 | 34.304 | 139.4 | 193 | 0 | 2275 |
+| medieval | hard | 1500 | 26.7 | 191 | 34.304 | 103.0 | 235 | 0 | 2146 |
+| reformation | easy | 1844 | 17.0 | 205 | 58.681 | 225.2 | 883 | 0 | 3045 |
+| reformation | normal | 1838 | 20.0 | 208 | 58.681 | 158.4 | 276 | 0 | 2465 |
+| reformation | hard | 1839 | 20.0 | 202 | 58.681 | 117.5 | 125 | 0 | 2179 |
+| modern | easy | 2100 | 8.3 | 213 | 436.553 | 1462.6 | 11901 | 0 | 6252 |
+| modern | normal | 2098 | 10.0 | 212 | 436.553 | 1379.4 | 4451 | 0 | 5949 |
+| modern | hard | 2100 | 8.0 | 219 | 436.553 | 1304.1 | 2088 | 0 | 5428 |
+| interplanetary | easy | 2371 | 14.3 | 225 | 1248.189 | 3458.2 | 40154 | 0 | 10399 |
+| interplanetary | normal | 2373 | 13.7 | 234 | 1248.189 | 3301.1 | 23107 | 0 | 10012 |
+| interplanetary | hard | 2373 | 13.7 | 237 | 1248.189 | 2790.0 | 9354 | 0 | 8940 |
+| avignon | easy | 1704 | 18.0 | 220 | 45.515 | 201.1 | 2601 | 0 | 3064 |
+| avignon | normal | 1695 | 21.3 | 220 | 45.515 | 147.8 | 472 | 0 | 2431 |
+| avignon | hard | 1686 | 24.3 | 214 | 45.515 | 137.2 | 335 | 0 | 2299 |
+| galactic | easy | 3152 | 30.3 | 206 | 1248.189 | 3146.5 | 89527 | 0 | 9952 |
+| galactic | normal | 3147 | 31.7 | 215 | 1248.189 | 3050.8 | 53276 | 0 | 9661 |
+| galactic | hard | 3135 | 33.3 | 220 | 1248.189 | 2953.5 | 23928 | 0 | 9358 |
 
 Difficulty ordering (mean legacy score, Easy > Normal > Hard): apostolic OK, arian-crisis OK, medieval OK, reformation OK, modern OK, interplanetary OK, avignon OK, galactic OK
 
@@ -33,10 +33,10 @@ Difficulty ordering (mean legacy score, Easy > Normal > Hard): apostolic OK, ari
 
 | strategy | focus index (own) | focus index (others avg) | distinct? | Catholics (M) | collapses/3 | legacy |
 |---|---|---|---|---|---|---|
-| missionary | 65.0 | 54.2 | YES | 156.1 | 0 | 2662 |
-| educational | 73.2 | 46.1 | YES | 134.5 | 0 | 2589 |
-| reforming | 69.5 | 40.5 | YES | 151.4 | 0 | 3243 |
-| charitable | 61.6 | 46.8 | YES | 139.4 | 0 | 2912 |
-| diplomatic | 62.0 | 49.9 | YES | 119.7 | 0 | 3268 |
-| traditionalist | 66.4 | 59.0 | YES | 141.7 | 0 | 2434 |
-| modernising | 54.2 | 47.1 | YES | 137.8 | 0 | 3001 |
+| missionary | 64.2 | 54.5 | YES | 156.4 | 0 | 2364 |
+| educational | 72.6 | 45.9 | YES | 131.3 | 0 | 2327 |
+| reforming | 69.6 | 40.5 | YES | 151.9 | 0 | 2924 |
+| charitable | 61.6 | 46.7 | YES | 138.1 | 0 | 2500 |
+| diplomatic | 62.0 | 50.1 | YES | 119.8 | 0 | 2769 |
+| traditionalist | 66.5 | 59.1 | YES | 144.5 | 0 | 2245 |
+| modernising | 54.2 | 47.1 | YES | 138.8 | 0 | 2637 |

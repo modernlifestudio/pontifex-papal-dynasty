@@ -1,0 +1,2 @@
+import { writeFileSync } from 'node:fs';import { ACHIEVEMENTS, TIER_POINTS } from '../src/engine/achievements';
+writeFileSync('src/content/data/achievements.json', JSON.stringify(ACHIEVEMENTS.map((a) => ({ id: a.id, name: a.name, desc: a.desc, category: a.category, tier: a.tier, points: TIER_POINTS[a.tier], target: a.target })), null, 1));console.log(ACHIEVEMENTS.length);

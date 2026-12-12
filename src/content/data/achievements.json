@@ -1,62 +1,461 @@
 [
  {
+  "id": "first-steps",
+  "name": "Habemus Papam",
+  "desc": "Complete your first turn as Pope.",
+  "category": "Dynasty",
+  "tier": "bronze",
+  "points": 10,
+  "target": 1
+ },
+ {
   "id": "eternal-church",
   "name": "Eternal Church",
-  "desc": "Twenty successive reigns."
+  "desc": "Twenty successive reigns.",
+  "category": "Dynasty",
+  "tier": "platinum",
+  "points": 100,
+  "target": 20
  },
  {
-  "id": "great-evangelist",
-  "name": "Great Evangelist",
-  "desc": "A quarter of humanity is Catholic."
+  "id": "dynasty-5",
+  "name": "A Line of Shepherds",
+  "desc": "Five successive reigns.",
+  "category": "Dynasty",
+  "tier": "bronze",
+  "points": 10,
+  "target": 5
  },
  {
-  "id": "peacemaker",
-  "name": "Peacemaker",
-  "desc": "Sign five agreements."
+  "id": "dynasty-10",
+  "name": "Keys Passed Down",
+  "desc": "Ten successive reigns.",
+  "category": "Dynasty",
+  "tier": "silver",
+  "points": 25,
+  "target": 10
  },
  {
-  "id": "great-builder",
-  "name": "Great Builder",
-  "desc": "Complete ten major projects."
+  "id": "century",
+  "name": "A Century of Popes",
+  "desc": "Guide the Church for 100 turns.",
+  "category": "Dynasty",
+  "tier": "gold",
+  "points": 50,
+  "target": 100
  },
  {
-  "id": "defender-of-faith",
-  "name": "Defender of the Faith",
-  "desc": "Religious freedom ≥75 and persecution ≤20."
+  "id": "long-reign",
+  "name": "Long Pontificate",
+  "desc": "A single Pope reigns 25 years.",
+  "category": "Dynasty",
+  "tier": "silver",
+  "points": 25,
+  "target": 25
  },
  {
-  "id": "educational-reformer",
-  "name": "Educational Reformer",
-  "desc": "Education ≥80 and universities ≥70."
+  "id": "era-imperial",
+  "name": "Peace of the Church",
+  "desc": "Reach the Imperial era.",
+  "category": "Eras",
+  "tier": "bronze",
+  "points": 10,
+  "target": 1
  },
  {
-  "id": "missionary-pioneer",
-  "name": "Missionary Pioneer",
-  "desc": "Fifteen regions with dioceses."
+  "id": "era-medieval",
+  "name": "Christendom",
+  "desc": "Reach the Medieval era.",
+  "category": "Eras",
+  "tier": "bronze",
+  "points": 10,
+  "target": 1
  },
  {
-  "id": "financial-steward",
-  "name": "Financial Steward",
-  "desc": "No debt and reserves ≥500."
+  "id": "era-renaissance",
+  "name": "Rebirth",
+  "desc": "Reach the Renaissance era.",
+  "category": "Eras",
+  "tier": "silver",
+  "points": 25,
+  "target": 1
+ },
+ {
+  "id": "era-modernity",
+  "name": "Age of Revolutions",
+  "desc": "Reach the era of Modernity.",
+  "category": "Eras",
+  "tier": "silver",
+  "points": 25,
+  "target": 1
+ },
+ {
+  "id": "era-modern",
+  "name": "The Modern Church",
+  "desc": "Reach the Modern era.",
+  "category": "Eras",
+  "tier": "gold",
+  "points": 50,
+  "target": 1
+ },
+ {
+  "id": "era-interplanetary",
+  "name": "Beyond the Earth",
+  "desc": "Reach the Interplanetary era.",
+  "category": "Eras",
+  "tier": "gold",
+  "points": 50,
+  "target": 1
  },
  {
   "id": "galactic-papacy",
   "name": "Galactic Papacy",
-  "desc": "A Church on another star's world."
- },
- {
-  "id": "first-martian-bishop",
-  "name": "First Martian Bishop",
-  "desc": "Raise a Martian diocese."
+  "desc": "Plant the Church on an exoplanet.",
+  "category": "Eras",
+  "tier": "platinum",
+  "points": 100,
+  "target": 1
  },
  {
   "id": "council-father",
   "name": "Council Father",
-  "desc": "Conclude three councils or synods."
+  "desc": "Conclude three councils or synods.",
+  "category": "Councils",
+  "tier": "silver",
+  "points": 25,
+  "target": 3
+ },
+ {
+  "id": "ecumenical-council",
+  "name": "Ecumenical Council",
+  "desc": "Conclude a general council.",
+  "category": "Councils",
+  "tier": "gold",
+  "points": 50,
+  "target": 1
+ },
+ {
+  "id": "synodal-church",
+  "name": "Walking Together",
+  "desc": "Conclude five synods.",
+  "category": "Councils",
+  "tier": "gold",
+  "points": 50,
+  "target": 5
+ },
+ {
+  "id": "encyclical",
+  "name": "Teaching Office",
+  "desc": "Issue an encyclical.",
+  "category": "Councils",
+  "tier": "bronze",
+  "points": 10,
+  "target": 1
+ },
+ {
+  "id": "doctor-church",
+  "name": "Teacher of Nations",
+  "desc": "Issue ten papal documents.",
+  "category": "Councils",
+  "tier": "silver",
+  "points": 25,
+  "target": 10
+ },
+ {
+  "id": "great-evangelist",
+  "name": "Great Evangelist",
+  "desc": "Regional evangelisation reaches 25.",
+  "category": "Mission",
+  "tier": "gold",
+  "points": 50,
+  "target": 25
+ },
+ {
+  "id": "missionary-pioneer",
+  "name": "Missionary Pioneer",
+  "desc": "Establish dioceses in 15 regions.",
+  "category": "Mission",
+  "tier": "gold",
+  "points": 50,
+  "target": 15
+ },
+ {
+  "id": "ends-of-earth",
+  "name": "To the Ends of the Earth",
+  "desc": "Reach 30 regions.",
+  "category": "Mission",
+  "tier": "gold",
+  "points": 50,
+  "target": 30
+ },
+ {
+  "id": "first-mission",
+  "name": "Go and Teach",
+  "desc": "Reach 5 regions.",
+  "category": "Mission",
+  "tier": "bronze",
+  "points": 10,
+  "target": 5
+ },
+ {
+  "id": "hundred-million",
+  "name": "A Hundred Million Faithful",
+  "desc": "100 million Catholics.",
+  "category": "Mission",
+  "tier": "silver",
+  "points": 25,
+  "target": 100
+ },
+ {
+  "id": "billion",
+  "name": "A Billion Faithful",
+  "desc": "One billion Catholics.",
+  "category": "Mission",
+  "tier": "platinum",
+  "points": 100,
+  "target": 1000
+ },
+ {
+  "id": "first-martian-bishop",
+  "name": "First Martian Bishop",
+  "desc": "Consecrate a bishop for Mars.",
+  "category": "Mission",
+  "tier": "gold",
+  "points": 50,
+  "target": 1
+ },
+ {
+  "id": "off-world",
+  "name": "Church Among the Planets",
+  "desc": "Reach two off-world regions.",
+  "category": "Mission",
+  "tier": "gold",
+  "points": 50,
+  "target": 2
+ },
+ {
+  "id": "peacemaker",
+  "name": "Peacemaker",
+  "desc": "Sign five agreements.",
+  "category": "Diplomacy",
+  "tier": "gold",
+  "points": 50,
+  "target": 5
+ },
+ {
+  "id": "envoy",
+  "name": "Envoy of Peace",
+  "desc": "Carry out ten diplomatic actions.",
+  "category": "Diplomacy",
+  "tier": "bronze",
+  "points": 10,
+  "target": 10
+ },
+ {
+  "id": "respected",
+  "name": "Voice of Conscience",
+  "desc": "International influence reaches 75.",
+  "category": "Diplomacy",
+  "tier": "silver",
+  "points": 25,
+  "target": 75
+ },
+ {
+  "id": "defender-of-faith",
+  "name": "Defender of Religious Freedom",
+  "desc": "Religious freedom 75+ and persecution 20 or less.",
+  "category": "Diplomacy",
+  "tier": "gold",
+  "points": 50,
+  "target": 1
+ },
+ {
+  "id": "conclave-3",
+  "name": "White Smoke",
+  "desc": "Witness three conclaves.",
+  "category": "Conclaves",
+  "tier": "bronze",
+  "points": 10,
+  "target": 3
+ },
+ {
+  "id": "conclave-10",
+  "name": "Kingmaker",
+  "desc": "Witness ten conclaves.",
+  "category": "Conclaves",
+  "tier": "silver",
+  "points": 25,
+  "target": 10
+ },
+ {
+  "id": "college-40",
+  "name": "A Full College",
+  "desc": "Have 40 living cardinal electors.",
+  "category": "Conclaves",
+  "tier": "silver",
+  "points": 25,
+  "target": 40
+ },
+ {
+  "id": "crisis-10",
+  "name": "Steady Hand",
+  "desc": "Weather ten crises.",
+  "category": "Crisis",
+  "tier": "bronze",
+  "points": 10,
+  "target": 10
+ },
+ {
+  "id": "crisis-40",
+  "name": "Rock of Peter",
+  "desc": "Weather forty crises.",
+  "category": "Crisis",
+  "tier": "gold",
+  "points": 50,
+  "target": 40
+ },
+ {
+  "id": "unity-90",
+  "name": "That All May Be One",
+  "desc": "Church unity reaches 90.",
+  "category": "Crisis",
+  "tier": "gold",
+  "points": 50,
+  "target": 90
+ },
+ {
+  "id": "financial-steward",
+  "name": "Financial Steward",
+  "desc": "No debt and 500 in reserve.",
+  "category": "Treasury",
+  "tier": "silver",
+  "points": 25,
+  "target": 1
+ },
+ {
+  "id": "treasury-5000",
+  "name": "Treasury of Merit",
+  "desc": "Hold 5,000 talents.",
+  "category": "Treasury",
+  "tier": "gold",
+  "points": 50,
+  "target": 5000
+ },
+ {
+  "id": "debt-free",
+  "name": "Owe No One",
+  "desc": "Clear all debt after borrowing.",
+  "category": "Treasury",
+  "tier": "bronze",
+  "points": 10,
+  "target": 1
+ },
+ {
+  "id": "great-builder",
+  "name": "Great Builder",
+  "desc": "Complete ten major projects.",
+  "category": "Treasury",
+  "tier": "gold",
+  "points": 50,
+  "target": 10
+ },
+ {
+  "id": "first-project",
+  "name": "Living Stones",
+  "desc": "Complete a project.",
+  "category": "Treasury",
+  "tier": "bronze",
+  "points": 10,
+  "target": 1
  },
  {
   "id": "clean-hands",
   "name": "Clean Hands",
-  "desc": "Integrity ≥85 and corruption ≤10."
+  "desc": "Integrity 85+ and corruption 10 or less.",
+  "category": "Reform & Tradition",
+  "tier": "gold",
+  "points": 50,
+  "target": 1
+ },
+ {
+  "id": "educational-reformer",
+  "name": "Educational Reformer",
+  "desc": "Education 80+ and universities 70+.",
+  "category": "Reform & Tradition",
+  "tier": "gold",
+  "points": 50,
+  "target": 1
+ },
+ {
+  "id": "reformer",
+  "name": "Ecclesia Semper Reformanda",
+  "desc": "Transparency and safeguarding both 75+.",
+  "category": "Reform & Tradition",
+  "tier": "silver",
+  "points": 25,
+  "target": 1
+ },
+ {
+  "id": "tradition",
+  "name": "Guardian of Tradition",
+  "desc": "Liturgical vitality and doctrinal clarity both 80+.",
+  "category": "Reform & Tradition",
+  "tier": "silver",
+  "points": 25,
+  "target": 1
+ },
+ {
+  "id": "policy-maker",
+  "name": "Shaper of the Church",
+  "desc": "Enact 20 policy changes.",
+  "category": "Reform & Tradition",
+  "tier": "bronze",
+  "points": 10,
+  "target": 20
+ },
+ {
+  "id": "milestones-10",
+  "name": "Turning Points",
+  "desc": "Reach ten historic milestones.",
+  "category": "Historic",
+  "tier": "silver",
+  "points": 25,
+  "target": 10
+ },
+ {
+  "id": "milestones-40",
+  "name": "Sacred History",
+  "desc": "Reach forty historic milestones.",
+  "category": "Historic",
+  "tier": "platinum",
+  "points": 100,
+  "target": 40
+ },
+ {
+  "id": "year-1000",
+  "name": "The First Millennium",
+  "desc": "Reach AD 1000.",
+  "category": "Historic",
+  "tier": "silver",
+  "points": 25,
+  "target": 1000
+ },
+ {
+  "id": "year-2000",
+  "name": "The Great Jubilee",
+  "desc": "Reach AD 2000.",
+  "category": "Historic",
+  "tier": "gold",
+  "points": 50,
+  "target": 2000
+ },
+ {
+  "id": "hard-dynasty",
+  "name": "Through the Fire",
+  "desc": "Reach five reigns on Hard difficulty.",
+  "category": "Historic",
+  "tier": "platinum",
+  "points": 100,
+  "target": 5
  }
 ]

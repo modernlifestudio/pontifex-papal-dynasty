@@ -50,7 +50,7 @@ Content (exact numbers in CONTENT-AUDIT.md):
 - 9/9 minimums met: 1,002 decision events, 251 crises and 103 chains (291 stages); 1,594 events in total.
 - 0 schema issues, 0 duplicate IDs and 0 broken next links.
 - All 281 interplanetary and galactic events are marked fictional.
-- No in-game text uses the word "AI"; machine-intelligence themes are worded without it.
+- Machine-intelligence themes are worded in plain language throughout.
 
 Balance (PLAYTEST-RESULTS.md):
 - 24/24 campaigns, 0 collapses.
@@ -71,3 +71,30 @@ Tests: 45 Vitest tests. The new ones cover content minimums and integrity, tradi
 - Apple developer signing.
 - App Store Connect record, privacy and support URLs, and the price tier.
 - Testing on a real device, including save export/import.
+
+
+## Flagship update (12 Dec 2026): Free-to-Paid, Achievements, deeper UI
+- **One-time Full Game Unlock:**
+  - Product `com.modernlife.pontifex.fullunlock` is defined in `src/engine/entitlements.ts`.
+  - StoreKit is reached through react-native-iap 12.16.4 (`src/ui/iap.ts`). It is loaded only when the native module is present, so Expo Go, the simulator and offline preview fall back without crashing.
+  - Entitlements are kept in AsyncStorage. Restore Purchases sits on the main menu and the paywall.
+  - Free tier: Apostolic and Medieval scenarios, Easy and Normal, and the first 30 turns of the opening pontificate.
+  - Paid: all 8 scenarios and eras, unlimited dynasties and conclaves, and Hard.
+- **Achievements:** 51 across 10 categories with bronze, silver, gold and platinum tiers (10/25/50/100 points) and live progress (`src/engine/achievements.ts`). Unlocks are kept on the device profile and announced with in-game banners. A dedicated Achievements tab has unlocked/locked and category filters. Achievements no longer count towards the legacy score.
+- **Map:** all 48 regions are tappable, with Faith strength, Diocesan health and Crisis alert colour modes (`src/engine/mapdata.ts`). Tapping a region shows live stats and missionary actions.
+- **Treasury:** an SVG budget breakdown chart.
+- **Archive tab:** past Popes and legacies, documents and encyclicals, councils, and the full chronicle.
+- **College:** conclave politics showing blocs, faction satisfaction, papabili with traits, loyalty, memory and allies.
+- **Release items still needed:**
+  - Create the IAP in App Store Connect (non-consumable, same product ID) and attach it to the next build for review.
+  - Sign the Paid Applications agreement.
+  - Test the purchase with a sandbox account on device.
+
+## UI overhaul, Grand Campaign and iCloud (12 Dec 2026)
+- Home screen: one hero card (pope, era, year, crest, headline, next countdown) and a 2×2 KPI grid (Faithful, Unity, Treasury, Standing). Faction detail moved to College.
+- One full-width primary turn button ("Read Urgent Letters (n)" / "Advance Year") above the tab bar. Vector icons only (src/ui/icons.tsx). System sans typography. Vatican palette.
+- Map: viewBox-correct SVG that measures its container, World/Europe/Americas/Africa & Asia zoom, Faith/Dioceses/Alerts layers, legend, large tap targets, and a full region list with a detail drawer.
+- Grand Campaign (AD 30 onwards, all eras) is the headline mode. Chapter select sits under "Choose Starting Era". Each era change triggers a celebratory Era Transition card.
+- Retention: HUD countdowns, danger gauges, near-miss nudges, Papal Gazette dispatches, animated stat deltas after turns and decisions, variable surprises, and a Legacy Report Card (S–F with epithet).
+- iCloud key-value sync (modules/icloud-kv + src/ui/cloudSync.ts + src/engine/cloudmerge.ts).
+- Privacy manifest. See APPLE-POLICY-AUDIT.md.
