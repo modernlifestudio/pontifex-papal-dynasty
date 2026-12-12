@@ -1,0 +1,1180 @@
+[
+ {
+  "id": "ms-33-0",
+  "year": 33,
+  "title": "Pentecost",
+  "desc": "The Apostles preach in Jerusalem.",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-49-1",
+  "year": 49,
+  "title": "Council of Jerusalem",
+  "desc": "Gentile converts need not follow the Mosaic law.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "unity": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-64-2",
+  "year": 64,
+  "title": "Neronian persecution",
+  "desc": "Christians blamed for the fire of Rome; Peter and Paul martyred (traditional dating).",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "persecution": 8
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-70-3",
+  "year": 70,
+  "title": "Destruction of the Temple",
+  "desc": "Jerusalem falls to Titus.",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-96-4",
+  "year": 96,
+  "title": "Letter of Clement to the Corinthians",
+  "desc": "Roman church addresses Corinth.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "collegiality": 2
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-107-5",
+  "year": 107,
+  "title": "Martyrdom of Ignatius of Antioch",
+  "desc": "Ignatius writes of the bishop and the Catholic Church.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "doctrinalClarity": 2
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-155-6",
+  "year": 155,
+  "title": "Martyrdom of Polycarp",
+  "desc": "Martyrdom of Polycarp",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "devotionalLife": 2
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-180-7",
+  "year": 180,
+  "title": "Irenaeus, Against Heresies",
+  "desc": "Apostolic succession against Gnosticism.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "doctrinalClarity": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-250-8",
+  "year": 250,
+  "title": "Decian persecution",
+  "desc": "Empire-wide sacrifice demanded.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "persecution": 10
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-258-9",
+  "year": 258,
+  "title": "Martyrdom of Cyprian and Sixtus II",
+  "desc": "Valerian's persecution.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "persecution": 5
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-303-10",
+  "year": 303,
+  "title": "Great Persecution",
+  "desc": "Diocletian's edicts.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "persecution": 12
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-313-11",
+  "year": 313,
+  "title": "Edict of Milan",
+  "desc": "Toleration of Christianity.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "persecution": -25,
+    "religiousFreedom": 25
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-325-12",
+  "year": 325,
+  "title": "First Council of Nicaea",
+  "desc": "The Son is homoousios with the Father.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "doctrinalClarity": 6,
+    "unity": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-361-13",
+  "year": 361,
+  "title": "Julian the Apostate",
+  "desc": "Pagan restoration attempted.",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-380-14",
+  "year": 380,
+  "title": "Edict of Thessalonica",
+  "desc": "Nicene Christianity becomes state religion.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "legitimacy": 5
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-381-15",
+  "year": 381,
+  "title": "First Council of Constantinople",
+  "desc": "Divinity of the Holy Spirit affirmed.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "doctrinalClarity": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-405-16",
+  "year": 405,
+  "title": "Jerome completes the Vulgate",
+  "desc": "Latin Bible.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "scriptureTranslation": 5
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-410-17",
+  "year": 410,
+  "title": "Sack of Rome by Alaric",
+  "desc": "Sack of Rome by Alaric",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-431-18",
+  "year": 431,
+  "title": "Council of Ephesus",
+  "desc": "Mary, Theotokos.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "doctrinalClarity": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-451-19",
+  "year": 451,
+  "title": "Council of Chalcedon",
+  "desc": "Two natures of Christ; Leo's Tome.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "doctrinalClarity": 3,
+    "unity": -2
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-452-20",
+  "year": 452,
+  "title": "Leo I meets Attila",
+  "desc": "Leo I meets Attila",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "influence": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-476-21",
+  "year": 476,
+  "title": "End of the Western Empire",
+  "desc": "End of the Western Empire",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-529-22",
+  "year": 529,
+  "title": "Rule of St Benedict",
+  "desc": "Monte Cassino founded.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "monasticLife": 5
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-590-23",
+  "year": 590,
+  "title": "Gregory the Great elected",
+  "desc": "Gregory the Great elected",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "adminCapacity": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-597-24",
+  "year": 597,
+  "title": "Mission of Augustine to England",
+  "desc": "Mission of Augustine to England",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-680-25",
+  "year": 680,
+  "title": "Third Council of Constantinople",
+  "desc": "Two wills of Christ.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "doctrinalClarity": 2
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-726-26",
+  "year": 726,
+  "title": "Iconoclasm begins in Byzantium",
+  "desc": "Iconoclasm begins in Byzantium",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "unity": -3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-754-27",
+  "year": 754,
+  "title": "Donation of Pepin",
+  "desc": "Origin of the Papal States.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "legitimacy": 5
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-787-28",
+  "year": 787,
+  "title": "Second Council of Nicaea",
+  "desc": "Veneration of icons restored.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "patronage": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-800-29",
+  "year": 800,
+  "title": "Coronation of Charlemagne",
+  "desc": "Leo III crowns the emperor.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "legitimacy": 4
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-910-30",
+  "year": 910,
+  "title": "Foundation of Cluny",
+  "desc": "Foundation of Cluny",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "monasticLife": 4
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-962-31",
+  "year": 962,
+  "title": "Otto I crowned emperor",
+  "desc": "Otto I crowned emperor",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-988-32",
+  "year": 988,
+  "title": "Baptism of Rus'",
+  "desc": "Vladimir of Kiev baptised (Byzantine rite).",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-1054-33",
+  "year": 1054,
+  "title": "East–West Schism",
+  "desc": "Mutual excommunications.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "unity": -8,
+    "ecumenism": -10
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1059-34",
+  "year": 1059,
+  "title": "In nomine Domini",
+  "desc": "Cardinals elect the Pope.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "canonicalOrder": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1075-35",
+  "year": 1075,
+  "title": "Dictatus papae and the Investiture Controversy",
+  "desc": "Dictatus papae and the Investiture Controversy",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "legitimacy": 2
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1077-36",
+  "year": 1077,
+  "title": "Canossa",
+  "desc": "Henry IV seeks absolution.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "influence": 4
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1095-37",
+  "year": 1095,
+  "title": "Council of Clermont",
+  "desc": "Urban II preaches the First Crusade.",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-1122-38",
+  "year": 1122,
+  "title": "Concordat of Worms",
+  "desc": "Concordat of Worms",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "legitimacy": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1123-39",
+  "year": 1123,
+  "title": "First Lateran Council",
+  "desc": "First Lateran Council",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-1140-40",
+  "year": 1140,
+  "title": "Gratian's Decretum",
+  "desc": "Gratian's Decretum",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "canonicalOrder": 4
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1204-41",
+  "year": 1204,
+  "title": "Sack of Constantinople",
+  "desc": "Fourth Crusade turns on Constantinople.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "ecumenism": -8,
+    "reputation": -3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1209-42",
+  "year": 1209,
+  "title": "Franciscans approved",
+  "desc": "Franciscans approved",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "religiousOrders": 5
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1215-43",
+  "year": 1215,
+  "title": "Fourth Lateran Council",
+  "desc": "Fourth Lateran Council",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "canonicalOrder": 3,
+    "sacramentalLife": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1216-44",
+  "year": 1216,
+  "title": "Dominicans approved",
+  "desc": "Dominicans approved",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "religiousOrders": 4,
+    "scholarship": 2
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1274-45",
+  "year": 1274,
+  "title": "Second Council of Lyon and Ubi periculum",
+  "desc": "Second Council of Lyon and Ubi periculum",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "canonicalOrder": 2
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1274-46",
+  "year": 1274,
+  "title": "Death of Thomas Aquinas",
+  "desc": "Summa theologiae.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "scholarship": 4
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1300-47",
+  "year": 1300,
+  "title": "First Jubilee",
+  "desc": "Boniface VIII proclaims a Holy Year.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "devotionalLife": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1302-48",
+  "year": 1302,
+  "title": "Unam sanctam",
+  "desc": "Unam sanctam",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-1309-49",
+  "year": 1309,
+  "title": "Papacy at Avignon",
+  "desc": "Papacy at Avignon",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "legitimacy": -4
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1347-50",
+  "year": 1347,
+  "title": "Black Death",
+  "desc": "A third of Europe dies.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "clergyMorale": -6,
+    "charity": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1378-51",
+  "year": 1378,
+  "title": "Western Schism",
+  "desc": "Rival claimants.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "unity": -10,
+    "legitimacy": -6
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1417-52",
+  "year": 1417,
+  "title": "Council of Constance ends the schism",
+  "desc": "Council of Constance ends the schism",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "unity": 8
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1439-53",
+  "year": 1439,
+  "title": "Council of Florence",
+  "desc": "Brief union with the Greeks.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "ecumenism": 4
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1453-54",
+  "year": 1453,
+  "title": "Fall of Constantinople",
+  "desc": "Fall of Constantinople",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-1455-55",
+  "year": 1455,
+  "title": "Gutenberg Bible",
+  "desc": "Gutenberg Bible",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "mediaReach": 5
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1492-56",
+  "year": 1492,
+  "title": "Voyages to the Americas",
+  "desc": "Voyages to the Americas",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-1506-57",
+  "year": 1506,
+  "title": "Foundation stone of new St Peter's",
+  "desc": "Foundation stone of new St Peter's",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-1517-58",
+  "year": 1517,
+  "title": "Luther's Ninety-five Theses",
+  "desc": "Luther's Ninety-five Theses",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "unity": -6
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1521-59",
+  "year": 1521,
+  "title": "Excommunication of Luther",
+  "desc": "Excommunication of Luther",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "unity": -4
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1531-60",
+  "year": 1531,
+  "title": "Our Lady of Guadalupe",
+  "desc": "Juan Diego (tradition).",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "devotionalLife": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1534-61",
+  "year": 1534,
+  "title": "Act of Supremacy",
+  "desc": "England breaks with Rome.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "unity": -4
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1540-62",
+  "year": 1540,
+  "title": "Society of Jesus approved",
+  "desc": "Society of Jesus approved",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "religiousOrders": 5,
+    "education": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1545-63",
+  "year": 1545,
+  "title": "Council of Trent opens",
+  "desc": "Council of Trent opens",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "doctrinalClarity": 5
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1563-64",
+  "year": 1563,
+  "title": "Council of Trent closes",
+  "desc": "Council of Trent closes",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "clergyFormation": 5,
+    "integrity": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1571-65",
+  "year": 1571,
+  "title": "Battle of Lepanto",
+  "desc": "Battle of Lepanto",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-1582-66",
+  "year": 1582,
+  "title": "Gregorian calendar",
+  "desc": "Gregorian calendar",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "science": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1622-67",
+  "year": 1622,
+  "title": "Propaganda Fide founded",
+  "desc": "Propaganda Fide founded",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "missionaryEffectiveness": 4
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1633-68",
+  "year": 1633,
+  "title": "Trial of Galileo",
+  "desc": "Trial of Galileo",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "science": -5,
+    "reputation": -3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1648-69",
+  "year": 1648,
+  "title": "Peace of Westphalia",
+  "desc": "Peace of Westphalia",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "influence": -4
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1742-70",
+  "year": 1742,
+  "title": "Chinese Rites condemned (Ex quo singulari)",
+  "desc": "Chinese Rites condemned (Ex quo singulari)",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "inculturation": -4
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1773-71",
+  "year": 1773,
+  "title": "Suppression of the Jesuits",
+  "desc": "Suppression of the Jesuits",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "religiousOrders": -5
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1789-72",
+  "year": 1789,
+  "title": "French Revolution",
+  "desc": "French Revolution",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "persecution": 6
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1801-73",
+  "year": 1801,
+  "title": "Concordat of 1801",
+  "desc": "Concordat of 1801",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-1814-74",
+  "year": 1814,
+  "title": "Restoration of the Jesuits",
+  "desc": "Restoration of the Jesuits",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "religiousOrders": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1854-75",
+  "year": 1854,
+  "title": "Immaculate Conception defined",
+  "desc": "Immaculate Conception defined",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "devotionalLife": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1870-76",
+  "year": 1870,
+  "title": "First Vatican Council and fall of Rome",
+  "desc": "Papal infallibility defined; Papal States lost.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "doctrinalClarity": 3,
+    "legitimacy": -4
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1891-77",
+  "year": 1891,
+  "title": "Rerum novarum",
+  "desc": "Rerum novarum",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "socialImpact": 5
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1917-78",
+  "year": 1917,
+  "title": "Code of Canon Law",
+  "desc": "Code of Canon Law",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "canonicalOrder": 4
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1929-79",
+  "year": 1929,
+  "title": "Lateran Treaty",
+  "desc": "Vatican City State.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "legitimacy": 6
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1931-80",
+  "year": 1931,
+  "title": "Vatican Radio",
+  "desc": "Vatican Radio",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "mediaReach": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1939-81",
+  "year": 1939,
+  "title": "Second World War",
+  "desc": "Second World War",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "persecution": 5,
+    "refugeeSupport": 2
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1962-82",
+  "year": 1962,
+  "title": "Second Vatican Council opens",
+  "desc": "Second Vatican Council opens",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "collegiality": 5
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1965-83",
+  "year": 1965,
+  "title": "Close of Vatican II",
+  "desc": "Lumen gentium, Dei Verbum, Gaudium et spes, Nostra aetate.",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "ecumenism": 6,
+    "interreligious": 6
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1978-84",
+  "year": 1978,
+  "title": "A Polish Pope",
+  "desc": "A Polish Pope",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-1983-85",
+  "year": 1983,
+  "title": "Revised Code of Canon Law",
+  "desc": "Revised Code of Canon Law",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "canonicalOrder": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-1992-86",
+  "year": 1992,
+  "title": "Catechism of the Catholic Church",
+  "desc": "Catechism of the Catholic Church",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "doctrinalClarity": 4
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-2002-87",
+  "year": 2002,
+  "title": "Abuse crisis revealed",
+  "desc": "Abuse crisis revealed",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "publicTrust": -6,
+    "safeguarding": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-2013-88",
+  "year": 2013,
+  "title": "Resignation of Benedict XVI and election of the first Pope from the Americas",
+  "desc": "Resignation of Benedict XVI and election of the first Pope from the Americas",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-2015-89",
+  "year": 2015,
+  "title": "Laudato si'",
+  "desc": "Laudato si'",
+  "historicity": "historical",
+  "effects": {
+   "ind": {
+    "socialImpact": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-2110-90",
+  "year": 2110,
+  "title": "First Mass on the Lunar south pole",
+  "desc": "FICTIONAL future milestone.",
+  "historicity": "fictional",
+  "effects": {
+   "ind": {
+    "cohesion": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-2150-91",
+  "year": 2150,
+  "title": "First permanent parish on Mars",
+  "desc": "FICTIONAL.",
+  "historicity": "fictional",
+  "effects": {
+   "ind": {
+    "cohesion": 3
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-2200-92",
+  "year": 2200,
+  "title": "Light-lag liturgical indult",
+  "desc": "FICTIONAL: rules for delayed communications in governance.",
+  "historicity": "fictional",
+  "effects": {
+   "ind": {
+    "cohesion": 4
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-2300-93",
+  "year": 2300,
+  "title": "Belt mining strikes",
+  "desc": "FICTIONAL.",
+  "historicity": "fictional",
+  "effects": {
+   "ind": {
+    "socialImpact": 2
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-2420-94",
+  "year": 2420,
+  "title": "Generation ships launch",
+  "desc": "FICTIONAL.",
+  "historicity": "fictional"
+ },
+ {
+  "id": "ms-2560-95",
+  "year": 2560,
+  "title": "First Mass beyond the Solar System",
+  "desc": "FICTIONAL.",
+  "historicity": "fictional",
+  "effects": {
+   "ind": {
+    "cohesion": 4
+   },
+   "fac": {}
+  }
+ },
+ {
+  "id": "ms-2700-96",
+  "year": 2700,
+  "title": "Tau Ceti secular federation formed",
+  "desc": "FICTIONAL.",
+  "historicity": "fictional"
+ },
+ {
+  "id": "ms-x0",
+  "year": 1545,
+  "title": "Francis Xavier sails for Asia",
+  "desc": "Francis Xavier sails for Asia",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-x1",
+  "year": 1662,
+  "title": "Missions Étrangères de Paris sends vicars apostolic",
+  "desc": "Missions Étrangères de Paris sends vicars apostolic",
+  "historicity": "historical"
+ },
+ {
+  "id": "ms-x2",
+  "year": 1622,
+  "title": "Founding of Propaganda Fide's printing press",
+  "desc": "Founding of Propaganda Fide's printing press",
+  "historicity": "historical"
+ }
+]

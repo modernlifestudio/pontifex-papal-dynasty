@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Pontifex: The Papal Dynasty",
+    "slug": "pontifex-papal-dynasty",
+    "owner": "modern-life-studio",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.modernlife.pontifex",
+      "supportsTablet": true,
+      "buildNumber": "1",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "icon": "./assets/icon.png"
+    },
+    "platforms": [
+      "ios"
+    ],
+    "plugins": [],
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#2B0302"
+    }
+  }
+}

@@ -1,0 +1,1088 @@
+MASTER GAME DEVELOPMENT PROMPT
+PONTIFEX: THE PAPAL DYNASTY
+A Complete Historical, Political and Strategic Papacy Simulation for iOS
+You are an expert game development studio, combining the skills of a senior iOS developer, strategy-game designer, simulation engineer, historical researcher, UI/UX designer, narrative writer and AI systems developer.
+Your task is to design, build, test and deliver a complete, polished, fully playable iOS strategy game titled:
+PONTIFEX: THE PAPAL DYNASTY
+This must be a substantial, finished game with extensive content, deep strategic systems, meaningful decisions, an interactive world map, historical progression and a fictional interplanetary future.
+Do not deliver merely a prototype, concept, demo, design document or simplified proof of concept. Build the actual game, with its core systems, content, interfaces, progression, saving, balancing and testing implemented.
+If the development environment has limitations, work around them intelligently. Prioritise a genuinely playable and cohesive finished game over superficial features or empty menus. Never claim that a feature or content library is complete unless it has actually been implemented and tested.
+
+⸻
+
+1. THE GAME CONCEPT
+The player takes control of the Catholic Church as Pope, beginning with St Peter and progressing through the centuries into an imagined future where the Church has spread beyond Earth.
+The player must govern the Church, maintain its unity, manage its finances, appoint leaders, develop policies, respond to requests, navigate political relationships, establish missions, expand Catholic communities, commission buildings and institutions, and manage competing interests.
+The game continues across successive Popes. Every Pope has their own personality, abilities, priorities, relationships and reign. Each successor inherits the Church created by previous generations.
+The ultimate objective is to build a lasting Church and leave a legacy that survives centuries, eventually extending humanity’s spiritual and institutional life across the Solar System and beyond.
+The game should combine:
+* The addictive decision-card gameplay, characters, factions, succession and consequences of Long Live: Dynasty.
+* The deeper political management, policies, budgets, appointments, indicators and governance of Prime Minister UK Politics Sim.
+* The historical progression and world-building of a grand strategy game.
+* An accessible narrative-driven interface that can be enjoyed in short sessions but offers many hours of strategic gameplay.
+The experience should feel like governing a living institution, not completing a sequence of disconnected questions.
+There must be no single correct strategy. Different approaches should create different versions of the Church.
+
+⸻
+
+2. CORE GAMEPLAY LOOP
+The central gameplay loop should be simple to understand but strategically deep.
+Each turn or period:
+1. Present the Pope with current events, correspondence, requests and decisions.
+2. Allow the player to respond to important situations using illustrated decision cards.
+3. Allow changes to Church-wide policies and priorities.
+4. Allow the player to manage appointments and relationships.
+5. Allow the player to review finances and approve major expenditure.
+6. Allow the player to select regions for missionary and institutional development.
+7. Resolve ongoing missions, construction projects, diplomatic negotiations and event chains.
+8. Update faction satisfaction, public opinion, Church indicators and political relationships.
+9. Generate consequences from previous decisions.
+10. Present a report summarising what happened.
+11. Allow the player to advance time.
+Most events should offer two to four meaningful choices.
+Choices must have consequences. Some consequences should be immediate, others delayed by years or decades, and some should emerge only under future Popes.
+The player should be able to play casually by responding to events or spend more time actively managing Church strategy.
+Provide the option to delegate routine matters to trusted officials while retaining control over major decisions.
+
+⸻
+
+3. THE SIX CHURCH FACTIONS
+Create six independent factions, each with its own satisfaction, influence, priorities, important characters, ambitions and memory of previous decisions.
+Faction satisfaction must range from 0–100.
+A. College of Cardinals
+Responsible for ecclesiastical leadership, appointments, governance and succession.
+They care about:
+* Their influence and authority.
+* The appointment of suitable bishops and cardinals.
+* Church unity.
+* Governance and tradition.
+* Their prospects in future conclaves.
+B. Clergy and Religious Orders
+Represents priests, bishops, monks, nuns and religious communities.
+They care about:
+* Vocations.
+* Clergy formation.
+* Resources and pastoral support.
+* Religious discipline.
+* The freedom and development of religious orders.
+* Theological and liturgical direction.
+C. The Faithful
+Represents Catholic communities around the world.
+They care about:
+* Pastoral care.
+* The accessibility of the Church.
+* Religious participation.
+* Charity and social teaching.
+* Trust in Church leadership.
+* The spiritual life of Catholic communities.
+D. World Powers
+Represents governments, rulers, political institutions and major international actors.
+They care about:
+* Diplomatic relations.
+* Political legitimacy.
+* Treaties and agreements.
+* Religious freedom.
+* Political stability and influence.
+E. The Mission
+Represents missionaries, evangelists, religious missions and emerging Catholic communities.
+They care about:
+* Evangelisation.
+* Missionary funding.
+* Religious freedom.
+* New communities and dioceses.
+* Local clergy.
+* Education and charitable work.
+F. Public Opinion
+Represents wider public sentiment, intellectual opinion, journalists, civil society and public trust.
+They care about:
+* Transparency.
+* Integrity.
+* Safeguarding.
+* Education.
+* Reputation.
+* The Church’s response to criticism and controversy.
+Factions must not simply provide bonuses. They should have competing interests.
+A decision might please the faithful but anger the cardinals, improve diplomacy but frustrate missionaries, or increase short-term public approval while damaging long-term institutional trust.
+Faction relationships should evolve dynamically.
+Include:
+* Named faction representatives.
+* Rivalries and alliances.
+* Internal disagreements.
+* Leadership changes.
+* Characters who remember previous decisions.
+* Faction-specific events.
+* Negotiations and compromises.
+* Risks of faction dominance or rebellion.
+
+⸻
+
+4. THE POPE AND PAPAL SUCCESSION
+Every Pope must be a distinct character with:
+* Name.
+* Age.
+* Health.
+* Personality.
+* Theological and pastoral outlook.
+* Political outlook.
+* Leadership abilities.
+* Administrative abilities.
+* Diplomatic abilities.
+* Relationships with factions.
+* Strengths and weaknesses.
+* Reputation.
+* Achievements.
+* Reign length.
+Possible personality and leadership traits include:
+* Reformer.
+* Traditionalist.
+* Diplomat.
+* Scholar.
+* Missionary.
+* Administrator.
+* Great Builder.
+* Political Strategist.
+* Spiritual Leader.
+* Charismatic Preacher.
+* Conservative.
+* Pragmatist.
+* Visionary.
+These traits must influence gameplay.
+A diplomatic Pope should behave differently from an ambitious reformer or missionary Pope.
+Succession
+When a Pope dies or resigns, the player enters a succession process.
+Implement historically appropriate election mechanisms for each period, including the development of the College of Cardinals and conclave procedures.
+The player should be able to influence succession through:
+* Cardinal appointments.
+* Relationships.
+* Institutional policies.
+* Faction support.
+* The reputation and legacy of the previous Pope.
+The player must not have complete control over the outcome.
+The successor should be generated from the available historical or fictional candidates, with different personalities and priorities.
+The new Pope inherits:
+* Church finances.
+* Existing policies.
+* Active construction projects.
+* Missionary programmes.
+* Diplomatic relationships.
+* Faction satisfaction.
+* Institutional strengths and weaknesses.
+* Regional Catholic populations.
+* Ongoing event chains.
+* Previous decisions and their consequences.
+The successor may continue, modify or reverse the previous Pope’s policies.
+The Church must remain a continuous institution across generations.
+
+⸻
+
+5. CHURCH DIRECTION AND POLICY SYSTEM
+This is one of the most important systems in the game.
+The player must be able to establish the overall direction of the Catholic Church through major policies and long-term priorities.
+Policies must have genuine consequences rather than simply adding numerical bonuses.
+Create a dedicated Church Direction interface.
+Include the following policy areas.
+A. Theology and Doctrine
+* Theological priorities.
+* Religious education.
+* Doctrinal clarification.
+* Theological scholarship.
+* Responses to theological disputes.
+* Engagement with contemporary questions.
+Respect Catholic doctrine and distinguish between established doctrine, theological debate, ecclesiastical discipline and pastoral approaches.
+Do not make established Catholic doctrine something that can be casually rewritten through a gameplay slider.
+B. Liturgy and Worship
+* Liturgical priorities.
+* Worship and devotional life.
+* Music and sacred art.
+* Language and accessibility.
+* Liturgical formation.
+* Historical developments in worship.
+C. Clergy and Vocations
+* Seminary funding.
+* Priest formation.
+* Vocational promotion.
+* Clergy education.
+* Episcopal appointments.
+* Religious orders.
+* Clerical discipline.
+* Support for priests and religious communities.
+D. Church Governance
+* Centralisation versus local authority.
+* Curia reform.
+* Episcopal autonomy.
+* Synods and councils.
+* Administrative efficiency.
+* Canonical reforms.
+* Regional Church structures.
+E. Education and Intellectual Life
+* Catholic schools.
+* Universities.
+* Seminaries.
+* Libraries.
+* Research.
+* Publishing.
+* Catholic media.
+* Intellectual engagement with society.
+F. Charity and Catholic Social Teaching
+* Poverty relief.
+* Healthcare.
+* Refugee support.
+* Workers’ rights.
+* Human dignity.
+* International development.
+* Environmental stewardship.
+* Disaster relief.
+G. Evangelisation and Missionary Strategy
+* Overseas missions.
+* Local missionary formation.
+* Missionary orders.
+* Translation of Scripture and religious texts.
+* Digital evangelisation.
+* Regional Church development.
+* Support for emerging Catholic communities.
+H. Diplomacy and External Relations
+* Relations with governments.
+* Religious freedom.
+* International agreements.
+* Mediation.
+* Humanitarian diplomacy.
+* Relations with other Christian communities and religions.
+I. Integrity and Accountability
+* Financial transparency.
+* Institutional accountability.
+* Safeguarding.
+* Independent investigations.
+* Clerical misconduct.
+* Reform of administrative structures.
+* Public communication.
+Serious misconduct must be handled responsibly and must never be treated as merely a public-relations problem.
+J. Science, Technology and Future Issues
+* Scientific research.
+* Artificial intelligence.
+* Bioethics.
+* Space exploration.
+* Interplanetary governance.
+* The pastoral needs of off-world communities.
+* Future theological and philosophical questions.
+Policy mechanics
+Each major policy should have:
+* A current position.
+* Available alternatives.
+* Implementation costs.
+* Time to implement.
+* Faction support and opposition.
+* Immediate effects.
+* Long-term effects.
+* Historical or technological limitations.
+* Potential unintended consequences.
+Policies should persist across Popes.
+Later Popes should be able to maintain, expand, modify or reverse them.
+Introduce major Church documents as gameplay mechanisms:
+* Encyclicals.
+* Apostolic exhortations.
+* Apostolic constitutions.
+* Motu proprio.
+* Declarations.
+* Pastoral letters.
+These should influence Church direction, factions, public opinion and long-term historical development.
+Councils and Synods
+Create a council and synod system where the Pope can:
+* Establish an agenda.
+* Invite participants.
+* Allocate funding.
+* Appoint advisers.
+* Negotiate disagreements.
+* Consider proposals.
+* Accept or reject recommendations.
+* Publish outcomes.
+The outcome should depend on the participants, factions, policies, historical context and the Pope’s leadership.
+Long-term Church strategies
+Allow players to develop different long-term approaches, including:
+* Missionary Church.
+* Educational Church.
+* Reforming Church.
+* Charitable Church.
+* Diplomatic Church.
+* Traditionalist Church.
+* Modernising Church.
+Players should be able to combine approaches.
+No strategy should automatically dominate all others.
+
+⸻
+
+6. THE INTERACTIVE WORLD MAP AND EVANGELISATION
+The world map is a central gameplay feature.
+It must be genuinely interactive, not a decorative image.
+Players must be able to select countries, territories and regions, inspect their situation and initiate different strategies for spreading Catholicism and developing the local Church.
+Regional information
+Selecting a region should display:
+* Population.
+* Catholic population.
+* Catholic participation.
+* Number of clergy.
+* Number of dioceses.
+* Missionary presence.
+* Religious freedom.
+* Government attitude towards Catholicism.
+* Local religious landscape.
+* Political leadership.
+* Existing Catholic institutions.
+* Public opinion.
+* Risks and opportunities.
+* Current missionary strategy.
+* Active projects.
+Evangelisation methods
+The player should be able to choose different approaches depending on the region.
+1. Missionaries
+* Send missionaries.
+* Establish mission stations.
+* Fund missionary orders.
+* Recruit and train local missionaries.
+* Provide logistical support and protection.
+2. Education
+* Establish Catholic schools.
+* Fund universities.
+* Establish seminaries.
+* Translate religious materials.
+* Provide scholarships.
+* Develop local intellectual and theological institutions.
+3. Healthcare and Charity
+* Establish hospitals.
+* Fund medical missions.
+* Provide disaster relief.
+* Support vulnerable communities.
+* Develop charitable institutions.
+4. Cultural Engagement
+* Translate religious texts.
+* Support local Catholic art and music.
+* Encourage culturally sensitive evangelisation.
+* Develop local leadership.
+* Engage respectfully with local communities and traditions.
+5. Diplomacy
+* Negotiate religious freedom.
+* Seek permission for missions.
+* Establish diplomatic agreements.
+* Request protection for Catholic communities.
+* Respond to persecution.
+6. Religious Orders
+* Establish monasteries.
+* Invite Jesuits, Franciscans, Dominicans and other appropriate orders.
+* Fund religious communities.
+* Establish centres of learning and prayer.
+7. Printing and Communications
+* Printing presses.
+* Books and publications.
+* Newspapers.
+* Radio.
+* Television.
+* Digital evangelisation.
+* Future communication technologies.
+8. Pilgrimage and Religious Centres
+* Establish shrines.
+* Develop pilgrimage routes.
+* Build basilicas.
+* Fund religious festivals.
+* Establish spiritual centres.
+9. Local Church Development
+* Establish missions.
+* Develop apostolic prefectures.
+* Develop apostolic vicariates.
+* Establish dioceses.
+* Appoint bishops.
+* Train local clergy.
+* Build independent local Church structures.
+Missionary strategy mechanics
+Different regions must require different approaches.
+For example:
+* A hostile government may require diplomacy before missions can expand.
+* A region with limited education may benefit from schools.
+* A region experiencing famine may need charitable assistance.
+* A growing Catholic population may require local clergy and diocesan development.
+* A region with a strong existing Catholic community may benefit from universities, seminaries and local institutions.
+Missionary growth must not be guaranteed simply by spending money.
+Outcomes should depend on:
+* Funding.
+* Available missionaries.
+* Local leadership.
+* Religious freedom.
+* Government relationships.
+* Education.
+* Charity.
+* Cultural engagement.
+* Local circumstances.
+* Existing religious and social structures.
+* Previous decisions.
+There should be opportunities for success, stagnation, resistance, persecution, political backlash and failure.
+Do not introduce forced conversion or military conquest as ordinary evangelisation mechanics.
+Map progression
+The map must change with the historical era.
+Examples:
+* Roman Empire.
+* Early Christian communities.
+* Medieval kingdoms and territories.
+* Renaissance and Reformation-era Europe.
+* Early modern empires and overseas missions.
+* Modern nation states.
+* Future Earth.
+* Mars.
+* Lunar settlements.
+* Space stations.
+* Other planets.
+* Interstellar territories.
+Do not impose modern national borders on ancient historical maps.
+Map acceptance test
+The following must work in the finished game:
+1. Select a region.
+2. Inspect its characteristics.
+3. Choose an evangelisation strategy.
+4. Allocate funding and personnel.
+5. See the mission appear on the map.
+6. Advance time.
+7. Receive reports and events.
+8. See regional conditions and Catholic presence change.
+9. Modify, increase or withdraw the strategy.
+10. Experience different outcomes depending on previous choices and local conditions.
+
+⸻
+
+7. FINANCIAL MANAGEMENT AND THE PAPAL TREASURY
+Create a central Church treasury.
+This should represent the financial resources of the wider Church and papal administration, not a detailed parish accounting simulator.
+Income
+* Donations and offerings.
+* Contributions from dioceses.
+* Gifts from rulers and governments.
+* Endowments.
+* Property and assets.
+* Investments.
+* Pilgrimage revenue.
+* Fundraising.
+* Major benefactors.
+Expenditure
+* Vatican administration.
+* Clergy formation.
+* Missionary programmes.
+* Charity.
+* Education.
+* Healthcare.
+* Construction.
+* Maintenance.
+* Diplomacy.
+* Research.
+* Communications.
+* Financial reserves.
+Projects
+The Pope should be able to approve, reject, fund or cancel major projects such as:
+* St Peter’s Basilica.
+* Cathedrals.
+* Monasteries.
+* Universities.
+* Seminaries.
+* Hospitals.
+* Libraries.
+* Schools.
+* Shrines.
+* Missionary centres.
+* Vatican buildings.
+* Future Martian and interplanetary institutions.
+Projects should take time and may continue across multiple papacies.
+Financial decisions
+Allow the Pope to:
+* Set broad spending priorities.
+* Save funds.
+* Borrow money.
+* Raise emergency funds.
+* Accept or reject gifts with conditions.
+* Invest.
+* Cancel projects.
+* Reprioritise expenditure.
+* Build financial reserves.
+Financial decisions should have consequences.
+Debt, overspending, excessive austerity, financial scandals and poor investments must create genuine challenges.
+Do not waste gameplay on individual priest payrolls or parish roof repairs.
+
+⸻
+
+8. CHARACTERS, REQUESTS AND CORRESPONDENCE
+Create a living population of characters.
+Include:
+* Cardinals.
+* Bishops.
+* Archbishops.
+* Curia officials.
+* Diplomatic representatives.
+* Religious superiors.
+* Missionaries.
+* Advisers.
+* Heads of Catholic institutions.
+* Important political figures.
+Each character should have:
+* Name.
+* Portrait.
+* Age.
+* Background.
+* Region.
+* Personality.
+* Abilities.
+* Loyalty.
+* Ambition.
+* Theological outlook.
+* Political outlook.
+* Reputation.
+* Relationships.
+* History.
+* Memory of previous decisions.
+Characters should have their own ambitions, rivalries and priorities.
+Correspondence system
+The player should receive requests from:
+* Cardinals.
+* Bishops.
+* Priests.
+* Religious orders.
+* Missionaries.
+* Catholic communities.
+* Rulers and governments.
+* Diplomats.
+* Benefactors.
+* Universities.
+* Charities.
+Example requests:
+* A bishop requests funding for a seminary.
+* A cardinal requests an appointment.
+* Missionaries request additional funding.
+* A Catholic community faces persecution.
+* A religious order requests permission to expand.
+* A ruler offers land for a cathedral.
+* A diocese lacks priests.
+* A bishop proposes a new council.
+* A missionary requests diocesan status.
+* A government seeks diplomatic mediation.
+Allow the Pope to:
+* Approve.
+* Reject.
+* Partially fund.
+* Negotiate.
+* Investigate.
+* Commission a report.
+* Delegate.
+* Postpone.
+* Issue a public statement.
+Requests should appear through decision cards and an accessible inbox or correspondence screen.
+Do not turn correspondence into tedious administrative paperwork.
+
+⸻
+
+9. HISTORICAL ERAS AND FUTURE PROGRESSION
+The game must include all eight eras as playable content.
+Do not defer the future eras to an unspecified future expansion.
+Era 1: Apostolic Church (30–313)
+* St Peter.
+* Early Christian communities.
+* Roman persecution.
+* Martyrs.
+* Apostolic leadership.
+* The development of Church organisation.
+* Early theological disputes.
+* The spread of Christianity.
+Era 2: Imperial Church (313–800)
+* Legal recognition.
+* Emperors.
+* Church councils.
+* Theological disputes.
+* Monasticism.
+* The growth of papal authority.
+* Development of Christian institutions.
+Era 3: Medieval Papacy (800–1300)
+* Kings and emperors.
+* Religious orders.
+* Monasteries.
+* Universities.
+* Church reform.
+* Political conflicts.
+* Crusades and their historical consequences.
+* Missionary development.
+Era 4: Renaissance and Reformation (1300–1700)
+* Renaissance art and architecture.
+* St Peter’s Basilica.
+* Reformation.
+* Religious division.
+* Council of Trent.
+* Catholic renewal.
+* Overseas missions.
+* Science and intellectual developments.
+Era 5: Revolution and Modernity (1700–1958)
+* Revolutions.
+* Nationalism.
+* Industrialisation.
+* World wars.
+* Restrictions on the Church.
+* Diplomacy.
+* Missionary expansion.
+* Catholic social teaching.
+Era 6: Modern Church (1958–2100)
+* Vatican II.
+* Secularisation.
+* Global Catholic growth.
+* Ecumenism.
+* Interreligious dialogue.
+* Social and political challenges.
+* Digital evangelisation.
+* Modern governance.
+Era 7: Interplanetary Church (2100–2500)
+* Mars settlements.
+* First Martian bishop.
+* Earth–Mars relations.
+* Autonomous settlements.
+* Communication delays.
+* Missionary logistics.
+* Interplanetary Church governance.
+* New pastoral challenges.
+Era 8: Galactic Papacy (2500+)
+* Multiple inhabited worlds.
+* Interstellar travel.
+* AI and theology.
+* Interplanetary diplomacy.
+* Future Church governance.
+* New religious and philosophical questions.
+* The future of humanity and faith.
+Clearly distinguish:
+* Actual historical events.
+* Player-created alternate history.
+* Fictional future developments.
+Use historically appropriate institutions and governance systems in each era.
+
+⸻
+
+10. A SUBSTANTIAL EVENT AND CONTENT LIBRARY
+This is a mandatory requirement.
+The game must contain enough genuinely distinct content to provide many hours of gameplay and remain interesting over multiple papacies and playthroughs.
+Minimum content targets for the shipped game:
+Content	Minimum
+Distinct authored decision events	1,000
+Conditional crisis and emergency events	250
+Multi-stage branching event chains	100
+Named historical and fictional characters	150
+Major historical and institutional milestones	100
+Major construction and development projects	75
+Policy decisions and reforms	100
+Diplomatic scenarios	50
+Succession and conclave scenarios	50
+These must be actual implemented content, not targets written into a development plan.
+Event quality
+Each event should have:
+* A distinct title.
+* A meaningful narrative.
+* Appropriate historical or fictional context.
+* Relevant characters.
+* Two to four choices.
+* Immediate consequences.
+* Possible delayed consequences.
+* Faction effects.
+* Financial effects where appropriate.
+* Regional effects where appropriate.
+* Potential links to other events.
+Avoid repetitive templates with only names and numbers changed.
+Branching event chains
+Create at least 100 multi-stage event chains.
+For example:
+A missionary requests funding → the Pope approves → the local government reacts → missionaries arrive → the mission encounters difficulties → the player chooses how to respond → the mission succeeds, stagnates or is expelled → a Catholic community may develop → decades later a request for diocesan status may arrive.
+Decisions in early events must influence later events.
+Dynamic event generation
+Events should depend on:
+* Era.
+* Current Pope.
+* Faction satisfaction.
+* Financial situation.
+* Church policies.
+* Regional conditions.
+* Previous decisions.
+* Character relationships.
+* Missionary progress.
+* Public reputation.
+* Institutional indicators.
+Track which events have been seen.
+Prioritise unseen content and prevent excessive repetition.
+Recurring reports are acceptable only when the underlying situation has changed meaningfully.
+There must be enough routine governance events between major historical milestones to maintain an engaging pace.
+
+⸻
+
+11. CHURCH PERFORMANCE INDICATORS
+Create a meaningful set of approximately 60–100 indicators.
+These should include:
+Church population and participation
+* Global Catholic population.
+* Regional Catholic population.
+* Mass participation.
+* Religious participation.
+* Catholic community growth.
+Clergy and institutions
+* Number of priests.
+* Number of bishops.
+* Number of dioceses.
+* Number of parishes.
+* Vocations.
+* Seminary capacity.
+* Religious orders.
+* Administrative capacity.
+Church governance
+* Curia efficiency.
+* Institutional integrity.
+* Financial transparency.
+* Public trust.
+* Church unity.
+* Leadership approval.
+Missionary development
+* Missionary presence.
+* New Catholic communities.
+* Missionary effectiveness.
+* Regional evangelisation.
+* Local clergy development.
+Education and charity
+* Catholic education.
+* University development.
+* Healthcare provision.
+* Charitable reach.
+* Poverty relief.
+* Social impact.
+Diplomacy and reputation
+* Diplomatic relations.
+* Religious freedom.
+* International influence.
+* Public reputation.
+* Political legitimacy.
+Finance
+* Treasury balance.
+* Income.
+* Expenditure.
+* Debt.
+* Investments.
+* Project commitments.
+* Financial reserves.
+Indicators must interact with one another.
+For example, increased seminary funding may eventually improve clergy numbers, which enables diocesan development and regional missionary growth.
+
+⸻
+
+12. DIPLOMACY AND WORLD POLITICS
+Create a living international political system.
+Governments and major political powers should have:
+* Leaders.
+* Political priorities.
+* Attitudes towards Catholicism.
+* Religious freedom policies.
+* Internal pressures.
+* Diplomatic relationships.
+* Memory of previous papal decisions.
+The Pope should be able to:
+* Send diplomatic representatives.
+* Negotiate.
+* Mediate conflicts.
+* Request religious freedom.
+* Sign agreements.
+* Condemn actions.
+* Remain neutral.
+* Support humanitarian initiatives.
+* Respond to persecution.
+World powers should evolve independently.
+Political relationships should affect missionary activity, Church institutions, finances and public reputation.
+
+⸻
+
+13. MEDIA AND PUBLIC OPINION
+Include a communication and media system that changes with the era.
+Examples:
+* Letters.
+* Sermons.
+* Printing presses.
+* Pamphlets.
+* Newspapers.
+* Radio.
+* Television.
+* News organisations.
+* Social media.
+* Digital communication.
+* Future interplanetary networks.
+Major decisions should generate public reactions, headlines and commentary.
+The Pope should be able to issue statements and communicate the Church’s position.
+Public opinion should evolve over time and influence faction satisfaction and political relationships.
+
+⸻
+
+14. MAIN GAME SCREENS
+Create a polished interface with these main areas:
+1. Papacy Dashboard – current Pope, date, major events, faction satisfaction and Church status.
+2. World Map – interactive global map and regional evangelisation.
+3. Church Direction – policies, documents, councils and long-term strategy.
+4. Treasury – finances, income, expenditure and projects.
+5. College and Leadership – cardinals, bishops, appointments and succession.
+6. Correspondence – requests, letters, reports and diplomatic communications.
+7. Chronicle – historical timeline and record of decisions.
+8. Reports and Intelligence – indicators, regional reports, faction information and analysis.
+Decision cards should appear naturally over the main gameplay interface.
+Make navigation intuitive and suitable for iPhone and iPad.
+
+⸻
+
+15. TURN STRUCTURE AND TIME
+Use a flexible turn system that changes appropriately by era.
+Early eras may advance in shorter periods, while later eras may use years or quarters depending on gameplay.
+Each turn should:
+* Present current situations.
+* Resolve player decisions.
+* Implement policy changes.
+* Update finances.
+* Progress missions.
+* Progress projects.
+* Resolve diplomatic activity.
+* Update characters and factions.
+* Calculate institutional indicators.
+* Trigger consequences.
+* Present an end-of-turn summary.
+The player should be able to inspect ongoing matters and understand what is happening without needing to open every screen.
+Avoid excessive micromanagement.
+
+⸻
+
+16. DIFFICULTY, SCENARIOS AND REPLAYABILITY
+Include three difficulty levels:
+* Easy.
+* Normal.
+* Hard.
+Provide several starting scenarios, including:
+* St Peter and the Apostolic Church.
+* An early historical crisis.
+* The medieval Church.
+* The Reformation.
+* The modern Church.
+* The beginning of the interplanetary era.
+Different scenarios should offer different starting finances, political circumstances, faction relationships, characters and challenges.
+Replayability should come from:
+* Different Popes.
+* Different faction relationships.
+* Different regional conditions.
+* Different financial circumstances.
+* Different policy choices.
+* Different missionary strategies.
+* Different event chains.
+* Different succession outcomes.
+* Different historical and alternate-history developments.
+There must not be one dominant strategy that makes all other approaches pointless.
+
+⸻
+
+17. ACHIEVEMENTS, FAILURE AND LEGACY
+Include achievements such as:
+* Eternal Church.
+* Great Evangelist.
+* Peacemaker.
+* Great Builder.
+* Defender of the Faith.
+* Educational Reformer.
+* Missionary Pioneer.
+* Financial Steward.
+* Galactic Papacy.
+Failure should be possible through:
+* Financial collapse.
+* Major schism.
+* Loss of Church authority.
+* Faction rebellion.
+* Succession crisis.
+* Loss of important territories or institutions.
+* Severe institutional breakdown.
+However, the campaign should continue across papal deaths.
+At the end of a campaign, present a detailed legacy report covering:
+* Total reigns.
+* Major achievements.
+* Historical milestones.
+* Catholic population growth.
+* Regional expansion.
+* Institutions established.
+* Financial legacy.
+* Policies introduced.
+* Major crises.
+* Diplomatic achievements.
+* Successes and failures.
+Give the player a final legacy score and a chronicle of their Church’s history.
+
+⸻
+
+18. VISUAL DESIGN AND PRESENTATION
+The game should feel premium, elegant and atmospheric.
+Use:
+* A distinctive Vatican-inspired visual identity.
+* Rich historical artwork.
+* Illustrated decision cards.
+* Attractive character portraits.
+* An interactive map.
+* Era-specific architecture and environments.
+* A beautiful papal dashboard.
+* Clear financial and policy interfaces.
+* Visual transitions between eras.
+* Futuristic but believable science-fiction design for the interplanetary and galactic eras.
+Avoid generic mobile-game styling.
+The design should feel like a premium historical strategy game.
+Use appropriate sound and optional music themes for different eras. Allow sound to be disabled.
+The game must remain readable on smaller iPhones.
+
+⸻
+
+19. HISTORICAL AND CATHOLIC ACCURACY
+The game must treat Catholicism respectfully and intelligently.
+Use reliable historical research.
+Represent:
+* Catholic doctrine.
+* Church history.
+* Historical Popes.
+* Councils.
+* Religious orders.
+* Church institutions.
+* Historical political relationships.
+* Major historical developments.
+Do not invent historical facts or present fictional scenarios as genuine history.
+Where historical information is uncertain, acknowledge this through the simulation rather than presenting invented details as fact.
+Allow alternate history to emerge from player decisions, but clearly distinguish it from actual history.
+The game should be enjoyable to Catholics and accessible to players interested in history, politics and strategy.
+
+⸻
+
+20. TECHNICAL AND iOS REQUIREMENTS
+Build this as a genuine iOS game suitable for release through the Apple App Store.
+Requirements:
+* iPhone and iPad support.
+* Native-feeling interface.
+* Responsive layouts.
+* Reliable local save system.
+* Automatic saving.
+* Campaign continuation.
+* Multiple save slots if practical.
+* Offline-first gameplay.
+* No mandatory account creation.
+* No forced waiting periods.
+* No energy system.
+* No intrusive advertisements.
+* No dependence on a live server for core gameplay.
+* Good performance.
+* Accessibility and readable text.
+* Robust error handling.
+* Appropriate data management.
+Target a one-off premium purchase price of approximately £2.99–£4.99, with no reliance on subscriptions or microtransactions.
+Use the best technology available in the development environment. Choose an architecture that supports a large content library, complex simulation systems and future updates.
+Separate the simulation engine, content database, interface, map system and save system so that they can be maintained and expanded.
+The game must be stable and must not lose campaign progress when closed or interrupted.
+
+⸻
+
+21. CONTENT MANAGEMENT AND GAME BALANCING
+Build the game so that events, characters, policies, projects, historical milestones and regional data can be maintained through structured content rather than being hard-coded into individual screens.
+Use a consistent internal event format that supports:
+* Conditions.
+* Choices.
+* Effects.
+* Delayed effects.
+* Follow-on events.
+* Character involvement.
+* Regional involvement.
+* Faction involvement.
+* Historical era restrictions.
+Build systems to prevent:
+* Repeated events appearing too frequently.
+* Impossible or contradictory historical situations.
+* Negative indicators becoming permanently unrecoverable without a deliberate game-over condition.
+* Infinite money exploits.
+* Unbalanced strategies.
+* Events triggering without their required conditions.
+* Successors inheriting inconsistent state.
+* Projects or missions becoming permanently stuck.
+Balance the game through repeated playtesting rather than arbitrary assumptions.
+
+⸻
+
+22. MANDATORY DEVELOPMENT AND ACCEPTANCE TESTS
+Do not consider the game finished until the following tests have been completed.
+Core gameplay
+* Start a new campaign.
+* Play through multiple turns.
+* Make decisions and observe consequences.
+* Save and reload.
+* Close and reopen the game without losing progress.
+Papal succession
+* Play through a Pope’s death.
+* Complete a succession.
+* Generate a different successor.
+* Verify that the successor inherits the Church’s institutional state.
+* Verify that their personality and priorities affect gameplay.
+Church policies
+* Change multiple policies.
+* Observe implementation costs and delays.
+* Verify faction reactions.
+* Verify long-term consequences.
+* Verify that a later Pope can modify or reverse policies.
+Interactive map
+* Select multiple regions.
+* Inspect regional data.
+* Establish different missionary strategies.
+* Allocate funds and personnel.
+* Advance time.
+* Verify that missions and regional conditions change.
+* Verify that different strategies produce different results.
+Finance
+* Receive income.
+* Approve projects.
+* Change spending priorities.
+* Borrow or raise funds.
+* Verify that financial decisions affect the Church.
+Event library
+Produce an auditable content report showing the actual number of:
+* Distinct decision events.
+* Crisis events.
+* Branching event chains.
+* Characters.
+* Playable regions.
+* Policies.
+* Projects.
+* Historical milestones.
+* Diplomatic scenarios.
+* Succession scenarios.
+Demonstrate that events are conditional and that repeated playthroughs do not simply recycle a small selection of cards.
+Extended playtesting
+Play through multiple generations of Popes and multiple historical eras.
+Test different strategies, including:
+* Missionary expansion.
+* Financial conservation.
+* Educational development.
+* Diplomatic influence.
+* Church reform.
+* Traditionalist governance.
+* Charitable development.
+Verify that each strategy can create a viable but different Church.
+Test the future eras as playable content, not just as static menus or concept art.
+
+⸻
+
+23. FINAL DELIVERY REQUIREMENTS
+Deliver the complete playable game, not just a plan for building it.
+The final delivery must include:
+1. Complete iOS game project.
+2. All implemented gameplay systems.
+3. All eight playable historical and future eras.
+4. Fully interactive world map.
+5. Functional regional evangelisation system.
+6. Church policy and direction system.
+7. Financial management system.
+8. Character and faction systems.
+9. Papal succession and conclave mechanics.
+10. Large implemented event and narrative library meeting the minimum content targets.
+11. Save and load functionality.
+12. Achievements and legacy system.
+13. Polished iPhone and iPad interface.
+14. Completed testing and balancing.
+15. Build instructions and any necessary project documentation.
+Do not substitute mock data, placeholder cards, empty menus or non-functional buttons for implemented gameplay.
+If an item cannot be completed in the available environment, identify it clearly and explain precisely what remains unfinished. Do not falsely describe the game as complete.
+THE OVERALL DESIGN PRINCIPLE
+The player should feel that they are governing a living Church across thousands of years.
+They should be able to make a decision as St Peter, establish a missionary strategy in a distant region, build a cathedral that takes generations to complete, navigate a dispute among cardinals, reform Church governance, face a financial crisis, appoint bishops, influence a conclave, and eventually guide the Church on Mars and across the galaxy.
+Every Pope should inherit the consequences of those who came before.
+The map should change because of the player’s decisions. The Church should develop because of its policies. Characters should remember what happened. Factions should react. Projects should take time. Events should have consequences.
+Build a complete, addictive, historically rich and strategically deep papal dynasty simulation that can provide hundreds of hours of replayable gameplay.

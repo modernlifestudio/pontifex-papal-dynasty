@@ -1,0 +1,3309 @@
+[
+ {
+  "id": "italia",
+  "kind": "earth",
+  "x": 533,
+  "y": 133,
+  "names": [
+   {
+    "from": 30,
+    "name": "Italia"
+   },
+   {
+    "from": 800,
+    "name": "Italian lands & Papal States"
+   },
+   {
+    "from": 1870,
+    "name": "Italy"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 8
+   },
+   {
+    "year": 500,
+    "millions": 6
+   },
+   {
+    "year": 1000,
+    "millions": 7
+   },
+   {
+    "year": 1500,
+    "millions": 11
+   },
+   {
+    "year": 1800,
+    "millions": 18
+   },
+   {
+    "year": 1950,
+    "millions": 47
+   },
+   {
+    "year": 2020,
+    "millions": 60
+   },
+   {
+    "year": 2100,
+    "millions": 52
+   }
+  ],
+  "landscape": "Roman paganism, then overwhelmingly Catholic",
+  "availableFrom": 30,
+  "startCatholicPct": [
+   {
+    "year": 30,
+    "pct": 0.05
+   },
+   {
+    "year": 313,
+    "pct": 8
+   },
+   {
+    "year": 500,
+    "pct": 85
+   },
+   {
+    "year": 1000,
+    "pct": 96
+   },
+   {
+    "year": 1950,
+    "pct": 96
+   },
+   {
+    "year": 2020,
+    "pct": 75
+   }
+  ],
+  "baseFreedom": 40,
+  "baseGov": 40,
+  "notes": "Rome: see of Peter. Population figures are historians' estimates."
+ },
+ {
+  "id": "gallia",
+  "kind": "earth",
+  "x": 506,
+  "y": 119,
+  "names": [
+   {
+    "from": 30,
+    "name": "Gallia"
+   },
+   {
+    "from": 500,
+    "name": "Francia"
+   },
+   {
+    "from": 987,
+    "name": "Kingdom of France"
+   },
+   {
+    "from": 1792,
+    "name": "France"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 8
+   },
+   {
+    "year": 500,
+    "millions": 7
+   },
+   {
+    "year": 1000,
+    "millions": 9
+   },
+   {
+    "year": 1500,
+    "millions": 15
+   },
+   {
+    "year": 1800,
+    "millions": 29
+   },
+   {
+    "year": 1950,
+    "millions": 42
+   },
+   {
+    "year": 2020,
+    "millions": 67
+   },
+   {
+    "year": 2100,
+    "millions": 70
+   }
+  ],
+  "landscape": "Celtic and Roman cults, then Catholic",
+  "availableFrom": 30,
+  "startCatholicPct": [
+   {
+    "year": 30,
+    "pct": 0
+   },
+   {
+    "year": 177,
+    "pct": 0.1
+   },
+   {
+    "year": 313,
+    "pct": 3
+   },
+   {
+    "year": 500,
+    "pct": 60
+   },
+   {
+    "year": 1000,
+    "pct": 95
+   },
+   {
+    "year": 1789,
+    "pct": 95
+   },
+   {
+    "year": 1950,
+    "pct": 80
+   },
+   {
+    "year": 2020,
+    "pct": 50
+   }
+  ],
+  "baseFreedom": 40,
+  "baseGov": 35,
+  "notes": "Lyon martyrs (177)."
+ },
+ {
+  "id": "hispania",
+  "kind": "earth",
+  "x": 489,
+  "y": 139,
+  "names": [
+   {
+    "from": 30,
+    "name": "Hispania"
+   },
+   {
+    "from": 418,
+    "name": "Visigothic Hispania"
+   },
+   {
+    "from": 711,
+    "name": "Al-Andalus & Christian kingdoms"
+   },
+   {
+    "from": 1492,
+    "name": "Spain"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 5
+   },
+   {
+    "year": 500,
+    "millions": 4
+   },
+   {
+    "year": 1000,
+    "millions": 6
+   },
+   {
+    "year": 1500,
+    "millions": 7
+   },
+   {
+    "year": 1800,
+    "millions": 11
+   },
+   {
+    "year": 1950,
+    "millions": 28
+   },
+   {
+    "year": 2020,
+    "millions": 47
+   },
+   {
+    "year": 2100,
+    "millions": 45
+   }
+  ],
+  "landscape": "Roman, then Visigothic Arian, then Islamic and Christian",
+  "availableFrom": 30,
+  "startCatholicPct": [
+   {
+    "year": 30,
+    "pct": 0
+   },
+   {
+    "year": 313,
+    "pct": 3
+   },
+   {
+    "year": 589,
+    "pct": 70
+   },
+   {
+    "year": 711,
+    "pct": 55
+   },
+   {
+    "year": 1492,
+    "pct": 97
+   },
+   {
+    "year": 2020,
+    "pct": 60
+   }
+  ],
+  "baseFreedom": 40,
+  "baseGov": 40,
+  "notes": "Third Council of Toledo (589)."
+ },
+ {
+  "id": "britannia",
+  "kind": "earth",
+  "x": 494,
+  "y": 103,
+  "names": [
+   {
+    "from": 30,
+    "name": "Britannia"
+   },
+   {
+    "from": 450,
+    "name": "Anglo-Saxon kingdoms"
+   },
+   {
+    "from": 927,
+    "name": "England & Scotland"
+   },
+   {
+    "from": 1707,
+    "name": "Great Britain"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 1.5
+   },
+   {
+    "year": 500,
+    "millions": 1.5
+   },
+   {
+    "year": 1000,
+    "millions": 2.5
+   },
+   {
+    "year": 1500,
+    "millions": 4
+   },
+   {
+    "year": 1800,
+    "millions": 16
+   },
+   {
+    "year": 1950,
+    "millions": 50
+   },
+   {
+    "year": 2020,
+    "millions": 67
+   },
+   {
+    "year": 2100,
+    "millions": 72
+   }
+  ],
+  "landscape": "Celtic, Roman, Anglo-Saxon paganism",
+  "availableFrom": 43,
+  "startCatholicPct": [
+   {
+    "year": 43,
+    "pct": 0
+   },
+   {
+    "year": 313,
+    "pct": 1
+   },
+   {
+    "year": 600,
+    "pct": 20
+   },
+   {
+    "year": 1000,
+    "pct": 95
+   },
+   {
+    "year": 1534,
+    "pct": 95
+   },
+   {
+    "year": 1600,
+    "pct": 10
+   },
+   {
+    "year": 1950,
+    "pct": 9
+   },
+   {
+    "year": 2020,
+    "pct": 8
+   }
+  ],
+  "baseFreedom": 40,
+  "baseGov": 40,
+  "notes": "Augustine of Canterbury arrives 597."
+ },
+ {
+  "id": "germania",
+  "kind": "earth",
+  "x": 528,
+  "y": 108,
+  "names": [
+   {
+    "from": 30,
+    "name": "Germania"
+   },
+   {
+    "from": 800,
+    "name": "East Francia"
+   },
+   {
+    "from": 962,
+    "name": "Holy Roman Empire lands"
+   },
+   {
+    "from": 1871,
+    "name": "Germany"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 3
+   },
+   {
+    "year": 500,
+    "millions": 3
+   },
+   {
+    "year": 1000,
+    "millions": 4
+   },
+   {
+    "year": 1500,
+    "millions": 12
+   },
+   {
+    "year": 1800,
+    "millions": 24
+   },
+   {
+    "year": 1950,
+    "millions": 70
+   },
+   {
+    "year": 2020,
+    "millions": 83
+   },
+   {
+    "year": 2100,
+    "millions": 80
+   }
+  ],
+  "landscape": "Germanic paganism",
+  "availableFrom": 30,
+  "startCatholicPct": [
+   {
+    "year": 30,
+    "pct": 0
+   },
+   {
+    "year": 500,
+    "pct": 5
+   },
+   {
+    "year": 800,
+    "pct": 60
+   },
+   {
+    "year": 1000,
+    "pct": 90
+   },
+   {
+    "year": 1517,
+    "pct": 95
+   },
+   {
+    "year": 1600,
+    "pct": 35
+   },
+   {
+    "year": 1950,
+    "pct": 40
+   },
+   {
+    "year": 2020,
+    "pct": 27
+   }
+  ],
+  "baseFreedom": 30,
+  "baseGov": 25,
+  "notes": "Boniface, apostle of the Germans."
+ },
+ {
+  "id": "hibernia",
+  "kind": "earth",
+  "x": 478,
+  "y": 103,
+  "names": [
+   {
+    "from": 30,
+    "name": "Hibernia"
+   },
+   {
+    "from": 1922,
+    "name": "Ireland"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 0.5
+   },
+   {
+    "year": 500,
+    "millions": 0.5
+   },
+   {
+    "year": 1000,
+    "millions": 0.6
+   },
+   {
+    "year": 1500,
+    "millions": 0.8
+   },
+   {
+    "year": 1800,
+    "millions": 5
+   },
+   {
+    "year": 1950,
+    "millions": 4
+   },
+   {
+    "year": 2020,
+    "millions": 6.5
+   },
+   {
+    "year": 2100,
+    "millions": 7
+   }
+  ],
+  "landscape": "Celtic paganism",
+  "availableFrom": 30,
+  "startCatholicPct": [
+   {
+    "year": 30,
+    "pct": 0
+   },
+   {
+    "year": 431,
+    "pct": 0.5
+   },
+   {
+    "year": 600,
+    "pct": 80
+   },
+   {
+    "year": 1000,
+    "pct": 95
+   },
+   {
+    "year": 2020,
+    "pct": 70
+   }
+  ],
+  "baseFreedom": 45,
+  "baseGov": 40,
+  "notes": "Patrick's mission (5th c.)."
+ },
+ {
+  "id": "scandia",
+  "kind": "earth",
+  "x": 542,
+  "y": 78,
+  "names": [
+   {
+    "from": 30,
+    "name": "Scandza"
+   },
+   {
+    "from": 800,
+    "name": "Norse lands"
+   },
+   {
+    "from": 1100,
+    "name": "Scandinavian kingdoms"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 0.5
+   },
+   {
+    "year": 500,
+    "millions": 0.6
+   },
+   {
+    "year": 1000,
+    "millions": 1
+   },
+   {
+    "year": 1500,
+    "millions": 1.5
+   },
+   {
+    "year": 1800,
+    "millions": 5
+   },
+   {
+    "year": 1950,
+    "millions": 15
+   },
+   {
+    "year": 2020,
+    "millions": 21
+   },
+   {
+    "year": 2100,
+    "millions": 23
+   }
+  ],
+  "landscape": "Norse paganism",
+  "availableFrom": 30,
+  "startCatholicPct": [
+   {
+    "year": 30,
+    "pct": 0
+   },
+   {
+    "year": 1000,
+    "pct": 15
+   },
+   {
+    "year": 1100,
+    "pct": 80
+   },
+   {
+    "year": 1520,
+    "pct": 95
+   },
+   {
+    "year": 1600,
+    "pct": 1
+   },
+   {
+    "year": 2020,
+    "pct": 1.5
+   }
+  ],
+  "baseFreedom": 35,
+  "baseGov": 30,
+  "notes": "Ansgar, apostle of the North."
+ },
+ {
+  "id": "polonia",
+  "kind": "earth",
+  "x": 556,
+  "y": 106,
+  "names": [
+   {
+    "from": 30,
+    "name": "Sarmatia"
+   },
+   {
+    "from": 966,
+    "name": "Poland & Lithuania"
+   },
+   {
+    "from": 1918,
+    "name": "Poland"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 1
+   },
+   {
+    "year": 500,
+    "millions": 1
+   },
+   {
+    "year": 1000,
+    "millions": 2
+   },
+   {
+    "year": 1500,
+    "millions": 5
+   },
+   {
+    "year": 1800,
+    "millions": 10
+   },
+   {
+    "year": 1950,
+    "millions": 25
+   },
+   {
+    "year": 2020,
+    "millions": 38
+   },
+   {
+    "year": 2100,
+    "millions": 34
+   }
+  ],
+  "landscape": "Slavic and Baltic paganism",
+  "availableFrom": 30,
+  "startCatholicPct": [
+   {
+    "year": 30,
+    "pct": 0
+   },
+   {
+    "year": 966,
+    "pct": 5
+   },
+   {
+    "year": 1100,
+    "pct": 60
+   },
+   {
+    "year": 1500,
+    "pct": 85
+   },
+   {
+    "year": 2020,
+    "pct": 85
+   }
+  ],
+  "baseFreedom": 35,
+  "baseGov": 30,
+  "notes": "Baptism of Mieszko I (966)."
+ },
+ {
+  "id": "illyricum",
+  "kind": "earth",
+  "x": 556,
+  "y": 131,
+  "names": [
+   {
+    "from": 30,
+    "name": "Illyricum"
+   },
+   {
+    "from": 600,
+    "name": "Balkan lands"
+   },
+   {
+    "from": 1878,
+    "name": "Balkan states"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 2
+   },
+   {
+    "year": 500,
+    "millions": 2
+   },
+   {
+    "year": 1000,
+    "millions": 3
+   },
+   {
+    "year": 1500,
+    "millions": 5
+   },
+   {
+    "year": 1800,
+    "millions": 9
+   },
+   {
+    "year": 1950,
+    "millions": 25
+   },
+   {
+    "year": 2020,
+    "millions": 22
+   },
+   {
+    "year": 2100,
+    "millions": 20
+   }
+  ],
+  "landscape": "Roman, then Slavic; Catholic and Orthodox",
+  "availableFrom": 30,
+  "startCatholicPct": [
+   {
+    "year": 30,
+    "pct": 0
+   },
+   {
+    "year": 313,
+    "pct": 10
+   },
+   {
+    "year": 500,
+    "pct": 60
+   },
+   {
+    "year": 1054,
+    "pct": 25
+   },
+   {
+    "year": 1500,
+    "pct": 15
+   },
+   {
+    "year": 2020,
+    "pct": 18
+   }
+  ],
+  "baseFreedom": 35,
+  "baseGov": 35,
+  "notes": "Boundary of Latin and Greek Christianity."
+ },
+ {
+  "id": "graecia",
+  "kind": "earth",
+  "x": 561,
+  "y": 142,
+  "names": [
+   {
+    "from": 30,
+    "name": "Achaea & Macedonia"
+   },
+   {
+    "from": 1460,
+    "name": "Ottoman Greece"
+   },
+   {
+    "from": 1830,
+    "name": "Greece"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 3
+   },
+   {
+    "year": 500,
+    "millions": 2
+   },
+   {
+    "year": 1000,
+    "millions": 2
+   },
+   {
+    "year": 1500,
+    "millions": 1.5
+   },
+   {
+    "year": 1800,
+    "millions": 2.5
+   },
+   {
+    "year": 1950,
+    "millions": 7.6
+   },
+   {
+    "year": 2020,
+    "millions": 10.4
+   },
+   {
+    "year": 2100,
+    "millions": 9
+   }
+  ],
+  "landscape": "Hellenic, then Byzantine Orthodox",
+  "availableFrom": 30,
+  "startCatholicPct": [
+   {
+    "year": 30,
+    "pct": 0.1
+   },
+   {
+    "year": 313,
+    "pct": 15
+   },
+   {
+    "year": 500,
+    "pct": 90
+   },
+   {
+    "year": 1054,
+    "pct": 10
+   },
+   {
+    "year": 1500,
+    "pct": 1
+   },
+   {
+    "year": 2020,
+    "pct": 0.5
+   }
+  ],
+  "baseFreedom": 45,
+  "baseGov": 40,
+  "notes": "Paul's churches in Corinth, Thessalonica."
+ },
+ {
+  "id": "anatolia",
+  "kind": "earth",
+  "x": 592,
+  "y": 142,
+  "names": [
+   {
+    "from": 30,
+    "name": "Asia Minor"
+   },
+   {
+    "from": 1300,
+    "name": "Anatolia"
+   },
+   {
+    "from": 1923,
+    "name": "Turkey"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 10
+   },
+   {
+    "year": 500,
+    "millions": 10
+   },
+   {
+    "year": 1000,
+    "millions": 8
+   },
+   {
+    "year": 1500,
+    "millions": 6
+   },
+   {
+    "year": 1800,
+    "millions": 9
+   },
+   {
+    "year": 1950,
+    "millions": 21
+   },
+   {
+    "year": 2020,
+    "millions": 84
+   },
+   {
+    "year": 2100,
+    "millions": 90
+   }
+  ],
+  "landscape": "Hellenic, Byzantine, then Islamic",
+  "availableFrom": 30,
+  "startCatholicPct": [
+   {
+    "year": 30,
+    "pct": 0.2
+   },
+   {
+    "year": 313,
+    "pct": 30
+   },
+   {
+    "year": 500,
+    "pct": 90
+   },
+   {
+    "year": 1054,
+    "pct": 10
+   },
+   {
+    "year": 1453,
+    "pct": 1
+   },
+   {
+    "year": 2020,
+    "pct": 0.05
+   }
+  ],
+  "baseFreedom": 45,
+  "baseGov": 40,
+  "notes": "Seven churches of the Apocalypse."
+ },
+ {
+  "id": "levant",
+  "kind": "earth",
+  "x": 600,
+  "y": 158,
+  "names": [
+   {
+    "from": 30,
+    "name": "Syria & Judaea"
+   },
+   {
+    "from": 640,
+    "name": "Bilad al-Sham"
+   },
+   {
+    "from": 1920,
+    "name": "Levant"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 5
+   },
+   {
+    "year": 500,
+    "millions": 6
+   },
+   {
+    "year": 1000,
+    "millions": 4
+   },
+   {
+    "year": 1500,
+    "millions": 3
+   },
+   {
+    "year": 1800,
+    "millions": 3
+   },
+   {
+    "year": 1950,
+    "millions": 10
+   },
+   {
+    "year": 2020,
+    "millions": 40
+   },
+   {
+    "year": 2100,
+    "millions": 50
+   }
+  ],
+  "landscape": "Jewish, Hellenic, then Christian and Islamic",
+  "availableFrom": 30,
+  "startCatholicPct": [
+   {
+    "year": 30,
+    "pct": 0.1
+   },
+   {
+    "year": 313,
+    "pct": 30
+   },
+   {
+    "year": 600,
+    "pct": 50
+   },
+   {
+    "year": 1000,
+    "pct": 15
+   },
+   {
+    "year": 2020,
+    "pct": 2
+   }
+  ],
+  "baseFreedom": 40,
+  "baseGov": 30,
+  "notes": "Jerusalem and Antioch."
+ },
+ {
+  "id": "aegyptus",
+  "kind": "earth",
+  "x": 586,
+  "y": 175,
+  "names": [
+   {
+    "from": 30,
+    "name": "Aegyptus"
+   },
+   {
+    "from": 641,
+    "name": "Egypt"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 5
+   },
+   {
+    "year": 500,
+    "millions": 4
+   },
+   {
+    "year": 1000,
+    "millions": 5
+   },
+   {
+    "year": 1500,
+    "millions": 4
+   },
+   {
+    "year": 1800,
+    "millions": 4
+   },
+   {
+    "year": 1950,
+    "millions": 20
+   },
+   {
+    "year": 2020,
+    "millions": 100
+   },
+   {
+    "year": 2100,
+    "millions": 140
+   }
+  ],
+  "landscape": "Egyptian and Hellenic religion, Coptic Christianity, Islam",
+  "availableFrom": 30,
+  "startCatholicPct": [
+   {
+    "year": 30,
+    "pct": 0
+   },
+   {
+    "year": 313,
+    "pct": 20
+   },
+   {
+    "year": 500,
+    "pct": 60
+   },
+   {
+    "year": 1000,
+    "pct": 15
+   },
+   {
+    "year": 2020,
+    "pct": 0.3
+   }
+  ],
+  "baseFreedom": 40,
+  "baseGov": 35,
+  "notes": "Alexandria; desert fathers."
+ },
+ {
+  "id": "africa",
+  "kind": "earth",
+  "x": 528,
+  "y": 153,
+  "names": [
+   {
+    "from": 30,
+    "name": "Africa Proconsularis"
+   },
+   {
+    "from": 700,
+    "name": "Ifriqiya"
+   },
+   {
+    "from": 1881,
+    "name": "Tunisia & Libya"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 4
+   },
+   {
+    "year": 500,
+    "millions": 3
+   },
+   {
+    "year": 1000,
+    "millions": 3
+   },
+   {
+    "year": 1500,
+    "millions": 2
+   },
+   {
+    "year": 1800,
+    "millions": 2
+   },
+   {
+    "year": 1950,
+    "millions": 6
+   },
+   {
+    "year": 2020,
+    "millions": 19
+   },
+   {
+    "year": 2100,
+    "millions": 23
+   }
+  ],
+  "landscape": "Punic and Roman, then Christian, then Islamic",
+  "availableFrom": 30,
+  "startCatholicPct": [
+   {
+    "year": 30,
+    "pct": 0
+   },
+   {
+    "year": 200,
+    "pct": 10
+   },
+   {
+    "year": 400,
+    "pct": 50
+   },
+   {
+    "year": 700,
+    "pct": 10
+   },
+   {
+    "year": 1000,
+    "pct": 0.5
+   },
+   {
+    "year": 2020,
+    "pct": 0.2
+   }
+  ],
+  "baseFreedom": 40,
+  "baseGov": 35,
+  "notes": "Carthage, Hippo: Cyprian, Augustine."
+ },
+ {
+  "id": "maghreb",
+  "kind": "earth",
+  "x": 486,
+  "y": 161,
+  "names": [
+   {
+    "from": 30,
+    "name": "Mauretania"
+   },
+   {
+    "from": 700,
+    "name": "Maghreb"
+   },
+   {
+    "from": 1956,
+    "name": "Morocco & Algeria"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 2
+   },
+   {
+    "year": 500,
+    "millions": 2
+   },
+   {
+    "year": 1000,
+    "millions": 3
+   },
+   {
+    "year": 1500,
+    "millions": 4
+   },
+   {
+    "year": 1800,
+    "millions": 6
+   },
+   {
+    "year": 1950,
+    "millions": 19
+   },
+   {
+    "year": 2020,
+    "millions": 80
+   },
+   {
+    "year": 2100,
+    "millions": 95
+   }
+  ],
+  "landscape": "Berber religion, Christianity, Islam",
+  "availableFrom": 30,
+  "startCatholicPct": [
+   {
+    "year": 30,
+    "pct": 0
+   },
+   {
+    "year": 400,
+    "pct": 15
+   },
+   {
+    "year": 700,
+    "pct": 3
+   },
+   {
+    "year": 1000,
+    "pct": 0.1
+   },
+   {
+    "year": 2020,
+    "pct": 0.05
+   }
+  ],
+  "baseFreedom": 35,
+  "baseGov": 30,
+  "notes": ""
+ },
+ {
+  "id": "persia",
+  "kind": "earth",
+  "x": 639,
+  "y": 161,
+  "names": [
+   {
+    "from": 30,
+    "name": "Parthia & Mesopotamia"
+   },
+   {
+    "from": 224,
+    "name": "Sasanian lands"
+   },
+   {
+    "from": 651,
+    "name": "Persia & Iraq"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 10
+   },
+   {
+    "year": 500,
+    "millions": 12
+   },
+   {
+    "year": 1000,
+    "millions": 10
+   },
+   {
+    "year": 1500,
+    "millions": 10
+   },
+   {
+    "year": 1800,
+    "millions": 12
+   },
+   {
+    "year": 1950,
+    "millions": 30
+   },
+   {
+    "year": 2020,
+    "millions": 125
+   },
+   {
+    "year": 2100,
+    "millions": 150
+   }
+  ],
+  "landscape": "Zoroastrian, Church of the East, Islam",
+  "availableFrom": 30,
+  "startCatholicPct": [
+   {
+    "year": 30,
+    "pct": 0
+   },
+   {
+    "year": 500,
+    "pct": 3
+   },
+   {
+    "year": 1000,
+    "pct": 2
+   },
+   {
+    "year": 2020,
+    "pct": 0.3
+   }
+  ],
+  "baseFreedom": 25,
+  "baseGov": 25,
+  "notes": "Church of the East flourished here."
+ },
+ {
+  "id": "arabia",
+  "kind": "earth",
+  "x": 625,
+  "y": 183,
+  "names": [
+   {
+    "from": 30,
+    "name": "Arabia"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 4
+   },
+   {
+    "year": 500,
+    "millions": 5
+   },
+   {
+    "year": 1000,
+    "millions": 5
+   },
+   {
+    "year": 1500,
+    "millions": 6
+   },
+   {
+    "year": 1800,
+    "millions": 8
+   },
+   {
+    "year": 1950,
+    "millions": 10
+   },
+   {
+    "year": 2020,
+    "millions": 80
+   },
+   {
+    "year": 2100,
+    "millions": 100
+   }
+  ],
+  "landscape": "Arabian religion, then Islam",
+  "availableFrom": 30,
+  "startCatholicPct": [],
+  "baseFreedom": 15,
+  "baseGov": 15,
+  "notes": "Religious freedom severely limited in modern times."
+ },
+ {
+  "id": "ethiopia",
+  "kind": "earth",
+  "x": 608,
+  "y": 225,
+  "names": [
+   {
+    "from": 30,
+    "name": "Aksum"
+   },
+   {
+    "from": 1270,
+    "name": "Abyssinia"
+   },
+   {
+    "from": 1941,
+    "name": "Ethiopia & Eritrea"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 1
+   },
+   {
+    "year": 500,
+    "millions": 2
+   },
+   {
+    "year": 1000,
+    "millions": 3
+   },
+   {
+    "year": 1500,
+    "millions": 4
+   },
+   {
+    "year": 1800,
+    "millions": 6
+   },
+   {
+    "year": 1950,
+    "millions": 20
+   },
+   {
+    "year": 2020,
+    "millions": 120
+   },
+   {
+    "year": 2100,
+    "millions": 190
+   }
+  ],
+  "landscape": "Aksumite religion, Ethiopian Orthodox, Islam",
+  "availableFrom": 30,
+  "startCatholicPct": [
+   {
+    "year": 30,
+    "pct": 0
+   },
+   {
+    "year": 350,
+    "pct": 3
+   },
+   {
+    "year": 2020,
+    "pct": 0.8
+   }
+  ],
+  "baseFreedom": 40,
+  "baseGov": 40,
+  "notes": "Frumentius consecrated by Athanasius."
+ },
+ {
+  "id": "westafrica",
+  "kind": "earth",
+  "x": 500,
+  "y": 222,
+  "names": [
+   {
+    "from": 30,
+    "name": "Western Sahel & coast"
+   },
+   {
+    "from": 1880,
+    "name": "West Africa"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 5
+   },
+   {
+    "year": 500,
+    "millions": 7
+   },
+   {
+    "year": 1000,
+    "millions": 10
+   },
+   {
+    "year": 1500,
+    "millions": 15
+   },
+   {
+    "year": 1800,
+    "millions": 20
+   },
+   {
+    "year": 1950,
+    "millions": 70
+   },
+   {
+    "year": 2020,
+    "millions": 400
+   },
+   {
+    "year": 2100,
+    "millions": 700
+   }
+  ],
+  "landscape": "Traditional religions, Islam",
+  "availableFrom": 1450,
+  "startCatholicPct": [
+   {
+    "year": 1450,
+    "pct": 0
+   },
+   {
+    "year": 1900,
+    "pct": 0.5
+   },
+   {
+    "year": 1950,
+    "pct": 4
+   },
+   {
+    "year": 2020,
+    "pct": 14
+   }
+  ],
+  "baseFreedom": 45,
+  "baseGov": 45,
+  "notes": "Missions from the 15th c. (Portuguese) and 19th c. societies."
+ },
+ {
+  "id": "centralafrica",
+  "kind": "earth",
+  "x": 561,
+  "y": 250,
+  "names": [
+   {
+    "from": 30,
+    "name": "Central African forests"
+   },
+   {
+    "from": 1491,
+    "name": "Kongo & neighbours"
+   },
+   {
+    "from": 1960,
+    "name": "Central Africa"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 3
+   },
+   {
+    "year": 500,
+    "millions": 5
+   },
+   {
+    "year": 1000,
+    "millions": 7
+   },
+   {
+    "year": 1500,
+    "millions": 10
+   },
+   {
+    "year": 1800,
+    "millions": 14
+   },
+   {
+    "year": 1950,
+    "millions": 40
+   },
+   {
+    "year": 2020,
+    "millions": 250
+   },
+   {
+    "year": 2100,
+    "millions": 500
+   }
+  ],
+  "landscape": "Traditional religions",
+  "availableFrom": 1480,
+  "startCatholicPct": [
+   {
+    "year": 1491,
+    "pct": 0
+   },
+   {
+    "year": 1520,
+    "pct": 2
+   },
+   {
+    "year": 1700,
+    "pct": 1
+   },
+   {
+    "year": 1950,
+    "pct": 20
+   },
+   {
+    "year": 2020,
+    "pct": 40
+   }
+  ],
+  "baseFreedom": 50,
+  "baseGov": 50,
+  "notes": "Kingdom of Kongo baptism 1491."
+ },
+ {
+  "id": "southafrica",
+  "kind": "earth",
+  "x": 569,
+  "y": 328,
+  "names": [
+   {
+    "from": 30,
+    "name": "Southern Africa"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 1
+   },
+   {
+    "year": 500,
+    "millions": 2
+   },
+   {
+    "year": 1000,
+    "millions": 3
+   },
+   {
+    "year": 1500,
+    "millions": 4
+   },
+   {
+    "year": 1800,
+    "millions": 6
+   },
+   {
+    "year": 1950,
+    "millions": 30
+   },
+   {
+    "year": 2020,
+    "millions": 170
+   },
+   {
+    "year": 2100,
+    "millions": 250
+   }
+  ],
+  "landscape": "Traditional religions, Protestantism",
+  "availableFrom": 1490,
+  "startCatholicPct": [
+   {
+    "year": 1490,
+    "pct": 0
+   },
+   {
+    "year": 1950,
+    "pct": 6
+   },
+   {
+    "year": 2020,
+    "pct": 15
+   }
+  ],
+  "baseFreedom": 50,
+  "baseGov": 45,
+  "notes": ""
+ },
+ {
+  "id": "india",
+  "kind": "earth",
+  "x": 717,
+  "y": 194,
+  "names": [
+   {
+    "from": 30,
+    "name": "India"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 40
+   },
+   {
+    "year": 500,
+    "millions": 60
+   },
+   {
+    "year": 1000,
+    "millions": 75
+   },
+   {
+    "year": 1500,
+    "millions": 100
+   },
+   {
+    "year": 1800,
+    "millions": 180
+   },
+   {
+    "year": 1950,
+    "millions": 450
+   },
+   {
+    "year": 2020,
+    "millions": 1450
+   },
+   {
+    "year": 2100,
+    "millions": 1550
+   }
+  ],
+  "landscape": "Hindu, Buddhist, Jain, Islam, St Thomas Christians",
+  "availableFrom": 30,
+  "startCatholicPct": [
+   {
+    "year": 52,
+    "pct": 0
+   },
+   {
+    "year": 500,
+    "pct": 0.1
+   },
+   {
+    "year": 1500,
+    "pct": 0.15
+   },
+   {
+    "year": 1600,
+    "pct": 0.3
+   },
+   {
+    "year": 1950,
+    "pct": 1.5
+   },
+   {
+    "year": 2020,
+    "pct": 1.5
+   }
+  ],
+  "baseFreedom": 45,
+  "baseGov": 45,
+  "notes": "Tradition of St Thomas; Francis Xavier 1542."
+ },
+ {
+  "id": "china",
+  "kind": "earth",
+  "x": 806,
+  "y": 158,
+  "names": [
+   {
+    "from": 30,
+    "name": "Han China"
+   },
+   {
+    "from": 618,
+    "name": "Tang China"
+   },
+   {
+    "from": 1912,
+    "name": "China"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 60
+   },
+   {
+    "year": 500,
+    "millions": 50
+   },
+   {
+    "year": 1000,
+    "millions": 60
+   },
+   {
+    "year": 1500,
+    "millions": 110
+   },
+   {
+    "year": 1800,
+    "millions": 330
+   },
+   {
+    "year": 1950,
+    "millions": 550
+   },
+   {
+    "year": 2020,
+    "millions": 1410
+   },
+   {
+    "year": 2100,
+    "millions": 1300
+   }
+  ],
+  "landscape": "Confucian, Daoist, Buddhist",
+  "availableFrom": 635,
+  "startCatholicPct": [
+   {
+    "year": 635,
+    "pct": 0
+   },
+   {
+    "year": 1300,
+    "pct": 0.01
+   },
+   {
+    "year": 1700,
+    "pct": 0.1
+   },
+   {
+    "year": 1950,
+    "pct": 0.6
+   },
+   {
+    "year": 2020,
+    "pct": 0.7
+   }
+  ],
+  "baseFreedom": 20,
+  "baseGov": 20,
+  "notes": "Ricci 1582; Rites controversy."
+ },
+ {
+  "id": "japan",
+  "kind": "earth",
+  "x": 883,
+  "y": 150,
+  "names": [
+   {
+    "from": 30,
+    "name": "Wa"
+   },
+   {
+    "from": 700,
+    "name": "Nihon"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 1
+   },
+   {
+    "year": 500,
+    "millions": 5
+   },
+   {
+    "year": 1000,
+    "millions": 7
+   },
+   {
+    "year": 1500,
+    "millions": 15
+   },
+   {
+    "year": 1800,
+    "millions": 30
+   },
+   {
+    "year": 1950,
+    "millions": 83
+   },
+   {
+    "year": 2020,
+    "millions": 126
+   },
+   {
+    "year": 2100,
+    "millions": 100
+   }
+  ],
+  "landscape": "Shinto, Buddhism",
+  "availableFrom": 1549,
+  "startCatholicPct": [
+   {
+    "year": 1549,
+    "pct": 0
+   },
+   {
+    "year": 1600,
+    "pct": 2
+   },
+   {
+    "year": 1640,
+    "pct": 0.1
+   },
+   {
+    "year": 1950,
+    "pct": 0.3
+   },
+   {
+    "year": 2020,
+    "pct": 0.35
+   }
+  ],
+  "baseFreedom": 40,
+  "baseGov": 40,
+  "notes": "Xavier 1549; hidden Christians."
+ },
+ {
+  "id": "seasia",
+  "kind": "earth",
+  "x": 792,
+  "y": 214,
+  "names": [
+   {
+    "from": 30,
+    "name": "Southeast Asia"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 5
+   },
+   {
+    "year": 500,
+    "millions": 7
+   },
+   {
+    "year": 1000,
+    "millions": 10
+   },
+   {
+    "year": 1500,
+    "millions": 20
+   },
+   {
+    "year": 1800,
+    "millions": 30
+   },
+   {
+    "year": 1950,
+    "millions": 170
+   },
+   {
+    "year": 2020,
+    "millions": 600
+   },
+   {
+    "year": 2100,
+    "millions": 680
+   }
+  ],
+  "landscape": "Buddhist, Hindu, Islam, traditional",
+  "availableFrom": 1511,
+  "startCatholicPct": [
+   {
+    "year": 1511,
+    "pct": 0
+   },
+   {
+    "year": 1700,
+    "pct": 1
+   },
+   {
+    "year": 1950,
+    "pct": 3
+   },
+   {
+    "year": 2020,
+    "pct": 4
+   }
+  ],
+  "baseFreedom": 35,
+  "baseGov": 35,
+  "notes": "Vietnam's martyrs."
+ },
+ {
+  "id": "philippines",
+  "kind": "earth",
+  "x": 839,
+  "y": 217,
+  "names": [
+   {
+    "from": 30,
+    "name": "Philippine islands"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 0.3
+   },
+   {
+    "year": 500,
+    "millions": 0.5
+   },
+   {
+    "year": 1000,
+    "millions": 0.8
+   },
+   {
+    "year": 1500,
+    "millions": 1
+   },
+   {
+    "year": 1800,
+    "millions": 2.5
+   },
+   {
+    "year": 1950,
+    "millions": 20
+   },
+   {
+    "year": 2020,
+    "millions": 110
+   },
+   {
+    "year": 2100,
+    "millions": 140
+   }
+  ],
+  "landscape": "Traditional religions, Islam in south",
+  "availableFrom": 1521,
+  "startCatholicPct": [
+   {
+    "year": 1521,
+    "pct": 0
+   },
+   {
+    "year": 1600,
+    "pct": 20
+   },
+   {
+    "year": 1800,
+    "pct": 80
+   },
+   {
+    "year": 2020,
+    "pct": 79
+   }
+  ],
+  "baseFreedom": 55,
+  "baseGov": 55,
+  "notes": "Cebu 1521."
+ },
+ {
+  "id": "oceania",
+  "kind": "earth",
+  "x": 889,
+  "y": 319,
+  "names": [
+   {
+    "from": 30,
+    "name": "Sahul & Pacific"
+   },
+   {
+    "from": 1788,
+    "name": "Australia & Oceania"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 0.5
+   },
+   {
+    "year": 500,
+    "millions": 0.8
+   },
+   {
+    "year": 1000,
+    "millions": 1
+   },
+   {
+    "year": 1500,
+    "millions": 1.5
+   },
+   {
+    "year": 1800,
+    "millions": 2
+   },
+   {
+    "year": 1950,
+    "millions": 13
+   },
+   {
+    "year": 2020,
+    "millions": 43
+   },
+   {
+    "year": 2100,
+    "millions": 57
+   }
+  ],
+  "landscape": "Aboriginal and Pacific traditions",
+  "availableFrom": 1600,
+  "startCatholicPct": [
+   {
+    "year": 1600,
+    "pct": 0
+   },
+   {
+    "year": 1800,
+    "pct": 0.1
+   },
+   {
+    "year": 1900,
+    "pct": 15
+   },
+   {
+    "year": 2020,
+    "pct": 24
+   }
+  ],
+  "baseFreedom": 55,
+  "baseGov": 50,
+  "notes": ""
+ },
+ {
+  "id": "mesoamerica",
+  "kind": "earth",
+  "x": 222,
+  "y": 194,
+  "names": [
+   {
+    "from": 30,
+    "name": "Mesoamerica"
+   },
+   {
+    "from": 1521,
+    "name": "New Spain"
+   },
+   {
+    "from": 1821,
+    "name": "Mexico & Central America"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 4
+   },
+   {
+    "year": 500,
+    "millions": 8
+   },
+   {
+    "year": 1000,
+    "millions": 10
+   },
+   {
+    "year": 1500,
+    "millions": 20
+   },
+   {
+    "year": 1800,
+    "millions": 10
+   },
+   {
+    "year": 1950,
+    "millions": 40
+   },
+   {
+    "year": 2020,
+    "millions": 180
+   },
+   {
+    "year": 2100,
+    "millions": 200
+   }
+  ],
+  "landscape": "Maya, Aztec and other traditions",
+  "availableFrom": 1492,
+  "startCatholicPct": [
+   {
+    "year": 1492,
+    "pct": 0
+   },
+   {
+    "year": 1531,
+    "pct": 1
+   },
+   {
+    "year": 1600,
+    "pct": 40
+   },
+   {
+    "year": 1800,
+    "pct": 95
+   },
+   {
+    "year": 2020,
+    "pct": 80
+   }
+  ],
+  "baseFreedom": 45,
+  "baseGov": 45,
+  "notes": "Guadalupe 1531."
+ },
+ {
+  "id": "andes",
+  "kind": "earth",
+  "x": 300,
+  "y": 283,
+  "names": [
+   {
+    "from": 30,
+    "name": "Andes"
+   },
+   {
+    "from": 1532,
+    "name": "Viceroyalty of Peru"
+   },
+   {
+    "from": 1821,
+    "name": "Andean republics"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 3
+   },
+   {
+    "year": 500,
+    "millions": 5
+   },
+   {
+    "year": 1000,
+    "millions": 7
+   },
+   {
+    "year": 1500,
+    "millions": 12
+   },
+   {
+    "year": 1800,
+    "millions": 4
+   },
+   {
+    "year": 1950,
+    "millions": 30
+   },
+   {
+    "year": 2020,
+    "millions": 110
+   },
+   {
+    "year": 2100,
+    "millions": 130
+   }
+  ],
+  "landscape": "Andean traditions",
+  "availableFrom": 1492,
+  "startCatholicPct": [
+   {
+    "year": 1492,
+    "pct": 0
+   },
+   {
+    "year": 1532,
+    "pct": 0
+   },
+   {
+    "year": 1600,
+    "pct": 40
+   },
+   {
+    "year": 1800,
+    "pct": 95
+   },
+   {
+    "year": 2020,
+    "pct": 78
+   }
+  ],
+  "baseFreedom": 45,
+  "baseGov": 45,
+  "notes": ""
+ },
+ {
+  "id": "brazil",
+  "kind": "earth",
+  "x": 361,
+  "y": 283,
+  "names": [
+   {
+    "from": 30,
+    "name": "Tupi lands"
+   },
+   {
+    "from": 1500,
+    "name": "Brazil"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 1
+   },
+   {
+    "year": 500,
+    "millions": 1.5
+   },
+   {
+    "year": 1000,
+    "millions": 2
+   },
+   {
+    "year": 1500,
+    "millions": 3
+   },
+   {
+    "year": 1800,
+    "millions": 3
+   },
+   {
+    "year": 1950,
+    "millions": 54
+   },
+   {
+    "year": 2020,
+    "millions": 212
+   },
+   {
+    "year": 2100,
+    "millions": 220
+   }
+  ],
+  "landscape": "Tupi-Guarani and other traditions",
+  "availableFrom": 1500,
+  "startCatholicPct": [
+   {
+    "year": 1500,
+    "pct": 0
+   },
+   {
+    "year": 1600,
+    "pct": 5
+   },
+   {
+    "year": 1800,
+    "pct": 90
+   },
+   {
+    "year": 2020,
+    "pct": 55
+   }
+  ],
+  "baseFreedom": 50,
+  "baseGov": 50,
+  "notes": ""
+ },
+ {
+  "id": "plata",
+  "kind": "earth",
+  "x": 328,
+  "y": 347,
+  "names": [
+   {
+    "from": 30,
+    "name": "Southern Cone"
+   },
+   {
+    "from": 1776,
+    "name": "Río de la Plata"
+   },
+   {
+    "from": 1816,
+    "name": "Argentina, Chile & Uruguay"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 0.5
+   },
+   {
+    "year": 500,
+    "millions": 0.7
+   },
+   {
+    "year": 1000,
+    "millions": 1
+   },
+   {
+    "year": 1500,
+    "millions": 1.5
+   },
+   {
+    "year": 1800,
+    "millions": 1
+   },
+   {
+    "year": 1950,
+    "millions": 25
+   },
+   {
+    "year": 2020,
+    "millions": 70
+   },
+   {
+    "year": 2100,
+    "millions": 78
+   }
+  ],
+  "landscape": "Guaraní, Mapuche traditions",
+  "availableFrom": 1516,
+  "startCatholicPct": [
+   {
+    "year": 1516,
+    "pct": 0
+   },
+   {
+    "year": 1610,
+    "pct": 5
+   },
+   {
+    "year": 1800,
+    "pct": 85
+   },
+   {
+    "year": 2020,
+    "pct": 63
+   }
+  ],
+  "baseFreedom": 50,
+  "baseGov": 50,
+  "notes": "Jesuit reductions."
+ },
+ {
+  "id": "caribbean",
+  "kind": "earth",
+  "x": 300,
+  "y": 197,
+  "names": [
+   {
+    "from": 30,
+    "name": "Caribbean"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 0.5
+   },
+   {
+    "year": 500,
+    "millions": 0.7
+   },
+   {
+    "year": 1000,
+    "millions": 1
+   },
+   {
+    "year": 1500,
+    "millions": 1.5
+   },
+   {
+    "year": 1800,
+    "millions": 2
+   },
+   {
+    "year": 1950,
+    "millions": 17
+   },
+   {
+    "year": 2020,
+    "millions": 44
+   },
+   {
+    "year": 2100,
+    "millions": 47
+   }
+  ],
+  "landscape": "Taíno and Carib traditions",
+  "availableFrom": 1492,
+  "startCatholicPct": [
+   {
+    "year": 1492,
+    "pct": 0
+   },
+   {
+    "year": 1550,
+    "pct": 20
+   },
+   {
+    "year": 1800,
+    "pct": 60
+   },
+   {
+    "year": 2020,
+    "pct": 45
+   }
+  ],
+  "baseFreedom": 50,
+  "baseGov": 50,
+  "notes": ""
+ },
+ {
+  "id": "naeast",
+  "kind": "earth",
+  "x": 278,
+  "y": 139,
+  "names": [
+   {
+    "from": 30,
+    "name": "Eastern woodlands"
+   },
+   {
+    "from": 1607,
+    "name": "Atlantic colonies"
+   },
+   {
+    "from": 1776,
+    "name": "United States & Canada (east)"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 1
+   },
+   {
+    "year": 500,
+    "millions": 1.5
+   },
+   {
+    "year": 1000,
+    "millions": 2
+   },
+   {
+    "year": 1500,
+    "millions": 2
+   },
+   {
+    "year": 1800,
+    "millions": 5
+   },
+   {
+    "year": 1950,
+    "millions": 150
+   },
+   {
+    "year": 2020,
+    "millions": 280
+   },
+   {
+    "year": 2100,
+    "millions": 320
+   }
+  ],
+  "landscape": "Indigenous traditions, Protestantism",
+  "availableFrom": 1500,
+  "startCatholicPct": [
+   {
+    "year": 1500,
+    "pct": 0
+   },
+   {
+    "year": 1700,
+    "pct": 1
+   },
+   {
+    "year": 1850,
+    "pct": 7
+   },
+   {
+    "year": 1950,
+    "pct": 22
+   },
+   {
+    "year": 2020,
+    "pct": 22
+   }
+  ],
+  "baseFreedom": 55,
+  "baseGov": 50,
+  "notes": ""
+ },
+ {
+  "id": "nawest",
+  "kind": "earth",
+  "x": 181,
+  "y": 125,
+  "names": [
+   {
+    "from": 30,
+    "name": "Western plains & coast"
+   },
+   {
+    "from": 1769,
+    "name": "California missions"
+   },
+   {
+    "from": 1848,
+    "name": "Western North America"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 0.5
+   },
+   {
+    "year": 500,
+    "millions": 0.8
+   },
+   {
+    "year": 1000,
+    "millions": 1
+   },
+   {
+    "year": 1500,
+    "millions": 1
+   },
+   {
+    "year": 1800,
+    "millions": 1
+   },
+   {
+    "year": 1950,
+    "millions": 40
+   },
+   {
+    "year": 2020,
+    "millions": 110
+   },
+   {
+    "year": 2100,
+    "millions": 140
+   }
+  ],
+  "landscape": "Indigenous traditions",
+  "availableFrom": 1540,
+  "startCatholicPct": [
+   {
+    "year": 1540,
+    "pct": 0
+   },
+   {
+    "year": 1769,
+    "pct": 0.5
+   },
+   {
+    "year": 1950,
+    "pct": 20
+   },
+   {
+    "year": 2020,
+    "pct": 25
+   }
+  ],
+  "baseFreedom": 55,
+  "baseGov": 50,
+  "notes": "Serra's missions."
+ },
+ {
+  "id": "russia",
+  "kind": "earth",
+  "x": 611,
+  "y": 89,
+  "names": [
+   {
+    "from": 30,
+    "name": "Scythia & steppe"
+   },
+   {
+    "from": 882,
+    "name": "Rus'"
+   },
+   {
+    "from": 1547,
+    "name": "Tsardom of Russia"
+   },
+   {
+    "from": 1922,
+    "name": "Russia & Eurasia"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 2
+   },
+   {
+    "year": 500,
+    "millions": 3
+   },
+   {
+    "year": 1000,
+    "millions": 5
+   },
+   {
+    "year": 1500,
+    "millions": 10
+   },
+   {
+    "year": 1800,
+    "millions": 40
+   },
+   {
+    "year": 1950,
+    "millions": 180
+   },
+   {
+    "year": 2020,
+    "millions": 145
+   },
+   {
+    "year": 2100,
+    "millions": 130
+   }
+  ],
+  "landscape": "Slavic paganism, then Orthodox",
+  "availableFrom": 30,
+  "startCatholicPct": [
+   {
+    "year": 30,
+    "pct": 0
+   },
+   {
+    "year": 2020,
+    "pct": 0.5
+   }
+  ],
+  "baseFreedom": 25,
+  "baseGov": 25,
+  "notes": "Orthodox since 988."
+ },
+ {
+  "id": "centralasia",
+  "kind": "earth",
+  "x": 681,
+  "y": 133,
+  "names": [
+   {
+    "from": 30,
+    "name": "Sogdia & Bactria"
+   },
+   {
+    "from": 1500,
+    "name": "Central Asia"
+   }
+  ],
+  "pop": [
+   {
+    "year": 30,
+    "millions": 5
+   },
+   {
+    "year": 500,
+    "millions": 6
+   },
+   {
+    "year": 1000,
+    "millions": 6
+   },
+   {
+    "year": 1500,
+    "millions": 7
+   },
+   {
+    "year": 1800,
+    "millions": 8
+   },
+   {
+    "year": 1950,
+    "millions": 20
+   },
+   {
+    "year": 2020,
+    "millions": 75
+   },
+   {
+    "year": 2100,
+    "millions": 90
+   }
+  ],
+  "landscape": "Buddhism, Manichaeism, Church of the East, Islam",
+  "availableFrom": 30,
+  "startCatholicPct": [
+   {
+    "year": 30,
+    "pct": 0
+   },
+   {
+    "year": 2020,
+    "pct": 0.1
+   }
+  ],
+  "baseFreedom": 25,
+  "baseGov": 25,
+  "notes": ""
+ },
+ {
+  "id": "x-luna",
+  "kind": "lunar",
+  "x": 120,
+  "y": 220,
+  "names": [
+   {
+    "from": 2100,
+    "name": "Luna — Shackleton settlements"
+   }
+  ],
+  "pop": [
+   {
+    "year": 2100,
+    "millions": 0.002
+   },
+   {
+    "year": 2200,
+    "millions": 0.2
+   },
+   {
+    "year": 2500,
+    "millions": 3
+   },
+   {
+    "year": 3000,
+    "millions": 10
+   }
+  ],
+  "landscape": "Fictional future: technocratic settlements, mixed faiths",
+  "availableFrom": 2110,
+  "startCatholicPct": [
+   {
+    "year": 2110,
+    "pct": 0
+   }
+  ],
+  "baseFreedom": 70,
+  "baseGov": 60,
+  "notes": "FICTIONAL FUTURE."
+ },
+ {
+  "id": "x-mars-north",
+  "kind": "mars",
+  "x": 350,
+  "y": 150,
+  "names": [
+   {
+    "from": 2100,
+    "name": "Mars — Acidalia Basin"
+   }
+  ],
+  "pop": [
+   {
+    "year": 2100,
+    "millions": 0.0005
+   },
+   {
+    "year": 2200,
+    "millions": 0.3
+   },
+   {
+    "year": 2500,
+    "millions": 12
+   },
+   {
+    "year": 3000,
+    "millions": 40
+   }
+  ],
+  "landscape": "Fictional future: pioneer colonies",
+  "availableFrom": 2140,
+  "startCatholicPct": [
+   {
+    "year": 2140,
+    "pct": 0
+   }
+  ],
+  "baseFreedom": 65,
+  "baseGov": 55,
+  "notes": "FICTIONAL FUTURE."
+ },
+ {
+  "id": "x-mars-tharsis",
+  "kind": "mars",
+  "x": 420,
+  "y": 230,
+  "names": [
+   {
+    "from": 2100,
+    "name": "Mars — Tharsis Highlands"
+   }
+  ],
+  "pop": [
+   {
+    "year": 2100,
+    "millions": 0.0002
+   },
+   {
+    "year": 2250,
+    "millions": 0.2
+   },
+   {
+    "year": 2500,
+    "millions": 8
+   },
+   {
+    "year": 3000,
+    "millions": 30
+   }
+  ],
+  "landscape": "Fictional future: industrial domes",
+  "availableFrom": 2180,
+  "startCatholicPct": [
+   {
+    "year": 2180,
+    "pct": 0
+   }
+  ],
+  "baseFreedom": 55,
+  "baseGov": 45,
+  "notes": "FICTIONAL FUTURE."
+ },
+ {
+  "id": "x-mars-hellas",
+  "kind": "mars",
+  "x": 380,
+  "y": 310,
+  "names": [
+   {
+    "from": 2100,
+    "name": "Mars — Hellas Settlements"
+   }
+  ],
+  "pop": [
+   {
+    "year": 2100,
+    "millions": 0.0001
+   },
+   {
+    "year": 2250,
+    "millions": 0.1
+   },
+   {
+    "year": 2500,
+    "millions": 5
+   },
+   {
+    "year": 3000,
+    "millions": 25
+   }
+  ],
+  "landscape": "Fictional future: autonomous settlements",
+  "availableFrom": 2200,
+  "startCatholicPct": [
+   {
+    "year": 2200,
+    "pct": 0
+   }
+  ],
+  "baseFreedom": 50,
+  "baseGov": 40,
+  "notes": "FICTIONAL FUTURE."
+ },
+ {
+  "id": "x-orbital",
+  "kind": "orbital",
+  "x": 230,
+  "y": 120,
+  "names": [
+   {
+    "from": 2100,
+    "name": "Lagrange L5 habitats"
+   }
+  ],
+  "pop": [
+   {
+    "year": 2100,
+    "millions": 0.001
+   },
+   {
+    "year": 2300,
+    "millions": 0.5
+   },
+   {
+    "year": 2500,
+    "millions": 4
+   },
+   {
+    "year": 3000,
+    "millions": 15
+   }
+  ],
+  "landscape": "Fictional future: corporate habitats",
+  "availableFrom": 2120,
+  "startCatholicPct": [
+   {
+    "year": 2120,
+    "pct": 0
+   }
+  ],
+  "baseFreedom": 45,
+  "baseGov": 40,
+  "notes": "FICTIONAL FUTURE."
+ },
+ {
+  "id": "x-ceres",
+  "kind": "outer",
+  "x": 540,
+  "y": 200,
+  "names": [
+   {
+    "from": 2100,
+    "name": "Ceres & the Belt"
+   }
+  ],
+  "pop": [
+   {
+    "year": 2100,
+    "millions": 0
+   },
+   {
+    "year": 2300,
+    "millions": 0.1
+   },
+   {
+    "year": 2500,
+    "millions": 2
+   },
+   {
+    "year": 3000,
+    "millions": 10
+   }
+  ],
+  "landscape": "Fictional future: miners' cooperatives",
+  "availableFrom": 2260,
+  "startCatholicPct": [
+   {
+    "year": 2260,
+    "pct": 0
+   }
+  ],
+  "baseFreedom": 60,
+  "baseGov": 50,
+  "notes": "FICTIONAL FUTURE."
+ },
+ {
+  "id": "x-europa",
+  "kind": "outer",
+  "x": 700,
+  "y": 160,
+  "names": [
+   {
+    "from": 2100,
+    "name": "Jovian moons — Europa & Ganymede"
+   }
+  ],
+  "pop": [
+   {
+    "year": 2100,
+    "millions": 0
+   },
+   {
+    "year": 2350,
+    "millions": 0.05
+   },
+   {
+    "year": 2500,
+    "millions": 1
+   },
+   {
+    "year": 3000,
+    "millions": 8
+   }
+  ],
+  "landscape": "Fictional future: research stations",
+  "availableFrom": 2330,
+  "startCatholicPct": [
+   {
+    "year": 2330,
+    "pct": 0
+   }
+  ],
+  "baseFreedom": 55,
+  "baseGov": 50,
+  "notes": "FICTIONAL FUTURE."
+ },
+ {
+  "id": "x-titan",
+  "kind": "outer",
+  "x": 820,
+  "y": 260,
+  "names": [
+   {
+    "from": 2100,
+    "name": "Saturnian system — Titan"
+   }
+  ],
+  "pop": [
+   {
+    "year": 2100,
+    "millions": 0
+   },
+   {
+    "year": 2400,
+    "millions": 0.05
+   },
+   {
+    "year": 2500,
+    "millions": 0.6
+   },
+   {
+    "year": 3000,
+    "millions": 6
+   }
+  ],
+  "landscape": "Fictional future: isolated colonies",
+  "availableFrom": 2390,
+  "startCatholicPct": [
+   {
+    "year": 2390,
+    "pct": 0
+   }
+  ],
+  "baseFreedom": 50,
+  "baseGov": 45,
+  "notes": "FICTIONAL FUTURE."
+ },
+ {
+  "id": "x-exo-proxima",
+  "kind": "exoplanet",
+  "x": 130,
+  "y": 410,
+  "names": [
+   {
+    "from": 2500,
+    "name": "Proxima Centauri b"
+   }
+  ],
+  "pop": [
+   {
+    "year": 2500,
+    "millions": 0.01
+   },
+   {
+    "year": 2700,
+    "millions": 2
+   },
+   {
+    "year": 3000,
+    "millions": 20
+   }
+  ],
+  "landscape": "Fictional future: first interstellar colony",
+  "availableFrom": 2550,
+  "startCatholicPct": [
+   {
+    "year": 2550,
+    "pct": 0
+   }
+  ],
+  "baseFreedom": 55,
+  "baseGov": 50,
+  "notes": "FICTIONAL FUTURE."
+ },
+ {
+  "id": "x-exo-trappist",
+  "kind": "exoplanet",
+  "x": 360,
+  "y": 430,
+  "names": [
+   {
+    "from": 2500,
+    "name": "TRAPPIST-1 worlds"
+   }
+  ],
+  "pop": [
+   {
+    "year": 2500,
+    "millions": 0
+   },
+   {
+    "year": 2700,
+    "millions": 1
+   },
+   {
+    "year": 3000,
+    "millions": 15
+   }
+  ],
+  "landscape": "Fictional future: multi-world system",
+  "availableFrom": 2620,
+  "startCatholicPct": [
+   {
+    "year": 2620,
+    "pct": 0
+   }
+  ],
+  "baseFreedom": 50,
+  "baseGov": 45,
+  "notes": "FICTIONAL FUTURE."
+ },
+ {
+  "id": "x-exo-taucet",
+  "kind": "exoplanet",
+  "x": 600,
+  "y": 420,
+  "names": [
+   {
+    "from": 2500,
+    "name": "Tau Ceti e"
+   }
+  ],
+  "pop": [
+   {
+    "year": 2500,
+    "millions": 0
+   },
+   {
+    "year": 2700,
+    "millions": 0.5
+   },
+   {
+    "year": 3000,
+    "millions": 10
+   }
+  ],
+  "landscape": "Fictional future: secular federation",
+  "availableFrom": 2680,
+  "startCatholicPct": [
+   {
+    "year": 2680,
+    "pct": 0
+   }
+  ],
+  "baseFreedom": 40,
+  "baseGov": 35,
+  "notes": "FICTIONAL FUTURE."
+ },
+ {
+  "id": "x-exo-kepler",
+  "kind": "exoplanet",
+  "x": 850,
+  "y": 400,
+  "names": [
+   {
+    "from": 2500,
+    "name": "Kepler Reach"
+   }
+  ],
+  "pop": [
+   {
+    "year": 2500,
+    "millions": 0
+   },
+   {
+    "year": 2800,
+    "millions": 0.5
+   },
+   {
+    "year": 3100,
+    "millions": 8
+   }
+  ],
+  "landscape": "Fictional future: frontier",
+  "availableFrom": 2780,
+  "startCatholicPct": [
+   {
+    "year": 2780,
+    "pct": 0
+   }
+  ],
+  "baseFreedom": 50,
+  "baseGov": 50,
+  "notes": "FICTIONAL FUTURE."
+ }
+]

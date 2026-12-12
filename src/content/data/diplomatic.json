@@ -1,0 +1,2473 @@
+[
+ {
+  "id": "dp-rome-sacrifice",
+  "kind": "diplomatic",
+  "title": "Edict of sacrifice",
+  "text": "{power} orders all subjects to sacrifice to the gods. Christians in {region} ask how to respond.",
+  "condition": {
+   "minYear": 50,
+   "maxYear": 312,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Counsel steadfast witness",
+    "effects": {
+     "ind": {
+      "persecution": 4,
+      "devotionalLife": 4
+     },
+     "fac": {
+      "faithful": 5
+     },
+     "power": {
+      "relation": -6
+     },
+     "delayed": [
+      {
+       "turns": 4,
+       "effects": {
+        "ind": {
+         "communityGrowth": 3
+        }
+       },
+       "note": "delayed consequence"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Petition the governor for exemption",
+    "effects": {
+     "power": {
+      "relation": 3
+     },
+     "ind": {
+      "persecution": -2
+     },
+     "fac": {
+      "faithful": -2
+     },
+     "treasury": -10
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Allow the lapsed to return after penance",
+    "effects": {
+     "ind": {
+      "unity": 3
+     },
+     "fac": {
+      "clergy": -3,
+      "faithful": 4
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-apology",
+  "kind": "diplomatic",
+  "title": "Apology to the Emperor",
+  "text": "A learned Christian offers to address an apology to {power}.",
+  "condition": {
+   "minYear": 120,
+   "maxYear": 312,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Send the apology",
+    "effects": {
+     "ind": {
+      "reputation": 3
+     },
+     "power": {
+      "relation": 4
+     },
+     "fac": {
+      "public": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Keep a low profile",
+    "effects": {
+     "ind": {
+      "persecution": -1
+     },
+     "fac": {
+      "mission": -2
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-constantine-gift",
+  "kind": "diplomatic",
+  "title": "An imperial gift",
+  "text": "{power} offers estates and the Lateran palace.",
+  "condition": {
+   "minYear": 313,
+   "maxYear": 400,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Accept with gratitude",
+    "effects": {
+     "treasury": 150,
+     "ind": {
+      "legitimacy": 4,
+      "corruption": 2
+     },
+     "fac": {
+      "powers": 5,
+      "public": -1
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Accept and dedicate to the poor",
+    "effects": {
+     "treasury": 60,
+     "ind": {
+      "charity": 4
+     },
+     "fac": {
+      "faithful": 4
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Decline to stay independent",
+    "effects": {
+     "ind": {
+      "integrity": 3
+     },
+     "fac": {
+      "powers": -5
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-arian-court",
+  "kind": "diplomatic",
+  "title": "Arian court bishops",
+  "text": "The court of {power} favours Arian bishops.",
+  "condition": {
+   "minYear": 330,
+   "maxYear": 400,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Defend Nicene bishops openly",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": 4
+     },
+     "power": {
+      "relation": -8
+     },
+     "fac": {
+      "clergy": 4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Seek a synod to reconcile",
+    "effects": {
+     "ind": {
+      "unity": 3
+     },
+     "power": {
+      "relation": 2
+     },
+     "treasury": -20
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Stay silent",
+    "effects": {
+     "power": {
+      "relation": 3
+     },
+     "ind": {
+      "doctrinalClarity": -4
+     },
+     "fac": {
+      "clergy": -4
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-theodosius",
+  "kind": "diplomatic",
+  "title": "Penance of an emperor",
+  "text": "After a massacre, {power}'s ruler seeks Communion.",
+  "condition": {
+   "minYear": 380,
+   "maxYear": 450,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Demand public penance",
+    "effects": {
+     "ind": {
+      "integrity": 5,
+      "influence": 4
+     },
+     "power": {
+      "relation": -4
+     },
+     "fac": {
+      "public": 4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Absolve privately",
+    "effects": {
+     "power": {
+      "relation": 4
+     },
+     "ind": {
+      "integrity": -3
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-barbarian-king",
+  "kind": "diplomatic",
+  "title": "Barbarian king at the gates",
+  "text": "A war band approaches and {power} cannot protect Rome.",
+  "condition": {
+   "minYear": 400,
+   "maxYear": 600,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Meet the king in person",
+    "effects": {
+     "ind": {
+      "influence": 6,
+      "legitimacy": 3
+     },
+     "treasury": -30
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Pay tribute",
+    "effects": {
+     "treasury": -80,
+     "power": {
+      "relation": 3
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Appeal to the emperor",
+    "effects": {
+     "power": {
+      "relation": 2
+     },
+     "ind": {
+      "influence": -2
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-lombard-pressure",
+  "kind": "diplomatic",
+  "title": "Lombard pressure",
+  "text": "Lombard dukes encroach on papal lands.",
+  "condition": {
+   "minYear": 568,
+   "maxYear": 774,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Seek Frankish help",
+    "effects": {
+     "ind": {
+      "legitimacy": 3
+     },
+     "setFlags": [
+      "frankish-alliance"
+     ],
+     "fac": {
+      "powers": 4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Negotiate a truce",
+    "effects": {
+     "treasury": -40,
+     "power": {
+      "relation": 5
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Excommunicate the duke",
+    "effects": {
+     "power": {
+      "relation": -10
+     },
+     "ind": {
+      "influence": 2
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-iconoclasm",
+  "kind": "diplomatic",
+  "title": "Imperial iconoclasm",
+  "text": "{power} orders icons destroyed.",
+  "condition": {
+   "minYear": 726,
+   "maxYear": 843,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Condemn iconoclasm",
+    "effects": {
+     "ind": {
+      "patronage": 3,
+      "ecumenism": -2
+     },
+     "power": {
+      "relation": -10
+     },
+     "fac": {
+      "faithful": 4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Send legates to persuade",
+    "effects": {
+     "power": {
+      "relation": 2
+     },
+     "treasury": -20,
+     "ind": {
+      "ecumenism": 2
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-coronation",
+  "kind": "diplomatic",
+  "title": "Request for a crown",
+  "text": "A powerful king asks to be crowned emperor.",
+  "condition": {
+   "minYear": 790,
+   "maxYear": 1000,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Crown him",
+    "effects": {
+     "ind": {
+      "legitimacy": 6,
+      "influence": 4
+     },
+     "power": {
+      "relation": 10
+     },
+     "delayed": [
+      {
+       "turns": 10,
+       "effects": {
+        "ind": {
+         "unity": -3
+        }
+       },
+       "note": "delayed consequence"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Delay",
+    "effects": {
+     "power": {
+      "relation": -3
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Refuse",
+    "effects": {
+     "power": {
+      "relation": -12
+     },
+     "ind": {
+      "integrity": 2
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-investiture",
+  "kind": "diplomatic",
+  "title": "Lay investiture",
+  "text": "{power} insists on investing bishops with ring and staff.",
+  "condition": {
+   "minYear": 1050,
+   "maxYear": 1125,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Forbid lay investiture",
+    "effects": {
+     "ind": {
+      "integrity": 5,
+      "canonicalOrder": 3
+     },
+     "power": {
+      "relation": -12
+     },
+     "fac": {
+      "cardinals": 5,
+      "powers": -6
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Seek a concordat compromise",
+    "effects": {
+     "ind": {
+      "legitimacy": 4
+     },
+     "power": {
+      "relation": 3
+     },
+     "treasury": -30
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Tolerate the custom",
+    "effects": {
+     "ind": {
+      "corruption": 4
+     },
+     "power": {
+      "relation": 6
+     },
+     "fac": {
+      "cardinals": -5
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-crusade-call",
+  "kind": "diplomatic",
+  "title": "Call for an expedition to the East",
+  "text": "Eastern Christians ask for help; {power} offers knights. History shows such ventures had grave consequences.",
+  "condition": {
+   "minYear": 1090,
+   "maxYear": 1300,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Preach an armed expedition",
+    "effects": {
+     "ind": {
+      "influence": 4,
+      "ecumenism": -4,
+      "interreligious": -8
+     },
+     "treasury": -50,
+     "delayed": [
+      {
+       "turns": 6,
+       "effects": {
+        "ind": {
+         "reputation": -4
+        }
+       },
+       "note": "delayed consequence"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Send aid and envoys only",
+    "effects": {
+     "ind": {
+      "charity": 3,
+      "ecumenism": 3
+     },
+     "treasury": -30
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Decline",
+    "effects": {
+     "power": {
+      "relation": -4
+     },
+     "ind": {
+      "interreligious": 2
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-interdict",
+  "kind": "diplomatic",
+  "title": "Royal marriage dispute",
+  "text": "A king of {power} repudiates his wife unlawfully.",
+  "condition": {
+   "minYear": 1000,
+   "maxYear": 1600,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Lay an interdict",
+    "effects": {
+     "ind": {
+      "canonicalOrder": 4
+     },
+     "power": {
+      "relation": -10
+     },
+     "fac": {
+      "faithful": -4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Negotiate privately",
+    "effects": {
+     "power": {
+      "relation": 2
+     },
+     "ind": {
+      "integrity": -1
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Grant a dispensation",
+    "effects": {
+     "power": {
+      "relation": 8
+     },
+     "ind": {
+      "integrity": -5
+     },
+     "fac": {
+      "public": -3
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-avignon-king",
+  "kind": "diplomatic",
+  "title": "The king wants the papacy close",
+  "text": "{power} presses for the curia to reside in his realm.",
+  "condition": {
+   "minYear": 1300,
+   "maxYear": 1380,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Remain in Rome",
+    "effects": {
+     "ind": {
+      "legitimacy": 4
+     },
+     "power": {
+      "relation": -8
+     },
+     "treasury": -30
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Move to Avignon",
+    "effects": {
+     "power": {
+      "relation": 10
+     },
+     "ind": {
+      "legitimacy": -6
+     },
+     "setFlags": [
+      "avignon"
+     ]
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Seek a middle way",
+    "effects": {
+     "power": {
+      "relation": 2
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-ottoman",
+  "kind": "diplomatic",
+  "title": "Ottoman advance",
+  "text": "{power} threatens Christian lands; refugees arrive.",
+  "condition": {
+   "minYear": 1350,
+   "maxYear": 1700,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Organise relief for refugees",
+    "effects": {
+     "ind": {
+      "refugeeSupport": 5,
+      "charity": 3
+     },
+     "treasury": -40
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Call a defensive league",
+    "effects": {
+     "ind": {
+      "influence": 3,
+      "interreligious": -4
+     },
+     "treasury": -60
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Open negotiation for captives",
+    "effects": {
+     "ind": {
+      "diplomacy": 3,
+      "interreligious": 2
+     },
+     "treasury": -30
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-patronato",
+  "kind": "diplomatic",
+  "title": "Royal patronage overseas",
+  "text": "{power} demands control of appointments in its new colonies in exchange for funding missions.",
+  "condition": {
+   "minYear": 1490,
+   "maxYear": 1800,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Grant patronage",
+    "effects": {
+     "ind": {
+      "missionaryPresence": 6,
+      "canonicalOrder": -4
+     },
+     "power": {
+      "relation": 8
+     },
+     "fac": {
+      "mission": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Grant limited rights",
+    "effects": {
+     "power": {
+      "relation": 3
+     },
+     "ind": {
+      "missionaryPresence": 3
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Refuse and fund missions directly",
+    "effects": {
+     "treasury": -80,
+     "ind": {
+      "canonicalOrder": 3
+     },
+     "power": {
+      "relation": -8
+     },
+     "fac": {
+      "mission": 4
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-supremacy",
+  "kind": "diplomatic",
+  "title": "Royal supremacy",
+  "text": "{power}'s king declares himself head of the Church in his realm.",
+  "condition": {
+   "minYear": 1520,
+   "maxYear": 1700,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Excommunicate",
+    "effects": {
+     "ind": {
+      "canonicalOrder": 3
+     },
+     "power": {
+      "relation": -15,
+      "attitude": -10
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Negotiate",
+    "effects": {
+     "power": {
+      "relation": -2
+     },
+     "treasury": -20
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Protect loyal Catholics quietly",
+    "effects": {
+     "ind": {
+      "persecution": -2
+     },
+     "treasury": -30,
+     "fac": {
+      "faithful": 3
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-peace-augsburg",
+  "kind": "diplomatic",
+  "title": "Cuius regio, eius religio",
+  "text": "{power} proposes rulers choose their realm's religion.",
+  "condition": {
+   "minYear": 1550,
+   "maxYear": 1650,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Protest the principle",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": 2,
+      "influence": -3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Accept as a truce",
+    "effects": {
+     "power": {
+      "relation": 5
+     },
+     "ind": {
+      "unity": -3,
+      "religiousFreedom": -3
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-rites",
+  "kind": "diplomatic",
+  "title": "Emperor's view on the rites",
+  "text": "{power}'s emperor tells missionaries that ancestral rites are civil, not religious.",
+  "condition": {
+   "minYear": 1600,
+   "maxYear": 1760,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Accept the emperor's view",
+    "effects": {
+     "ind": {
+      "inculturation": 6
+     },
+     "power": {
+      "relation": 8
+     },
+     "fac": {
+      "cardinals": -4,
+      "mission": 4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Forbid the rites",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": 2
+     },
+     "power": {
+      "relation": -15,
+      "attitude": -10
+     },
+     "fac": {
+      "mission": -6
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Commission a study",
+    "effects": {
+     "treasury": -20,
+     "ind": {
+      "scholarship": 2
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-sakoku",
+  "kind": "diplomatic",
+  "title": "Closed country",
+  "text": "{power} expels foreign priests and executes converts.",
+  "condition": {
+   "minYear": 1600,
+   "maxYear": 1870,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Send priests in secret",
+    "effects": {
+     "ind": {
+      "missionaryPresence": 2,
+      "persecution": 5
+     },
+     "fac": {
+      "faithful": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Withdraw to protect converts",
+    "effects": {
+     "ind": {
+      "persecution": -3
+     },
+     "fac": {
+      "mission": -5
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Seek Dutch or Portuguese intercession",
+    "effects": {
+     "treasury": -30,
+     "power": {
+      "relation": 2
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-jesuit-suppression",
+  "kind": "diplomatic",
+  "title": "Bourbon courts demand the Jesuits' suppression",
+  "text": "Several courts, including {power}, threaten schism unless the Jesuits are suppressed.",
+  "condition": {
+   "minYear": 1750,
+   "maxYear": 1774,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Suppress the Society",
+    "effects": {
+     "power": {
+      "relation": 10
+     },
+     "ind": {
+      "religiousOrders": -8,
+      "education": -5
+     },
+     "fac": {
+      "clergy": -6
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Refuse",
+    "effects": {
+     "power": {
+      "relation": -12
+     },
+     "ind": {
+      "religiousOrders": 2
+     },
+     "fac": {
+      "powers": -6
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Delay with an inquiry",
+    "effects": {
+     "power": {
+      "relation": -3
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-revolution",
+  "kind": "diplomatic",
+  "title": "Civil Constitution of the Clergy",
+  "text": "The revolutionary government of {power} requires clergy to swear an oath.",
+  "condition": {
+   "minYear": 1789,
+   "maxYear": 1801,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Condemn the oath",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": 3,
+      "persecution": 6
+     },
+     "power": {
+      "relation": -12
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Allow a limited oath",
+    "effects": {
+     "power": {
+      "relation": 4
+     },
+     "ind": {
+      "unity": -4
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-concordat-napoleon",
+  "kind": "diplomatic",
+  "title": "A concordat with the First Consul",
+  "text": "{power} proposes a concordat restoring worship but controlling bishops.",
+  "condition": {
+   "minYear": 1799,
+   "maxYear": 1815,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Sign",
+    "effects": {
+     "ind": {
+      "religiousFreedom": 6,
+      "canonicalOrder": -2
+     },
+     "power": {
+      "relation": 10
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Hold out for better terms",
+    "effects": {
+     "power": {
+      "relation": -3
+     },
+     "treasury": -20
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-kulturkampf",
+  "kind": "diplomatic",
+  "title": "Kulturkampf",
+  "text": "{power} expels religious orders and controls seminaries.",
+  "condition": {
+   "minYear": 1870,
+   "maxYear": 1890,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Resist publicly",
+    "effects": {
+     "fac": {
+      "clergy": 4
+     },
+     "power": {
+      "relation": -10
+     },
+     "ind": {
+      "persecution": 4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Negotiate repeal",
+    "effects": {
+     "power": {
+      "relation": 3
+     },
+     "ind": {
+      "diplomacy": 3
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-roman-question",
+  "kind": "diplomatic",
+  "title": "The Roman Question",
+  "text": "{power} offers a settlement over the lost Papal States.",
+  "condition": {
+   "minYear": 1870,
+   "maxYear": 1929,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Accept a treaty and a small sovereign state",
+    "effects": {
+     "ind": {
+      "legitimacy": 8
+     },
+     "treasury": 100,
+     "power": {
+      "relation": 10
+     },
+     "setFlags": [
+      "lateran"
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Refuse as 'prisoner in the Vatican'",
+    "effects": {
+     "ind": {
+      "integrity": 2
+     },
+     "power": {
+      "relation": -6
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-mexico",
+  "kind": "diplomatic",
+  "title": "Cristero conflict",
+  "text": "{power} enforces anticlerical laws; Catholics take up arms.",
+  "condition": {
+   "minYear": 1917,
+   "maxYear": 1940,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Mediate for peace and worship",
+    "effects": {
+     "ind": {
+      "diplomacy": 4,
+      "persecution": -3
+     },
+     "fac": {
+      "faithful": -2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Condemn persecution loudly",
+    "effects": {
+     "ind": {
+      "reputation": 2
+     },
+     "power": {
+      "relation": -8
+     },
+     "fac": {
+      "faithful": 3
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-totalitarian",
+  "kind": "diplomatic",
+  "title": "Concordat with a dictatorship",
+  "text": "A totalitarian regime offers a concordat protecting Catholic schools.",
+  "condition": {
+   "minYear": 1930,
+   "maxYear": 1945,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Sign to protect the faithful",
+    "effects": {
+     "ind": {
+      "religiousFreedom": 3,
+      "reputation": -4
+     },
+     "power": {
+      "relation": 6
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Refuse",
+    "effects": {
+     "power": {
+      "relation": -8
+     },
+     "ind": {
+      "integrity": 2,
+      "persecution": 3
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Sign and denounce violations publicly",
+    "effects": {
+     "ind": {
+      "religiousFreedom": 2,
+      "integrity": 2
+     },
+     "power": {
+      "relation": -2
+     },
+     "treasury": -10
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-war-neutral",
+  "kind": "diplomatic",
+  "title": "Belligerents seek papal support",
+  "text": "Both sides in a world war seek the Holy See's blessing.",
+  "condition": {
+   "minYear": 1914,
+   "maxYear": 1950,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Strict impartiality and peace notes",
+    "effects": {
+     "ind": {
+      "influence": 3,
+      "reputation": 2
+     },
+     "fac": {
+      "powers": -2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Shelter refugees in church property",
+    "effects": {
+     "ind": {
+      "refugeeSupport": 8,
+      "persecution": 2
+     },
+     "treasury": -50,
+     "fac": {
+      "public": 5
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Denounce atrocities by name",
+    "effects": {
+     "ind": {
+      "integrity": 4
+     },
+     "power": {
+      "relation": -10
+     },
+     "fac": {
+      "public": 5
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-ostpolitik",
+  "kind": "diplomatic",
+  "title": "Ostpolitik",
+  "text": "Communist {power} offers to allow bishops' appointments if criticism stops.",
+  "condition": {
+   "minYear": 1950,
+   "maxYear": 1991,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Negotiate quietly",
+    "effects": {
+     "ind": {
+      "sacramentalLife": 3
+     },
+     "power": {
+      "relation": 6
+     },
+     "fac": {
+      "cardinals": -3,
+      "public": -2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Support the underground Church",
+    "effects": {
+     "ind": {
+      "persecution": 4
+     },
+     "fac": {
+      "faithful": 4
+     },
+     "power": {
+      "relation": -8
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-un-address",
+  "kind": "diplomatic",
+  "title": "Address to the United Nations",
+  "text": "{power} supports a papal address to the General Assembly.",
+  "condition": {
+   "minYear": 1960,
+   "maxYear": 2100,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Speak on peace and development",
+    "effects": {
+     "ind": {
+      "influence": 5,
+      "reputation": 3
+     },
+     "treasury": -20
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Speak on religious freedom",
+    "effects": {
+     "ind": {
+      "religiousFreedom": 3,
+      "influence": 3
+     },
+     "power": {
+      "relation": -2
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-china-bishops",
+  "kind": "diplomatic",
+  "title": "Bishops appointment agreement",
+  "text": "{power} proposes a provisional agreement on bishops.",
+  "condition": {
+   "minYear": 1990,
+   "maxYear": 2150,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Sign provisionally",
+    "effects": {
+     "ind": {
+      "unity": 3
+     },
+     "power": {
+      "relation": 8
+     },
+     "fac": {
+      "public": -4,
+      "cardinals": -3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Refuse",
+    "effects": {
+     "power": {
+      "relation": -8
+     },
+     "ind": {
+      "integrity": 2
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-mediation-border",
+  "kind": "diplomatic",
+  "title": "Border mediation",
+  "text": "Two states, including {power}, ask for papal mediation of a border dispute (cf. Beagle Channel).",
+  "condition": {
+   "minYear": 1960,
+   "maxYear": 2400,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Accept and send a cardinal",
+    "effects": {
+     "ind": {
+      "influence": 6
+     },
+     "treasury": -30,
+     "power": {
+      "relation": 6
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Decline",
+    "effects": {
+     "ind": {
+      "influence": -2
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-refugee-summit",
+  "kind": "diplomatic",
+  "title": "Refugee crisis summit",
+  "text": "{power} hosts a summit on mass displacement.",
+  "condition": {
+   "minYear": 1950,
+   "maxYear": 2500,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Pledge Catholic agencies",
+    "effects": {
+     "ind": {
+      "refugeeSupport": 6
+     },
+     "treasury": -60,
+     "fac": {
+      "public": 4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Send observers",
+    "effects": {
+     "ind": {
+      "influence": 1
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-abuse-inquiry",
+  "kind": "diplomatic",
+  "title": "State inquiry into abuse",
+  "text": "{power}'s government launches an inquiry into abuse in Catholic institutions.",
+  "condition": {
+   "minYear": 1990,
+   "maxYear": 2200,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Cooperate fully and open archives",
+    "effects": {
+     "ind": {
+      "safeguarding": 6,
+      "publicTrust": 4,
+      "transparency": 4
+     },
+     "fac": {
+      "cardinals": -4,
+      "public": 6
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Cite diplomatic immunity",
+    "effects": {
+     "power": {
+      "relation": -10
+     },
+     "ind": {
+      "publicTrust": -8
+     },
+     "fac": {
+      "public": -10
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-religious-liberty-law",
+  "kind": "diplomatic",
+  "title": "Blasphemy law",
+  "text": "{power} prosecutes Catholics under a blasphemy law.",
+  "condition": {
+   "minYear": 1950,
+   "maxYear": 2300,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Quiet diplomacy for releases",
+    "effects": {
+     "ind": {
+      "persecution": -2
+     },
+     "power": {
+      "relation": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Public campaign",
+    "effects": {
+     "ind": {
+      "religiousFreedom": 2
+     },
+     "power": {
+      "relation": -8
+     },
+     "fac": {
+      "public": 3
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-climate-accord",
+  "kind": "diplomatic",
+  "title": "Climate accord",
+  "text": "{power} seeks Church support for a climate treaty.",
+  "condition": {
+   "minYear": 1990,
+   "maxYear": 2300,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Endorse",
+    "effects": {
+     "ind": {
+      "influence": 3,
+      "youthEngagement": 2
+     },
+     "fac": {
+      "powers": -1,
+      "public": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Stay neutral",
+    "effects": {
+     "power": {
+      "relation": -1
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-ai-treaty",
+  "kind": "diplomatic",
+  "title": "Autonomous weapons treaty",
+  "text": "{power} asks the Holy See to sponsor a ban on autonomous weapons.",
+  "condition": {
+   "minYear": 2025,
+   "maxYear": 2600,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Sponsor the treaty",
+    "effects": {
+     "ind": {
+      "aiEthics": 6,
+      "influence": 4
+     },
+     "treasury": -30
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Offer moral principles only",
+    "effects": {
+     "ind": {
+      "aiEthics": 3
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-lunar-charter",
+  "kind": "diplomatic",
+  "title": "Lunar charter",
+  "text": "FICTIONAL: {power} drafts a lunar charter without religious-freedom guarantees.",
+  "condition": {
+   "minYear": 2110,
+   "maxYear": 2300,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Lobby for freedom clauses",
+    "effects": {
+     "ind": {
+      "religiousFreedom": 3,
+      "cohesion": 3
+     },
+     "treasury": -40
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Accept as drafted",
+    "effects": {
+     "power": {
+      "relation": 4
+     },
+     "ind": {
+      "religiousFreedom": -3
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "fictional",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-mars-independence",
+  "kind": "diplomatic",
+  "title": "Martian independence",
+  "text": "FICTIONAL: Settlers ask whether the Church recognises the {power}.",
+  "condition": {
+   "minYear": 2150,
+   "maxYear": 2600,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Recognise and send a nuncio",
+    "effects": {
+     "ind": {
+      "cohesion": 5,
+      "legitimacy": 2
+     },
+     "power": {
+      "relation": 10
+     },
+     "fac": {
+      "powers": -3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Defer to Earth",
+    "effects": {
+     "power": {
+      "relation": -10
+     },
+     "ind": {
+      "cohesion": -4
+     },
+     "fac": {
+      "powers": 3
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Offer mediation",
+    "effects": {
+     "ind": {
+      "influence": 5
+     },
+     "treasury": -30
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "fictional",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-water-war",
+  "kind": "diplomatic",
+  "title": "Water rights crisis",
+  "text": "FICTIONAL: {power} cuts ice shipments to rival settlements.",
+  "condition": {
+   "minYear": 2160,
+   "maxYear": 2700,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Mediate a water-sharing accord",
+    "effects": {
+     "ind": {
+      "influence": 5,
+      "cohesion": 3
+     },
+     "treasury": -30
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Fund emergency ice runs",
+    "effects": {
+     "ind": {
+      "charity": 5
+     },
+     "treasury": -80,
+     "fac": {
+      "public": 4
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "fictional",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-corporate-habitat",
+  "kind": "diplomatic",
+  "title": "Corporate habitat bans chapels",
+  "text": "FICTIONAL: A corporate habitat under {power} forbids public worship.",
+  "condition": {
+   "minYear": 2120,
+   "maxYear": 2600,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Negotiate chaplaincy rights",
+    "effects": {
+     "ind": {
+      "religiousFreedom": 3
+     },
+     "treasury": -20
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Support a workers' petition",
+    "effects": {
+     "ind": {
+      "socialImpact": 3
+     },
+     "power": {
+      "relation": -6
+     },
+     "fac": {
+      "public": 3
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "fictional",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-belt-strike",
+  "kind": "diplomatic",
+  "title": "Belt miners' strike",
+  "text": "FICTIONAL: {power} asks the Church to calm striking miners.",
+  "condition": {
+   "minYear": 2270,
+   "maxYear": 2700,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Support just wages",
+    "effects": {
+     "ind": {
+      "socialImpact": 5
+     },
+     "power": {
+      "relation": -6
+     },
+     "fac": {
+      "faithful": 4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Call for calm and talks",
+    "effects": {
+     "ind": {
+      "influence": 3
+     },
+     "power": {
+      "relation": 3
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "fictional",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-quarantine",
+  "kind": "diplomatic",
+  "title": "Interplanetary quarantine",
+  "text": "FICTIONAL: {power} bans travel after an outbreak; clergy are stranded.",
+  "condition": {
+   "minYear": 2150,
+   "maxYear": 9999,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Accept and supply remote sacramental guidance",
+    "effects": {
+     "ind": {
+      "cohesion": -2,
+      "sacramentalLife": -2
+     },
+     "power": {
+      "relation": 4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Request humanitarian corridors",
+    "effects": {
+     "ind": {
+      "healthcare": 3
+     },
+     "treasury": -40,
+     "power": {
+      "relation": -2
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "fictional",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-earth-assembly",
+  "kind": "diplomatic",
+  "title": "Seat at the Earth Assembly",
+  "text": "FICTIONAL: {power} offers the Holy See observer status.",
+  "condition": {
+   "minYear": 2100,
+   "maxYear": 9999,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Accept",
+    "effects": {
+     "ind": {
+      "influence": 5,
+      "legitimacy": 4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Decline to stay above politics",
+    "effects": {
+     "ind": {
+      "integrity": 1,
+      "influence": -2
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "fictional",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-centauri",
+  "kind": "diplomatic",
+  "title": "Centauri colonial charter",
+  "text": "FICTIONAL: {power} asks for a Catholic school charter on the colony.",
+  "condition": {
+   "minYear": 2560,
+   "maxYear": 9999,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Fund schools",
+    "effects": {
+     "ind": {
+      "education": 4,
+      "cohesion": 3
+     },
+     "treasury": -80
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Send teachers only",
+    "effects": {
+     "ind": {
+      "education": 2
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "fictional",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-taucet-secular",
+  "kind": "diplomatic",
+  "title": "Secular federation's restrictions",
+  "text": "FICTIONAL: {power} bans religious symbols in public.",
+  "condition": {
+   "minYear": 2690,
+   "maxYear": 9999,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Patient dialogue",
+    "effects": {
+     "ind": {
+      "interreligious": 3
+     },
+     "power": {
+      "relation": 4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Protest",
+    "effects": {
+     "ind": {
+      "religiousFreedom": 2
+     },
+     "power": {
+      "relation": -8
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "fictional",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-ai-polity",
+  "kind": "diplomatic",
+  "title": "A machine intelligence-governed polity",
+  "text": "FICTIONAL: {power}'s administration is run by machine systems that request a theological consultation.",
+  "condition": {
+   "minYear": 2400,
+   "maxYear": 9999,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Send theologians",
+    "effects": {
+     "ind": {
+      "aiEthics": 5,
+      "scholarship": 2
+     },
+     "treasury": -30
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Decline",
+    "effects": {
+     "ind": {
+      "aiEthics": -2
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "fictional",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-gift-conditions",
+  "kind": "diplomatic",
+  "title": "A gift with conditions",
+  "text": "{power} offers a great endowment if its candidate gets a cardinal's hat.",
+  "condition": {
+   "minYear": 500,
+   "maxYear": 9999,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Accept",
+    "effects": {
+     "treasury": 200,
+     "ind": {
+      "corruption": 5,
+      "integrity": -4
+     },
+     "fac": {
+      "cardinals": -5
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Accept the gift, refuse the condition",
+    "effects": {
+     "treasury": 60,
+     "power": {
+      "relation": -6
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Decline",
+    "effects": {
+     "ind": {
+      "integrity": 3
+     },
+     "power": {
+      "relation": -4
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-ambassador-scandal",
+  "kind": "diplomatic",
+  "title": "Ambassador scandal",
+  "text": "A papal envoy to {power} is accused of meddling in politics.",
+  "condition": {
+   "minYear": 1400,
+   "maxYear": 9999,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Recall and investigate",
+    "effects": {
+     "ind": {
+      "integrity": 3,
+      "diplomacy": -2
+     },
+     "power": {
+      "relation": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Defend the envoy",
+    "effects": {
+     "power": {
+      "relation": -8
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-pilgrim-safety",
+  "kind": "diplomatic",
+  "title": "Pilgrims' safe passage",
+  "text": "Pilgrims crossing {power}'s territory are attacked.",
+  "condition": {
+   "minYear": 400,
+   "maxYear": 9999,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Negotiate safe conduct",
+    "effects": {
+     "ind": {
+      "devotionalLife": 3
+     },
+     "treasury": -20,
+     "power": {
+      "relation": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Protest",
+    "effects": {
+     "power": {
+      "relation": -6
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ },
+ {
+  "id": "dp-persecution-rumour",
+  "kind": "diplomatic",
+  "title": "Massacre of Christians",
+  "text": "Reports reach Rome of Christians killed under {power}.",
+  "condition": {
+   "minYear": 30,
+   "maxYear": 9999,
+   "needsPower": true
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Public condemnation",
+    "effects": {
+     "ind": {
+      "reputation": 3
+     },
+     "power": {
+      "relation": -10
+     },
+     "fac": {
+      "faithful": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Quiet diplomacy",
+    "effects": {
+     "power": {
+      "relation": 1
+     },
+     "ind": {
+      "persecution": -2
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Organise relief for survivors",
+    "effects": {
+     "ind": {
+      "charity": 4
+     },
+     "treasury": -40,
+     "fac": {
+      "faithful": 3
+     }
+    }
+   }
+  ],
+  "powerBind": true,
+  "regionBind": false,
+  "historicity": "historical",
+  "art": "diplomacy",
+  "cooldown": 20
+ }
+]

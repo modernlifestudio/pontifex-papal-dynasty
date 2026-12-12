@@ -1,0 +1,267 @@
+[
+ {
+  "id": "apostolic",
+  "name": "St Peter and the Apostolic Church",
+  "year": 33,
+  "desc": "Lead the infant Church after Pentecost amid Roman suspicion.",
+  "popeName": "Peter",
+  "popeTraits": [
+   "missionary",
+   "preacher"
+  ],
+  "popeAge": 50,
+  "treasury": 40,
+  "debt": 0,
+  "indicators": {
+   "persecution": 55,
+   "religiousFreedom": 20,
+   "mediaReach": 20,
+   "patronage": 15,
+   "education": 20,
+   "universities": 5,
+   "legitimacy": 10,
+   "priests": 0.05,
+   "bishops": 12,
+   "parishes": 0.05
+  },
+  "factions": {
+   "cardinals": 55,
+   "clergy": 65,
+   "faithful": 70,
+   "powers": 20,
+   "mission": 70,
+   "public": 35
+  },
+  "flags": [],
+  "historicity": "historical"
+ },
+ {
+  "id": "arian-crisis",
+  "name": "The Arian Crisis (325)",
+  "year": 320,
+  "desc": "Constantine favours the Church, but Arius' teaching divides the bishops.",
+  "popeName": "Sylvester I",
+  "popeTraits": [
+   "administrator",
+   "conservative"
+  ],
+  "popeAge": 55,
+  "treasury": 300,
+  "debt": 0,
+  "indicators": {
+   "unity": 30,
+   "doctrinalClarity": 35,
+   "legitimacy": 50,
+   "persecution": 20,
+   "religiousFreedom": 65
+  },
+  "factions": {
+   "cardinals": 50,
+   "clergy": 40,
+   "faithful": 55,
+   "powers": 60,
+   "mission": 50,
+   "public": 45
+  },
+  "flags": [
+   "arian-dispute"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "medieval",
+  "name": "The Medieval Church (1073)",
+  "year": 1073,
+  "desc": "The Gregorian Reform confronts lay investiture and simony.",
+  "popeName": "Gregory VII",
+  "popeTraits": [
+   "reformer",
+   "strategist"
+  ],
+  "popeAge": 58,
+  "treasury": 900,
+  "debt": 100,
+  "indicators": {
+   "corruption": 55,
+   "integrity": 40,
+   "legitimacy": 55,
+   "monasticLife": 70,
+   "religiousOrders": 65
+  },
+  "factions": {
+   "cardinals": 45,
+   "clergy": 50,
+   "faithful": 55,
+   "powers": 35,
+   "mission": 45,
+   "public": 45
+  },
+  "flags": [
+   "investiture"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "reformation",
+  "name": "The Reformation (1517)",
+  "year": 1517,
+  "desc": "Rome is rebuilding St Peter's; indulgence preaching provokes a German friar.",
+  "popeName": "Leo X",
+  "popeTraits": [
+   "builder",
+   "diplomat"
+  ],
+  "popeAge": 42,
+  "treasury": 1400,
+  "debt": 600,
+  "indicators": {
+   "corruption": 65,
+   "integrity": 30,
+   "unity": 45,
+   "patronage": 80,
+   "transparency": 25,
+   "publicTrust": 40
+  },
+  "factions": {
+   "cardinals": 60,
+   "clergy": 45,
+   "faithful": 40,
+   "powers": 55,
+   "mission": 55,
+   "public": 30
+  },
+  "flags": [
+   "indulgences"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "modern",
+  "name": "The Modern Church (1958)",
+  "year": 1958,
+  "desc": "An elderly Pope considers calling an ecumenical council.",
+  "popeName": "John XXIII",
+  "popeTraits": [
+   "pragmatist",
+   "spiritual"
+  ],
+  "popeAge": 76,
+  "treasury": 4000,
+  "debt": 0,
+  "indicators": {
+   "mediaReach": 65,
+   "education": 70,
+   "universities": 70,
+   "healthcare": 65,
+   "religiousFreedom": 55,
+   "persecution": 45
+  },
+  "factions": {
+   "cardinals": 55,
+   "clergy": 60,
+   "faithful": 65,
+   "powers": 50,
+   "mission": 60,
+   "public": 55
+  },
+  "flags": [
+   "cold-war"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "interplanetary",
+  "name": "Dawn of the Interplanetary Era (2100)",
+  "year": 2100,
+  "desc": "FICTIONAL: The first permanent settlements on Luna and Mars ask for priests.",
+  "popeName": "Benedict XVII",
+  "popeTraits": [
+   "visionary",
+   "administrator"
+  ],
+  "popeAge": 64,
+  "treasury": 9000,
+  "debt": 500,
+  "indicators": {
+   "science": 65,
+   "mediaReach": 75,
+   "aiEthics": 55,
+   "cohesion": 50,
+   "missionaryVocations": 45
+  },
+  "factions": {
+   "cardinals": 55,
+   "clergy": 55,
+   "faithful": 55,
+   "powers": 55,
+   "mission": 60,
+   "public": 50
+  },
+  "flags": [
+   "offworld-request"
+  ],
+  "historicity": "fictional"
+ },
+ {
+  "id": "avignon",
+  "name": "The Avignon Papacy (1309)",
+  "year": 1309,
+  "desc": "The papal court sits at Avignon under French pressure.",
+  "popeName": "Clement V",
+  "popeTraits": [
+   "diplomat",
+   "pragmatist"
+  ],
+  "popeAge": 45,
+  "treasury": 1200,
+  "debt": 200,
+  "indicators": {
+   "legitimacy": 40,
+   "unity": 45,
+   "corruption": 50
+  },
+  "factions": {
+   "cardinals": 50,
+   "clergy": 45,
+   "faithful": 45,
+   "powers": 65,
+   "mission": 40,
+   "public": 35
+  },
+  "flags": [
+   "avignon"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "galactic",
+  "name": "The Galactic Papacy (2550)",
+  "year": 2550,
+  "desc": "FICTIONAL: Generation ships reach Proxima; machine intelligence minds ask about the soul.",
+  "popeName": "Peter II",
+  "popeTraits": [
+   "visionary",
+   "scholar"
+  ],
+  "popeAge": 70,
+  "treasury": 20000,
+  "debt": 0,
+  "indicators": {
+   "science": 75,
+   "aiEthics": 65,
+   "cohesion": 40
+  },
+  "factions": {
+   "cardinals": 50,
+   "clergy": 50,
+   "faithful": 55,
+   "powers": 50,
+   "mission": 65,
+   "public": 50
+  },
+  "flags": [
+   "ai-question"
+  ],
+  "historicity": "fictional"
+ }
+]

@@ -1,0 +1,117 @@
+[
+ {
+  "id": "apostolic",
+  "name": "Apostolic Church",
+  "start": 30,
+  "end": 313,
+  "turnYears": 3,
+  "summary": "From Pentecost to the Edict of Milan: house churches, martyrs and the apostolic succession.",
+  "election": "clergy-and-people",
+  "media": [
+   "Letters",
+   "Sermons"
+  ],
+  "theme": "parchment"
+ },
+ {
+  "id": "imperial",
+  "name": "Imperial Church",
+  "start": 313,
+  "end": 800,
+  "turnYears": 4,
+  "summary": "Legal recognition, ecumenical councils, monasticism and the growth of papal authority.",
+  "election": "clergy-and-people",
+  "media": [
+   "Letters",
+   "Sermons",
+   "Councils"
+  ],
+  "theme": "parchment"
+ },
+ {
+  "id": "medieval",
+  "name": "Medieval Papacy",
+  "start": 800,
+  "end": 1300,
+  "turnYears": 4,
+  "summary": "Kings and emperors, reform, mendicant orders, universities and the crusades.",
+  "election": "cardinals",
+  "media": [
+   "Letters",
+   "Sermons",
+   "Chronicles"
+  ],
+  "theme": "parchment"
+ },
+ {
+  "id": "renaissance",
+  "name": "Renaissance and Reformation",
+  "start": 1300,
+  "end": 1700,
+  "turnYears": 3,
+  "summary": "Avignon, schism, the new St Peter's, the Reformation, Trent and the overseas missions.",
+  "election": "conclave",
+  "media": [
+   "Printing presses",
+   "Pamphlets"
+  ],
+  "theme": "parchment"
+ },
+ {
+  "id": "modernity",
+  "name": "Revolution and Modernity",
+  "start": 1700,
+  "end": 1958,
+  "turnYears": 2,
+  "summary": "Revolutions, the loss of the Papal States, Catholic social teaching and two world wars.",
+  "election": "conclave",
+  "media": [
+   "Newspapers",
+   "Radio"
+  ],
+  "theme": "parchment"
+ },
+ {
+  "id": "modern",
+  "name": "Modern Church",
+  "start": 1958,
+  "end": 2100,
+  "turnYears": 1,
+  "summary": "Vatican II, secularisation in the West, growth in the global South, digital evangelisation.",
+  "election": "conclave",
+  "media": [
+   "Television",
+   "News organisations",
+   "Social media",
+   "Digital"
+  ],
+  "theme": "parchment"
+ },
+ {
+  "id": "interplanetary",
+  "name": "Interplanetary Church",
+  "start": 2100,
+  "end": 2500,
+  "turnYears": 2,
+  "summary": "FICTIONAL FUTURE: lunar and Martian settlements, light-lag governance, the first Martian bishop.",
+  "election": "interplanetary-conclave",
+  "media": [
+   "Solnet",
+   "Delayed relays"
+  ],
+  "theme": "scifi"
+ },
+ {
+  "id": "galactic",
+  "name": "Galactic Papacy",
+  "start": 2500,
+  "end": 99999,
+  "turnYears": 5,
+  "summary": "FICTIONAL FUTURE: many inhabited worlds, interstellar travel, machine intelligence and theology.",
+  "election": "interplanetary-conclave",
+  "media": [
+   "Interstellar relays"
+  ],
+  "theme": "scifi"
+ }
+]

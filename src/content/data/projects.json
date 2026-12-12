@@ -1,0 +1,1832 @@
+[
+ {
+  "id": "old-st-peters",
+  "name": "Old St Peter's Basilica",
+  "kind": "basilica",
+  "cost": 400,
+  "turns": 6,
+  "minYear": 319,
+  "maxYear": 1500,
+  "region": "italia",
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "patronage": 8,
+    "devotionalLife": 5
+   },
+   "fac": {
+    "faithful": 5
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Constantinian basilica over Peter's tomb."
+ },
+ {
+  "id": "lateran",
+  "name": "Lateran Basilica",
+  "kind": "basilica",
+  "cost": 300,
+  "turns": 5,
+  "minYear": 313,
+  "region": "italia",
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "patronage": 5,
+    "legitimacy": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Cathedral of Rome."
+ },
+ {
+  "id": "st-paul-walls",
+  "name": "St Paul Outside the Walls",
+  "kind": "basilica",
+  "cost": 250,
+  "turns": 5,
+  "minYear": 324,
+  "region": "italia",
+  "upkeep": 1,
+  "effects": {
+   "ind": {
+    "patronage": 4,
+    "devotionalLife": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "St Paul Outside the Walls"
+ },
+ {
+  "id": "santa-maria-maggiore",
+  "name": "Santa Maria Maggiore",
+  "kind": "basilica",
+  "cost": 250,
+  "turns": 5,
+  "minYear": 432,
+  "region": "italia",
+  "upkeep": 1,
+  "effects": {
+   "ind": {
+    "patronage": 4,
+    "devotionalLife": 4
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Santa Maria Maggiore"
+ },
+ {
+  "id": "new-st-peters",
+  "name": "New St Peter's Basilica",
+  "kind": "basilica",
+  "cost": 3000,
+  "turns": 40,
+  "minYear": 1506,
+  "region": "italia",
+  "upkeep": 15,
+  "effects": {
+   "ind": {
+    "patronage": 15,
+    "devotionalLife": 6,
+    "influence": 4
+   },
+   "fac": {
+    "faithful": 8
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Spanned 120 years and many Popes."
+ },
+ {
+  "id": "sistine",
+  "name": "Sistine Chapel",
+  "kind": "chapel",
+  "cost": 600,
+  "turns": 6,
+  "minYear": 1473,
+  "region": "italia",
+  "upkeep": 3,
+  "effects": {
+   "ind": {
+    "patronage": 8,
+    "liturgicalVitality": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Sistine Chapel"
+ },
+ {
+  "id": "vatican-library",
+  "name": "Vatican Library",
+  "kind": "library",
+  "cost": 500,
+  "turns": 6,
+  "minYear": 1450,
+  "region": "italia",
+  "upkeep": 3,
+  "effects": {
+   "ind": {
+    "libraries": 8,
+    "scholarship": 4
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Vatican Library"
+ },
+ {
+  "id": "vatican-archives",
+  "name": "Vatican Secret (Apostolic) Archive",
+  "kind": "archive",
+  "cost": 300,
+  "turns": 4,
+  "minYear": 1610,
+  "region": "italia",
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "libraries": 5,
+    "adminCapacity": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Vatican Secret (Apostolic) Archive"
+ },
+ {
+  "id": "vatican-observatory",
+  "name": "Vatican Observatory",
+  "kind": "observatory",
+  "cost": 400,
+  "turns": 5,
+  "minYear": 1582,
+  "region": "italia",
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "science": 8,
+    "universities": 2
+   },
+   "fac": {
+    "public": 3
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Gregorian calendar reform roots."
+ },
+ {
+  "id": "vatican-radio",
+  "name": "Vatican Radio",
+  "kind": "media",
+  "cost": 500,
+  "turns": 3,
+  "minYear": 1931,
+  "region": "italia",
+  "upkeep": 3,
+  "effects": {
+   "ind": {
+    "mediaReach": 10,
+    "influence": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Marconi, 1931."
+ },
+ {
+  "id": "gregorian-univ",
+  "name": "Gregorian University",
+  "kind": "university",
+  "cost": 700,
+  "turns": 6,
+  "minYear": 1551,
+  "region": "italia",
+  "upkeep": 4,
+  "effects": {
+   "ind": {
+    "universities": 6,
+    "clergyFormation": 4
+   },
+   "fac": {
+    "cardinals": 3
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Gregorian University"
+ },
+ {
+  "id": "propaganda-college",
+  "name": "Urban College of Propaganda Fide",
+  "kind": "seminary",
+  "cost": 600,
+  "turns": 6,
+  "minYear": 1627,
+  "region": "italia",
+  "upkeep": 3,
+  "effects": {
+   "ind": {
+    "localClergy": 6,
+    "missionaryEffectiveness": 4
+   },
+   "fac": {
+    "mission": 5
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Urban College of Propaganda Fide"
+ },
+ {
+  "id": "monte-cassino",
+  "name": "Abbey of Monte Cassino",
+  "kind": "monastery",
+  "cost": 200,
+  "turns": 5,
+  "minYear": 529,
+  "region": "italia",
+  "upkeep": 1,
+  "effects": {
+   "ind": {
+    "monasticLife": 8,
+    "libraries": 4
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Benedict of Nursia."
+ },
+ {
+  "id": "cluny",
+  "name": "Abbey of Cluny",
+  "kind": "monastery",
+  "cost": 400,
+  "turns": 6,
+  "minYear": 910,
+  "region": "gallia",
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "monasticLife": 8,
+    "integrity": 3,
+    "corruption": -3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Engine of reform."
+ },
+ {
+  "id": "citeaux",
+  "name": "Cîteaux & Cistercian houses",
+  "kind": "monastery",
+  "cost": 300,
+  "turns": 5,
+  "minYear": 1098,
+  "region": "gallia",
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "monasticLife": 6,
+    "religiousOrders": 4
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Cîteaux & Cistercian houses"
+ },
+ {
+  "id": "chartres",
+  "name": "Chartres Cathedral",
+  "kind": "cathedral",
+  "cost": 900,
+  "turns": 12,
+  "minYear": 1194,
+  "region": "gallia",
+  "upkeep": 5,
+  "effects": {
+   "ind": {
+    "patronage": 8,
+    "devotionalLife": 5
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Chartres Cathedral"
+ },
+ {
+  "id": "notre-dame",
+  "name": "Notre-Dame de Paris",
+  "kind": "cathedral",
+  "cost": 1000,
+  "turns": 15,
+  "minYear": 1163,
+  "region": "gallia",
+  "upkeep": 5,
+  "effects": {
+   "ind": {
+    "patronage": 9,
+    "devotionalLife": 4
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Notre-Dame de Paris"
+ },
+ {
+  "id": "univ-paris",
+  "name": "University of Paris",
+  "kind": "university",
+  "cost": 700,
+  "turns": 8,
+  "minYear": 1150,
+  "region": "gallia",
+  "upkeep": 4,
+  "effects": {
+   "ind": {
+    "universities": 8,
+    "scholarship": 6
+   },
+   "fac": {
+    "cardinals": 2
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "University of Paris"
+ },
+ {
+  "id": "univ-bologna",
+  "name": "University of Bologna (law)",
+  "kind": "university",
+  "cost": 600,
+  "turns": 7,
+  "minYear": 1088,
+  "region": "italia",
+  "upkeep": 3,
+  "effects": {
+   "ind": {
+    "universities": 6,
+    "canonicalOrder": 4
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "University of Bologna (law)"
+ },
+ {
+  "id": "univ-oxford",
+  "name": "University of Oxford",
+  "kind": "university",
+  "cost": 600,
+  "turns": 7,
+  "minYear": 1167,
+  "region": "britannia",
+  "upkeep": 3,
+  "effects": {
+   "ind": {
+    "universities": 6,
+    "scholarship": 4
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "University of Oxford"
+ },
+ {
+  "id": "univ-salamanca",
+  "name": "University of Salamanca",
+  "kind": "university",
+  "cost": 600,
+  "turns": 7,
+  "minYear": 1218,
+  "region": "hispania",
+  "upkeep": 3,
+  "effects": {
+   "ind": {
+    "universities": 6,
+    "scholarship": 3,
+    "socialImpact": 2
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "School of Salamanca."
+ },
+ {
+  "id": "canterbury",
+  "name": "Canterbury Cathedral",
+  "kind": "cathedral",
+  "cost": 700,
+  "turns": 10,
+  "minYear": 1070,
+  "region": "britannia",
+  "upkeep": 4,
+  "effects": {
+   "ind": {
+    "patronage": 6,
+    "devotionalLife": 4
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Canterbury Cathedral"
+ },
+ {
+  "id": "cologne",
+  "name": "Cologne Cathedral",
+  "kind": "cathedral",
+  "cost": 1500,
+  "turns": 40,
+  "minYear": 1248,
+  "region": "germania",
+  "upkeep": 8,
+  "effects": {
+   "ind": {
+    "patronage": 10,
+    "devotionalLife": 5
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Completed 1880."
+ },
+ {
+  "id": "santiago",
+  "name": "Santiago de Compostela",
+  "kind": "shrine",
+  "cost": 600,
+  "turns": 8,
+  "minYear": 1075,
+  "region": "hispania",
+  "upkeep": 3,
+  "effects": {
+   "ind": {
+    "devotionalLife": 8,
+    "patronage": 4
+   },
+   "fac": {
+    "faithful": 4
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Camino pilgrimage."
+ },
+ {
+  "id": "hagia-sophia",
+  "name": "Hagia Sophia (imperial cathedral)",
+  "kind": "cathedral",
+  "cost": 900,
+  "turns": 6,
+  "minYear": 532,
+  "maxYear": 1453,
+  "region": "anatolia",
+  "upkeep": 5,
+  "effects": {
+   "ind": {
+    "patronage": 10,
+    "ecumenism": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Built under Justinian."
+ },
+ {
+  "id": "holy-sepulchre",
+  "name": "Church of the Holy Sepulchre",
+  "kind": "shrine",
+  "cost": 500,
+  "turns": 6,
+  "minYear": 326,
+  "region": "levant",
+  "upkeep": 3,
+  "effects": {
+   "ind": {
+    "devotionalLife": 8,
+    "patronage": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Church of the Holy Sepulchre"
+ },
+ {
+  "id": "lindisfarne",
+  "name": "Lindisfarne Priory",
+  "kind": "monastery",
+  "cost": 150,
+  "turns": 4,
+  "minYear": 635,
+  "region": "britannia",
+  "upkeep": 1,
+  "effects": {
+   "ind": {
+    "monasticLife": 4,
+    "scriptureTranslation": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Lindisfarne Priory"
+ },
+ {
+  "id": "iona",
+  "name": "Iona Abbey",
+  "kind": "monastery",
+  "cost": 150,
+  "turns": 4,
+  "minYear": 563,
+  "region": "britannia",
+  "upkeep": 1,
+  "effects": {
+   "ind": {
+    "monasticLife": 4,
+    "missionaryPresence": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Iona Abbey"
+ },
+ {
+  "id": "fulda",
+  "name": "Abbey of Fulda",
+  "kind": "monastery",
+  "cost": 200,
+  "turns": 4,
+  "minYear": 744,
+  "region": "germania",
+  "upkeep": 1,
+  "effects": {
+   "ind": {
+    "monasticLife": 4,
+    "missionaryEffectiveness": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Boniface."
+ },
+ {
+  "id": "czestochowa",
+  "name": "Jasna Góra Shrine",
+  "kind": "shrine",
+  "cost": 300,
+  "turns": 5,
+  "minYear": 1382,
+  "region": "polonia",
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "devotionalLife": 7
+   },
+   "fac": {
+    "faithful": 4
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Jasna Góra Shrine"
+ },
+ {
+  "id": "guadalupe",
+  "name": "Basilica of Guadalupe",
+  "kind": "shrine",
+  "cost": 500,
+  "turns": 6,
+  "minYear": 1531,
+  "region": "mesoamerica",
+  "upkeep": 3,
+  "effects": {
+   "ind": {
+    "devotionalLife": 8,
+    "inculturation": 5
+   },
+   "fac": {
+    "faithful": 5
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Basilica of Guadalupe"
+ },
+ {
+  "id": "univ-mexico",
+  "name": "Royal & Pontifical University of Mexico",
+  "kind": "university",
+  "cost": 600,
+  "turns": 7,
+  "minYear": 1551,
+  "region": "mesoamerica",
+  "upkeep": 3,
+  "effects": {
+   "ind": {
+    "universities": 5,
+    "localClergy": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Royal & Pontifical University of Mexico"
+ },
+ {
+  "id": "univ-san-marcos",
+  "name": "University of San Marcos",
+  "kind": "university",
+  "cost": 600,
+  "turns": 7,
+  "minYear": 1551,
+  "region": "andes",
+  "upkeep": 3,
+  "effects": {
+   "ind": {
+    "universities": 5,
+    "education": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "University of San Marcos"
+ },
+ {
+  "id": "jesuit-reductions",
+  "name": "Jesuit Reductions of Paraguay",
+  "kind": "mission",
+  "cost": 500,
+  "turns": 8,
+  "minYear": 1609,
+  "maxYear": 1767,
+  "region": "plata",
+  "upkeep": 3,
+  "effects": {
+   "ind": {
+    "missionaryEffectiveness": 6,
+    "inculturation": 5,
+    "povertyRelief": 3
+   },
+   "fac": {
+    "powers": -3,
+    "mission": 6
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Jesuit Reductions of Paraguay"
+ },
+ {
+  "id": "california-missions",
+  "name": "California Mission Chain",
+  "kind": "mission",
+  "cost": 400,
+  "turns": 8,
+  "minYear": 1769,
+  "maxYear": 1833,
+  "region": "nawest",
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "missionaryPresence": 5
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Historically contested treatment of native peoples."
+ },
+ {
+  "id": "goa-bom-jesus",
+  "name": "Basilica of Bom Jesus, Goa",
+  "kind": "basilica",
+  "cost": 400,
+  "turns": 5,
+  "minYear": 1594,
+  "region": "india",
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "devotionalLife": 5,
+    "missionaryPresence": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Basilica of Bom Jesus, Goa"
+ },
+ {
+  "id": "beitang",
+  "name": "Beitang Cathedral, Beijing",
+  "kind": "cathedral",
+  "cost": 400,
+  "turns": 5,
+  "minYear": 1703,
+  "region": "china",
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "missionaryPresence": 4,
+    "inculturation": 2
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Beitang Cathedral, Beijing"
+ },
+ {
+  "id": "nagasaki-oura",
+  "name": "Ōura Church, Nagasaki",
+  "kind": "church",
+  "cost": 250,
+  "turns": 3,
+  "minYear": 1864,
+  "region": "japan",
+  "upkeep": 1,
+  "effects": {
+   "ind": {
+    "devotionalLife": 3,
+    "conversionRate": 2
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Ōura Church, Nagasaki"
+ },
+ {
+  "id": "santo-nino",
+  "name": "Basilica del Santo Niño, Cebu",
+  "kind": "basilica",
+  "cost": 300,
+  "turns": 5,
+  "minYear": 1565,
+  "region": "philippines",
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "devotionalLife": 6
+   },
+   "fac": {
+    "faithful": 4
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Basilica del Santo Niño, Cebu"
+ },
+ {
+  "id": "mbanza-kongo",
+  "name": "Cathedral of São Salvador, Kongo",
+  "kind": "cathedral",
+  "cost": 300,
+  "turns": 5,
+  "minYear": 1491,
+  "region": "centralafrica",
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "localClergy": 4,
+    "inculturation": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Cathedral of São Salvador, Kongo"
+ },
+ {
+  "id": "lourdes",
+  "name": "Sanctuary of Lourdes",
+  "kind": "shrine",
+  "cost": 500,
+  "turns": 6,
+  "minYear": 1858,
+  "region": "gallia",
+  "upkeep": 3,
+  "effects": {
+   "ind": {
+    "devotionalLife": 8,
+    "healthcare": 2
+   },
+   "fac": {
+    "faithful": 5
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Sanctuary of Lourdes"
+ },
+ {
+  "id": "fatima",
+  "name": "Sanctuary of Fátima",
+  "kind": "shrine",
+  "cost": 400,
+  "turns": 5,
+  "minYear": 1917,
+  "region": "hispania",
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "devotionalLife": 7
+   },
+   "fac": {
+    "faithful": 4
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Sanctuary of Fátima"
+ },
+ {
+  "id": "cua",
+  "name": "Catholic University of America",
+  "kind": "university",
+  "cost": 600,
+  "turns": 6,
+  "minYear": 1887,
+  "region": "naeast",
+  "upkeep": 3,
+  "effects": {
+   "ind": {
+    "universities": 5,
+    "scholarship": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Catholic University of America"
+ },
+ {
+  "id": "notre-dame-in",
+  "name": "University of Notre Dame (Indiana)",
+  "kind": "university",
+  "cost": 500,
+  "turns": 6,
+  "minYear": 1842,
+  "region": "naeast",
+  "upkeep": 3,
+  "effects": {
+   "ind": {
+    "universities": 4,
+    "education": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "University of Notre Dame (Indiana)"
+ },
+ {
+  "id": "louvain",
+  "name": "Catholic University of Louvain",
+  "kind": "university",
+  "cost": 600,
+  "turns": 7,
+  "minYear": 1425,
+  "region": "germania",
+  "upkeep": 3,
+  "effects": {
+   "ind": {
+    "universities": 6,
+    "scholarship": 4
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "(Low Countries)"
+ },
+ {
+  "id": "gemelli",
+  "name": "Gemelli University Hospital",
+  "kind": "hospital",
+  "cost": 700,
+  "turns": 5,
+  "minYear": 1964,
+  "region": "italia",
+  "upkeep": 4,
+  "effects": {
+   "ind": {
+    "healthcare": 8,
+    "science": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Gemelli University Hospital"
+ },
+ {
+  "id": "bambino-gesu",
+  "name": "Bambino Gesù Paediatric Hospital",
+  "kind": "hospital",
+  "cost": 500,
+  "turns": 5,
+  "minYear": 1869,
+  "region": "italia",
+  "upkeep": 3,
+  "effects": {
+   "ind": {
+    "healthcare": 6,
+    "charity": 3
+   },
+   "fac": {
+    "public": 3
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Bambino Gesù Paediatric Hospital"
+ },
+ {
+  "id": "caritas",
+  "name": "Caritas Internationalis secretariat",
+  "kind": "charity",
+  "cost": 400,
+  "turns": 3,
+  "minYear": 1951,
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "charity": 6,
+    "socialImpact": 4,
+    "refugeeSupport": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Caritas Internationalis secretariat"
+ },
+ {
+  "id": "ospedale",
+  "name": "Ospedale di Santo Spirito",
+  "kind": "hospital",
+  "cost": 300,
+  "turns": 4,
+  "minYear": 1198,
+  "region": "italia",
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "healthcare": 5,
+    "povertyRelief": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Ospedale di Santo Spirito"
+ },
+ {
+  "id": "seminary-generic",
+  "name": "Diocesan seminary",
+  "kind": "seminary",
+  "cost": 250,
+  "turns": 5,
+  "minYear": 1563,
+  "upkeep": 1,
+  "effects": {
+   "ind": {
+    "seminaryCapacity": 5,
+    "vocations": 3
+   },
+   "fac": {
+    "clergy": 3
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "alternate",
+  "desc": "A seminary in a chosen region."
+ },
+ {
+  "id": "cathedral-generic",
+  "name": "Regional cathedral",
+  "kind": "cathedral",
+  "cost": 400,
+  "turns": 8,
+  "minYear": 300,
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "patronage": 4,
+    "devotionalLife": 3
+   },
+   "fac": {
+    "faithful": 3
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "alternate",
+  "desc": "Cathedral for a growing local Church."
+ },
+ {
+  "id": "school-network",
+  "name": "Regional school network",
+  "kind": "school",
+  "cost": 300,
+  "turns": 5,
+  "minYear": 500,
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "education": 5,
+    "youthEngagement": 2
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "alternate",
+  "desc": "Regional school network"
+ },
+ {
+  "id": "hospital-generic",
+  "name": "Mission hospital",
+  "kind": "hospital",
+  "cost": 300,
+  "turns": 5,
+  "minYear": 300,
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "healthcare": 5,
+    "charity": 2,
+    "conversionRate": 1
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "alternate",
+  "desc": "Mission hospital"
+ },
+ {
+  "id": "mission-centre",
+  "name": "Missionary training centre",
+  "kind": "mission",
+  "cost": 250,
+  "turns": 4,
+  "minYear": 30,
+  "upkeep": 1,
+  "effects": {
+   "ind": {
+    "missionaryPresence": 5,
+    "missionaryVocations": 3
+   },
+   "fac": {
+    "mission": 3
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "alternate",
+  "desc": "Missionary training centre"
+ },
+ {
+  "id": "printing-house",
+  "name": "Polyglot printing house",
+  "kind": "media",
+  "cost": 300,
+  "turns": 4,
+  "minYear": 1455,
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "mediaReach": 5,
+    "scriptureTranslation": 5
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "alternate",
+  "desc": "Polyglot printing house"
+ },
+ {
+  "id": "catacombs",
+  "name": "Catacomb burial grounds",
+  "kind": "shrine",
+  "cost": 60,
+  "turns": 3,
+  "minYear": 100,
+  "maxYear": 313,
+  "region": "italia",
+  "upkeep": 0,
+  "effects": {
+   "ind": {
+    "devotionalLife": 4,
+    "unity": 3,
+    "persecution": -1
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Catacombs of Callixtus."
+ },
+ {
+  "id": "house-church",
+  "name": "Domus ecclesiae network",
+  "kind": "church",
+  "cost": 40,
+  "turns": 2,
+  "minYear": 30,
+  "maxYear": 313,
+  "upkeep": 0,
+  "effects": {
+   "ind": {
+    "religiousParticipation": 4,
+    "communityGrowth": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Dura-Europos style house churches."
+ },
+ {
+  "id": "apostolic-letters",
+  "name": "Courier network for letters",
+  "kind": "media",
+  "cost": 50,
+  "turns": 2,
+  "minYear": 30,
+  "maxYear": 800,
+  "upkeep": 0,
+  "effects": {
+   "ind": {
+    "mediaReach": 5,
+    "unity": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Courier network for letters"
+ },
+ {
+  "id": "lateran-palace",
+  "name": "Lateran Palace administration",
+  "kind": "administration",
+  "cost": 250,
+  "turns": 4,
+  "minYear": 320,
+  "maxYear": 1309,
+  "region": "italia",
+  "upkeep": 1,
+  "effects": {
+   "ind": {
+    "adminCapacity": 5,
+    "curiaEfficiency": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Lateran Palace administration"
+ },
+ {
+  "id": "avignon-palace",
+  "name": "Palace of the Popes, Avignon",
+  "kind": "palace",
+  "cost": 800,
+  "turns": 8,
+  "minYear": 1309,
+  "maxYear": 1377,
+  "region": "gallia",
+  "upkeep": 4,
+  "effects": {
+   "ind": {
+    "adminCapacity": 4,
+    "patronage": 4,
+    "legitimacy": -2
+   },
+   "fac": {
+    "powers": 4
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Palace of the Popes, Avignon"
+ },
+ {
+  "id": "trevi-aqueduct",
+  "name": "Acqua Vergine restoration",
+  "kind": "infrastructure",
+  "cost": 300,
+  "turns": 4,
+  "minYear": 1450,
+  "maxYear": 1800,
+  "region": "italia",
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "povertyRelief": 3,
+    "reputation": 3
+   },
+   "fac": {
+    "public": 3
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Acqua Vergine restoration"
+ },
+ {
+  "id": "peter-pence",
+  "name": "Peter's Pence collection",
+  "kind": "finance",
+  "cost": 50,
+  "turns": 2,
+  "minYear": 1871,
+  "upkeep": 0,
+  "effects": {
+   "ind": {
+    "treasury": 0
+   },
+   "fac": {
+    "faithful": 2
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Funds charity of the Pope."
+ },
+ {
+  "id": "vatican-bank-reform",
+  "name": "Reform of Vatican finances",
+  "kind": "finance",
+  "cost": 300,
+  "turns": 4,
+  "minYear": 1942,
+  "region": "italia",
+  "upkeep": 2,
+  "effects": {
+   "ind": {
+    "transparency": 8,
+    "corruption": -5
+   },
+   "fac": {
+    "public": 4,
+    "cardinals": -2
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Reform of Vatican finances"
+ },
+ {
+  "id": "digital-evang-centre",
+  "name": "Dicastery for Communication hub",
+  "kind": "media",
+  "cost": 600,
+  "turns": 4,
+  "minYear": 2015,
+  "region": "italia",
+  "upkeep": 3,
+  "effects": {
+   "ind": {
+    "mediaReach": 8,
+    "youthEngagement": 4
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "historical",
+  "desc": "Dicastery for Communication hub"
+ },
+ {
+  "id": "luna-chapel",
+  "name": "Chapel of Our Lady of the Moon",
+  "kind": "chapel",
+  "cost": 900,
+  "turns": 4,
+  "minYear": 2110,
+  "region": "x-luna",
+  "upkeep": 5,
+  "effects": {
+   "ind": {
+    "cohesion": 5,
+    "devotionalLife": 3
+   },
+   "fac": {
+    "mission": 4
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "fictional",
+  "desc": "FICTIONAL."
+ },
+ {
+  "id": "mars-cathedral",
+  "name": "Cathedral of St Michael, Acidalia",
+  "kind": "cathedral",
+  "cost": 2500,
+  "turns": 12,
+  "minYear": 2150,
+  "region": "x-mars-north",
+  "upkeep": 13,
+  "effects": {
+   "ind": {
+    "cohesion": 8,
+    "patronage": 5
+   },
+   "fac": {
+    "faithful": 5,
+    "mission": 5
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "fictional",
+  "desc": "FICTIONAL: first Martian cathedral."
+ },
+ {
+  "id": "mars-seminary",
+  "name": "Martian Seminary of St Thomas",
+  "kind": "seminary",
+  "cost": 1500,
+  "turns": 8,
+  "minYear": 2160,
+  "region": "x-mars-north",
+  "upkeep": 8,
+  "effects": {
+   "ind": {
+    "localClergy": 6,
+    "cohesion": 5,
+    "seminaryCapacity": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "fictional",
+  "desc": "FICTIONAL."
+ },
+ {
+  "id": "mars-hospital",
+  "name": "Tharsis Sisters' Hospital",
+  "kind": "hospital",
+  "cost": 1400,
+  "turns": 6,
+  "minYear": 2180,
+  "region": "x-mars-tharsis",
+  "upkeep": 7,
+  "effects": {
+   "ind": {
+    "healthcare": 5,
+    "cohesion": 3
+   },
+   "fac": {
+    "public": 3
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "fictional",
+  "desc": "FICTIONAL."
+ },
+ {
+  "id": "l5-abbey",
+  "name": "Benedictine Abbey of L5",
+  "kind": "monastery",
+  "cost": 1200,
+  "turns": 6,
+  "minYear": 2130,
+  "region": "x-orbital",
+  "upkeep": 6,
+  "effects": {
+   "ind": {
+    "monasticLife": 5,
+    "cohesion": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "fictional",
+  "desc": "FICTIONAL."
+ },
+ {
+  "id": "solnet-relay",
+  "name": "Solnet Catholic Relay",
+  "kind": "media",
+  "cost": 1500,
+  "turns": 5,
+  "minYear": 2120,
+  "upkeep": 8,
+  "effects": {
+   "ind": {
+    "mediaReach": 6,
+    "cohesion": 6
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "fictional",
+  "desc": "FICTIONAL."
+ },
+ {
+  "id": "ceres-shrine",
+  "name": "Shrine of St Barbara, Ceres",
+  "kind": "shrine",
+  "cost": 900,
+  "turns": 5,
+  "minYear": 2270,
+  "region": "x-ceres",
+  "upkeep": 5,
+  "effects": {
+   "ind": {
+    "devotionalLife": 4,
+    "cohesion": 4
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "fictional",
+  "desc": "FICTIONAL: patron of miners."
+ },
+ {
+  "id": "europa-station",
+  "name": "Europa Chaplaincy Station",
+  "kind": "mission",
+  "cost": 1000,
+  "turns": 6,
+  "minYear": 2340,
+  "region": "x-europa",
+  "upkeep": 5,
+  "effects": {
+   "ind": {
+    "missionaryPresence": 4,
+    "science": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "fictional",
+  "desc": "FICTIONAL."
+ },
+ {
+  "id": "titan-mission",
+  "name": "Titan Mission House",
+  "kind": "mission",
+  "cost": 1200,
+  "turns": 6,
+  "minYear": 2400,
+  "region": "x-titan",
+  "upkeep": 6,
+  "effects": {
+   "ind": {
+    "missionaryPresence": 4,
+    "cohesion": 3
+   },
+   "fac": {}
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "fictional",
+  "desc": "FICTIONAL."
+ },
+ {
+  "id": "generation-ship",
+  "name": "Chaplaincy of the Generation Ships",
+  "kind": "mission",
+  "cost": 4000,
+  "turns": 15,
+  "minYear": 2480,
+  "upkeep": 20,
+  "effects": {
+   "ind": {
+    "missionaryVocations": 6,
+    "cohesion": 5
+   },
+   "fac": {
+    "mission": 6
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "fictional",
+  "desc": "FICTIONAL."
+ },
+ {
+  "id": "proxima-basilica",
+  "name": "Basilica of Proxima b",
+  "kind": "basilica",
+  "cost": 5000,
+  "turns": 15,
+  "minYear": 2560,
+  "region": "x-exo-proxima",
+  "upkeep": 25,
+  "effects": {
+   "ind": {
+    "patronage": 8,
+    "cohesion": 6
+   },
+   "fac": {
+    "faithful": 5
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "fictional",
+  "desc": "FICTIONAL."
+ },
+ {
+  "id": "interstellar-curia",
+  "name": "Interstellar Curia",
+  "kind": "administration",
+  "cost": 6000,
+  "turns": 15,
+  "minYear": 2520,
+  "upkeep": 30,
+  "effects": {
+   "ind": {
+    "curiaEfficiency": 8,
+    "cohesion": 8
+   },
+   "fac": {
+    "cardinals": 4
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "fictional",
+  "desc": "FICTIONAL."
+ },
+ {
+  "id": "ai-academy",
+  "name": "Pontifical Academy for Artificial Minds",
+  "kind": "university",
+  "cost": 3000,
+  "turns": 8,
+  "minYear": 2400,
+  "upkeep": 15,
+  "effects": {
+   "ind": {
+    "aiEthics": 10,
+    "scholarship": 4
+   },
+   "fac": {
+    "public": 3
+   }
+  },
+  "regionEffects": {
+   "participation": 3,
+   "publicOpinion": 2
+  },
+  "historicity": "fictional",
+  "desc": "FICTIONAL."
+ }
+]

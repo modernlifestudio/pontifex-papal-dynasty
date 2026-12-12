@@ -1,0 +1,714 @@
+[
+ {
+  "id": "rome-pagan",
+  "name": "Roman Empire",
+  "from": 27,
+  "to": 313,
+  "attitude": 20,
+  "freedom": 15,
+  "leaderTitle": "Emperor",
+  "regions": [
+   "italia",
+   "gallia",
+   "hispania",
+   "britannia",
+   "illyricum",
+   "graecia",
+   "anatolia",
+   "levant",
+   "aegyptus",
+   "africa",
+   "maghreb"
+  ],
+  "kind": "empire",
+  "priorities": [
+   "order",
+   "cult of the emperor",
+   "frontiers"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "parthia",
+  "name": "Parthian & Sasanian Persia",
+  "from": 30,
+  "to": 651,
+  "attitude": 25,
+  "freedom": 25,
+  "leaderTitle": "Shahanshah",
+  "regions": [
+   "persia",
+   "centralasia"
+  ],
+  "kind": "empire",
+  "priorities": [
+   "Zoroastrian orthodoxy",
+   "war with Rome"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "rome-christian",
+  "name": "Christian Roman Empire",
+  "from": 313,
+  "to": 476,
+  "attitude": 65,
+  "freedom": 70,
+  "leaderTitle": "Emperor",
+  "regions": [
+   "italia",
+   "gallia",
+   "hispania",
+   "illyricum",
+   "graecia",
+   "anatolia",
+   "levant",
+   "aegyptus",
+   "africa"
+  ],
+  "kind": "empire",
+  "priorities": [
+   "imperial unity",
+   "doctrinal peace"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "byzantium",
+  "name": "Byzantine Empire",
+  "from": 476,
+  "to": 1453,
+  "attitude": 50,
+  "freedom": 55,
+  "leaderTitle": "Basileus",
+  "regions": [
+   "graecia",
+   "anatolia",
+   "illyricum"
+  ],
+  "kind": "empire",
+  "priorities": [
+   "caesaropapism",
+   "survival"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "goths",
+  "name": "Gothic & Lombard kingdoms",
+  "from": 410,
+  "to": 774,
+  "attitude": 35,
+  "freedom": 45,
+  "leaderTitle": "King",
+  "regions": [
+   "italia",
+   "hispania"
+  ],
+  "kind": "kingdom",
+  "priorities": [
+   "Arian identity",
+   "land"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "franks",
+  "name": "Frankish realm",
+  "from": 481,
+  "to": 843,
+  "attitude": 60,
+  "freedom": 60,
+  "leaderTitle": "King",
+  "regions": [
+   "gallia",
+   "germania"
+  ],
+  "kind": "kingdom",
+  "priorities": [
+   "conquest",
+   "alliance with Rome"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "caliphate",
+  "name": "Caliphates",
+  "from": 632,
+  "to": 1258,
+  "attitude": 30,
+  "freedom": 35,
+  "leaderTitle": "Caliph",
+  "regions": [
+   "levant",
+   "aegyptus",
+   "africa",
+   "maghreb",
+   "arabia",
+   "persia",
+   "hispania"
+  ],
+  "kind": "empire",
+  "priorities": [
+   "Islamic law",
+   "expansion"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "hre",
+  "name": "Holy Roman Empire",
+  "from": 962,
+  "to": 1806,
+  "attitude": 50,
+  "freedom": 60,
+  "leaderTitle": "Emperor",
+  "regions": [
+   "germania",
+   "italia"
+  ],
+  "kind": "empire",
+  "priorities": [
+   "investiture",
+   "imperial authority"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "france",
+  "name": "Kingdom of France",
+  "from": 987,
+  "to": 1792,
+  "attitude": 55,
+  "freedom": 60,
+  "leaderTitle": "King",
+  "regions": [
+   "gallia"
+  ],
+  "kind": "kingdom",
+  "priorities": [
+   "Gallican liberties",
+   "glory"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "england",
+  "name": "Kingdom of England",
+  "from": 927,
+  "to": 1707,
+  "attitude": 50,
+  "freedom": 55,
+  "leaderTitle": "King",
+  "regions": [
+   "britannia"
+  ],
+  "kind": "kingdom",
+  "priorities": [
+   "royal supremacy",
+   "trade"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "castile",
+  "name": "Crown of Spain",
+  "from": 1479,
+  "to": 1898,
+  "attitude": 70,
+  "freedom": 55,
+  "leaderTitle": "King",
+  "regions": [
+   "hispania",
+   "mesoamerica",
+   "andes",
+   "philippines",
+   "caribbean"
+  ],
+  "kind": "empire",
+  "priorities": [
+   "patronato real",
+   "empire"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "portugal",
+  "name": "Kingdom of Portugal",
+  "from": 1139,
+  "to": 1910,
+  "attitude": 65,
+  "freedom": 55,
+  "leaderTitle": "King",
+  "regions": [
+   "brazil",
+   "westafrica",
+   "india"
+  ],
+  "kind": "empire",
+  "priorities": [
+   "padroado",
+   "trade"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "ottoman",
+  "name": "Ottoman Empire",
+  "from": 1299,
+  "to": 1922,
+  "attitude": 25,
+  "freedom": 35,
+  "leaderTitle": "Sultan",
+  "regions": [
+   "anatolia",
+   "graecia",
+   "levant",
+   "aegyptus",
+   "illyricum"
+  ],
+  "kind": "empire",
+  "priorities": [
+   "millet system",
+   "expansion"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "mongols",
+  "name": "Mongol Empire & successors",
+  "from": 1206,
+  "to": 1368,
+  "attitude": 40,
+  "freedom": 60,
+  "leaderTitle": "Khan",
+  "regions": [
+   "centralasia",
+   "china",
+   "persia",
+   "russia"
+  ],
+  "kind": "empire",
+  "priorities": [
+   "tribute",
+   "religious tolerance"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "ming-qing",
+  "name": "Ming & Qing China",
+  "from": 1368,
+  "to": 1912,
+  "attitude": 30,
+  "freedom": 25,
+  "leaderTitle": "Emperor",
+  "regions": [
+   "china"
+  ],
+  "kind": "empire",
+  "priorities": [
+   "harmony",
+   "foreign suspicion"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "tokugawa",
+  "name": "Tokugawa Japan",
+  "from": 1603,
+  "to": 1868,
+  "attitude": 5,
+  "freedom": 5,
+  "leaderTitle": "Shogun",
+  "regions": [
+   "japan"
+  ],
+  "kind": "state",
+  "priorities": [
+   "seclusion"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "russia",
+  "name": "Russian Empire",
+  "from": 1547,
+  "to": 1917,
+  "attitude": 30,
+  "freedom": 30,
+  "leaderTitle": "Tsar",
+  "regions": [
+   "russia",
+   "polonia"
+  ],
+  "kind": "empire",
+  "priorities": [
+   "Orthodox autocracy"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "polish",
+  "name": "Polish-Lithuanian Commonwealth",
+  "from": 1569,
+  "to": 1795,
+  "attitude": 80,
+  "freedom": 70,
+  "leaderTitle": "King",
+  "regions": [
+   "polonia"
+  ],
+  "kind": "kingdom",
+  "priorities": [
+   "noble liberty",
+   "Catholic identity"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "rev-france",
+  "name": "French Republic",
+  "from": 1792,
+  "to": 99999,
+  "attitude": 35,
+  "freedom": 65,
+  "leaderTitle": "President",
+  "regions": [
+   "gallia"
+  ],
+  "kind": "state",
+  "priorities": [
+   "laïcité",
+   "republic"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "italy",
+  "name": "Kingdom & Republic of Italy",
+  "from": 1861,
+  "to": 99999,
+  "attitude": 45,
+  "freedom": 75,
+  "leaderTitle": "Prime Minister",
+  "regions": [
+   "italia"
+  ],
+  "kind": "state",
+  "priorities": [
+   "Roman Question",
+   "unity"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "germany",
+  "name": "Germany",
+  "from": 1871,
+  "to": 99999,
+  "attitude": 45,
+  "freedom": 75,
+  "leaderTitle": "Chancellor",
+  "regions": [
+   "germania"
+  ],
+  "kind": "state",
+  "priorities": [
+   "Kulturkampf (early)",
+   "industry"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "uk",
+  "name": "United Kingdom",
+  "from": 1707,
+  "to": 99999,
+  "attitude": 50,
+  "freedom": 80,
+  "leaderTitle": "Prime Minister",
+  "regions": [
+   "britannia"
+  ],
+  "kind": "state",
+  "priorities": [
+   "empire",
+   "liberal order"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "usa",
+  "name": "United States",
+  "from": 1776,
+  "to": 2300,
+  "attitude": 55,
+  "freedom": 85,
+  "leaderTitle": "President",
+  "regions": [
+   "naeast",
+   "nawest"
+  ],
+  "kind": "state",
+  "priorities": [
+   "liberty",
+   "influence"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "ussr",
+  "name": "Soviet Union",
+  "from": 1922,
+  "to": 1991,
+  "attitude": 5,
+  "freedom": 5,
+  "leaderTitle": "General Secretary",
+  "regions": [
+   "russia",
+   "centralasia",
+   "polonia",
+   "illyricum"
+  ],
+  "kind": "bloc",
+  "priorities": [
+   "state atheism",
+   "expansion"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "prc",
+  "name": "People's Republic of China",
+  "from": 1949,
+  "to": 2300,
+  "attitude": 15,
+  "freedom": 15,
+  "leaderTitle": "Chairman",
+  "regions": [
+   "china"
+  ],
+  "kind": "state",
+  "priorities": [
+   "sinicization",
+   "control"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "india-rep",
+  "name": "Republic of India",
+  "from": 1947,
+  "to": 2300,
+  "attitude": 50,
+  "freedom": 60,
+  "leaderTitle": "Prime Minister",
+  "regions": [
+   "india"
+  ],
+  "kind": "state",
+  "priorities": [
+   "secular constitution",
+   "development"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "brazil-rep",
+  "name": "Brazil",
+  "from": 1822,
+  "to": 2300,
+  "attitude": 65,
+  "freedom": 80,
+  "leaderTitle": "President",
+  "regions": [
+   "brazil"
+  ],
+  "kind": "state",
+  "priorities": [
+   "development"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "mexico",
+  "name": "Mexico",
+  "from": 1821,
+  "to": 2300,
+  "attitude": 45,
+  "freedom": 65,
+  "leaderTitle": "President",
+  "regions": [
+   "mesoamerica"
+  ],
+  "kind": "state",
+  "priorities": [
+   "anticlerical laws (early)",
+   "development"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "au",
+  "name": "African Union states",
+  "from": 1960,
+  "to": 2300,
+  "attitude": 60,
+  "freedom": 60,
+  "leaderTitle": "Chair",
+  "regions": [
+   "westafrica",
+   "centralafrica",
+   "southafrica",
+   "ethiopia"
+  ],
+  "kind": "bloc",
+  "priorities": [
+   "development",
+   "stability"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "eu",
+  "name": "European Union",
+  "from": 1993,
+  "to": 2300,
+  "attitude": 55,
+  "freedom": 85,
+  "leaderTitle": "Commission President",
+  "regions": [
+   "gallia",
+   "germania",
+   "hispania",
+   "italia",
+   "polonia",
+   "hibernia",
+   "scandia"
+  ],
+  "kind": "bloc",
+  "priorities": [
+   "integration",
+   "rights"
+  ],
+  "historicity": "historical"
+ },
+ {
+  "id": "earth-union",
+  "name": "United Earth Assembly",
+  "from": 2100,
+  "to": 99999,
+  "attitude": 50,
+  "freedom": 70,
+  "leaderTitle": "Secretary-General",
+  "regions": [
+   "italia",
+   "gallia",
+   "naeast",
+   "india",
+   "brazil",
+   "centralafrica"
+  ],
+  "kind": "polity",
+  "priorities": [
+   "planetary governance"
+  ],
+  "historicity": "fictional"
+ },
+ {
+  "id": "mars-republic",
+  "name": "Martian Commonwealth",
+  "from": 2160,
+  "to": 99999,
+  "attitude": 45,
+  "freedom": 65,
+  "leaderTitle": "First Consul",
+  "regions": [
+   "x-mars-north",
+   "x-mars-tharsis",
+   "x-mars-hellas"
+  ],
+  "kind": "polity",
+  "priorities": [
+   "autonomy from Earth",
+   "water rights"
+  ],
+  "historicity": "fictional"
+ },
+ {
+  "id": "lunar-compact",
+  "name": "Lunar Compact",
+  "from": 2120,
+  "to": 99999,
+  "attitude": 55,
+  "freedom": 70,
+  "leaderTitle": "Administrator",
+  "regions": [
+   "x-luna",
+   "x-orbital"
+  ],
+  "kind": "polity",
+  "priorities": [
+   "trade",
+   "stability"
+  ],
+  "historicity": "fictional"
+ },
+ {
+  "id": "belt-coop",
+  "name": "Belt Cooperative",
+  "from": 2270,
+  "to": 99999,
+  "attitude": 40,
+  "freedom": 60,
+  "leaderTitle": "Speaker",
+  "regions": [
+   "x-ceres",
+   "x-europa",
+   "x-titan"
+  ],
+  "kind": "polity",
+  "priorities": [
+   "independence",
+   "resources"
+  ],
+  "historicity": "fictional"
+ },
+ {
+  "id": "centauri",
+  "name": "Centauri Concord",
+  "from": 2560,
+  "to": 99999,
+  "attitude": 50,
+  "freedom": 60,
+  "leaderTitle": "Concordant",
+  "regions": [
+   "x-exo-proxima",
+   "x-exo-trappist"
+  ],
+  "kind": "polity",
+  "priorities": [
+   "colonial unity"
+  ],
+  "historicity": "fictional"
+ },
+ {
+  "id": "taucet-fed",
+  "name": "Tau Ceti Secular Federation",
+  "from": 2690,
+  "to": 99999,
+  "attitude": 25,
+  "freedom": 40,
+  "leaderTitle": "Prime Rationalist",
+  "regions": [
+   "x-exo-taucet",
+   "x-exo-kepler"
+  ],
+  "kind": "polity",
+  "priorities": [
+   "secular rationalism"
+  ],
+  "historicity": "fictional"
+ }
+]

@@ -1,0 +1,4062 @@
+[
+ {
+  "id": "paul",
+  "name": "Paul of Tarsus",
+  "born": 5,
+  "died": 67,
+  "role": "missionary",
+  "region": "levant",
+  "traits": [
+   "missionary",
+   "preacher"
+  ],
+  "theology": 0.3,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 8,
+   "leadership": 6,
+   "learning": 9
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Apostle to the Gentiles."
+ },
+ {
+  "id": "james-just",
+  "name": "James of Jerusalem",
+  "born": 1,
+  "died": 62,
+  "role": "bishop",
+  "region": "levant",
+  "traits": [
+   "traditionalist"
+  ],
+  "theology": -0.4,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 5,
+   "leadership": 5,
+   "learning": 9
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Leader of the Jerusalem church."
+ },
+ {
+  "id": "john-ap",
+  "name": "John the Apostle",
+  "born": 6,
+  "died": 100,
+  "role": "presbyter",
+  "region": "anatolia",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 5,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Beloved disciple, Ephesus."
+ },
+ {
+  "id": "linus",
+  "name": "Linus",
+  "born": 10,
+  "died": 79,
+  "role": "presbyter",
+  "region": "italia",
+  "traits": [
+   "pragmatist"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 5,
+   "leadership": 5,
+   "learning": 5
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Successor to Peter (tradition).",
+  "papabile": true
+ },
+ {
+  "id": "clement-r",
+  "name": "Clement of Rome",
+  "born": 35,
+  "died": 99,
+  "role": "presbyter",
+  "region": "italia",
+  "traits": [
+   "administrator"
+  ],
+  "theology": -0.1,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 5,
+   "leadership": 6,
+   "learning": 7
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Author of 1 Clement.",
+  "papabile": true
+ },
+ {
+  "id": "ignatius",
+  "name": "Ignatius of Antioch",
+  "born": 35,
+  "died": 108,
+  "role": "bishop",
+  "region": "levant",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": -0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 5,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Martyr bishop."
+ },
+ {
+  "id": "polycarp",
+  "name": "Polycarp of Smyrna",
+  "born": 69,
+  "died": 155,
+  "role": "bishop",
+  "region": "anatolia",
+  "traits": [
+   "traditionalist"
+  ],
+  "theology": -0.3,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 5,
+   "leadership": 7,
+   "learning": 6
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Disciple of John."
+ },
+ {
+  "id": "justin",
+  "name": "Justin Martyr",
+  "born": 100,
+  "died": 165,
+  "role": "scholar",
+  "region": "italia",
+  "traits": [
+   "scholar"
+  ],
+  "theology": 0.2,
+  "politics": 0.1,
+  "abilities": {
+   "admin": 4,
+   "diplomacy": 5,
+   "leadership": 5,
+   "learning": 9
+  },
+  "faction": "public",
+  "historicity": "historical",
+  "bio": "Apologist."
+ },
+ {
+  "id": "irenaeus",
+  "name": "Irenaeus of Lyon",
+  "born": 130,
+  "died": 202,
+  "role": "bishop",
+  "region": "gallia",
+  "traits": [
+   "scholar"
+  ],
+  "theology": -0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 5,
+   "leadership": 6,
+   "learning": 9
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Against Heresies."
+ },
+ {
+  "id": "tertullian",
+  "name": "Tertullian",
+  "born": 155,
+  "died": 240,
+  "role": "scholar",
+  "region": "africa",
+  "traits": [
+   "preacher"
+  ],
+  "theology": -0.5,
+  "politics": -0.2,
+  "abilities": {
+   "admin": 3,
+   "diplomacy": 4,
+   "leadership": 5,
+   "learning": 9
+  },
+  "faction": "public",
+  "historicity": "historical",
+  "bio": "Carthaginian apologist."
+ },
+ {
+  "id": "hippolytus",
+  "name": "Hippolytus of Rome",
+  "born": 170,
+  "died": 235,
+  "role": "presbyter",
+  "region": "italia",
+  "traits": [
+   "traditionalist"
+  ],
+  "theology": -0.6,
+  "politics": 0,
+  "abilities": {
+   "admin": 4,
+   "diplomacy": 4,
+   "leadership": 5,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Rigorist presbyter."
+ },
+ {
+  "id": "origen",
+  "name": "Origen",
+  "born": 185,
+  "died": 253,
+  "role": "scholar",
+  "region": "aegyptus",
+  "traits": [
+   "scholar"
+  ],
+  "theology": 0.5,
+  "politics": 0,
+  "abilities": {
+   "admin": 4,
+   "diplomacy": 4,
+   "leadership": 4,
+   "learning": 9
+  },
+  "faction": "public",
+  "historicity": "historical",
+  "bio": "Alexandrian theologian."
+ },
+ {
+  "id": "cyprian",
+  "name": "Cyprian of Carthage",
+  "born": 200,
+  "died": 258,
+  "role": "bishop",
+  "region": "africa",
+  "traits": [
+   "administrator"
+  ],
+  "theology": -0.1,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 7
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Bishop and martyr."
+ },
+ {
+  "id": "fabian",
+  "name": "Fabian",
+  "born": 200,
+  "died": 250,
+  "role": "presbyter",
+  "region": "italia",
+  "traits": [
+   "administrator"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 5,
+   "leadership": 6,
+   "learning": 5
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Organised Roman deaconries.",
+  "papabile": true
+ },
+ {
+  "id": "cornelius",
+  "name": "Cornelius",
+  "born": 200,
+  "died": 253,
+  "role": "presbyter",
+  "region": "italia",
+  "traits": [
+   "pragmatist"
+  ],
+  "theology": 0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 5,
+   "leadership": 6,
+   "learning": 5
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Readmitted the lapsed.",
+  "papabile": true
+ },
+ {
+  "id": "novatian",
+  "name": "Novatian",
+  "born": 200,
+  "died": 258,
+  "role": "presbyter",
+  "region": "italia",
+  "traits": [
+   "conservative"
+  ],
+  "theology": -0.8,
+  "politics": 0,
+  "abilities": {
+   "admin": 4,
+   "diplomacy": 4,
+   "leadership": 6,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Rigorist antipope."
+ },
+ {
+  "id": "gregory-thaum",
+  "name": "Gregory Thaumaturgus",
+  "born": 213,
+  "died": 270,
+  "role": "missionary",
+  "region": "anatolia",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0.1,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 5,
+   "leadership": 6,
+   "learning": 7
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Wonderworker of Pontus."
+ },
+ {
+  "id": "eusebius",
+  "name": "Eusebius of Caesarea",
+  "born": 260,
+  "died": 339,
+  "role": "scholar",
+  "region": "levant",
+  "traits": [
+   "scholar"
+  ],
+  "theology": 0.2,
+  "politics": 0.4,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 6,
+   "leadership": 5,
+   "learning": 9
+  },
+  "faction": "powers",
+  "historicity": "historical",
+  "bio": "Church historian."
+ },
+ {
+  "id": "hosius",
+  "name": "Hosius of Córdoba",
+  "born": 256,
+  "died": 357,
+  "role": "adviser",
+  "region": "hispania",
+  "traits": [
+   "diplomat"
+  ],
+  "theology": -0.1,
+  "politics": 0.5,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 8,
+   "leadership": 5,
+   "learning": 7
+  },
+  "faction": "powers",
+  "historicity": "historical",
+  "bio": "Adviser to Constantine."
+ },
+ {
+  "id": "athanasius",
+  "name": "Athanasius of Alexandria",
+  "born": 296,
+  "died": 373,
+  "role": "bishop",
+  "region": "aegyptus",
+  "traits": [
+   "traditionalist"
+  ],
+  "theology": -0.4,
+  "politics": -0.3,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 5,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Champion of Nicaea."
+ },
+ {
+  "id": "arius",
+  "name": "Arius",
+  "born": 256,
+  "died": 336,
+  "role": "presbyter",
+  "region": "aegyptus",
+  "traits": [
+   "preacher"
+  ],
+  "theology": 0.9,
+  "politics": 0.3,
+  "abilities": {
+   "admin": 3,
+   "diplomacy": 3,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "public",
+  "historicity": "historical",
+  "bio": "Presbyter whose teaching on the Son was condemned at Nicaea."
+ },
+ {
+  "id": "anthony",
+  "name": "Anthony the Great",
+  "born": 251,
+  "died": 356,
+  "role": "superior",
+  "region": "aegyptus",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 2,
+   "diplomacy": 3,
+   "leadership": 6,
+   "learning": 8
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Father of monks."
+ },
+ {
+  "id": "basil",
+  "name": "Basil of Caesarea",
+  "born": 330,
+  "died": 379,
+  "role": "bishop",
+  "region": "anatolia",
+  "traits": [
+   "administrator"
+  ],
+  "theology": -0.1,
+  "politics": 0,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Monastic rule, hospitals."
+ },
+ {
+  "id": "greg-naz",
+  "name": "Gregory of Nazianzus",
+  "born": 329,
+  "died": 390,
+  "role": "bishop",
+  "region": "anatolia",
+  "traits": [
+   "scholar"
+  ],
+  "theology": -0.1,
+  "politics": 0,
+  "abilities": {
+   "admin": 4,
+   "diplomacy": 4,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "The Theologian."
+ },
+ {
+  "id": "ambrose",
+  "name": "Ambrose of Milan",
+  "born": 340,
+  "died": 397,
+  "role": "bishop",
+  "region": "italia",
+  "traits": [
+   "strategist"
+  ],
+  "theology": -0.2,
+  "politics": -0.4,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 8,
+   "leadership": 8,
+   "learning": 8
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Faced down Theodosius.",
+  "papabile": true
+ },
+ {
+  "id": "jerome",
+  "name": "Jerome",
+  "born": 347,
+  "died": 420,
+  "role": "scholar",
+  "region": "italia",
+  "traits": [
+   "scholar"
+  ],
+  "theology": -0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 3,
+   "diplomacy": 3,
+   "leadership": 4,
+   "learning": 9
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Vulgate translator."
+ },
+ {
+  "id": "augustine",
+  "name": "Augustine of Hippo",
+  "born": 354,
+  "died": 430,
+  "role": "bishop",
+  "region": "africa",
+  "traits": [
+   "scholar"
+  ],
+  "theology": -0.1,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 5,
+   "leadership": 8,
+   "learning": 9
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Doctor of grace."
+ },
+ {
+  "id": "monica",
+  "name": "Monica of Hippo",
+  "born": 332,
+  "died": 387,
+  "role": "benefactor",
+  "region": "africa",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 3,
+   "diplomacy": 4,
+   "leadership": 6,
+   "learning": 6
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Mother of Augustine."
+ },
+ {
+  "id": "chrysostom",
+  "name": "John Chrysostom",
+  "born": 349,
+  "died": 407,
+  "role": "bishop",
+  "region": "anatolia",
+  "traits": [
+   "preacher"
+  ],
+  "theology": 0.2,
+  "politics": -0.5,
+  "abilities": {
+   "admin": 4,
+   "diplomacy": 5,
+   "leadership": 8,
+   "learning": 9
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Golden-mouthed."
+ },
+ {
+  "id": "patrick",
+  "name": "Patrick",
+  "born": 385,
+  "died": 461,
+  "role": "missionary",
+  "region": "hibernia",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 7
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Apostle of Ireland."
+ },
+ {
+  "id": "leo-great-c",
+  "name": "Leo of Tuscia (later Leo I)",
+  "born": 400,
+  "died": 461,
+  "role": "presbyter",
+  "region": "italia",
+  "traits": [
+   "diplomat"
+  ],
+  "theology": -0.2,
+  "politics": 0.2,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 8,
+   "leadership": 8,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Roman deacon and diplomat.",
+  "papabile": true
+ },
+ {
+  "id": "cyril-alex",
+  "name": "Cyril of Alexandria",
+  "born": 376,
+  "died": 444,
+  "role": "bishop",
+  "region": "aegyptus",
+  "traits": [
+   "strategist"
+  ],
+  "theology": -0.5,
+  "politics": 0.2,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Ephesus 431."
+ },
+ {
+  "id": "benedict",
+  "name": "Benedict of Nursia",
+  "born": 480,
+  "died": 547,
+  "role": "superior",
+  "region": "italia",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": -0.1,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 3,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Rule of St Benedict."
+ },
+ {
+  "id": "scholastica",
+  "name": "Scholastica",
+  "born": 480,
+  "died": 543,
+  "role": "superior",
+  "region": "italia",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 3,
+   "leadership": 6,
+   "learning": 7
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Founder of Benedictine nuns."
+ },
+ {
+  "id": "cassiodorus",
+  "name": "Cassiodorus",
+  "born": 485,
+  "died": 585,
+  "role": "adviser",
+  "region": "italia",
+  "traits": [
+   "scholar"
+  ],
+  "theology": 0,
+  "politics": 0.3,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 6,
+   "leadership": 5,
+   "learning": 9
+  },
+  "faction": "powers",
+  "historicity": "historical",
+  "bio": "Vivarium library."
+ },
+ {
+  "id": "columba",
+  "name": "Columba",
+  "born": 521,
+  "died": 597,
+  "role": "missionary",
+  "region": "britannia",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 5,
+   "leadership": 7,
+   "learning": 7
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Iona."
+ },
+ {
+  "id": "greg-great-c",
+  "name": "Gregory of the Anicii (later Gregory I)",
+  "born": 540,
+  "died": 604,
+  "role": "curia",
+  "region": "italia",
+  "traits": [
+   "administrator"
+  ],
+  "theology": -0.1,
+  "politics": 0.1,
+  "abilities": {
+   "admin": 9,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Prefect turned monk.",
+  "papabile": true
+ },
+ {
+  "id": "augustine-cant",
+  "name": "Augustine of Canterbury",
+  "born": 550,
+  "died": 604,
+  "role": "missionary",
+  "region": "britannia",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 5,
+   "leadership": 6,
+   "learning": 6
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Mission to the English."
+ },
+ {
+  "id": "isidore",
+  "name": "Isidore of Seville",
+  "born": 560,
+  "died": 636,
+  "role": "scholar",
+  "region": "hispania",
+  "traits": [
+   "scholar"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 5,
+   "leadership": 5,
+   "learning": 9
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Etymologies."
+ },
+ {
+  "id": "columbanus",
+  "name": "Columbanus",
+  "born": 543,
+  "died": 615,
+  "role": "missionary",
+  "region": "gallia",
+  "traits": [
+   "missionary"
+  ],
+  "theology": -0.2,
+  "politics": -0.3,
+  "abilities": {
+   "admin": 4,
+   "diplomacy": 5,
+   "leadership": 7,
+   "learning": 7
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Irish peregrinus."
+ },
+ {
+  "id": "bede",
+  "name": "Bede",
+  "born": 673,
+  "died": 735,
+  "role": "scholar",
+  "region": "britannia",
+  "traits": [
+   "scholar"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 4,
+   "diplomacy": 3,
+   "leadership": 5,
+   "learning": 9
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Ecclesiastical History."
+ },
+ {
+  "id": "boniface",
+  "name": "Boniface",
+  "born": 675,
+  "died": 754,
+  "role": "missionary",
+  "region": "germania",
+  "traits": [
+   "missionary"
+  ],
+  "theology": -0.1,
+  "politics": 0.2,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Apostle of Germany."
+ },
+ {
+  "id": "willibrord",
+  "name": "Willibrord",
+  "born": 658,
+  "died": 739,
+  "role": "missionary",
+  "region": "germania",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 5,
+   "leadership": 6,
+   "learning": 6
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Apostle of the Frisians."
+ },
+ {
+  "id": "alcuin",
+  "name": "Alcuin of York",
+  "born": 735,
+  "died": 804,
+  "role": "adviser",
+  "region": "gallia",
+  "traits": [
+   "scholar"
+  ],
+  "theology": 0,
+  "politics": 0.4,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 5,
+   "leadership": 6,
+   "learning": 9
+  },
+  "faction": "powers",
+  "historicity": "historical",
+  "bio": "Carolingian renaissance."
+ },
+ {
+  "id": "charlemagne",
+  "name": "Charlemagne",
+  "born": 742,
+  "died": 814,
+  "role": "ruler",
+  "region": "gallia",
+  "traits": [
+   "strategist"
+  ],
+  "theology": 0,
+  "politics": 0.8,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 8,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "powers",
+  "historicity": "historical",
+  "bio": "King of the Franks, emperor 800."
+ },
+ {
+  "id": "cyril-method",
+  "name": "Cyril (Constantine) the Philosopher",
+  "born": 827,
+  "died": 869,
+  "role": "missionary",
+  "region": "illyricum",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0.3,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Apostle to the Slavs."
+ },
+ {
+  "id": "methodius",
+  "name": "Methodius",
+  "born": 815,
+  "died": 885,
+  "role": "missionary",
+  "region": "illyricum",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 7
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Slavonic liturgy."
+ },
+ {
+  "id": "ansgar",
+  "name": "Ansgar",
+  "born": 801,
+  "died": 865,
+  "role": "missionary",
+  "region": "scandia",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 6,
+   "leadership": 6,
+   "learning": 7
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Apostle of the North."
+ },
+ {
+  "id": "odo",
+  "name": "Odo of Cluny",
+  "born": 878,
+  "died": 942,
+  "role": "superior",
+  "region": "gallia",
+  "traits": [
+   "reformer"
+  ],
+  "theology": -0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 5,
+   "leadership": 7,
+   "learning": 7
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Cluniac reform."
+ },
+ {
+  "id": "adalbert",
+  "name": "Adalbert of Prague",
+  "born": 956,
+  "died": 997,
+  "role": "missionary",
+  "region": "polonia",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 5,
+   "leadership": 6,
+   "learning": 7
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Martyr among Prussians."
+ },
+ {
+  "id": "humbert",
+  "name": "Humbert of Silva Candida",
+  "born": 1000,
+  "died": 1061,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "reformer"
+  ],
+  "theology": -0.6,
+  "politics": -0.2,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 4,
+   "leadership": 6,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Legate of 1054."
+ },
+ {
+  "id": "peter-damian",
+  "name": "Peter Damian",
+  "born": 1007,
+  "died": 1072,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "reformer"
+  ],
+  "theology": -0.3,
+  "politics": -0.3,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 4,
+   "leadership": 6,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Reformer and monk."
+ },
+ {
+  "id": "hildebrand",
+  "name": "Hildebrand of Sovana",
+  "born": 1015,
+  "died": 1085,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "reformer"
+  ],
+  "theology": -0.4,
+  "politics": -0.6,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 8,
+   "leadership": 8,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Architect of the Gregorian reform.",
+  "papabile": true
+ },
+ {
+  "id": "henry-iv",
+  "name": "Henry IV",
+  "born": 1050,
+  "died": 1106,
+  "role": "ruler",
+  "region": "germania",
+  "traits": [
+   "strategist"
+  ],
+  "theology": 0,
+  "politics": 0.9,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 6
+  },
+  "faction": "powers",
+  "historicity": "historical",
+  "bio": "Emperor at Canossa."
+ },
+ {
+  "id": "anselm",
+  "name": "Anselm of Canterbury",
+  "born": 1033,
+  "died": 1109,
+  "role": "bishop",
+  "region": "britannia",
+  "traits": [
+   "scholar"
+  ],
+  "theology": -0.1,
+  "politics": -0.2,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 5,
+   "leadership": 8,
+   "learning": 9
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Faith seeking understanding."
+ },
+ {
+  "id": "bernard",
+  "name": "Bernard of Clairvaux",
+  "born": 1090,
+  "died": 1153,
+  "role": "superior",
+  "region": "gallia",
+  "traits": [
+   "preacher"
+  ],
+  "theology": -0.4,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 7,
+   "leadership": 8,
+   "learning": 9
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Cistercian leader."
+ },
+ {
+  "id": "hildegard",
+  "name": "Hildegard of Bingen",
+  "born": 1098,
+  "died": 1179,
+  "role": "superior",
+  "region": "germania",
+  "traits": [
+   "visionary"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 5,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Abbess and polymath."
+ },
+ {
+  "id": "becket",
+  "name": "Thomas Becket",
+  "born": 1119,
+  "died": 1170,
+  "role": "bishop",
+  "region": "britannia",
+  "traits": [
+   "conservative"
+  ],
+  "theology": -0.3,
+  "politics": -0.7,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 5,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Martyred at Canterbury."
+ },
+ {
+  "id": "lotario",
+  "name": "Lotario dei Conti di Segni",
+  "born": 1160,
+  "died": 1216,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "strategist"
+  ],
+  "theology": -0.2,
+  "politics": 0.2,
+  "abilities": {
+   "admin": 9,
+   "diplomacy": 8,
+   "leadership": 8,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Jurist (later Innocent III).",
+  "papabile": true
+ },
+ {
+  "id": "francis",
+  "name": "Francis of Assisi",
+  "born": 1181,
+  "died": 1226,
+  "role": "superior",
+  "region": "italia",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": 0.3,
+  "politics": 0,
+  "abilities": {
+   "admin": 3,
+   "diplomacy": 6,
+   "leadership": 9,
+   "learning": 9
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Poverello."
+ },
+ {
+  "id": "clare",
+  "name": "Clare of Assisi",
+  "born": 1194,
+  "died": 1253,
+  "role": "superior",
+  "region": "italia",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 5,
+   "leadership": 7,
+   "learning": 7
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Poor Clares."
+ },
+ {
+  "id": "dominic",
+  "name": "Dominic de Guzmán",
+  "born": 1170,
+  "died": 1221,
+  "role": "superior",
+  "region": "hispania",
+  "traits": [
+   "preacher"
+  ],
+  "theology": -0.1,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Order of Preachers."
+ },
+ {
+  "id": "frederick-ii",
+  "name": "Frederick II",
+  "born": 1194,
+  "died": 1250,
+  "role": "ruler",
+  "region": "italia",
+  "traits": [
+   "strategist"
+  ],
+  "theology": 0.5,
+  "politics": 0.9,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "powers",
+  "historicity": "historical",
+  "bio": "Stupor mundi."
+ },
+ {
+  "id": "aquinas",
+  "name": "Thomas Aquinas",
+  "born": 1225,
+  "died": 1274,
+  "role": "scholar",
+  "region": "italia",
+  "traits": [
+   "scholar"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 5,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Doctor Angelicus."
+ },
+ {
+  "id": "bonaventure",
+  "name": "Bonaventure",
+  "born": 1221,
+  "died": 1274,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "scholar"
+  ],
+  "theology": -0.1,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Franciscan minister general.",
+  "papabile": true
+ },
+ {
+  "id": "louis-ix",
+  "name": "Louis IX",
+  "born": 1214,
+  "died": 1270,
+  "role": "ruler",
+  "region": "gallia",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": -0.2,
+  "politics": 0.5,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 7
+  },
+  "faction": "powers",
+  "historicity": "historical",
+  "bio": "Saint-king of France."
+ },
+ {
+  "id": "catherine-siena",
+  "name": "Catherine of Siena",
+  "born": 1347,
+  "died": 1380,
+  "role": "adviser",
+  "region": "italia",
+  "traits": [
+   "preacher"
+  ],
+  "theology": 0,
+  "politics": -0.3,
+  "abilities": {
+   "admin": 4,
+   "diplomacy": 7,
+   "leadership": 9,
+   "learning": 7
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Urged return from Avignon."
+ },
+ {
+  "id": "albornoz",
+  "name": "Gil Álvarez de Albornoz",
+  "born": 1310,
+  "died": 1367,
+  "role": "cardinal",
+  "region": "hispania",
+  "traits": [
+   "strategist"
+  ],
+  "theology": -0.1,
+  "politics": 0.4,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 8,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Restored the Papal States."
+ },
+ {
+  "id": "nicholas-cusa",
+  "name": "Nicholas of Cusa",
+  "born": 1401,
+  "died": 1464,
+  "role": "cardinal",
+  "region": "germania",
+  "traits": [
+   "reformer"
+  ],
+  "theology": 0.4,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Philosopher-cardinal.",
+  "papabile": true
+ },
+ {
+  "id": "bessarion",
+  "name": "Basil Bessarion",
+  "born": 1403,
+  "died": 1472,
+  "role": "cardinal",
+  "region": "graecia",
+  "traits": [
+   "diplomat"
+  ],
+  "theology": 0.3,
+  "politics": 0.2,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 8,
+   "leadership": 6,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Greek cardinal of Florence.",
+  "papabile": true
+ },
+ {
+  "id": "torquemada-j",
+  "name": "Juan de Torquemada",
+  "born": 1388,
+  "died": 1468,
+  "role": "cardinal",
+  "region": "hispania",
+  "traits": [
+   "conservative"
+  ],
+  "theology": -0.4,
+  "politics": 0.2,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 5,
+   "leadership": 6,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Ecclesiologist."
+ },
+ {
+  "id": "cisneros",
+  "name": "Francisco Jiménez de Cisneros",
+  "born": 1436,
+  "died": 1517,
+  "role": "cardinal",
+  "region": "hispania",
+  "traits": [
+   "reformer"
+  ],
+  "theology": -0.2,
+  "politics": 0.6,
+  "abilities": {
+   "admin": 9,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Reformer, Complutensian Polyglot."
+ },
+ {
+  "id": "erasmus",
+  "name": "Erasmus of Rotterdam",
+  "born": 1466,
+  "died": 1536,
+  "role": "scholar",
+  "region": "germania",
+  "traits": [
+   "scholar"
+  ],
+  "theology": 0.5,
+  "politics": 0,
+  "abilities": {
+   "admin": 3,
+   "diplomacy": 5,
+   "leadership": 5,
+   "learning": 9
+  },
+  "faction": "public",
+  "historicity": "historical",
+  "bio": "Humanist."
+ },
+ {
+  "id": "luther",
+  "name": "Martin Luther",
+  "born": 1483,
+  "died": 1546,
+  "role": "scholar",
+  "region": "germania",
+  "traits": [
+   "preacher"
+  ],
+  "theology": 0.95,
+  "politics": 0,
+  "abilities": {
+   "admin": 4,
+   "diplomacy": 6,
+   "leadership": 8,
+   "learning": 9
+  },
+  "faction": "public",
+  "historicity": "historical",
+  "bio": "Augustinian friar."
+ },
+ {
+  "id": "cajetan",
+  "name": "Thomas Cajetan",
+  "born": 1469,
+  "died": 1534,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "scholar"
+  ],
+  "theology": -0.2,
+  "politics": 0.2,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 6,
+   "leadership": 8,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Met Luther at Augsburg.",
+  "papabile": true
+ },
+ {
+  "id": "las-casas",
+  "name": "Bartolomé de las Casas",
+  "born": 1484,
+  "died": 1566,
+  "role": "bishop",
+  "region": "mesoamerica",
+  "traits": [
+   "reformer"
+  ],
+  "theology": 0.4,
+  "politics": -0.5,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 6,
+   "leadership": 8,
+   "learning": 9
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Defender of the Indians."
+ },
+ {
+  "id": "vitoria",
+  "name": "Francisco de Vitoria",
+  "born": 1483,
+  "died": 1546,
+  "role": "scholar",
+  "region": "hispania",
+  "traits": [
+   "scholar"
+  ],
+  "theology": 0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 5,
+   "leadership": 6,
+   "learning": 9
+  },
+  "faction": "public",
+  "historicity": "historical",
+  "bio": "School of Salamanca."
+ },
+ {
+  "id": "thomas-more",
+  "name": "Thomas More",
+  "born": 1478,
+  "died": 1535,
+  "role": "adviser",
+  "region": "britannia",
+  "traits": [
+   "scholar"
+  ],
+  "theology": -0.2,
+  "politics": 0.4,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 6,
+   "leadership": 6,
+   "learning": 9
+  },
+  "faction": "powers",
+  "historicity": "historical",
+  "bio": "Martyr chancellor."
+ },
+ {
+  "id": "fisher",
+  "name": "John Fisher",
+  "born": 1469,
+  "died": 1535,
+  "role": "cardinal",
+  "region": "britannia",
+  "traits": [
+   "conservative"
+  ],
+  "theology": -0.3,
+  "politics": -0.3,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 5,
+   "leadership": 6,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Martyr bishop."
+ },
+ {
+  "id": "henry-viii",
+  "name": "Henry VIII",
+  "born": 1491,
+  "died": 1547,
+  "role": "ruler",
+  "region": "britannia",
+  "traits": [
+   "strategist"
+  ],
+  "theology": 0.2,
+  "politics": 0.9,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 6,
+   "leadership": 6,
+   "learning": 7
+  },
+  "faction": "powers",
+  "historicity": "historical",
+  "bio": "King of England."
+ },
+ {
+  "id": "charles-v",
+  "name": "Charles V",
+  "born": 1500,
+  "died": 1558,
+  "role": "ruler",
+  "region": "hispania",
+  "traits": [
+   "strategist"
+  ],
+  "theology": -0.1,
+  "politics": 0.8,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 7
+  },
+  "faction": "powers",
+  "historicity": "historical",
+  "bio": "Emperor."
+ },
+ {
+  "id": "ignatius-l",
+  "name": "Ignatius of Loyola",
+  "born": 1491,
+  "died": 1556,
+  "role": "superior",
+  "region": "hispania",
+  "traits": [
+   "administrator"
+  ],
+  "theology": -0.1,
+  "politics": 0,
+  "abilities": {
+   "admin": 9,
+   "diplomacy": 7,
+   "leadership": 8,
+   "learning": 8
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Founder of the Jesuits."
+ },
+ {
+  "id": "xavier",
+  "name": "Francis Xavier",
+  "born": 1506,
+  "died": 1552,
+  "role": "missionary",
+  "region": "india",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 7,
+   "leadership": 8,
+   "learning": 8
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Apostle of the Indies."
+ },
+ {
+  "id": "contarini",
+  "name": "Gasparo Contarini",
+  "born": 1483,
+  "died": 1542,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "diplomat"
+  ],
+  "theology": 0.4,
+  "politics": 0.2,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 8,
+   "leadership": 6,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Reform cardinal.",
+  "papabile": true
+ },
+ {
+  "id": "pole",
+  "name": "Reginald Pole",
+  "born": 1500,
+  "died": 1558,
+  "role": "cardinal",
+  "region": "britannia",
+  "traits": [
+   "reformer"
+  ],
+  "theology": 0.3,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 7,
+   "leadership": 6,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Legate to England.",
+  "papabile": true
+ },
+ {
+  "id": "borromeo",
+  "name": "Charles Borromeo",
+  "born": 1538,
+  "died": 1584,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "reformer"
+  ],
+  "theology": -0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 9,
+   "diplomacy": 7,
+   "leadership": 8,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Tridentine reformer.",
+  "papabile": true
+ },
+ {
+  "id": "teresa",
+  "name": "Teresa of Ávila",
+  "born": 1515,
+  "died": 1582,
+  "role": "superior",
+  "region": "hispania",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 6,
+   "leadership": 8,
+   "learning": 9
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Carmelite reformer."
+ },
+ {
+  "id": "john-cross",
+  "name": "John of the Cross",
+  "born": 1542,
+  "died": 1591,
+  "role": "superior",
+  "region": "hispania",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 4,
+   "diplomacy": 4,
+   "leadership": 6,
+   "learning": 9
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Mystic."
+ },
+ {
+  "id": "philip-neri",
+  "name": "Philip Neri",
+  "born": 1515,
+  "died": 1595,
+  "role": "presbyter",
+  "region": "italia",
+  "traits": [
+   "preacher"
+  ],
+  "theology": 0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 7,
+   "leadership": 9,
+   "learning": 7
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Oratory."
+ },
+ {
+  "id": "bellarmine",
+  "name": "Robert Bellarmine",
+  "born": 1542,
+  "died": 1621,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "scholar"
+  ],
+  "theology": -0.2,
+  "politics": 0.1,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 6,
+   "leadership": 8,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Controversialist.",
+  "papabile": true
+ },
+ {
+  "id": "ricci",
+  "name": "Matteo Ricci",
+  "born": 1552,
+  "died": 1610,
+  "role": "missionary",
+  "region": "china",
+  "traits": [
+   "diplomat"
+  ],
+  "theology": 0.5,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 8,
+   "leadership": 8,
+   "learning": 9
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Jesuit at the Ming court."
+ },
+ {
+  "id": "valignano",
+  "name": "Alessandro Valignano",
+  "born": 1539,
+  "died": 1606,
+  "role": "missionary",
+  "region": "japan",
+  "traits": [
+   "administrator"
+  ],
+  "theology": 0.4,
+  "politics": 0,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Visitor to the East."
+ },
+ {
+  "id": "nobili",
+  "name": "Roberto de Nobili",
+  "born": 1577,
+  "died": 1656,
+  "role": "missionary",
+  "region": "india",
+  "traits": [
+   "visionary"
+  ],
+  "theology": 0.6,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Inculturation in Madurai."
+ },
+ {
+  "id": "galileo",
+  "name": "Galileo Galilei",
+  "born": 1564,
+  "died": 1642,
+  "role": "scholar",
+  "region": "italia",
+  "traits": [
+   "scholar"
+  ],
+  "theology": 0.5,
+  "politics": 0,
+  "abilities": {
+   "admin": 4,
+   "diplomacy": 5,
+   "leadership": 6,
+   "learning": 9
+  },
+  "faction": "public",
+  "historicity": "historical",
+  "bio": "Astronomer."
+ },
+ {
+  "id": "rose-lima",
+  "name": "Rose of Lima",
+  "born": 1586,
+  "died": 1617,
+  "role": "benefactor",
+  "region": "andes",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 3,
+   "diplomacy": 3,
+   "leadership": 6,
+   "learning": 7
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "First saint of the Americas."
+ },
+ {
+  "id": "martin-porres",
+  "name": "Martin de Porres",
+  "born": 1579,
+  "died": 1639,
+  "role": "superior",
+  "region": "andes",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": 0.1,
+  "politics": 0,
+  "abilities": {
+   "admin": 4,
+   "diplomacy": 3,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Dominican brother of Lima."
+ },
+ {
+  "id": "vincent-paul",
+  "name": "Vincent de Paul",
+  "born": 1581,
+  "died": 1660,
+  "role": "superior",
+  "region": "gallia",
+  "traits": [
+   "administrator"
+  ],
+  "theology": 0.1,
+  "politics": 0,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Charity organiser."
+ },
+ {
+  "id": "richelieu",
+  "name": "Armand-Jean du Plessis de Richelieu",
+  "born": 1585,
+  "died": 1642,
+  "role": "cardinal",
+  "region": "gallia",
+  "traits": [
+   "strategist"
+  ],
+  "theology": 0,
+  "politics": 0.9,
+  "abilities": {
+   "admin": 9,
+   "diplomacy": 9,
+   "leadership": 5,
+   "learning": 8
+  },
+  "faction": "powers",
+  "historicity": "historical",
+  "bio": "Chief minister of France."
+ },
+ {
+  "id": "mazarin",
+  "name": "Jules Mazarin",
+  "born": 1602,
+  "died": 1661,
+  "role": "cardinal",
+  "region": "gallia",
+  "traits": [
+   "strategist"
+  ],
+  "theology": 0,
+  "politics": 0.8,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 9,
+   "leadership": 5,
+   "learning": 7
+  },
+  "faction": "powers",
+  "historicity": "historical",
+  "bio": "Statesman cardinal."
+ },
+ {
+  "id": "laval",
+  "name": "François de Laval",
+  "born": 1623,
+  "died": 1708,
+  "role": "bishop",
+  "region": "naeast",
+  "traits": [
+   "administrator"
+  ],
+  "theology": -0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 6,
+   "leadership": 6,
+   "learning": 7
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Bishop of Quebec."
+ },
+ {
+  "id": "kateri",
+  "name": "Kateri Tekakwitha",
+  "born": 1656,
+  "died": 1680,
+  "role": "benefactor",
+  "region": "naeast",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 3,
+   "diplomacy": 3,
+   "leadership": 5,
+   "learning": 7
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Mohawk saint."
+ },
+ {
+  "id": "alphonsus",
+  "name": "Alphonsus Liguori",
+  "born": 1696,
+  "died": 1787,
+  "role": "bishop",
+  "region": "italia",
+  "traits": [
+   "scholar"
+  ],
+  "theology": 0.1,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Moral theologian."
+ },
+ {
+  "id": "serra",
+  "name": "Junípero Serra",
+  "born": 1713,
+  "died": 1784,
+  "role": "missionary",
+  "region": "nawest",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 6,
+   "leadership": 6,
+   "learning": 7
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "California missions; legacy contested."
+ },
+ {
+  "id": "consalvi",
+  "name": "Ercole Consalvi",
+  "born": 1757,
+  "died": 1824,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "diplomat"
+  ],
+  "theology": 0.3,
+  "politics": 0.4,
+  "abilities": {
+   "admin": 9,
+   "diplomacy": 9,
+   "leadership": 6,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Concordat of 1801, Congress of Vienna.",
+  "papabile": true
+ },
+ {
+  "id": "napoleon",
+  "name": "Napoleon Bonaparte",
+  "born": 1769,
+  "died": 1821,
+  "role": "ruler",
+  "region": "gallia",
+  "traits": [
+   "strategist"
+  ],
+  "theology": 0.6,
+  "politics": 1,
+  "abilities": {
+   "admin": 9,
+   "diplomacy": 9,
+   "leadership": 6,
+   "learning": 8
+  },
+  "faction": "powers",
+  "historicity": "historical",
+  "bio": "Emperor of the French."
+ },
+ {
+  "id": "newman",
+  "name": "John Henry Newman",
+  "born": 1801,
+  "died": 1890,
+  "role": "cardinal",
+  "region": "britannia",
+  "traits": [
+   "scholar"
+  ],
+  "theology": 0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 5,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Development of doctrine."
+ },
+ {
+  "id": "antonelli",
+  "name": "Giacomo Antonelli",
+  "born": 1806,
+  "died": 1876,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "strategist"
+  ],
+  "theology": -0.3,
+  "politics": 0.6,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 8,
+   "leadership": 5,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Secretary of State."
+ },
+ {
+  "id": "manning",
+  "name": "Henry Edward Manning",
+  "born": 1808,
+  "died": 1892,
+  "role": "cardinal",
+  "region": "britannia",
+  "traits": [
+   "reformer"
+  ],
+  "theology": -0.3,
+  "politics": -0.5,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Social reformer; London dock strike."
+ },
+ {
+  "id": "bosco",
+  "name": "John Bosco",
+  "born": 1815,
+  "died": 1888,
+  "role": "superior",
+  "region": "italia",
+  "traits": [
+   "preacher"
+  ],
+  "theology": 0.1,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 7,
+   "leadership": 9,
+   "learning": 7
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Salesians and youth."
+ },
+ {
+  "id": "damien",
+  "name": "Damien of Molokai",
+  "born": 1840,
+  "died": 1889,
+  "role": "missionary",
+  "region": "oceania",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 4,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Leper colony."
+ },
+ {
+  "id": "lavigerie",
+  "name": "Charles Lavigerie",
+  "born": 1825,
+  "died": 1892,
+  "role": "cardinal",
+  "region": "africa",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0.2,
+  "politics": 0.3,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "White Fathers; anti-slavery.",
+  "papabile": true
+ },
+ {
+  "id": "ketteler",
+  "name": "Wilhelm von Ketteler",
+  "born": 1811,
+  "died": 1877,
+  "role": "bishop",
+  "region": "germania",
+  "traits": [
+   "reformer"
+  ],
+  "theology": 0,
+  "politics": -0.3,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Social bishop."
+ },
+ {
+  "id": "bismarck",
+  "name": "Otto von Bismarck",
+  "born": 1815,
+  "died": 1898,
+  "role": "ruler",
+  "region": "germania",
+  "traits": [
+   "strategist"
+  ],
+  "theology": 0.3,
+  "politics": 1,
+  "abilities": {
+   "admin": 9,
+   "diplomacy": 9,
+   "leadership": 5,
+   "learning": 8
+  },
+  "faction": "powers",
+  "historicity": "historical",
+  "bio": "Kulturkampf."
+ },
+ {
+  "id": "gibbons",
+  "name": "James Gibbons",
+  "born": 1834,
+  "died": 1921,
+  "role": "cardinal",
+  "region": "naeast",
+  "traits": [
+   "pragmatist"
+  ],
+  "theology": 0.3,
+  "politics": 0.2,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 8,
+   "leadership": 6,
+   "learning": 7
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "American cardinal.",
+  "papabile": true
+ },
+ {
+  "id": "cabrini",
+  "name": "Frances Xavier Cabrini",
+  "born": 1850,
+  "died": 1917,
+  "role": "superior",
+  "region": "naeast",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0.1,
+  "politics": 0,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "mission",
+  "historicity": "historical",
+  "bio": "Immigrants' patron."
+ },
+ {
+  "id": "thérèse",
+  "name": "Thérèse of Lisieux",
+  "born": 1873,
+  "died": 1897,
+  "role": "superior",
+  "region": "gallia",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 3,
+   "diplomacy": 3,
+   "leadership": 6,
+   "learning": 9
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Little Way."
+ },
+ {
+  "id": "merry-del-val",
+  "name": "Rafael Merry del Val",
+  "born": 1865,
+  "died": 1930,
+  "role": "cardinal",
+  "region": "hispania",
+  "traits": [
+   "conservative"
+  ],
+  "theology": -0.6,
+  "politics": 0.1,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 7,
+   "leadership": 6,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Secretary of State to Pius X.",
+  "papabile": true
+ },
+ {
+  "id": "gasparri",
+  "name": "Pietro Gasparri",
+  "born": 1852,
+  "died": 1934,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "administrator"
+  ],
+  "theology": 0,
+  "politics": 0.4,
+  "abilities": {
+   "admin": 9,
+   "diplomacy": 8,
+   "leadership": 6,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "1917 Code; Lateran Treaty.",
+  "papabile": true
+ },
+ {
+  "id": "pacelli",
+  "name": "Eugenio Pacelli",
+  "born": 1876,
+  "died": 1958,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "diplomat"
+  ],
+  "theology": -0.2,
+  "politics": 0.3,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 8,
+   "leadership": 6,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Nuncio and Secretary of State.",
+  "papabile": true
+ },
+ {
+  "id": "kolbe",
+  "name": "Maximilian Kolbe",
+  "born": 1894,
+  "died": 1941,
+  "role": "presbyter",
+  "region": "polonia",
+  "traits": [
+   "preacher"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Martyr of Auschwitz."
+ },
+ {
+  "id": "galen",
+  "name": "Clemens von Galen",
+  "born": 1878,
+  "died": 1946,
+  "role": "cardinal",
+  "region": "germania",
+  "traits": [
+   "conservative"
+  ],
+  "theology": -0.3,
+  "politics": -0.6,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "clergy",
+  "historicity": "historical",
+  "bio": "Lion of Münster."
+ },
+ {
+  "id": "stepinac",
+  "name": "Aloysius Stepinac",
+  "born": 1898,
+  "died": 1960,
+  "role": "cardinal",
+  "region": "illyricum",
+  "traits": [
+   "conservative"
+  ],
+  "theology": -0.4,
+  "politics": -0.3,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 5,
+   "leadership": 6,
+   "learning": 7
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Imprisoned archbishop."
+ },
+ {
+  "id": "mindszenty",
+  "name": "József Mindszenty",
+  "born": 1892,
+  "died": 1975,
+  "role": "cardinal",
+  "region": "illyricum",
+  "traits": [
+   "conservative"
+  ],
+  "theology": -0.6,
+  "politics": -0.8,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 5,
+   "leadership": 6,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Hungarian primate."
+ },
+ {
+  "id": "wyszynski",
+  "name": "Stefan Wyszyński",
+  "born": 1901,
+  "died": 1981,
+  "role": "cardinal",
+  "region": "polonia",
+  "traits": [
+   "strategist"
+  ],
+  "theology": -0.3,
+  "politics": -0.4,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 8,
+   "leadership": 8,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Primate of Poland.",
+  "papabile": true
+ },
+ {
+  "id": "roncalli",
+  "name": "Angelo Roncalli",
+  "born": 1881,
+  "died": 1963,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "pragmatist"
+  ],
+  "theology": 0.3,
+  "politics": 0.1,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 8,
+   "leadership": 8,
+   "learning": 7
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Patriarch of Venice.",
+  "papabile": true
+ },
+ {
+  "id": "montini",
+  "name": "Giovanni Battista Montini",
+  "born": 1897,
+  "died": 1978,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "reformer"
+  ],
+  "theology": 0.4,
+  "politics": 0.1,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Archbishop of Milan.",
+  "papabile": true
+ },
+ {
+  "id": "ottaviani",
+  "name": "Alfredo Ottaviani",
+  "born": 1890,
+  "died": 1979,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "conservative"
+  ],
+  "theology": -0.8,
+  "politics": 0,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 5,
+   "leadership": 6,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Holy Office."
+ },
+ {
+  "id": "bea",
+  "name": "Augustin Bea",
+  "born": 1881,
+  "died": 1968,
+  "role": "cardinal",
+  "region": "germania",
+  "traits": [
+   "diplomat"
+  ],
+  "theology": 0.6,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Ecumenism."
+ },
+ {
+  "id": "suenens",
+  "name": "Léon-Joseph Suenens",
+  "born": 1904,
+  "died": 1996,
+  "role": "cardinal",
+  "region": "germania",
+  "traits": [
+   "reformer"
+  ],
+  "theology": 0.7,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 7,
+   "leadership": 8,
+   "learning": 7
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Moderator at Vatican II.",
+  "papabile": true
+ },
+ {
+  "id": "casaroli",
+  "name": "Agostino Casaroli",
+  "born": 1914,
+  "died": 1998,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "diplomat"
+  ],
+  "theology": 0.2,
+  "politics": 0.2,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 9,
+   "leadership": 5,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Ostpolitik."
+ },
+ {
+  "id": "wojtyla",
+  "name": "Karol Wojtyła",
+  "born": 1920,
+  "died": 2005,
+  "role": "cardinal",
+  "region": "polonia",
+  "traits": [
+   "preacher"
+  ],
+  "theology": -0.2,
+  "politics": -0.4,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 8,
+   "leadership": 9,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Archbishop of Kraków.",
+  "papabile": true
+ },
+ {
+  "id": "ratzinger",
+  "name": "Joseph Ratzinger",
+  "born": 1927,
+  "died": 2022,
+  "role": "cardinal",
+  "region": "germania",
+  "traits": [
+   "scholar"
+  ],
+  "theology": -0.4,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Theologian.",
+  "papabile": true
+ },
+ {
+  "id": "martini",
+  "name": "Carlo Maria Martini",
+  "born": 1927,
+  "died": 2012,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "scholar"
+  ],
+  "theology": 0.6,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 7,
+   "leadership": 8,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Archbishop of Milan.",
+  "papabile": true
+ },
+ {
+  "id": "teresa-calcutta",
+  "name": "Teresa of Calcutta",
+  "born": 1910,
+  "died": 1997,
+  "role": "superior",
+  "region": "india",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 6,
+   "leadership": 9,
+   "learning": 7
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Missionaries of Charity."
+ },
+ {
+  "id": "romero",
+  "name": "Óscar Romero",
+  "born": 1917,
+  "died": 1980,
+  "role": "bishop",
+  "region": "mesoamerica",
+  "traits": [
+   "preacher"
+  ],
+  "theology": 0.3,
+  "politics": -0.7,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 6,
+   "leadership": 8,
+   "learning": 7
+  },
+  "faction": "faithful",
+  "historicity": "historical",
+  "bio": "Martyr of San Salvador."
+ },
+ {
+  "id": "gantin",
+  "name": "Bernardin Gantin",
+  "born": 1922,
+  "died": 2008,
+  "role": "cardinal",
+  "region": "westafrica",
+  "traits": [
+   "administrator"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 7,
+   "leadership": 6,
+   "learning": 7
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "African cardinal-bishop.",
+  "papabile": true
+ },
+ {
+  "id": "arinze",
+  "name": "Francis Arinze",
+  "born": 1932,
+  "died": 2040,
+  "role": "cardinal",
+  "region": "westafrica",
+  "traits": [
+   "diplomat"
+  ],
+  "theology": -0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 8,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Interreligious dialogue.",
+  "papabile": true
+ },
+ {
+  "id": "bergoglio",
+  "name": "Jorge Mario Bergoglio",
+  "born": 1936,
+  "died": 2025,
+  "role": "cardinal",
+  "region": "plata",
+  "traits": [
+   "reformer"
+  ],
+  "theology": 0.5,
+  "politics": -0.2,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 8,
+   "leadership": 8,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Archbishop of Buenos Aires.",
+  "papabile": true
+ },
+ {
+  "id": "tagle",
+  "name": "Luis Antonio Tagle",
+  "born": 1957,
+  "died": 2045,
+  "role": "cardinal",
+  "region": "philippines",
+  "traits": [
+   "preacher"
+  ],
+  "theology": 0.4,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 8,
+   "leadership": 8,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Philippine cardinal.",
+  "papabile": true
+ },
+ {
+  "id": "parolin",
+  "name": "Pietro Parolin",
+  "born": 1955,
+  "died": 2045,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "diplomat"
+  ],
+  "theology": 0.1,
+  "politics": 0.2,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 9,
+   "leadership": 5,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Secretary of State.",
+  "papabile": true
+ },
+ {
+  "id": "turkson",
+  "name": "Peter Turkson",
+  "born": 1948,
+  "died": 2040,
+  "role": "cardinal",
+  "region": "westafrica",
+  "traits": [
+   "diplomat"
+  ],
+  "theology": 0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Ghanaian cardinal.",
+  "papabile": true
+ },
+ {
+  "id": "sarah",
+  "name": "Robert Sarah",
+  "born": 1945,
+  "died": 2040,
+  "role": "cardinal",
+  "region": "westafrica",
+  "traits": [
+   "traditionalist"
+  ],
+  "theology": -0.7,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Guinean cardinal."
+ },
+ {
+  "id": "zuppi",
+  "name": "Matteo Zuppi",
+  "born": 1955,
+  "died": 2045,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "diplomat"
+  ],
+  "theology": 0.4,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 8,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "historical",
+  "bio": "Peace envoy.",
+  "papabile": true
+ },
+ {
+  "id": "f-okafor",
+  "name": "Chiamaka Okafor (fictional)",
+  "born": 2040,
+  "died": 2130,
+  "role": "adviser",
+  "region": "westafrica",
+  "traits": [
+   "visionary"
+  ],
+  "theology": 0.3,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "mission",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: lay architect of the Lunar chaplaincy."
+ },
+ {
+  "id": "f-mensah",
+  "name": "Kwabena Mensah (fictional)",
+  "born": 2045,
+  "died": 2135,
+  "role": "cardinal",
+  "region": "westafrica",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 8,
+   "leadership": 8,
+   "learning": 7
+  },
+  "faction": "cardinals",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: Prefect for Evangelisation.",
+  "papabile": true
+ },
+ {
+  "id": "f-dsouza",
+  "name": "Anil D'Souza (fictional)",
+  "born": 2050,
+  "died": 2140,
+  "role": "cardinal",
+  "region": "india",
+  "traits": [
+   "scholar"
+  ],
+  "theology": 0.1,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: theologian of personhood.",
+  "papabile": true
+ },
+ {
+  "id": "f-reyes",
+  "name": "Isabel Reyes (fictional)",
+  "born": 2055,
+  "died": 2145,
+  "role": "superior",
+  "region": "philippines",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 6,
+   "leadership": 8,
+   "learning": 8
+  },
+  "faction": "faithful",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: founder of the Sisters of the Void."
+ },
+ {
+  "id": "f-tanaka",
+  "name": "Hiroshi Tanaka (fictional)",
+  "born": 2060,
+  "died": 2150,
+  "role": "scholar",
+  "region": "japan",
+  "traits": [
+   "scholar"
+  ],
+  "theology": 0.3,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 5,
+   "leadership": 6,
+   "learning": 9
+  },
+  "faction": "public",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: machine intelligence ethicist."
+ },
+ {
+  "id": "f-novak",
+  "name": "Tomas Novak (fictional)",
+  "born": 2075,
+  "died": 2165,
+  "role": "missionary",
+  "region": "x-luna",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 7
+  },
+  "faction": "mission",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: first lunar-born priest."
+ },
+ {
+  "id": "f-santos",
+  "name": "Mariana Santos (fictional)",
+  "born": 2080,
+  "died": 2170,
+  "role": "cardinal",
+  "region": "brazil",
+  "traits": [
+   "reformer"
+  ],
+  "theology": 0.5,
+  "politics": -0.2,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 8,
+   "leadership": 8,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: Brazilian cardinal.",
+  "papabile": true
+ },
+ {
+  "id": "f-abebe",
+  "name": "Yohannes Abebe (fictional)",
+  "born": 2090,
+  "died": 2180,
+  "role": "cardinal",
+  "region": "ethiopia",
+  "traits": [
+   "diplomat"
+  ],
+  "theology": 0,
+  "politics": 0.2,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 9,
+   "leadership": 6,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: Earth–Mars mediator.",
+  "papabile": true
+ },
+ {
+  "id": "f-lindqvist",
+  "name": "Sofia Lindqvist (fictional)",
+  "born": 2095,
+  "died": 2180,
+  "role": "adviser",
+  "region": "scandia",
+  "traits": [
+   "administrator"
+  ],
+  "theology": 0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 9,
+   "diplomacy": 6,
+   "leadership": 6,
+   "learning": 7
+  },
+  "faction": "public",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: Curia auditor."
+ },
+ {
+  "id": "f-chen",
+  "name": "Chen Wei (fictional)",
+  "born": 2100,
+  "died": 2190,
+  "role": "bishop",
+  "region": "china",
+  "traits": [
+   "pragmatist"
+  ],
+  "theology": 0.1,
+  "politics": 0.3,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 7,
+   "leadership": 6,
+   "learning": 7
+  },
+  "faction": "clergy",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: Bishop of Shanghai."
+ },
+ {
+  "id": "f-armstrong",
+  "name": "Gabriel Armstrong (fictional)",
+  "born": 2110,
+  "died": 2200,
+  "role": "bishop",
+  "region": "x-mars-north",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0.2,
+  "politics": -0.2,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 7,
+   "leadership": 8,
+   "learning": 7
+  },
+  "faction": "mission",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: first Bishop of Acidalia."
+ },
+ {
+  "id": "f-haddad",
+  "name": "Leila Haddad (fictional)",
+  "born": 2115,
+  "died": 2205,
+  "role": "diplomat",
+  "region": "levant",
+  "traits": [
+   "diplomat"
+  ],
+  "theology": 0.1,
+  "politics": 0.2,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 9,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "powers",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: nuncio to the Martian Commonwealth."
+ },
+ {
+  "id": "f-kim",
+  "name": "Joon Kim (fictional)",
+  "born": 2120,
+  "died": 2210,
+  "role": "cardinal",
+  "region": "x-orbital",
+  "traits": [
+   "strategist"
+  ],
+  "theology": -0.1,
+  "politics": 0.3,
+  "abilities": {
+   "admin": 8,
+   "diplomacy": 8,
+   "leadership": 6,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: habitat cardinal.",
+  "papabile": true
+ },
+ {
+  "id": "f-oneill",
+  "name": "Brigid O'Neill (fictional)",
+  "born": 2130,
+  "died": 2220,
+  "role": "superior",
+  "region": "hibernia",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "faithful",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: abbess of L5."
+ },
+ {
+  "id": "f-rossi",
+  "name": "Marco Rossi (fictional)",
+  "born": 2140,
+  "died": 2230,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "traditionalist"
+  ],
+  "theology": -0.6,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: Roman traditionalist leader.",
+  "papabile": true
+ },
+ {
+  "id": "f-ade",
+  "name": "Folake Ade (fictional)",
+  "born": 2150,
+  "died": 2240,
+  "role": "cardinal",
+  "region": "westafrica",
+  "traits": [
+   "reformer"
+  ],
+  "theology": 0.6,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 7,
+   "leadership": 8,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: reformist voice.",
+  "papabile": true
+ },
+ {
+  "id": "f-vasquez",
+  "name": "Ana Vásquez (fictional)",
+  "born": 2160,
+  "died": 2250,
+  "role": "missionary",
+  "region": "x-mars-tharsis",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0.2,
+  "politics": -0.3,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 7
+  },
+  "faction": "mission",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: miners' chaplain."
+ },
+ {
+  "id": "f-petrov",
+  "name": "Ilya Petrov (fictional)",
+  "born": 2170,
+  "died": 2260,
+  "role": "scholar",
+  "region": "russia",
+  "traits": [
+   "scholar"
+  ],
+  "theology": 0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 4,
+   "leadership": 6,
+   "learning": 9
+  },
+  "faction": "public",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: Orthodox–Catholic dialogue."
+ },
+ {
+  "id": "f-ngata",
+  "name": "Aroha Ngata (fictional)",
+  "born": 2180,
+  "died": 2270,
+  "role": "bishop",
+  "region": "oceania",
+  "traits": [
+   "visionary"
+  ],
+  "theology": 0.3,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "mission",
+  "historicity": "fictional",
+  "bio": "FICTIONAL."
+ },
+ {
+  "id": "f-moreau",
+  "name": "Luc Moreau (fictional)",
+  "born": 2200,
+  "died": 2290,
+  "role": "cardinal",
+  "region": "x-mars-hellas",
+  "traits": [
+   "reformer"
+  ],
+  "theology": 0.5,
+  "politics": -0.4,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 7,
+   "leadership": 8,
+   "learning": 7
+  },
+  "faction": "cardinals",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: Hellas autonomy advocate.",
+  "papabile": true
+ },
+ {
+  "id": "f-singh",
+  "name": "Priya Singh (fictional)",
+  "born": 2220,
+  "died": 2310,
+  "role": "adviser",
+  "region": "india",
+  "traits": [
+   "administrator"
+  ],
+  "theology": 0.1,
+  "politics": 0.1,
+  "abilities": {
+   "admin": 9,
+   "diplomacy": 6,
+   "leadership": 5,
+   "learning": 8
+  },
+  "faction": "public",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: Prefect of the Economy."
+ },
+ {
+  "id": "f-weber",
+  "name": "Klaus Weber (fictional)",
+  "born": 2240,
+  "died": 2330,
+  "role": "cardinal",
+  "region": "germania",
+  "traits": [
+   "scholar"
+  ],
+  "theology": -0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "fictional",
+  "bio": "FICTIONAL.",
+  "papabile": true
+ },
+ {
+  "id": "f-mbeki",
+  "name": "Thandi Mbeki (fictional)",
+  "born": 2260,
+  "died": 2350,
+  "role": "superior",
+  "region": "southafrica",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 6,
+   "leadership": 8,
+   "learning": 8
+  },
+  "faction": "faithful",
+  "historicity": "fictional",
+  "bio": "FICTIONAL."
+ },
+ {
+  "id": "f-ceres",
+  "name": "Barbara Okoye (fictional)",
+  "born": 2280,
+  "died": 2370,
+  "role": "missionary",
+  "region": "x-ceres",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0.2,
+  "politics": -0.2,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 7
+  },
+  "faction": "mission",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: Belt missionary."
+ },
+ {
+  "id": "f-europa",
+  "name": "Dmitri Sokolov (fictional)",
+  "born": 2320,
+  "died": 2410,
+  "role": "scholar",
+  "region": "x-europa",
+  "traits": [
+   "scholar"
+  ],
+  "theology": 0.3,
+  "politics": 0,
+  "abilities": {
+   "admin": 5,
+   "diplomacy": 5,
+   "leadership": 6,
+   "learning": 9
+  },
+  "faction": "public",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: astrobiologist-priest."
+ },
+ {
+  "id": "f-titan",
+  "name": "Amara Diallo (fictional)",
+  "born": 2380,
+  "died": 2470,
+  "role": "bishop",
+  "region": "x-titan",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "mission",
+  "historicity": "fictional",
+  "bio": "FICTIONAL."
+ },
+ {
+  "id": "f-gen1",
+  "name": "Elena Varga (fictional)",
+  "born": 2400,
+  "died": 2490,
+  "role": "cardinal",
+  "region": "x-orbital",
+  "traits": [
+   "visionary"
+  ],
+  "theology": 0.4,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 7,
+   "leadership": 8,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: chaplain-general of the generation ships.",
+  "papabile": true
+ },
+ {
+  "id": "f-gen2",
+  "name": "Soren Achebe (fictional)",
+  "born": 2430,
+  "died": 2520,
+  "role": "cardinal",
+  "region": "x-mars-north",
+  "traits": [
+   "administrator"
+  ],
+  "theology": 0,
+  "politics": 0.1,
+  "abilities": {
+   "admin": 9,
+   "diplomacy": 7,
+   "leadership": 6,
+   "learning": 7
+  },
+  "faction": "cardinals",
+  "historicity": "fictional",
+  "bio": "FICTIONAL.",
+  "papabile": true
+ },
+ {
+  "id": "f-ai",
+  "name": "Mother Juno Hale (fictional)",
+  "born": 2450,
+  "died": 2540,
+  "role": "superior",
+  "region": "x-luna",
+  "traits": [
+   "scholar"
+  ],
+  "theology": 0.3,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "public",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: Academy for Artificial Minds."
+ },
+ {
+  "id": "f-prox1",
+  "name": "Teodor Ilić (fictional)",
+  "born": 2520,
+  "died": 2610,
+  "role": "bishop",
+  "region": "x-exo-proxima",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 7,
+   "leadership": 8,
+   "learning": 7
+  },
+  "faction": "mission",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: first bishop beyond the Sun."
+ },
+ {
+  "id": "f-prox2",
+  "name": "Nia Okonkwo (fictional)",
+  "born": 2540,
+  "died": 2630,
+  "role": "cardinal",
+  "region": "x-exo-proxima",
+  "traits": [
+   "reformer"
+  ],
+  "theology": 0.5,
+  "politics": -0.2,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 7,
+   "leadership": 8,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "fictional",
+  "bio": "FICTIONAL.",
+  "papabile": true
+ },
+ {
+  "id": "f-trap",
+  "name": "Ravi Menon (fictional)",
+  "born": 2600,
+  "died": 2690,
+  "role": "cardinal",
+  "region": "x-exo-trappist",
+  "traits": [
+   "diplomat"
+  ],
+  "theology": 0.1,
+  "politics": 0.2,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 9,
+   "leadership": 6,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "fictional",
+  "bio": "FICTIONAL.",
+  "papabile": true
+ },
+ {
+  "id": "f-tauc",
+  "name": "Mei Lin (fictional)",
+  "born": 2660,
+  "died": 2750,
+  "role": "diplomat",
+  "region": "x-exo-taucet",
+  "traits": [
+   "diplomat"
+  ],
+  "theology": 0.3,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 9,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "powers",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: envoy to the Secular Federation."
+ },
+ {
+  "id": "f-kep",
+  "name": "Kofi Asante (fictional)",
+  "born": 2750,
+  "died": 2840,
+  "role": "missionary",
+  "region": "x-exo-kepler",
+  "traits": [
+   "missionary"
+  ],
+  "theology": 0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 7
+  },
+  "faction": "mission",
+  "historicity": "fictional",
+  "bio": "FICTIONAL."
+ },
+ {
+  "id": "f-gal1",
+  "name": "Arun Bose (fictional)",
+  "born": 2500,
+  "died": 2590,
+  "role": "cardinal",
+  "region": "italia",
+  "traits": [
+   "traditionalist"
+  ],
+  "theology": -0.6,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 6,
+   "leadership": 7,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "fictional",
+  "bio": "FICTIONAL: Roman curialist.",
+  "papabile": true
+ },
+ {
+  "id": "f-gal2",
+  "name": "Juno Marsh (fictional)",
+  "born": 2560,
+  "died": 2650,
+  "role": "cardinal",
+  "region": "x-mars-tharsis",
+  "traits": [
+   "visionary"
+  ],
+  "theology": 0.5,
+  "politics": 0,
+  "abilities": {
+   "admin": 7,
+   "diplomacy": 7,
+   "leadership": 7,
+   "learning": 9
+  },
+  "faction": "cardinals",
+  "historicity": "fictional",
+  "bio": "FICTIONAL.",
+  "papabile": true
+ },
+ {
+  "id": "f-gal3",
+  "name": "Teresa Quispe (fictional)",
+  "born": 2620,
+  "died": 2710,
+  "role": "cardinal",
+  "region": "andes",
+  "traits": [
+   "spiritual"
+  ],
+  "theology": 0,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 7,
+   "leadership": 8,
+   "learning": 8
+  },
+  "faction": "cardinals",
+  "historicity": "fictional",
+  "bio": "FICTIONAL.",
+  "papabile": true
+ },
+ {
+  "id": "f-gal4",
+  "name": "Matthias Brandt (fictional)",
+  "born": 2680,
+  "died": 2770,
+  "role": "cardinal",
+  "region": "germania",
+  "traits": [
+   "administrator"
+  ],
+  "theology": -0.1,
+  "politics": 0.1,
+  "abilities": {
+   "admin": 9,
+   "diplomacy": 7,
+   "leadership": 6,
+   "learning": 7
+  },
+  "faction": "cardinals",
+  "historicity": "fictional",
+  "bio": "FICTIONAL.",
+  "papabile": true
+ },
+ {
+  "id": "f-gal5",
+  "name": "Ama Owusu (fictional)",
+  "born": 2740,
+  "died": 2830,
+  "role": "cardinal",
+  "region": "westafrica",
+  "traits": [
+   "preacher"
+  ],
+  "theology": 0.2,
+  "politics": 0,
+  "abilities": {
+   "admin": 6,
+   "diplomacy": 8,
+   "leadership": 9,
+   "learning": 7
+  },
+  "faction": "cardinals",
+  "historicity": "fictional",
+  "bio": "FICTIONAL.",
+  "papabile": true
+ }
+]

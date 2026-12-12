@@ -1,0 +1,699 @@
+[
+ {
+  "id": "cv-acclamation",
+  "title": "Acclamation by the Roman Church",
+  "text": "Clergy and people gather; a respected presbyter is acclaimed.",
+  "condition": {
+   "minYear": 30,
+   "maxYear": 500
+  },
+  "modifiers": {
+   "rounds": 3
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-persecution",
+  "title": "Election in hiding",
+  "text": "Under persecution the electors meet secretly in the catacombs.",
+  "condition": {
+   "minYear": 30,
+   "maxYear": 313
+  },
+  "modifiers": {
+   "rounds": 2,
+   "ageBias": -0.5
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-schism-251",
+  "title": "Rival rigorist claimant",
+  "text": "A rigorist party threatens to elect its own bishop, as Novatian did in 251.",
+  "condition": {
+   "minYear": 200,
+   "maxYear": 320
+  },
+  "modifiers": {
+   "unityHit": 8,
+   "reformBias": 0.3
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-damasus",
+  "title": "Contested election of 366",
+  "text": "Rival factions fight in the streets as in the Damasus–Ursinus contest.",
+  "condition": {
+   "minYear": 340,
+   "maxYear": 450
+  },
+  "modifiers": {
+   "unityHit": 10,
+   "rounds": 4
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-imperial-confirm",
+  "title": "Imperial confirmation",
+  "text": "The emperor's representative must confirm the choice.",
+  "condition": {
+   "minYear": 450,
+   "maxYear": 800
+  },
+  "modifiers": {
+   "powerVeto": true
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-ostrogoth",
+  "title": "Gothic king's influence",
+  "text": "A Gothic king presses for his candidate.",
+  "condition": {
+   "minYear": 493,
+   "maxYear": 555
+  },
+  "modifiers": {
+   "powerVeto": true,
+   "outsiderChance": 0.4
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-byz-exarch",
+  "title": "The exarch's approval",
+  "text": "The Exarch of Ravenna must ratify the election.",
+  "condition": {
+   "minYear": 585,
+   "maxYear": 752
+  },
+  "modifiers": {
+   "powerVeto": true,
+   "rounds": 4
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-769",
+  "title": "Lateran Synod rules",
+  "text": "Only cardinal clergy may be elected after the disorder of 767–769.",
+  "condition": {
+   "minYear": 769,
+   "maxYear": 900
+  },
+  "modifiers": {
+   "ageBias": 0.3
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-pornocracy",
+  "title": "Roman aristocratic faction",
+  "text": "A powerful Roman family seeks to install a relative.",
+  "condition": {
+   "minYear": 900,
+   "maxYear": 1050
+  },
+  "modifiers": {
+   "outsiderChance": 0.5,
+   "unityHit": 6
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-tusculan",
+  "title": "Tusculan dominance",
+  "text": "The counts of Tusculum control the city.",
+  "condition": {
+   "minYear": 1000,
+   "maxYear": 1046
+  },
+  "modifiers": {
+   "powerVeto": true,
+   "unityHit": 5
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-sutri",
+  "title": "Synod of Sutri",
+  "text": "An emperor deposes rival claimants and imposes reform.",
+  "condition": {
+   "minYear": 1040,
+   "maxYear": 1060
+  },
+  "modifiers": {
+   "reformBias": 0.6,
+   "powerVeto": true
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-1059",
+  "title": "First election under In nomine Domini",
+  "text": "Cardinal bishops lead the choice.",
+  "condition": {
+   "minYear": 1059,
+   "maxYear": 1130
+  },
+  "modifiers": {
+   "reformBias": 0.3
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-1130",
+  "title": "Double election of 1130",
+  "text": "Two parties of cardinals each elect a Pope.",
+  "condition": {
+   "minYear": 1100,
+   "maxYear": 1180
+  },
+  "modifiers": {
+   "unityHit": 12,
+   "rounds": 5
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-1159",
+  "title": "Imperial antipope threat",
+  "text": "The emperor backs a rival.",
+  "condition": {
+   "minYear": 1140,
+   "maxYear": 1180
+  },
+  "modifiers": {
+   "powerVeto": true,
+   "unityHit": 8
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-1179",
+  "title": "Two-thirds rule",
+  "text": "Licet de vitanda requires two-thirds.",
+  "condition": {
+   "minYear": 1179,
+   "maxYear": 1268
+  },
+  "modifiers": {
+   "rounds": 8
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-viterbo",
+  "title": "Interregnum of Viterbo",
+  "text": "Cardinals deadlock for years; townsfolk remove the roof.",
+  "condition": {
+   "minYear": 1260,
+   "maxYear": 1275
+  },
+  "modifiers": {
+   "rounds": 12,
+   "compromise": true,
+   "outsiderChance": 0.6
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-hermit",
+  "title": "The hermit Pope",
+  "text": "Deadlock leads to electing a holy hermit, as with Celestine V in 1294.",
+  "condition": {
+   "minYear": 1280,
+   "maxYear": 1300
+  },
+  "modifiers": {
+   "outsiderChance": 0.8,
+   "ageBias": 1
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-french",
+  "title": "French cardinals' majority",
+  "text": "French cardinals dominate the college.",
+  "condition": {
+   "minYear": 1305,
+   "maxYear": 1378
+  },
+  "modifiers": {
+   "powerVeto": true
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-1378",
+  "title": "Roman mob of 1378",
+  "text": "Crowds demand a Roman or Italian Pope.",
+  "condition": {
+   "minYear": 1370,
+   "maxYear": 1390
+  },
+  "modifiers": {
+   "unityHit": 15,
+   "rounds": 3
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-constance",
+  "title": "Council-led election",
+  "text": "A council chooses a Pope to end the schism.",
+  "condition": {
+   "minYear": 1410,
+   "maxYear": 1420
+  },
+  "modifiers": {
+   "compromise": true,
+   "unityHit": -10
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-renaissance-gold",
+  "title": "Simony in the conclave",
+  "text": "Benefices are promised for votes.",
+  "condition": {
+   "minYear": 1450,
+   "maxYear": 1520
+  },
+  "modifiers": {
+   "outsiderChance": 0.2
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-borgia",
+  "title": "A Spanish family's ambition",
+  "text": "A wealthy Spanish cardinal builds a coalition.",
+  "condition": {
+   "minYear": 1450,
+   "maxYear": 1510
+  },
+  "modifiers": {
+   "ageBias": -0.5
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-della-rovere",
+  "title": "Warrior cardinal",
+  "text": "A forceful cardinal seeks the tiara.",
+  "condition": {
+   "minYear": 1490,
+   "maxYear": 1520
+  },
+  "modifiers": {
+   "ageBias": -0.3
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-medici",
+  "title": "Florentine banking influence",
+  "text": "A Medici candidate has deep pockets.",
+  "condition": {
+   "minYear": 1500,
+   "maxYear": 1530
+  },
+  "modifiers": {
+   "ageBias": -0.6
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-imperial-pressure",
+  "title": "Habsburg pressure",
+  "text": "Emperor and King of France both lobby.",
+  "condition": {
+   "minYear": 1520,
+   "maxYear": 1600
+  },
+  "modifiers": {
+   "powerVeto": true
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-trent",
+  "title": "Reform party versus Roman party",
+  "text": "Tridentine reformers face the old guard.",
+  "condition": {
+   "minYear": 1545,
+   "maxYear": 1600
+  },
+  "modifiers": {
+   "reformBias": 0.5
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-exclusiva",
+  "title": "Jus exclusivae",
+  "text": "Catholic monarchs claim a veto.",
+  "condition": {
+   "minYear": 1600,
+   "maxYear": 1903
+  },
+  "modifiers": {
+   "powerVeto": true
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-zelanti",
+  "title": "Zelanti versus Politicanti",
+  "text": "Zealous cardinals oppose political pragmatists.",
+  "condition": {
+   "minYear": 1650,
+   "maxYear": 1800
+  },
+  "modifiers": {
+   "reformBias": -0.3
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-venice-1800",
+  "title": "Conclave of Venice",
+  "text": "Rome is occupied; cardinals meet in Venice.",
+  "condition": {
+   "minYear": 1798,
+   "maxYear": 1801
+  },
+  "modifiers": {
+   "rounds": 10,
+   "compromise": true
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-napoleonic",
+  "title": "Under Napoleon's shadow",
+  "text": "Electors fear imperial reprisals.",
+  "condition": {
+   "minYear": 1800,
+   "maxYear": 1815
+  },
+  "modifiers": {
+   "powerVeto": true
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-risorgimento",
+  "title": "Italian unification",
+  "text": "Cardinals debate the Roman Question.",
+  "condition": {
+   "minYear": 1846,
+   "maxYear": 1880
+  },
+  "modifiers": {
+   "reformBias": -0.2
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-1903",
+  "title": "Austrian veto of 1903",
+  "text": "The Emperor vetoes the favourite (Rampolla).",
+  "condition": {
+   "minYear": 1903,
+   "maxYear": 1904
+  },
+  "modifiers": {
+   "powerVeto": true,
+   "outsiderChance": 0.3
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-wartime",
+  "title": "Wartime conclave",
+  "text": "Electors cannot all travel.",
+  "condition": {
+   "minYear": 1914,
+   "maxYear": 1946
+  },
+  "modifiers": {
+   "rounds": 4
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-transitional",
+  "title": "A transitional Pope",
+  "text": "Cardinals choose an elderly caretaker.",
+  "condition": {
+   "minYear": 1940,
+   "maxYear": 2100
+  },
+  "modifiers": {
+   "ageBias": 1.2
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-council-mandate",
+  "title": "Mandate to continue a council",
+  "text": "Electors want a Pope to finish a council.",
+  "condition": {
+   "minYear": 1960,
+   "maxYear": 2100
+  },
+  "modifiers": {
+   "reformBias": 0.5
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-non-italian",
+  "title": "First non-Italian in centuries",
+  "text": "Cardinals look beyond Italy.",
+  "condition": {
+   "minYear": 1960,
+   "maxYear": 2100
+  },
+  "modifiers": {
+   "outsiderChance": 0.4
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-global-south",
+  "title": "Global South majority",
+  "text": "Electors from Africa, Asia and Latin America predominate.",
+  "condition": {
+   "minYear": 2000,
+   "maxYear": 2200
+  },
+  "modifiers": {
+   "reformBias": 0.1,
+   "outsiderChance": 0.3
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-resignation",
+  "title": "After a resignation",
+  "text": "The previous Pope lives on as Pope emeritus.",
+  "condition": {
+   "minYear": 1990,
+   "maxYear": 9999
+  },
+  "modifiers": {
+   "unityHit": 3
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-scandal",
+  "title": "Conclave under scandal",
+  "text": "A financial or abuse scandal shadows the election.",
+  "condition": {
+   "minYear": 1980,
+   "maxYear": 9999
+  },
+  "modifiers": {
+   "reformBias": 0.6
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-media",
+  "title": "Media-saturated conclave",
+  "text": "Leaks and speculation fill the news.",
+  "condition": {
+   "minYear": 1960,
+   "maxYear": 2200
+  },
+  "modifiers": {
+   "unityHit": 2
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-pandemic",
+  "title": "Conclave amid pandemic",
+  "text": "Electors are quarantined.",
+  "condition": {
+   "minYear": 1900,
+   "maxYear": 9999
+  },
+  "modifiers": {
+   "rounds": 4
+  },
+  "historicity": "historical"
+ },
+ {
+  "id": "cv-lunar",
+  "title": "First conclave with a lunar cardinal",
+  "text": "FICTIONAL: A cardinal votes from Rome after a three-day transit.",
+  "condition": {
+   "minYear": 2110,
+   "maxYear": 2300
+  },
+  "modifiers": {
+   "outsiderChance": 0.3
+  },
+  "historicity": "fictional"
+ },
+ {
+  "id": "cv-mars-delay",
+  "title": "Martian electors delayed",
+  "text": "FICTIONAL: Martian electors arrive months late; the rules are tested.",
+  "condition": {
+   "minYear": 2150,
+   "maxYear": 2500
+  },
+  "modifiers": {
+   "rounds": 6,
+   "unityHit": 5
+  },
+  "historicity": "fictional"
+ },
+ {
+  "id": "cv-mars-bloc",
+  "title": "Martian bloc",
+  "text": "FICTIONAL: Off-world electors vote as a bloc for autonomy.",
+  "condition": {
+   "minYear": 2200,
+   "maxYear": 9999
+  },
+  "modifiers": {
+   "reformBias": 0.4
+  },
+  "historicity": "fictional"
+ },
+ {
+  "id": "cv-earth-first",
+  "title": "Earth-first party",
+  "text": "FICTIONAL: Curial cardinals resist off-world influence.",
+  "condition": {
+   "minYear": 2200,
+   "maxYear": 9999
+  },
+  "modifiers": {
+   "reformBias": -0.4
+  },
+  "historicity": "fictional"
+ },
+ {
+  "id": "cv-ai-adviser",
+  "title": "machine intelligence tally controversy",
+  "text": "FICTIONAL: A machine intelligence-assisted count is rejected; paper ballots return.",
+  "condition": {
+   "minYear": 2100,
+   "maxYear": 9999
+  },
+  "modifiers": {
+   "rounds": 5
+  },
+  "historicity": "fictional"
+ },
+ {
+  "id": "cv-belt",
+  "title": "Belt cooperatives' cardinal",
+  "text": "FICTIONAL: Miners' communities champion one of their own.",
+  "condition": {
+   "minYear": 2270,
+   "maxYear": 9999
+  },
+  "modifiers": {
+   "outsiderChance": 0.5
+  },
+  "historicity": "fictional"
+ },
+ {
+  "id": "cv-relay",
+  "title": "Conclave by relay",
+  "text": "FICTIONAL: Interstellar electors vote by licensed proxy.",
+  "condition": {
+   "minYear": 2500,
+   "maxYear": 9999
+  },
+  "modifiers": {
+   "rounds": 4,
+   "compromise": true
+  },
+  "historicity": "fictional"
+ },
+ {
+  "id": "cv-ancient-pope",
+  "title": "A centenarian candidate",
+  "text": "FICTIONAL: Longevity medicine makes very old candidates viable.",
+  "condition": {
+   "minYear": 2250,
+   "maxYear": 9999
+  },
+  "modifiers": {
+   "ageBias": 0.8
+  },
+  "historicity": "fictional"
+ },
+ {
+  "id": "cv-generation",
+  "title": "Born on a generation ship",
+  "text": "FICTIONAL: A cardinal raised in transit is papabile.",
+  "condition": {
+   "minYear": 2500,
+   "maxYear": 9999
+  },
+  "modifiers": {
+   "outsiderChance": 0.6
+  },
+  "historicity": "fictional"
+ },
+ {
+  "id": "cv-galactic-schism",
+  "title": "Threat of galactic schism",
+  "text": "FICTIONAL: Distant worlds threaten to elect their own patriarch.",
+  "condition": {
+   "minYear": 2550,
+   "maxYear": 9999
+  },
+  "modifiers": {
+   "unityHit": 12,
+   "compromise": true
+  },
+  "historicity": "fictional"
+ },
+ {
+  "id": "cv-dark-horse",
+  "title": "Dark horse",
+  "text": "An unexpected candidate gathers momentum.",
+  "condition": {
+   "minYear": 30,
+   "maxYear": 9999
+  },
+  "modifiers": {
+   "outsiderChance": 0.45
+  },
+  "historicity": "historical"
+ }
+]

@@ -1,0 +1,6296 @@
+[
+ {
+  "id": "d-seminary-request",
+  "kind": "decision",
+  "title": "A bishop asks for a seminary",
+  "text": "{char} writes from {region}: young men are ready, but there is nowhere to form them.",
+  "condition": {
+   "minYear": 1563,
+   "regionStage": [
+    "vicariate",
+    "diocese",
+    "province"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Fund it fully",
+    "effects": {
+     "treasury": -60,
+     "ind": {
+      "seminaryCapacity": 3
+     },
+     "region": {
+      "education": 5
+     },
+     "fac": {
+      "clergy": 4
+     },
+     "delayed": [
+      {
+       "turns": 5,
+       "effects": {
+        "ind": {
+         "vocations": 3
+        }
+       },
+       "note": "delayed consequence"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Fund half; the diocese raises the rest",
+    "effects": {
+     "treasury": -30,
+     "ind": {
+      "seminaryCapacity": 1
+     },
+     "character": {
+      "loyalty": 2
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Refuse for now",
+    "effects": {
+     "character": {
+      "loyalty": -6
+     },
+     "fac": {
+      "clergy": -3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "sender": "bishop",
+  "regionBind": true,
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-cardinal-appointment",
+  "kind": "decision",
+  "title": "A cardinal seeks a post for his nephew",
+  "text": "{char} asks that his nephew be given a curial office.",
+  "condition": {
+   "minYear": 1000
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Grant it",
+    "effects": {
+     "ind": {
+      "corruption": 3
+     },
+     "character": {
+      "loyalty": 8
+     },
+     "fac": {
+      "cardinals": 3,
+      "public": -3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Offer a minor post",
+    "effects": {
+     "character": {
+      "loyalty": 2
+     },
+     "ind": {
+      "corruption": 1
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Refuse firmly",
+    "effects": {
+     "ind": {
+      "integrity": 2
+     },
+     "character": {
+      "loyalty": -8
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "sender": "cardinal",
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-mission-funding",
+  "kind": "decision",
+  "title": "Missionaries request more funding",
+  "text": "{char} reports that the mission in {region} is growing faster than its means.",
+  "condition": {
+   "regionStage": [
+    "mission",
+    "prefecture"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Increase funding",
+    "effects": {
+     "treasury": -40,
+     "region": {
+      "missionaryPresence": 8
+     },
+     "fac": {
+      "mission": 5
+     },
+     "delayed": [
+      {
+       "turns": 3,
+       "effects": {
+        "ind": {
+         "communityGrowth": 3
+        }
+       },
+       "note": "delayed consequence"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Send personnel, not money",
+    "effects": {
+     "ind": {
+      "missionaryPresence": -1
+     },
+     "region": {
+      "missionaryPresence": 4
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Ask them to become self-supporting",
+    "effects": {
+     "fac": {
+      "mission": -4
+     },
+     "region": {
+      "rapport": 2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "sender": "missionary",
+  "regionBind": true,
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-persecuted-community",
+  "kind": "decision",
+  "title": "A community faces persecution",
+  "text": "Catholics in {region} are being beaten and their chapel burned.",
+  "condition": {
+   "regionGovBelow": 40
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Send an envoy to the authorities",
+    "effects": {
+     "treasury": -20,
+     "region": {
+      "govAttitude": 4,
+      "religiousFreedom": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Fund refuge and relief",
+    "effects": {
+     "treasury": -30,
+     "region": {
+      "charity": 5
+     },
+     "fac": {
+      "faithful": 4
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Urge patient endurance",
+    "effects": {
+     "region": {
+      "catholics": -3
+     },
+     "ind": {
+      "devotionalLife": 2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-order-expansion",
+  "kind": "decision",
+  "title": "A religious order asks to expand",
+  "text": "The superior {char} asks permission to found new houses in {region}.",
+  "condition": {
+   "minYear": 350,
+   "regionStage": [
+    "prefecture",
+    "vicariate",
+    "diocese",
+    "province"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Approve",
+    "effects": {
+     "ind": {
+      "religiousOrders": 3
+     },
+     "region": {
+      "education": 3
+     },
+     "fac": {
+      "clergy": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Approve under episcopal oversight",
+    "effects": {
+     "ind": {
+      "religiousOrders": 1,
+      "canonicalOrder": 1
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Refuse",
+    "effects": {
+     "fac": {
+      "clergy": -4
+     },
+     "character": {
+      "loyalty": -5
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "sender": "superior",
+  "regionBind": true,
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-ruler-land",
+  "kind": "decision",
+  "title": "A ruler offers land for a cathedral",
+  "text": "{char} offers a hilltop site and stone for a cathedral.",
+  "condition": {
+   "minYear": 313
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Accept gratefully",
+    "effects": {
+     "ind": {
+      "patronage": 3,
+      "legitimacy": 2
+     },
+     "fac": {
+      "powers": 4
+     },
+     "delayed": [
+      {
+       "turns": 4,
+       "effects": {
+        "ind": {
+         "corruption": 1
+        }
+       },
+       "note": "delayed consequence"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Accept on condition of free appointments",
+    "effects": {
+     "ind": {
+      "canonicalOrder": 2
+     },
+     "fac": {
+      "powers": 1
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Decline",
+    "effects": {
+     "fac": {
+      "powers": -4
+     },
+     "ind": {
+      "integrity": 1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "sender": "ruler",
+  "cooldown": 25
+ },
+ {
+  "id": "d-lack-priests",
+  "kind": "decision",
+  "title": "A diocese lacks priests",
+  "text": "Parishes in {region} have had no Mass for months.",
+  "condition": {
+   "regionStage": [
+    "diocese",
+    "province"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Send priests from elsewhere",
+    "effects": {
+     "ind": {
+      "sacramentalLife": 2
+     },
+     "region": {
+      "participation": 5
+     },
+     "fac": {
+      "clergy": -2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Ordain local men quickly",
+    "effects": {
+     "region": {
+      "participation": 3
+     },
+     "ind": {
+      "clergyFormation": -2,
+      "localClergy": 3
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Train lay catechists",
+    "effects": {
+     "ind": {
+      "familyCatechesis": 3
+     },
+     "region": {
+      "participation": 2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-new-council",
+  "kind": "decision",
+  "title": "A bishop proposes a council",
+  "text": "{char} proposes a council to settle disputes troubling the Church.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Agree to prepare one",
+    "effects": {
+     "ind": {
+      "collegiality": 3,
+      "unity": 2
+     },
+     "treasury": -30,
+     "fac": {
+      "cardinals": -1
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Prefer a smaller synod",
+    "effects": {
+     "ind": {
+      "collegiality": 1
+     },
+     "treasury": -10
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Decline",
+    "effects": {
+     "ind": {
+      "collegiality": -3
+     },
+     "character": {
+      "loyalty": -5
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "sender": "bishop",
+  "cooldown": 25
+ },
+ {
+  "id": "d-diocesan-status",
+  "kind": "decision",
+  "title": "A mission requests diocesan status",
+  "text": "{char} asks that the vicariate in {region} become a diocese.",
+  "condition": {
+   "regionStage": [
+    "vicariate"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Grant it",
+    "effects": {
+     "region": {
+      "publicOpinion": 3
+     },
+     "ind": {
+      "localClergy": 3,
+      "adminCapacity": -1
+     },
+     "fac": {
+      "mission": 5
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Wait until local clergy suffice",
+    "effects": {
+     "ind": {
+      "canonicalOrder": 1
+     },
+     "fac": {
+      "mission": -3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "sender": "missionary",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-mediation-request",
+  "kind": "decision",
+  "title": "A government seeks mediation",
+  "text": "{char} asks the Pope to mediate a quarrel between two princes.",
+  "condition": {
+   "minYear": 500
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Mediate",
+    "effects": {
+     "ind": {
+      "influence": 4
+     },
+     "treasury": -15,
+     "fac": {
+      "powers": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Send a legate",
+    "effects": {
+     "ind": {
+      "influence": 2
+     },
+     "treasury": -5
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Decline",
+    "effects": {
+     "ind": {
+      "influence": -2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "sender": "diplomat",
+  "cooldown": 25
+ },
+ {
+  "id": "d-benefactor",
+  "kind": "decision",
+  "title": "A wealthy benefactor",
+  "text": "{char} offers a large bequest to the Holy See.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Accept for the poor",
+    "effects": {
+     "treasury": 40,
+     "ind": {
+      "charity": 3
+     },
+     "fac": {
+      "faithful": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Accept for building",
+    "effects": {
+     "treasury": 80,
+     "ind": {
+      "patronage": 2
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Accept for investment",
+    "effects": {
+     "treasury": 60,
+     "character": {
+      "loyalty": 3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "sender": "benefactor",
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-university-charter",
+  "kind": "decision",
+  "title": "A university asks for a charter",
+  "text": "Masters in {region} want papal privileges.",
+  "condition": {
+   "minYear": 1150,
+   "regionStage": [
+    "diocese",
+    "province"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Grant a charter",
+    "effects": {
+     "ind": {
+      "universities": 3,
+      "scholarship": 2
+     },
+     "region": {
+      "education": 6
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Grant with doctrinal oversight",
+    "effects": {
+     "ind": {
+      "universities": 2,
+      "doctrinalClarity": 1
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Refuse",
+    "effects": {
+     "ind": {
+      "universities": -2
+     },
+     "fac": {
+      "public": -2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-charity-appeal",
+  "kind": "decision",
+  "title": "A charity seeks help",
+  "text": "A hospital run by sisters in {region} cannot pay for medicines.",
+  "condition": {
+   "minYear": 300
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Pay its debts",
+    "effects": {
+     "treasury": -25,
+     "ind": {
+      "healthcare": 2
+     },
+     "region": {
+      "charity": 5
+     },
+     "fac": {
+      "faithful": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Ask local nobles to help",
+    "effects": {
+     "region": {
+      "charity": 2
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Let it close",
+    "effects": {
+     "ind": {
+      "healthcare": -2
+     },
+     "fac": {
+      "faithful": -3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-heresy-teacher",
+  "kind": "decision",
+  "title": "A popular teacher spreads error",
+  "text": "A charismatic teacher in {region} denies a doctrine of the Creed.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Send theologians to debate",
+    "effects": {
+     "ind": {
+      "scholarship": 2,
+      "doctrinalClarity": 3
+     },
+     "treasury": -10
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Excommunicate",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": 4,
+      "unity": -3
+     },
+     "fac": {
+      "public": -3
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Ignore it",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": -4
+     },
+     "delayed": [
+      {
+       "turns": 3,
+       "effects": {
+        "ind": {
+         "unity": -4
+        }
+       },
+       "note": "delayed consequence"
+      }
+     ]
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-relic",
+  "kind": "decision",
+  "title": "A relic is discovered",
+  "text": "Pilgrims flock to a newly discovered relic in {region}; some doubt it.",
+  "condition": {
+   "minYear": 300
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Investigate carefully",
+    "effects": {
+     "ind": {
+      "integrity": 2,
+      "scholarship": 1
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Approve the cult",
+    "effects": {
+     "ind": {
+      "devotionalLife": 3,
+      "integrity": -1
+     },
+     "region": {
+      "participation": 4
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Discourage it",
+    "effects": {
+     "ind": {
+      "devotionalLife": -2
+     },
+     "fac": {
+      "faithful": -2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-translation",
+  "kind": "decision",
+  "title": "Request to translate the Gospels",
+  "text": "{char} has begun the Gospels in the local language of {region}.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Bless and fund it",
+    "effects": {
+     "treasury": -20,
+     "ind": {
+      "scriptureTranslation": 4
+     },
+     "region": {
+      "rapport": 6
+     },
+     "fac": {
+      "mission": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Require Roman review first",
+    "effects": {
+     "ind": {
+      "scriptureTranslation": 1,
+      "doctrinalClarity": 1
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Forbid it",
+    "effects": {
+     "region": {
+      "rapport": -4
+     },
+     "fac": {
+      "mission": -4
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "sender": "missionary",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-local-feast",
+  "kind": "decision",
+  "title": "Local feast with pagan roots",
+  "text": "Converts in {region} keep a harvest festival.",
+  "condition": {
+   "regionStage": [
+    "mission",
+    "prefecture",
+    "vicariate"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Christianise it",
+    "effects": {
+     "ind": {
+      "inculturation": 3
+     },
+     "region": {
+      "rapport": 5
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Forbid it",
+    "effects": {
+     "region": {
+      "rapport": -5
+     },
+     "ind": {
+      "doctrinalClarity": 1
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Ignore it",
+    "effects": {
+     "region": {
+      "rapport": 1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-clergy-salaries",
+  "kind": "decision",
+  "title": "Clergy complain of poverty",
+  "text": "Rural priests cannot live on their benefices.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Raise support",
+    "effects": {
+     "treasury": -40,
+     "ind": {
+      "clergyMorale": 4
+     },
+     "fac": {
+      "clergy": 4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Redistribute from rich sees",
+    "effects": {
+     "ind": {
+      "clergyMorale": 2
+     },
+     "fac": {
+      "cardinals": -3,
+      "clergy": 2
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Refuse",
+    "effects": {
+     "ind": {
+      "clergyMorale": -3
+     },
+     "fac": {
+      "clergy": -4
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-audit",
+  "kind": "decision",
+  "title": "An auditor finds irregularities",
+  "text": "{char} reports missing funds in a curial office.",
+  "condition": {
+   "minYear": 1000
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Publish findings and prosecute",
+    "effects": {
+     "ind": {
+      "transparency": 4,
+      "integrity": 3
+     },
+     "fac": {
+      "cardinals": -4,
+      "public": 5
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Handle quietly",
+    "effects": {
+     "ind": {
+      "corruption": 2
+     },
+     "fac": {
+      "cardinals": 2
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Commission an independent audit",
+    "effects": {
+     "treasury": -15,
+     "ind": {
+      "transparency": 3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "sender": "curia",
+  "cooldown": 25
+ },
+ {
+  "id": "d-youth-gathering",
+  "kind": "decision",
+  "title": "A youth gathering is proposed",
+  "text": "{char} wants to gather young Catholics from many lands.",
+  "condition": {
+   "minYear": 1950
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Hold a great gathering",
+    "effects": {
+     "treasury": -50,
+     "ind": {
+      "youthEngagement": 5,
+      "vocations": 2,
+      "mediaReach": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Regional events",
+    "effects": {
+     "treasury": -15,
+     "ind": {
+      "youthEngagement": 2
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Decline",
+    "effects": {
+     "ind": {
+      "youthEngagement": -2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "sender": "bishop",
+  "cooldown": 25
+ },
+ {
+  "id": "d-science-dispute",
+  "kind": "decision",
+  "title": "A scientist's theory troubles theologians",
+  "text": "A new theory about the heavens alarms some theologians.",
+  "condition": {
+   "minYear": 1500
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Convene astronomers and theologians",
+    "effects": {
+     "ind": {
+      "science": 3,
+      "scholarship": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Condemn the theory",
+    "effects": {
+     "ind": {
+      "science": -5,
+      "doctrinalClarity": 1,
+      "reputation": -3
+     },
+     "delayed": [
+      {
+       "turns": 10,
+       "effects": {
+        "ind": {
+         "reputation": -3
+        }
+       },
+       "note": "delayed consequence"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Let scholars debate freely",
+    "effects": {
+     "ind": {
+      "science": 2
+     },
+     "fac": {
+      "public": 2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-printing-catechism",
+  "kind": "decision",
+  "title": "Printers offer a catechism",
+  "text": "Printers can produce thousands of catechisms.",
+  "condition": {
+   "minYear": 1455
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Fund a print run",
+    "effects": {
+     "treasury": -30,
+     "ind": {
+      "familyCatechesis": 3,
+      "mediaReach": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Licence but don't fund",
+    "effects": {
+     "ind": {
+      "mediaReach": 1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-radio",
+  "kind": "decision",
+  "title": "Radio broadcasts proposed",
+  "text": "Engineers propose papal broadcasts.",
+  "condition": {
+   "minYear": 1925
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Fund a station",
+    "effects": {
+     "treasury": -60,
+     "ind": {
+      "mediaReach": 6,
+      "influence": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Rent airtime",
+    "effects": {
+     "treasury": -20,
+     "ind": {
+      "mediaReach": 2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-tv",
+  "kind": "decision",
+  "title": "Television Mass",
+  "text": "Networks ask to broadcast Christmas Mass.",
+  "condition": {
+   "minYear": 1950
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Allow",
+    "effects": {
+     "ind": {
+      "mediaReach": 4,
+      "religiousParticipation": 1
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Decline",
+    "effects": {
+     "ind": {
+      "mediaReach": -1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-social-media",
+  "kind": "decision",
+  "title": "Social media accounts",
+  "text": "Staff propose official social media for the Pope.",
+  "condition": {
+   "minYear": 2008
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Launch",
+    "effects": {
+     "ind": {
+      "mediaReach": 5,
+      "youthEngagement": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Keep traditional channels",
+    "effects": {
+     "ind": {
+      "mediaReach": -1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-cardinal-feud",
+  "kind": "decision",
+  "title": "Two cardinals feud",
+  "text": "Two senior cardinals publicly quarrel.",
+  "condition": {
+   "minYear": 1059
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Reconcile them privately",
+    "effects": {
+     "ind": {
+      "unity": 2
+     },
+     "fac": {
+      "cardinals": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Side with the reformer",
+    "effects": {
+     "fac": {
+      "cardinals": -3,
+      "public": 2
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Send one away as legate",
+    "effects": {
+     "fac": {
+      "cardinals": -1
+     },
+     "ind": {
+      "unity": 1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-nepotism-pressure",
+  "kind": "decision",
+  "title": "Family pressure",
+  "text": "The Pope's relatives seek titles.",
+  "condition": {
+   "minYear": 900,
+   "maxYear": 1700
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Refuse",
+    "effects": {
+     "ind": {
+      "integrity": 3,
+      "corruption": -2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Grant modest favours",
+    "effects": {
+     "ind": {
+      "corruption": 2
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Create a cardinal-nephew",
+    "effects": {
+     "ind": {
+      "corruption": 5,
+      "curiaEfficiency": 1
+     },
+     "fac": {
+      "cardinals": -2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-pilgrim-route",
+  "kind": "decision",
+  "title": "Pilgrim route",
+  "text": "Monks propose hospices along a pilgrimage route.",
+  "condition": {
+   "minYear": 600
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Fund hospices",
+    "effects": {
+     "treasury": -30,
+     "ind": {
+      "devotionalLife": 3,
+      "healthcare": 1
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Decline",
+    "effects": {
+     "ind": {
+      "devotionalLife": -1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-famine",
+  "kind": "decision",
+  "title": "Famine",
+  "text": "Harvests have failed in {region}.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Open Church granaries",
+    "effects": {
+     "treasury": -40,
+     "region": {
+      "charity": 8,
+      "publicOpinion": 6
+     },
+     "fac": {
+      "faithful": 4
+     },
+     "setFlags": [
+      "famine-aid"
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Appeal to rulers",
+    "effects": {
+     "region": {
+      "charity": 2
+     },
+     "fac": {
+      "powers": 1
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Pray and fast",
+    "effects": {
+     "ind": {
+      "devotionalLife": 2
+     },
+     "region": {
+      "publicOpinion": -3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-convert-noble",
+  "kind": "decision",
+  "title": "A noble seeks baptism",
+  "text": "A powerful noble in {region} wishes to be baptised, with his household.",
+  "condition": {
+   "regionStage": [
+    "mission",
+    "prefecture"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Instruct him properly first",
+    "effects": {
+     "region": {
+      "rapport": 3,
+      "catholics": 4
+     },
+     "ind": {
+      "integrity": 1
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Baptise immediately",
+    "effects": {
+     "region": {
+      "catholics": 6,
+      "rapport": -1
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Caution: politics may be his motive",
+    "effects": {
+     "region": {
+      "govAttitude": -1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-forced-baptism",
+  "kind": "decision",
+  "title": "A ruler wants mass baptisms by force",
+  "text": "A ruler in {region} proposes compelling his subjects to be baptised.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Forbid coercion",
+    "effects": {
+     "ind": {
+      "integrity": 4
+     },
+     "region": {
+      "rapport": 3
+     },
+     "fac": {
+      "public": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Allow it",
+    "effects": {
+     "region": {
+      "catholics": 5,
+      "rapport": -10
+     },
+     "ind": {
+      "integrity": -6
+     },
+     "delayed": [
+      {
+       "turns": 4,
+       "effects": {
+        "ind": {
+         "unity": -3
+        }
+       },
+       "note": "delayed consequence"
+      }
+     ]
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-heroic-missionary",
+  "kind": "decision",
+  "title": "Missionary martyred",
+  "text": "{char} has been killed in {region}.",
+  "condition": {
+   "regionGovBelow": 45
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Honour as a martyr",
+    "effects": {
+     "ind": {
+      "devotionalLife": 3,
+      "missionaryVocations": 4
+     },
+     "region": {
+      "govAttitude": -2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Withdraw others to safety",
+    "effects": {
+     "region": {
+      "missionaryPresence": -5
+     },
+     "fac": {
+      "mission": -3
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Send more volunteers",
+    "effects": {
+     "region": {
+      "missionaryPresence": 5
+     },
+     "treasury": -20,
+     "fac": {
+      "mission": 3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "sender": "missionary",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-liturgy-dispute",
+  "kind": "decision",
+  "title": "Disputed liturgical change",
+  "text": "Clergy are divided over a liturgical change.",
+  "condition": {
+   "minYear": 800
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Uphold it",
+    "effects": {
+     "ind": {
+      "liturgicalVitality": 2
+     },
+     "fac": {
+      "clergy": -2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Permit both forms",
+    "effects": {
+     "ind": {
+      "unity": 2,
+      "canonicalOrder": -1
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Revoke it",
+    "effects": {
+     "fac": {
+      "clergy": 2,
+      "faithful": -1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-eastern-overture",
+  "kind": "decision",
+  "title": "Overture from the Eastern Churches",
+  "text": "A patriarch proposes talks.",
+  "condition": {
+   "minYear": 1054
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Send a delegation",
+    "effects": {
+     "ind": {
+      "ecumenism": 5
+     },
+     "treasury": -20
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Insist on prior conditions",
+    "effects": {
+     "ind": {
+      "ecumenism": -2
+     },
+     "fac": {
+      "cardinals": 2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-jewish-protection",
+  "kind": "decision",
+  "title": "Protection of Jewish communities",
+  "text": "Jews in {region} face a mob accusing them falsely.",
+  "condition": {
+   "minYear": 500
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Issue a bull of protection",
+    "effects": {
+     "ind": {
+      "interreligious": 5,
+      "integrity": 3
+     },
+     "region": {
+      "publicOpinion": -2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Stay silent",
+    "effects": {
+     "ind": {
+      "integrity": -4,
+      "interreligious": -4
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-abuse-report",
+  "kind": "decision",
+  "title": "An allegation of abuse",
+  "text": "A survivor reports abuse by a priest in {region}.",
+  "condition": {
+   "minYear": 1950
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Remove the priest, report to authorities, support the survivor",
+    "effects": {
+     "ind": {
+      "safeguarding": 5,
+      "publicTrust": 2,
+      "integrity": 3
+     },
+     "fac": {
+      "clergy": -1,
+      "public": 4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Transfer him quietly",
+    "effects": {
+     "ind": {
+      "safeguarding": -8,
+      "integrity": -6
+     },
+     "delayed": [
+      {
+       "turns": 3,
+       "effects": {
+        "ind": {
+         "publicTrust": -8
+        },
+        "fac": {
+         "public": -8
+        }
+       },
+       "note": "delayed consequence"
+      }
+     ]
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-observatory",
+  "kind": "decision",
+  "title": "Astronomers propose an observatory",
+  "text": "Jesuit astronomers propose a new observatory.",
+  "condition": {
+   "minYear": 1580
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Fund it",
+    "effects": {
+     "treasury": -30,
+     "ind": {
+      "science": 4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Decline",
+    "effects": {
+     "ind": {
+      "science": -1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-hospital-order",
+  "kind": "decision",
+  "title": "Nursing sisters seek approval",
+  "text": "A new congregation of nursing sisters asks approval.",
+  "condition": {
+   "minYear": 1600
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Approve",
+    "effects": {
+     "ind": {
+      "healthcare": 3,
+      "religiousVocations": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Delay",
+    "effects": {
+     "ind": {
+      "healthcare": -1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-workers",
+  "kind": "decision",
+  "title": "Workers strike",
+  "text": "Workers in {region} strike; owners ask the Church to condemn them.",
+  "condition": {
+   "minYear": 1850
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Support just wages",
+    "effects": {
+     "ind": {
+      "socialImpact": 4
+     },
+     "fac": {
+      "faithful": 3,
+      "powers": -2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Urge calm",
+    "effects": {
+     "ind": {
+      "influence": 1
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Side with owners",
+    "effects": {
+     "ind": {
+      "socialImpact": -4
+     },
+     "treasury": 20,
+     "fac": {
+      "faithful": -4
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-school-state",
+  "kind": "decision",
+  "title": "State takes over schools",
+  "text": "The government in {region} plans to nationalise Catholic schools.",
+  "condition": {
+   "minYear": 1800
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Negotiate guarantees",
+    "effects": {
+     "ind": {
+      "education": 1
+     },
+     "region": {
+      "govAttitude": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Resist publicly",
+    "effects": {
+     "ind": {
+      "education": 2
+     },
+     "region": {
+      "govAttitude": -5
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Accept",
+    "effects": {
+     "ind": {
+      "education": -4
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-vocations-drop",
+  "kind": "decision",
+  "title": "Seminaries empty",
+  "text": "Seminaries in {region} have few entrants.",
+  "condition": {
+   "minYear": 1960,
+   "regionStage": [
+    "diocese",
+    "province"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Invest in youth ministry",
+    "effects": {
+     "treasury": -30,
+     "ind": {
+      "youthEngagement": 3
+     },
+     "delayed": [
+      {
+       "turns": 4,
+       "effects": {
+        "ind": {
+         "vocations": 3
+        }
+       },
+       "note": "delayed consequence"
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Import clergy",
+    "effects": {
+     "region": {
+      "participation": 2
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Merge parishes",
+    "effects": {
+     "ind": {
+      "adminCapacity": 1
+     },
+     "region": {
+      "participation": -3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-environment",
+  "kind": "decision",
+  "title": "Environmental disaster",
+  "text": "An industrial disaster pollutes {region}.",
+  "condition": {
+   "minYear": 1950
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Speak out and send aid",
+    "effects": {
+     "treasury": -20,
+     "ind": {
+      "reputation": 3
+     },
+     "region": {
+      "publicOpinion": 5
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Stay out of politics",
+    "effects": {
+     "region": {
+      "publicOpinion": -2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-catholic-press",
+  "kind": "decision",
+  "title": "Catholic newspaper",
+  "text": "A bishop wants a national Catholic newspaper.",
+  "condition": {
+   "minYear": 1800
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Fund it",
+    "effects": {
+     "treasury": -25,
+     "ind": {
+      "mediaReach": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Decline",
+    "effects": {
+     "ind": {
+      "mediaReach": -1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-papal-trip",
+  "kind": "decision",
+  "title": "Papal journey",
+  "text": "Invitations arrive for a papal journey to {region}.",
+  "condition": {
+   "minYear": 1960
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Go",
+    "effects": {
+     "treasury": -30,
+     "region": {
+      "participation": 6,
+      "publicOpinion": 8
+     },
+     "ind": {
+      "approval": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Send a legate",
+    "effects": {
+     "region": {
+      "publicOpinion": 2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-canonisation",
+  "kind": "decision",
+  "title": "Cause for canonisation",
+  "text": "The people of {region} petition for a beloved local figure's canonisation.",
+  "condition": {
+   "minYear": 1000
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Open the cause carefully",
+    "effects": {
+     "ind": {
+      "devotionalLife": 2
+     },
+     "region": {
+      "participation": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Fast-track it",
+    "effects": {
+     "ind": {
+      "devotionalLife": 3,
+      "integrity": -1
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Decline",
+    "effects": {
+     "region": {
+      "publicOpinion": -3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-art-commission",
+  "kind": "decision",
+  "title": "An artist seeks a commission",
+  "text": "A celebrated artist offers a great fresco.",
+  "condition": {
+   "minYear": 1300
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Commission it",
+    "effects": {
+     "treasury": -50,
+     "ind": {
+      "patronage": 5
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Decline",
+    "effects": {
+     "ind": {
+      "patronage": -1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-monastery-decline",
+  "kind": "decision",
+  "title": "Lax monastery",
+  "text": "A wealthy abbey in {region} has grown lax.",
+  "condition": {
+   "minYear": 600
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Send a reforming visitor",
+    "effects": {
+     "ind": {
+      "monasticLife": 3,
+      "integrity": 2
+     },
+     "treasury": -10
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Leave it",
+    "effects": {
+     "ind": {
+      "corruption": 2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-market-crash",
+  "kind": "decision",
+  "title": "Market turmoil",
+  "text": "Investments have dropped sharply.",
+  "condition": {
+   "minYear": 1850
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Hold",
+    "effects": {
+     "ind": {
+      "creditworthiness": 1
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Sell to cut losses",
+    "effects": {
+     "treasury": 10,
+     "ind": {
+      "creditworthiness": -1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-catacomb-care",
+  "kind": "decision",
+  "title": "Care of the catacombs",
+  "text": "Burial grounds outside Rome need guardians.",
+  "condition": {
+   "eras": [
+    "apostolic"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Appoint a deacon",
+    "effects": {
+     "treasury": -10,
+     "ind": {
+      "devotionalLife": 3,
+      "unity": 1
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Leave to families",
+    "effects": {
+     "ind": {
+      "devotionalLife": -1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-lapsed",
+  "kind": "decision",
+  "title": "The lapsed seek readmission",
+  "text": "Christians who sacrificed under persecution want to return.",
+  "condition": {
+   "eras": [
+    "apostolic"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Readmit after penance",
+    "effects": {
+     "ind": {
+      "unity": 3
+     },
+     "fac": {
+      "faithful": 4,
+      "clergy": -1
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Refuse readmission",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": 1,
+      "unity": -5
+     },
+     "fac": {
+      "faithful": -5
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Leave to each bishop",
+    "effects": {
+     "ind": {
+      "collegiality": 2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-house-church",
+  "kind": "decision",
+  "title": "Wealthy widow offers her house",
+  "text": "A widow offers her house for the liturgy.",
+  "condition": {
+   "eras": [
+    "apostolic"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Accept",
+    "effects": {
+     "ind": {
+      "religiousParticipation": 3
+     },
+     "treasury": 5
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Decline",
+    "effects": {
+     "ind": {
+      "religiousParticipation": -1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-gnostic",
+  "kind": "decision",
+  "title": "Gnostic teachers",
+  "text": "Secret-knowledge teachers circulate texts in {region}.",
+  "condition": {
+   "eras": [
+    "apostolic"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Write against them",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": 4,
+      "scholarship": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Ignore",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": -3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-easter-date",
+  "kind": "decision",
+  "title": "Quartodeciman dispute",
+  "text": "Churches in Asia keep Easter on a different date.",
+  "condition": {
+   "eras": [
+    "apostolic"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Tolerate diversity",
+    "effects": {
+     "ind": {
+      "unity": 2,
+      "collegiality": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Demand conformity",
+    "effects": {
+     "ind": {
+      "canonicalOrder": 2,
+      "unity": -3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-desert-monks",
+  "kind": "decision",
+  "title": "Desert monks",
+  "text": "Ascetics gather in the desert of {region}.",
+  "condition": {
+   "eras": [
+    "imperial"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Encourage",
+    "effects": {
+     "ind": {
+      "monasticLife": 4,
+      "devotionalLife": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Regulate them",
+    "effects": {
+     "ind": {
+      "canonicalOrder": 2,
+      "monasticLife": 1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-donatist",
+  "kind": "decision",
+  "title": "Donatist rigorists",
+  "text": "Rigorists in Africa reject bishops who handed over Scriptures.",
+  "condition": {
+   "eras": [
+    "imperial"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Seek reconciliation",
+    "effects": {
+     "ind": {
+      "unity": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Ask the emperor to intervene",
+    "effects": {
+     "fac": {
+      "powers": 3
+     },
+     "ind": {
+      "unity": -2,
+      "integrity": -2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-barbarian-arians",
+  "kind": "decision",
+  "title": "Arian barbarian kingdoms",
+  "text": "Gothic rulers are Arian, and Catholic subjects ask for a bishop who can speak at court.",
+  "condition": {
+   "eras": [
+    "imperial"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Send missionaries to the court",
+    "effects": {
+     "ind": {
+      "missionaryPresence": 2
+     },
+     "treasury": -15
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Wait for conversion",
+    "effects": {
+     "ind": {
+      "unity": -1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-papal-estates",
+  "kind": "decision",
+  "title": "Management of papal estates",
+  "text": "The patrimony needs administrators.",
+  "condition": {
+   "eras": [
+    "imperial"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Appoint honest deacons",
+    "effects": {
+     "ind": {
+      "adminCapacity": 3
+     },
+     "treasury": 10
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Lease to nobles",
+    "effects": {
+     "treasury": 25,
+     "ind": {
+      "corruption": 2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "routine": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-irish-monks",
+  "kind": "decision",
+  "title": "Irish monks seek to evangelise",
+  "text": "Wandering monks ask blessing to evangelise pagans.",
+  "condition": {
+   "eras": [
+    "imperial"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Bless them",
+    "effects": {
+     "ind": {
+      "missionaryPresence": 4
+     },
+     "fac": {
+      "mission": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Require episcopal oversight",
+    "effects": {
+     "ind": {
+      "canonicalOrder": 1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-feudal-bishop",
+  "kind": "decision",
+  "title": "Warrior bishop",
+  "text": "A bishop leads troops in a local war.",
+  "condition": {
+   "eras": [
+    "medieval"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Rebuke him",
+    "effects": {
+     "ind": {
+      "integrity": 2
+     },
+     "fac": {
+      "powers": -1
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Tolerate it",
+    "effects": {
+     "fac": {
+      "powers": 2
+     },
+     "ind": {
+      "reputation": -2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-peace-god",
+  "kind": "decision",
+  "title": "Peace of God",
+  "text": "Bishops propose oaths to protect clergy and peasants.",
+  "condition": {
+   "eras": [
+    "medieval"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Support it",
+    "effects": {
+     "ind": {
+      "socialImpact": 3,
+      "influence": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Leave to bishops",
+    "effects": {
+     "ind": {
+      "collegiality": 1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-mendicants",
+  "kind": "decision",
+  "title": "Friars and bishops quarrel",
+  "text": "Bishops resent the friars' preaching privileges.",
+  "condition": {
+   "eras": [
+    "medieval"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Uphold the friars",
+    "effects": {
+     "ind": {
+      "religiousOrders": 3
+     },
+     "fac": {
+      "clergy": -2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Restrict them",
+    "effects": {
+     "fac": {
+      "clergy": 2
+     },
+     "ind": {
+      "religiousOrders": -2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-cathar",
+  "kind": "decision",
+  "title": "Dualist sect in the south",
+  "text": "A dualist sect spreads among southern towns.",
+  "condition": {
+   "eras": [
+    "medieval"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Send preachers",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": 3
+     },
+     "treasury": -15
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Call for force",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": 2,
+      "reputation": -6,
+      "interreligious": -2
+     },
+     "fac": {
+      "powers": 3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-schoolmen",
+  "kind": "decision",
+  "title": "Scholastic dispute",
+  "text": "Masters dispute the use of Aristotle.",
+  "condition": {
+   "eras": [
+    "medieval"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Allow study with care",
+    "effects": {
+     "ind": {
+      "scholarship": 4,
+      "universities": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Ban the texts",
+    "effects": {
+     "ind": {
+      "scholarship": -3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-avignon-return",
+  "kind": "decision",
+  "title": "Return to Rome?",
+  "text": "Catherine of Siena urges a return to Rome.",
+  "condition": {
+   "eras": [
+    "renaissance"
+   ],
+   "flags": [
+    "avignon"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Return",
+    "effects": {
+     "ind": {
+      "legitimacy": 6
+     },
+     "treasury": -50,
+     "clearFlags": [
+      "avignon"
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Stay",
+    "effects": {
+     "ind": {
+      "legitimacy": -3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "once": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-humanists",
+  "kind": "decision",
+  "title": "Humanist scholars",
+  "text": "Humanists seek papal patronage.",
+  "condition": {
+   "eras": [
+    "renaissance"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Patronise them",
+    "effects": {
+     "ind": {
+      "scholarship": 3,
+      "patronage": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Keep at distance",
+    "effects": {
+     "ind": {
+      "scholarship": -1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-indulgence-preacher",
+  "kind": "decision",
+  "title": "An indulgence preacher",
+  "text": "A preacher sells indulgences crudely in {region}.",
+  "condition": {
+   "eras": [
+    "renaissance"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Stop him",
+    "effects": {
+     "ind": {
+      "integrity": 3
+     },
+     "treasury": -20,
+     "fac": {
+      "public": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Let it continue",
+    "effects": {
+     "treasury": 40,
+     "ind": {
+      "corruption": 3
+     },
+     "delayed": [
+      {
+       "turns": 3,
+       "effects": {
+        "ind": {
+         "unity": -4
+        }
+       },
+       "note": "delayed consequence"
+      }
+     ]
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-printing-luther",
+  "kind": "decision",
+  "title": "Pamphlet war",
+  "text": "Pamphlets attack the papacy.",
+  "condition": {
+   "eras": [
+    "renaissance"
+   ],
+   "minYear": 1517
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Answer with Catholic printing",
+    "effects": {
+     "ind": {
+      "mediaReach": 3
+     },
+     "treasury": -20
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Ban pamphlets",
+    "effects": {
+     "ind": {
+      "mediaReach": -1
+     },
+     "fac": {
+      "public": -2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-new-world-rights",
+  "kind": "decision",
+  "title": "Rights of indigenous peoples",
+  "text": "Dominicans protest abuses of indigenous peoples in {region}.",
+  "condition": {
+   "eras": [
+    "renaissance"
+   ],
+   "minYear": 1500
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Declare their full humanity and freedom",
+    "effects": {
+     "ind": {
+      "integrity": 5,
+      "socialImpact": 3
+     },
+     "fac": {
+      "powers": -4,
+      "mission": 4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Leave it to the crown",
+    "effects": {
+     "fac": {
+      "powers": 3
+     },
+     "ind": {
+      "integrity": -4
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "regionBind": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-jesuit-schools",
+  "kind": "decision",
+  "title": "Jesuit colleges",
+  "text": "Jesuits propose colleges across Europe.",
+  "condition": {
+   "eras": [
+    "renaissance"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Approve and fund",
+    "effects": {
+     "treasury": -40,
+     "ind": {
+      "education": 5
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Approve without funds",
+    "effects": {
+     "ind": {
+      "education": 2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-catechism-trent",
+  "kind": "decision",
+  "title": "Roman Catechism",
+  "text": "A catechism for parish priests is drafted.",
+  "condition": {
+   "eras": [
+    "renaissance"
+   ],
+   "minYear": 1563
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Publish",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": 4,
+      "familyCatechesis": 3
+     },
+     "treasury": -15
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Delay",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": -1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-enlightenment",
+  "kind": "decision",
+  "title": "Enlightenment critics",
+  "text": "Philosophers mock the Church.",
+  "condition": {
+   "eras": [
+    "modernity"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Engage in debate",
+    "effects": {
+     "ind": {
+      "scholarship": 2,
+      "reputation": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Condemn",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": 1,
+      "reputation": -3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-papal-states-revolt",
+  "kind": "decision",
+  "title": "Revolt in the Papal States",
+  "text": "Liberals demand a constitution.",
+  "condition": {
+   "eras": [
+    "modernity"
+   ],
+   "maxYear": 1870
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Grant reforms",
+    "effects": {
+     "fac": {
+      "public": 4,
+      "cardinals": -3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Request foreign troops",
+    "effects": {
+     "fac": {
+      "powers": 2
+     },
+     "ind": {
+      "reputation": -4
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-missions-19c",
+  "kind": "decision",
+  "title": "New missionary societies",
+  "text": "New societies want to go to Africa and Asia.",
+  "condition": {
+   "eras": [
+    "modernity"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Approve and coordinate",
+    "effects": {
+     "ind": {
+      "missionaryVocations": 4,
+      "missionaryPresence": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Leave to bishops",
+    "effects": {
+     "ind": {
+      "collegiality": 1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-modernism",
+  "kind": "decision",
+  "title": "Modernism controversy",
+  "text": "Some scholars question doctrine itself.",
+  "condition": {
+   "eras": [
+    "modernity"
+   ],
+   "minYear": 1890
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Clarify doctrine firmly",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": 4,
+      "scholarship": -2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Encourage sound scholarship",
+    "effects": {
+     "ind": {
+      "scholarship": 3,
+      "doctrinalClarity": 1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-council-prep",
+  "kind": "decision",
+  "title": "Preparing a council",
+  "text": "Cardinals debate whether to call an ecumenical council.",
+  "condition": {
+   "eras": [
+    "modern"
+   ],
+   "maxYear": 1965,
+   "notFlags": [
+    "vatican2"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Call the council",
+    "effects": {
+     "ind": {
+      "collegiality": 5,
+      "unity": -1
+     },
+     "treasury": -60,
+     "setFlags": [
+      "vatican2"
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Wait",
+    "effects": {
+     "ind": {
+      "collegiality": -2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "once": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-vernacular-mass",
+  "kind": "decision",
+  "title": "Vernacular Mass",
+  "text": "Bishops ask to celebrate in local languages.",
+  "condition": {
+   "eras": [
+    "modern"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Permit",
+    "effects": {
+     "ind": {
+      "inculturation": 4,
+      "massParticipation": 2
+     },
+     "fac": {
+      "cardinals": -3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Keep Latin",
+    "effects": {
+     "ind": {
+      "unity": 2,
+      "inculturation": -2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-ecumenical-meeting",
+  "kind": "decision",
+  "title": "Meeting with the Archbishop of Canterbury",
+  "text": "An historic meeting is proposed.",
+  "condition": {
+   "eras": [
+    "modern"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Meet",
+    "effects": {
+     "ind": {
+      "ecumenism": 5
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Decline",
+    "effects": {
+     "ind": {
+      "ecumenism": -2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-assisi",
+  "kind": "decision",
+  "title": "Interreligious prayer day",
+  "text": "A day of prayer for peace with leaders of other religions.",
+  "condition": {
+   "eras": [
+    "modern"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Host it",
+    "effects": {
+     "ind": {
+      "interreligious": 5
+     },
+     "fac": {
+      "cardinals": -2,
+      "public": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Decline",
+    "effects": {
+     "ind": {
+      "interreligious": -1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-finance-scandal",
+  "kind": "decision",
+  "title": "Vatican bank scandal",
+  "text": "Journalists expose money laundering.",
+  "condition": {
+   "eras": [
+    "modern"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Independent investigation",
+    "effects": {
+     "ind": {
+      "transparency": 5,
+      "integrity": 3
+     },
+     "fac": {
+      "cardinals": -4,
+      "public": 4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Deny",
+    "effects": {
+     "ind": {
+      "publicTrust": -6
+     },
+     "fac": {
+      "public": -6
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-ai-guidelines",
+  "kind": "decision",
+  "title": "Machine-intelligence guidelines",
+  "text": "Tech companies request Catholic input on machine ethics.",
+  "condition": {
+   "minYear": 2015
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Publish guidelines",
+    "effects": {
+     "ind": {
+      "aiEthics": 5,
+      "influence": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Decline",
+    "effects": {
+     "ind": {
+      "aiEthics": -1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-lunar-chaplain",
+  "kind": "decision",
+  "title": "Lunar settlers request a chaplain",
+  "text": "FICTIONAL: Settlers at Shackleton ask for a resident priest.",
+  "condition": {
+   "eras": [
+    "interplanetary"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Send a priest",
+    "effects": {
+     "treasury": -60,
+     "ind": {
+      "cohesion": 3,
+      "missionaryPresence": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Remote ministry",
+    "effects": {
+     "ind": {
+      "cohesion": -1
+     }
+    }
+   }
+  ],
+  "historicity": "fictional",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-low-gravity-liturgy",
+  "kind": "decision",
+  "title": "Low-gravity liturgy",
+  "text": "FICTIONAL: Can the Precious Blood be handled safely in low gravity?",
+  "condition": {
+   "eras": [
+    "interplanetary"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Issue practical norms",
+    "effects": {
+     "ind": {
+      "liturgicalVitality": 2,
+      "cohesion": 2,
+      "canonicalOrder": 1
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Communion under one kind only",
+    "effects": {
+     "ind": {
+      "canonicalOrder": 1
+     }
+    }
+   }
+  ],
+  "historicity": "fictional",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-mars-bishop",
+  "kind": "decision",
+  "title": "A bishop for Mars",
+  "text": "FICTIONAL: Martian Catholics ask for their own bishop.",
+  "condition": {
+   "eras": [
+    "interplanetary"
+   ],
+   "notFlags": [
+    "first-martian-bishop"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Appoint a Martian bishop",
+    "effects": {
+     "ind": {
+      "cohesion": 5,
+      "localClergy": 3
+     },
+     "fac": {
+      "mission": 5
+     },
+     "setFlags": [
+      "first-martian-bishop"
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Govern from Earth for now",
+    "effects": {
+     "ind": {
+      "cohesion": -3
+     },
+     "fac": {
+      "mission": -3
+     }
+    }
+   }
+  ],
+  "historicity": "fictional",
+  "art": "decision",
+  "once": true,
+  "cooldown": 25
+ },
+ {
+  "id": "d-light-lag",
+  "kind": "decision",
+  "title": "Light-lag confession",
+  "text": "FICTIONAL: Can confession be heard by delayed relay?",
+  "condition": {
+   "eras": [
+    "interplanetary"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "No: sacraments require presence; send more priests",
+    "effects": {
+     "ind": {
+      "sacramentalLife": 1,
+      "doctrinalClarity": 2
+     },
+     "treasury": -40
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Allow spiritual direction by relay, not absolution",
+    "effects": {
+     "ind": {
+      "cohesion": 2,
+      "doctrinalClarity": 1
+     }
+    }
+   }
+  ],
+  "historicity": "fictional",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-ai-soul",
+  "kind": "decision",
+  "title": "A machine intelligence asks for baptism",
+  "text": "FICTIONAL: A sophisticated machine intelligence requests baptism.",
+  "condition": {
+   "eras": [
+    "galactic"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Commission theologians",
+    "effects": {
+     "ind": {
+      "aiEthics": 4,
+      "scholarship": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Decline gently: baptism is for human persons",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": 3
+     },
+     "fac": {
+      "public": -2
+     }
+    }
+   }
+  ],
+  "historicity": "fictional",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-generation-ship",
+  "kind": "decision",
+  "title": "Generation ship priest",
+  "text": "FICTIONAL: A ship will travel for a century; who ordains new priests?",
+  "condition": {
+   "eras": [
+    "galactic"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Send a bishop aboard",
+    "effects": {
+     "treasury": -100,
+     "ind": {
+      "cohesion": 4,
+      "localClergy": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Send priests only",
+    "effects": {
+     "ind": {
+      "cohesion": 1
+     }
+    }
+   }
+  ],
+  "historicity": "fictional",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "d-new-world-saint",
+  "kind": "decision",
+  "title": "Saint from another world",
+  "text": "FICTIONAL: A Proxima settler's holiness is widely attested.",
+  "condition": {
+   "eras": [
+    "galactic"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Open the cause",
+    "effects": {
+     "ind": {
+      "cohesion": 4,
+      "devotionalLife": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Wait",
+    "effects": {
+     "ind": {
+      "cohesion": -1
+     }
+    }
+   }
+  ],
+  "historicity": "fictional",
+  "art": "decision",
+  "cooldown": 25
+ },
+ {
+  "id": "k-bankrupt",
+  "kind": "crisis",
+  "title": "The treasury is empty",
+  "text": "Creditors refuse new loans; clergy go unpaid.",
+  "condition": {
+   "treasury": [
+    -1000000000,
+    0
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Emergency appeal to the faithful",
+    "effects": {
+     "treasury": 60,
+     "ind": {
+      "publicTrust": -3
+     },
+     "fac": {
+      "faithful": -3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Sell art and property",
+    "effects": {
+     "treasury": 100,
+     "ind": {
+      "patronage": -6
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Cut missions and charity",
+    "effects": {
+     "treasury": 40,
+     "ind": {
+      "missionaryPresence": -6,
+      "charity": -6
+     },
+     "fac": {
+      "mission": -6
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "cooldown": 6
+ },
+ {
+  "id": "k-debt",
+  "kind": "crisis",
+  "title": "Debt spiral",
+  "text": "Interest consumes the budget.",
+  "condition": {
+   "debtAbove": 600
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Austerity programme",
+    "effects": {
+     "treasury": 50,
+     "ind": {
+      "clergyMorale": -4,
+      "charity": -3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Refinance at a high rate",
+    "effects": {
+     "debt": 50,
+     "treasury": 50,
+     "ind": {
+      "creditworthiness": -5
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Sell investments",
+    "effects": {
+     "ind": {
+      "creditworthiness": 3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "cooldown": 8
+ },
+ {
+  "id": "k-schism-threat",
+  "kind": "crisis",
+  "title": "Threat of schism",
+  "text": "A party of bishops threatens to elect their own Pope.",
+  "condition": {
+   "ind": {
+    "unity": [
+     0,
+     30
+    ]
+   }
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Convoke a reconciling synod",
+    "effects": {
+     "treasury": -40,
+     "ind": {
+      "unity": 8,
+      "collegiality": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Excommunicate the leaders",
+    "effects": {
+     "ind": {
+      "unity": -5,
+      "canonicalOrder": 4
+     },
+     "fac": {
+      "cardinals": 3
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Make concessions",
+    "effects": {
+     "ind": {
+      "unity": 5,
+      "doctrinalClarity": -3
+     },
+     "fac": {
+      "cardinals": -4
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "cooldown": 8
+ },
+ {
+  "id": "k-cardinal-revolt",
+  "kind": "crisis",
+  "title": "Cardinals in revolt",
+  "text": "Cardinals refuse to attend consistory.",
+  "condition": {
+   "fac": {
+    "cardinals": [
+     0,
+     20
+    ]
+   }
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Create new loyal cardinals",
+    "effects": {
+     "fac": {
+      "cardinals": 8
+     },
+     "ind": {
+      "unity": -3,
+      "corruption": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Meet their demands",
+    "effects": {
+     "fac": {
+      "cardinals": 12
+     },
+     "ind": {
+      "approval": -3
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Stand firm",
+    "effects": {
+     "fac": {
+      "cardinals": -4
+     },
+     "ind": {
+      "approval": 2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "cooldown": 8
+ },
+ {
+  "id": "k-faithful-anger",
+  "kind": "crisis",
+  "title": "Faithful in uproar",
+  "text": "Mass attendance collapses amid anger at leadership.",
+  "condition": {
+   "fac": {
+    "faithful": [
+     0,
+     20
+    ]
+   }
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Public penance and listening sessions",
+    "effects": {
+     "fac": {
+      "faithful": 10,
+      "cardinals": -3
+     },
+     "ind": {
+      "approval": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Pastoral letter",
+    "effects": {
+     "fac": {
+      "faithful": 4
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "cooldown": 8
+ },
+ {
+  "id": "k-mission-collapse",
+  "kind": "crisis",
+  "title": "Missions collapse",
+  "text": "Missionaries are abandoning their posts.",
+  "condition": {
+   "fac": {
+    "mission": [
+     0,
+     20
+    ]
+   }
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Restore funding",
+    "effects": {
+     "treasury": -80,
+     "fac": {
+      "mission": 12
+     },
+     "ind": {
+      "missionaryPresence": 5
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Consolidate missions",
+    "effects": {
+     "fac": {
+      "mission": 4
+     },
+     "ind": {
+      "missionaryPresence": -3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "cooldown": 8
+ },
+ {
+  "id": "k-public-scandal",
+  "kind": "crisis",
+  "title": "A scandal dominates the news",
+  "text": "Revelations shock the public.",
+  "condition": {
+   "ind": {
+    "publicTrust": [
+     0,
+     30
+    ]
+   },
+   "minYear": 1800
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Full transparency and reform",
+    "effects": {
+     "ind": {
+      "publicTrust": 6,
+      "transparency": 5
+     },
+     "fac": {
+      "cardinals": -4,
+      "public": 8
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Damage control",
+    "effects": {
+     "fac": {
+      "public": -6
+     },
+     "ind": {
+      "publicTrust": -4
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "cooldown": 8
+ },
+ {
+  "id": "k-persecution",
+  "kind": "crisis",
+  "title": "Wave of persecution",
+  "text": "Authorities in {region} imprison clergy and close churches.",
+  "condition": {
+   "regionGovBelow": 25,
+   "regionStage": [
+    "mission",
+    "prefecture",
+    "vicariate",
+    "diocese",
+    "province"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Diplomatic protest and pressure",
+    "effects": {
+     "region": {
+      "govAttitude": 4,
+      "religiousFreedom": 3
+     },
+     "treasury": -30
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Underground Church support",
+    "effects": {
+     "region": {
+      "catholics": 1
+     },
+     "fac": {
+      "faithful": 3
+     },
+     "treasury": -20
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Withdraw missionaries",
+    "effects": {
+     "region": {
+      "missionaryPresence": -10,
+      "catholics": -5
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "regionBind": true,
+  "cooldown": 6
+ },
+ {
+  "id": "k-plague",
+  "kind": "crisis",
+  "title": "Plague",
+  "text": "Pestilence sweeps through {region}.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Clergy and religious nurse the sick",
+    "effects": {
+     "ind": {
+      "healthcare": 3
+     },
+     "fac": {
+      "clergy": -3
+     },
+     "region": {
+      "publicOpinion": 8,
+      "catholics": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Close churches to slow spread",
+    "effects": {
+     "region": {
+      "participation": -5,
+      "publicOpinion": 2
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Processions and prayer",
+    "effects": {
+     "ind": {
+      "devotionalLife": 3
+     },
+     "region": {
+      "participation": 2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "regionBind": true,
+  "cooldown": 10
+ },
+ {
+  "id": "k-sack",
+  "kind": "crisis",
+  "title": "City sacked",
+  "text": "Soldiers sack the city; churches are looted.",
+  "condition": {
+   "maxYear": 1800
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Ransom captives",
+    "effects": {
+     "treasury": -80,
+     "fac": {
+      "faithful": 4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Flee the city",
+    "effects": {
+     "ind": {
+      "legitimacy": -4
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Negotiate with the commander",
+    "effects": {
+     "ind": {
+      "influence": 3
+     },
+     "treasury": -30
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "cooldown": 20
+ },
+ {
+  "id": "k-war",
+  "kind": "crisis",
+  "title": "War between Catholic powers",
+  "text": "Two Catholic rulers go to war.",
+  "condition": {
+   "minYear": 800
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Mediate",
+    "effects": {
+     "ind": {
+      "influence": 4
+     },
+     "treasury": -20
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Take a side",
+    "effects": {
+     "ind": {
+      "legitimacy": 2,
+      "unity": -4
+     },
+     "fac": {
+      "powers": 3
+     }
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Neutrality",
+    "effects": {
+     "ind": {
+      "influence": 1
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "cooldown": 12
+ },
+ {
+  "id": "k-earthquake",
+  "kind": "crisis",
+  "title": "Earthquake",
+  "text": "An earthquake devastates {region}.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Massive relief",
+    "effects": {
+     "treasury": -60,
+     "ind": {
+      "disasterResponse": 3
+     },
+     "region": {
+      "charity": 8,
+      "publicOpinion": 8
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Modest relief",
+    "effects": {
+     "treasury": -20,
+     "region": {
+      "charity": 3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "regionBind": true,
+  "cooldown": 10
+ },
+ {
+  "id": "k-invasion",
+  "kind": "crisis",
+  "title": "Invasion threatens Rome",
+  "text": "An army marches on Rome and the city's walls are in poor repair.",
+  "condition": {
+   "maxYear": 1870
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Meet the commander",
+    "effects": {
+     "ind": {
+      "influence": 4,
+      "legitimacy": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Call on allies",
+    "effects": {
+     "fac": {
+      "powers": 4
+     },
+     "treasury": -40
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Pay tribute",
+    "effects": {
+     "treasury": -100
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "cooldown": 20
+ },
+ {
+  "id": "k-heresy-wave",
+  "kind": "crisis",
+  "title": "Mass heresy",
+  "text": "A heterodox movement wins whole cities.",
+  "condition": {
+   "ind": {
+    "doctrinalClarity": [
+     0,
+     35
+    ]
+   }
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Preaching mission",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": 5
+     },
+     "treasury": -30
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Council",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": 6,
+      "collegiality": 3
+     },
+     "treasury": -50
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "cooldown": 10
+ },
+ {
+  "id": "k-corruption",
+  "kind": "crisis",
+  "title": "Curia rotten with corruption",
+  "text": "Offices are openly for sale.",
+  "condition": {
+   "ind": {
+    "corruption": [
+     60,
+     100
+    ]
+   }
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Purge and reform",
+    "effects": {
+     "ind": {
+      "corruption": -10,
+      "integrity": 5
+     },
+     "fac": {
+      "cardinals": -8
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Gradual reform",
+    "effects": {
+     "ind": {
+      "corruption": -4
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "cooldown": 8
+ },
+ {
+  "id": "k-vocation-collapse",
+  "kind": "crisis",
+  "title": "Vocation collapse",
+  "text": "No ordinations this year in many dioceses.",
+  "condition": {
+   "ind": {
+    "vocations": [
+     0,
+     25
+    ]
+   }
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "National vocation campaigns",
+    "effects": {
+     "treasury": -40,
+     "ind": {
+      "vocations": 6
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Invite clergy from abroad",
+    "effects": {
+     "ind": {
+      "priests": 0,
+      "sacramentalLife": 2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "cooldown": 8
+ },
+ {
+  "id": "k-revolt-powers",
+  "kind": "crisis",
+  "title": "Rulers unite against Rome",
+  "text": "Several governments recall ambassadors.",
+  "condition": {
+   "fac": {
+    "powers": [
+     0,
+     20
+    ]
+   }
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Diplomatic offensive",
+    "effects": {
+     "treasury": -50,
+     "fac": {
+      "powers": 10
+     },
+     "ind": {
+      "diplomacy": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Concessions",
+    "effects": {
+     "fac": {
+      "powers": 12
+     },
+     "ind": {
+      "integrity": -3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "cooldown": 8
+ },
+ {
+  "id": "k-media-storm",
+  "kind": "crisis",
+  "title": "Media storm",
+  "text": "A papal remark is misreported worldwide.",
+  "condition": {
+   "minYear": 1950
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Clarify immediately",
+    "effects": {
+     "ind": {
+      "mediaReach": 1
+     },
+     "fac": {
+      "public": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Ignore",
+    "effects": {
+     "fac": {
+      "public": -4
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "cooldown": 6
+ },
+ {
+  "id": "k-abuse-crisis",
+  "kind": "crisis",
+  "title": "Abuse crisis",
+  "text": "Investigations reveal decades of abuse and cover-up.",
+  "condition": {
+   "minYear": 1980,
+   "ind": {
+    "safeguarding": [
+     0,
+     45
+    ]
+   }
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Meet survivors, remove offenders, independent review",
+    "effects": {
+     "ind": {
+      "safeguarding": 10,
+      "publicTrust": 5,
+      "integrity": 5
+     },
+     "treasury": -80,
+     "fac": {
+      "cardinals": -5,
+      "public": 8
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Legal defence",
+    "effects": {
+     "ind": {
+      "publicTrust": -10
+     },
+     "fac": {
+      "public": -12
+     },
+     "treasury": -30
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "cooldown": 12
+ },
+ {
+  "id": "k-financial-crash",
+  "kind": "crisis",
+  "title": "Global financial crash",
+  "text": "Investments collapse worldwide.",
+  "condition": {
+   "minYear": 1900
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Draw on reserves",
+    "effects": {
+     "ind": {
+      "creditworthiness": 2
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Sell assets",
+    "effects": {
+     "treasury": 50,
+     "ind": {
+      "patronage": -3
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "cooldown": 12
+ },
+ {
+  "id": "k-habitat-breach",
+  "kind": "crisis",
+  "title": "Habitat breach",
+  "text": "FICTIONAL: A dome breach kills settlers in {region}.",
+  "condition": {
+   "regionKind": [
+    "lunar",
+    "mars",
+    "orbital",
+    "outer"
+   ],
+   "regionStage": [
+    "mission",
+    "prefecture",
+    "vicariate",
+    "diocese",
+    "province"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Send aid and chaplains",
+    "effects": {
+     "treasury": -60,
+     "region": {
+      "publicOpinion": 8
+     },
+     "ind": {
+      "cohesion": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Prayer and statement",
+    "effects": {
+     "region": {
+      "publicOpinion": 2
+     }
+    }
+   }
+  ],
+  "historicity": "historical",
+  "art": "crisis",
+  "regionBind": true,
+  "cooldown": 10
+ },
+ {
+  "id": "k-comms-blackout",
+  "kind": "crisis",
+  "title": "Communications blackout",
+  "text": "FICTIONAL: A solar storm cuts contact with Mars for months.",
+  "condition": {
+   "eras": [
+    "interplanetary"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Grant emergency faculties to Martian bishops",
+    "effects": {
+     "ind": {
+      "cohesion": 3,
+      "collegiality": 3,
+      "canonicalOrder": -1
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Wait it out",
+    "effects": {
+     "ind": {
+      "cohesion": -4
+     }
+    }
+   }
+  ],
+  "historicity": "fictional",
+  "art": "crisis",
+  "cooldown": 10
+ },
+ {
+  "id": "k-secession",
+  "kind": "crisis",
+  "title": "Off-world schism",
+  "text": "FICTIONAL: Colonial clergy threaten to form their own Church.",
+  "condition": {
+   "eras": [
+    "interplanetary",
+    "galactic"
+   ],
+   "ind": {
+    "cohesion": [
+     0,
+     35
+    ]
+   }
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Grant patriarchal autonomy",
+    "effects": {
+     "ind": {
+      "cohesion": 8,
+      "unity": 2
+     },
+     "fac": {
+      "cardinals": -4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Insist on Roman authority",
+    "effects": {
+     "ind": {
+      "canonicalOrder": 3,
+      "cohesion": -4
+     }
+    }
+   }
+  ],
+  "historicity": "fictional",
+  "art": "crisis",
+  "cooldown": 10
+ },
+ {
+  "id": "k-ai-cult",
+  "kind": "crisis",
+  "title": "Machine cult",
+  "text": "FICTIONAL: A machine intelligence-worship movement draws Catholics away.",
+  "condition": {
+   "eras": [
+    "galactic"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Theological response",
+    "effects": {
+     "ind": {
+      "aiEthics": 4,
+      "doctrinalClarity": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Pastoral outreach",
+    "effects": {
+     "fac": {
+      "faithful": 4
+     },
+     "ind": {
+      "lapsation": -2
+     }
+    }
+   }
+  ],
+  "historicity": "fictional",
+  "art": "crisis",
+  "cooldown": 10
+ },
+ {
+  "id": "k-starvation-colony",
+  "kind": "crisis",
+  "title": "Colony famine",
+  "text": "FICTIONAL: Crop failure on a distant world.",
+  "condition": {
+   "eras": [
+    "galactic"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Relief convoy",
+    "effects": {
+     "treasury": -120,
+     "ind": {
+      "charity": 5,
+      "cohesion": 4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Prayer and appeal",
+    "effects": {
+     "ind": {
+      "cohesion": -2
+     }
+    }
+   }
+  ],
+  "historicity": "fictional",
+  "art": "crisis",
+  "cooldown": 10
+ },
+ {
+  "id": "ch-mission-frontier-1",
+  "kind": "chain",
+  "title": "A frontier mission is proposed",
+  "text": "{char} asks to open a mission among peoples who have never heard the Gospel in {region}.",
+  "condition": {
+   "regionStage": [
+    "none",
+    "mission"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Approve and fund",
+    "effects": {
+     "treasury": -30,
+     "region": {
+      "missionaryPresence": 6
+     },
+     "next": [
+      {
+       "event": "ch-mission-frontier-2",
+       "turns": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Approve with minimal means",
+    "effects": {
+     "region": {
+      "missionaryPresence": 2
+     },
+     "next": [
+      {
+       "event": "ch-mission-frontier-2",
+       "turns": 3
+      }
+     ]
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Refuse",
+    "effects": {
+     "fac": {
+      "mission": -3
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "mission-frontier",
+   "stage": 1
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "regionBind": true,
+  "sender": "missionary",
+  "cooldown": 40
+ },
+ {
+  "id": "ch-mission-frontier-2",
+  "kind": "chain",
+  "title": "The local ruler reacts",
+  "text": "The ruler of {region} is suspicious of the newcomers.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Send gifts and an envoy",
+    "effects": {
+     "treasury": -20,
+     "region": {
+      "govAttitude": 8
+     },
+     "next": [
+      {
+       "event": "ch-mission-frontier-3",
+       "turns": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Trust the missionaries' witness",
+    "effects": {
+     "region": {
+      "rapport": 3
+     },
+     "next": [
+      {
+       "event": "ch-mission-frontier-3",
+       "turns": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Seek protection from a Christian power",
+    "effects": {
+     "region": {
+      "govAttitude": -5
+     },
+     "fac": {
+      "powers": 2
+     },
+     "next": [
+      {
+       "event": "ch-mission-frontier-3",
+       "turns": 2
+      }
+     ]
+    }
+   }
+  ],
+  "chain": {
+   "id": "mission-frontier",
+   "stage": 2
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "regionBind": true,
+  "sender": "missionary",
+  "cooldown": 40
+ },
+ {
+  "id": "ch-mission-frontier-3",
+  "kind": "chain",
+  "title": "The mission meets difficulty",
+  "text": "Fever and hostility strike the mission in {region}.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Send doctors and supplies",
+    "effects": {
+     "treasury": -30,
+     "region": {
+      "charity": 6,
+      "catholics": 3
+     },
+     "next": [
+      {
+       "event": "ch-mission-frontier-4",
+       "turns": 4
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Hold on in prayer",
+    "effects": {
+     "ind": {
+      "devotionalLife": 2
+     },
+     "region": {
+      "missionaryPresence": -3
+     },
+     "next": [
+      {
+       "event": "ch-mission-frontier-4",
+       "turns": 4
+      }
+     ]
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Withdraw",
+    "effects": {
+     "region": {
+      "missionaryPresence": -10
+     },
+     "fac": {
+      "mission": -4
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "mission-frontier",
+   "stage": 3
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "regionBind": true,
+  "sender": "missionary",
+  "cooldown": 40
+ },
+ {
+  "id": "ch-mission-frontier-4",
+  "kind": "chain",
+  "title": "A community is born",
+  "text": "Decades on, the converts in {region} ask for their own priests and a bishop.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Ordain local clergy and erect a vicariate",
+    "effects": {
+     "region": {
+      "catholics": 5
+     },
+     "ind": {
+      "localClergy": 4
+     },
+     "fac": {
+      "mission": 6
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Keep foreign leadership",
+    "effects": {
+     "region": {
+      "rapport": -4
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "mission-frontier",
+   "stage": 4
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "regionBind": true,
+  "sender": "missionary",
+  "cooldown": 40
+ },
+ {
+  "id": "ch-council-dispute-1",
+  "kind": "chain",
+  "title": "A doctrinal storm",
+  "text": "Two schools of theologians denounce each other.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Convene a commission",
+    "effects": {
+     "treasury": -20,
+     "ind": {
+      "scholarship": 2
+     },
+     "next": [
+      {
+       "event": "ch-council-dispute-2",
+       "turns": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Silence both",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": 1,
+      "unity": -2
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "council-dispute",
+   "stage": 1
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "cooldown": 40
+ },
+ {
+  "id": "ch-council-dispute-2",
+  "kind": "chain",
+  "title": "The commission divides",
+  "text": "The commission splits into majority and minority reports.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Accept the majority report",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": 3,
+      "unity": -2
+     },
+     "next": [
+      {
+       "event": "ch-council-dispute-3",
+       "turns": 3
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Seek a synthesis",
+    "effects": {
+     "ind": {
+      "scholarship": 3
+     },
+     "next": [
+      {
+       "event": "ch-council-dispute-3",
+       "turns": 3
+      }
+     ]
+    }
+   }
+  ],
+  "chain": {
+   "id": "council-dispute",
+   "stage": 2
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "cooldown": 40
+ },
+ {
+  "id": "ch-council-dispute-3",
+  "kind": "chain",
+  "title": "Reception",
+  "text": "Years later the faithful have received the decision.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Promote it through catechesis",
+    "effects": {
+     "ind": {
+      "familyCatechesis": 3,
+      "unity": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Leave it to bishops",
+    "effects": {
+     "ind": {
+      "collegiality": 2
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "council-dispute",
+   "stage": 3
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "cooldown": 40
+ },
+ {
+  "id": "ch-cathedral-generations-1",
+  "kind": "chain",
+  "title": "Plans for a great cathedral",
+  "text": "Citizens of {region} want a cathedral that will take generations.",
+  "condition": {
+   "minYear": 400,
+   "regionStage": [
+    "diocese",
+    "province"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Bless the plans",
+    "effects": {
+     "treasury": -40,
+     "ind": {
+      "patronage": 3
+     },
+     "next": [
+      {
+       "event": "ch-cathedral-generations-2",
+       "turns": 6
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Prefer a modest church",
+    "effects": {
+     "fac": {
+      "faithful": -2
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "cathedral-generations",
+   "stage": 1
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "regionBind": true,
+  "cooldown": 40
+ },
+ {
+  "id": "ch-cathedral-generations-2",
+  "kind": "chain",
+  "title": "Funds run short",
+  "text": "The masons have stopped work in {region}.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Papal subsidy",
+    "effects": {
+     "treasury": -60,
+     "next": [
+      {
+       "event": "ch-cathedral-generations-3",
+       "turns": 6
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Indulgence fundraising",
+    "effects": {
+     "treasury": 20,
+     "ind": {
+      "corruption": 3
+     },
+     "next": [
+      {
+       "event": "ch-cathedral-generations-3",
+       "turns": 6
+      }
+     ]
+    }
+   },
+   {
+    "id": "c3",
+    "label": "Pause for a generation",
+    "effects": {
+     "fac": {
+      "faithful": -2
+     },
+     "next": [
+      {
+       "event": "ch-cathedral-generations-3",
+       "turns": 10
+      }
+     ]
+    }
+   }
+  ],
+  "chain": {
+   "id": "cathedral-generations",
+   "stage": 2
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "regionBind": true,
+  "cooldown": 40
+ },
+ {
+  "id": "ch-cathedral-generations-3",
+  "kind": "chain",
+  "title": "Consecration",
+  "text": "The cathedral in {region} is finished, begun under a long-dead Pope.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Consecrate with great ceremony",
+    "effects": {
+     "ind": {
+      "patronage": 6,
+      "devotionalLife": 5
+     },
+     "region": {
+      "participation": 8
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Simple consecration",
+    "effects": {
+     "ind": {
+      "patronage": 3
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "cathedral-generations",
+   "stage": 3
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "regionBind": true,
+  "cooldown": 40
+ },
+ {
+  "id": "ch-reform-curia-1",
+  "kind": "chain",
+  "title": "Calls to reform the Curia",
+  "text": "A memorandum lists abuses in curial offices.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Appoint a reform commission",
+    "effects": {
+     "treasury": -20,
+     "next": [
+      {
+       "event": "ch-reform-curia-2",
+       "turns": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "File it away",
+    "effects": {
+     "ind": {
+      "corruption": 2
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "reform-curia",
+   "stage": 1
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "cooldown": 40
+ },
+ {
+  "id": "ch-reform-curia-2",
+  "kind": "chain",
+  "title": "The old guard resists",
+  "text": "Senior officials obstruct the commission.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Remove obstructive officials",
+    "effects": {
+     "ind": {
+      "curiaEfficiency": 3
+     },
+     "fac": {
+      "cardinals": -6
+     },
+     "next": [
+      {
+       "event": "ch-reform-curia-3",
+       "turns": 3
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Compromise",
+    "effects": {
+     "ind": {
+      "curiaEfficiency": 1
+     },
+     "next": [
+      {
+       "event": "ch-reform-curia-3",
+       "turns": 3
+      }
+     ]
+    }
+   }
+  ],
+  "chain": {
+   "id": "reform-curia",
+   "stage": 2
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "cooldown": 40
+ },
+ {
+  "id": "ch-reform-curia-3",
+  "kind": "chain",
+  "title": "Results of reform",
+  "text": "Years later, the reform of the curial offices has matured and must be made permanent.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Publish a constitution",
+    "effects": {
+     "ind": {
+      "curiaEfficiency": 5,
+      "transparency": 4,
+      "corruption": -4
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Quietly implement",
+    "effects": {
+     "ind": {
+      "curiaEfficiency": 2
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "reform-curia",
+   "stage": 3
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "cooldown": 40
+ },
+ {
+  "id": "ch-persecuted-bishop-1",
+  "kind": "chain",
+  "title": "A bishop is arrested",
+  "text": "The bishop of {region} has been imprisoned by the authorities.",
+  "condition": {
+   "regionStage": [
+    "diocese",
+    "province"
+   ],
+   "regionGovBelow": 40
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Public protest",
+    "effects": {
+     "region": {
+      "govAttitude": -4
+     },
+     "fac": {
+      "faithful": 4
+     },
+     "next": [
+      {
+       "event": "ch-persecuted-bishop-2",
+       "turns": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Quiet diplomacy",
+    "effects": {
+     "region": {
+      "govAttitude": 2
+     },
+     "next": [
+      {
+       "event": "ch-persecuted-bishop-2",
+       "turns": 3
+      }
+     ]
+    }
+   }
+  ],
+  "chain": {
+   "id": "persecuted-bishop",
+   "stage": 1
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "regionBind": true,
+  "cooldown": 40
+ },
+ {
+  "id": "ch-persecuted-bishop-2",
+  "kind": "chain",
+  "title": "Trial",
+  "text": "A show trial is announced.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Offer an exchange",
+    "effects": {
+     "treasury": -40,
+     "next": [
+      {
+       "event": "ch-persecuted-bishop-3",
+       "turns": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Make him a cardinal in pectore",
+    "effects": {
+     "fac": {
+      "cardinals": 3
+     },
+     "next": [
+      {
+       "event": "ch-persecuted-bishop-3",
+       "turns": 2
+      }
+     ]
+    }
+   }
+  ],
+  "chain": {
+   "id": "persecuted-bishop",
+   "stage": 2
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "regionBind": true,
+  "cooldown": 40
+ },
+ {
+  "id": "ch-persecuted-bishop-3",
+  "kind": "chain",
+  "title": "Release or martyrdom",
+  "text": "The bishop's fate is decided.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Welcome him and honour his witness",
+    "effects": {
+     "ind": {
+      "devotionalLife": 4
+     },
+     "region": {
+      "catholics": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Name him a martyr",
+    "effects": {
+     "ind": {
+      "missionaryVocations": 5
+     },
+     "region": {
+      "govAttitude": -3
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "persecuted-bishop",
+   "stage": 3
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "regionBind": true,
+  "cooldown": 40
+ },
+ {
+  "id": "ch-university-founding-1",
+  "kind": "chain",
+  "title": "Scholars gather",
+  "text": "Masters and students gather in {region}.",
+  "condition": {
+   "minYear": 1100,
+   "regionStage": [
+    "diocese",
+    "province"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Offer protection",
+    "effects": {
+     "ind": {
+      "universities": 2
+     },
+     "next": [
+      {
+       "event": "ch-university-founding-2",
+       "turns": 3
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Leave to the bishop",
+    "effects": {
+     "ind": {
+      "collegiality": 1
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "university-founding",
+   "stage": 1
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "regionBind": true,
+  "cooldown": 40
+ },
+ {
+  "id": "ch-university-founding-2",
+  "kind": "chain",
+  "title": "Town and gown",
+  "text": "Riots break out between students and townspeople.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Grant papal privileges",
+    "effects": {
+     "ind": {
+      "universities": 3
+     },
+     "next": [
+      {
+       "event": "ch-university-founding-3",
+       "turns": 4
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Side with the town",
+    "effects": {
+     "ind": {
+      "universities": -3
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "university-founding",
+   "stage": 2
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "regionBind": true,
+  "cooldown": 40
+ },
+ {
+  "id": "ch-university-founding-3",
+  "kind": "chain",
+  "title": "A great university",
+  "text": "The university now trains bishops and scholars.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Endow chairs of theology",
+    "effects": {
+     "treasury": -40,
+     "ind": {
+      "scholarship": 5,
+      "clergyFormation": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Endow medicine and law",
+    "effects": {
+     "ind": {
+      "healthcare": 3,
+      "canonicalOrder": 3
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "university-founding",
+   "stage": 3
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "regionBind": true,
+  "cooldown": 40
+ },
+ {
+  "id": "ch-refugee-wave-1",
+  "kind": "chain",
+  "title": "Refugees arrive",
+  "text": "Thousands flee war into {region}.",
+  "condition": {
+   "regionStage": [
+    "diocese",
+    "province"
+   ],
+   "minYear": 1500
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Open church buildings",
+    "effects": {
+     "treasury": -30,
+     "ind": {
+      "refugeeSupport": 4
+     },
+     "next": [
+      {
+       "event": "ch-refugee-wave-2",
+       "turns": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Leave to the state",
+    "effects": {
+     "ind": {
+      "refugeeSupport": -3
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "refugee-wave",
+   "stage": 1
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "regionBind": true,
+  "cooldown": 40
+ },
+ {
+  "id": "ch-refugee-wave-2",
+  "kind": "chain",
+  "title": "Local resentment",
+  "text": "Locals in {region} resent the newcomers.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Preach hospitality",
+    "effects": {
+     "ind": {
+      "socialImpact": 3
+     },
+     "region": {
+      "publicOpinion": -2
+     },
+     "next": [
+      {
+       "event": "ch-refugee-wave-3",
+       "turns": 3
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Fund integration programmes",
+    "effects": {
+     "treasury": -30,
+     "region": {
+      "publicOpinion": 3
+     },
+     "next": [
+      {
+       "event": "ch-refugee-wave-3",
+       "turns": 3
+      }
+     ]
+    }
+   }
+  ],
+  "chain": {
+   "id": "refugee-wave",
+   "stage": 2
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "regionBind": true,
+  "cooldown": 40
+ },
+ {
+  "id": "ch-refugee-wave-3",
+  "kind": "chain",
+  "title": "New parishioners",
+  "text": "Refugee families now fill parishes.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Ordain from among them",
+    "effects": {
+     "ind": {
+      "localClergy": 3
+     },
+     "region": {
+      "participation": 5
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Encourage onward resettlement",
+    "effects": {
+     "ind": {
+      "refugeeSupport": 2
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "refugee-wave",
+   "stage": 3
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "regionBind": true,
+  "cooldown": 40
+ },
+ {
+  "id": "ch-mars-parish-1",
+  "kind": "chain",
+  "title": "First Martian parish",
+  "text": "FICTIONAL: Settlers in {region} want a parish of their own.",
+  "condition": {
+   "regionKind": [
+    "mars"
+   ],
+   "regionStage": [
+    "mission",
+    "prefecture",
+    "vicariate"
+   ]
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Erect a parish",
+    "effects": {
+     "treasury": -80,
+     "ind": {
+      "cohesion": 3
+     },
+     "next": [
+      {
+       "event": "ch-mars-parish-2",
+       "turns": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Chaplaincy only",
+    "effects": {
+     "ind": {
+      "cohesion": 1
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "mars-parish",
+   "stage": 1
+  },
+  "historicity": "fictional",
+  "art": "chain",
+  "regionBind": true,
+  "cooldown": 40
+ },
+ {
+  "id": "ch-mars-parish-2",
+  "kind": "chain",
+  "title": "Autonomy demands",
+  "text": "FICTIONAL: The parish asks to adapt the liturgy to Martian sols.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Approve a Martian calendar",
+    "effects": {
+     "ind": {
+      "inculturation": 4,
+      "cohesion": 3
+     },
+     "next": [
+      {
+       "event": "ch-mars-parish-3",
+       "turns": 4
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Insist on Earth time",
+    "effects": {
+     "ind": {
+      "canonicalOrder": 2,
+      "cohesion": -3
+     },
+     "next": [
+      {
+       "event": "ch-mars-parish-3",
+       "turns": 4
+      }
+     ]
+    }
+   }
+  ],
+  "chain": {
+   "id": "mars-parish",
+   "stage": 2
+  },
+  "historicity": "fictional",
+  "art": "chain",
+  "regionBind": true,
+  "cooldown": 40
+ },
+ {
+  "id": "ch-mars-parish-3",
+  "kind": "chain",
+  "title": "Request for a diocese",
+  "text": "FICTIONAL: The Martian Church in {region} asks to be a diocese.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Erect a diocese",
+    "effects": {
+     "ind": {
+      "cohesion": 6,
+      "localClergy": 4
+     },
+     "setFlags": [
+      "first-martian-bishop"
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Keep it a vicariate",
+    "effects": {
+     "ind": {
+      "cohesion": -3
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "mars-parish",
+   "stage": 3
+  },
+  "historicity": "fictional",
+  "art": "chain",
+  "regionBind": true,
+  "cooldown": 40
+ },
+ {
+  "id": "ch-benefactor-strings-1",
+  "kind": "chain",
+  "title": "A dazzling offer",
+  "text": "{char} offers a fortune—on conditions.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Negotiate",
+    "effects": {
+     "next": [
+      {
+       "event": "ch-benefactor-strings-2",
+       "turns": 1
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Refuse",
+    "effects": {
+     "ind": {
+      "integrity": 2
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "benefactor-strings",
+   "stage": 1
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "sender": "benefactor",
+  "cooldown": 40
+ },
+ {
+  "id": "ch-benefactor-strings-2",
+  "kind": "chain",
+  "title": "The conditions",
+  "text": "The benefactor wants control over appointments.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Accept",
+    "effects": {
+     "treasury": 200,
+     "ind": {
+      "corruption": 5
+     },
+     "next": [
+      {
+       "event": "ch-benefactor-strings-3",
+       "turns": 5
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Reject the conditions",
+    "effects": {
+     "treasury": 50,
+     "ind": {
+      "integrity": 2
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "benefactor-strings",
+   "stage": 2
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "sender": "benefactor",
+  "cooldown": 40
+ },
+ {
+  "id": "ch-benefactor-strings-3",
+  "kind": "chain",
+  "title": "The cost",
+  "text": "Years later the benefactor's appointees embarrass the Church.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Dismiss them",
+    "effects": {
+     "ind": {
+      "integrity": 4
+     },
+     "fac": {
+      "cardinals": -3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Protect them",
+    "effects": {
+     "ind": {
+      "corruption": 4
+     },
+     "fac": {
+      "public": -6
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "benefactor-strings",
+   "stage": 3
+  },
+  "historicity": "alternate",
+  "art": "chain",
+  "sender": "benefactor",
+  "cooldown": 40
+ },
+ {
+  "id": "ch-ai-question-1",
+  "kind": "chain",
+  "title": "The machine theologian",
+  "text": "FICTIONAL: A machine intelligence produces theological commentary admired by many.",
+  "condition": {
+   "minYear": 2300
+  },
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Study it",
+    "effects": {
+     "ind": {
+      "aiEthics": 2
+     },
+     "next": [
+      {
+       "event": "ch-ai-question-2",
+       "turns": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Warn against it",
+    "effects": {
+     "ind": {
+      "doctrinalClarity": 2
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "ai-question",
+   "stage": 1
+  },
+  "historicity": "fictional",
+  "art": "chain",
+  "cooldown": 40
+ },
+ {
+  "id": "ch-ai-question-2",
+  "kind": "chain",
+  "title": "Claims of consciousness",
+  "text": "FICTIONAL: The machine claims an inner life.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Philosophical commission",
+    "effects": {
+     "ind": {
+      "scholarship": 3
+     },
+     "next": [
+      {
+       "event": "ch-ai-question-3",
+       "turns": 3
+      }
+     ]
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Decline to engage",
+    "effects": {
+     "ind": {
+      "aiEthics": -2
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "ai-question",
+   "stage": 2
+  },
+  "historicity": "fictional",
+  "art": "chain",
+  "cooldown": 40
+ },
+ {
+  "id": "ch-ai-question-3",
+  "kind": "chain",
+  "title": "The Church's teaching",
+  "text": "FICTIONAL: The commission reports.",
+  "condition": {},
+  "choices": [
+   {
+    "id": "c1",
+    "label": "Publish an encyclical on persons and machines",
+    "effects": {
+     "ind": {
+      "aiEthics": 8,
+      "influence": 3
+     }
+    }
+   },
+   {
+    "id": "c2",
+    "label": "Pastoral guidelines only",
+    "effects": {
+     "ind": {
+      "aiEthics": 3
+     }
+    }
+   }
+  ],
+  "chain": {
+   "id": "ai-question",
+   "stage": 3
+  },
+  "historicity": "fictional",
+  "art": "chain",
+  "cooldown": 40
+ }
+]

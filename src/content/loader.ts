@@ -1,0 +1,34 @@
+import type { ContentDB } from '../engine/types';
+import eras from './data/eras.json';
+import regions from './data/regions.json';
+import methods from './data/methods.json';
+import policies from './data/policies.json';
+import projects from './data/projects.json';
+import milestones from './data/milestones.json';
+import characters from './data/characters.json';
+import powers from './data/powers.json';
+import conclaves from './data/conclaves.json';
+import scenarios from './data/scenarios.json';
+import achievements from './data/achievements.json';
+import names from './data/names.json';
+import events from './data/events.json';
+import diplomatic from './data/diplomatic.json';
+import evApostolic from './data/events-apostolic.json';
+import evImperial from './data/events-imperial.json';
+import evMedieval from './data/events-medieval.json';
+import evLater from './data/events-later.json';
+import chains2 from './data/chains-2.json';
+import crises2 from './data/events-crises-2.json';
+import batch3 from './data/events-batch-3.json';
+import chains3 from './data/chains-3.json';
+import p3dec from './data/events-p3-decisions.json';
+import p3cri from './data/events-p3-crises.json';
+import p3ch from './data/chains-p3.json';
+import { validateContent } from './schema';
+let cached: ContentDB | null = null;
+export function loadContent(): ContentDB {
+  if (cached) return cached;
+  const db = { eras, regions, methods, policies, projects, milestones, characters, powers, conclaves, scenarios, achievements, names, events: [...(events as any[]), ...(diplomatic as any[]), ...(evApostolic as any[]), ...(evImperial as any[]), ...(evMedieval as any[]), ...(evLater as any[]), ...(chains2 as any[]), ...(crises2 as any[]), ...(batch3 as any[]), ...(chains3 as any[]), ...(p3dec as any[]), ...(p3cri as any[]), ...(p3ch as any[])] } as unknown as ContentDB;
+  const issues = validateContent(db); if (issues.length) throw new Error('Content invalid: ' + issues.slice(0, 5).map((i) => i.where + ': ' + i.msg).join('; '));
+  cached = db; return db;
+}

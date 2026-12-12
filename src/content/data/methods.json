@@ -1,0 +1,135 @@
+[
+ {
+  "id": "missionaries",
+  "name": "Missionaries",
+  "minYear": 30,
+  "costPerLevel": 6,
+  "personnelPerLevel": 4,
+  "desc": "Send missionaries, found mission stations, train local catechists.",
+  "actions": [
+   "Send missionaries",
+   "Establish mission stations",
+   "Fund missionary orders",
+   "Recruit local missionaries",
+   "Provide logistics and protection"
+  ]
+ },
+ {
+  "id": "education",
+  "name": "Education",
+  "minYear": 30,
+  "costPerLevel": 7,
+  "personnelPerLevel": 3,
+  "desc": "Schools, seminaries, scholarships and translated catechesis.",
+  "actions": [
+   "Catholic schools",
+   "Fund universities",
+   "Seminaries",
+   "Translate materials",
+   "Scholarships"
+  ]
+ },
+ {
+  "id": "healthcare",
+  "name": "Healthcare and Charity",
+  "minYear": 30,
+  "costPerLevel": 8,
+  "personnelPerLevel": 3,
+  "desc": "Hospitals, famine and disaster relief, care for the vulnerable.",
+  "actions": [
+   "Hospitals",
+   "Medical missions",
+   "Disaster relief",
+   "Support vulnerable communities"
+  ]
+ },
+ {
+  "id": "culture",
+  "name": "Cultural Engagement",
+  "minYear": 30,
+  "costPerLevel": 4,
+  "personnelPerLevel": 2,
+  "desc": "Respectful inculturation: local art, music, language and leadership.",
+  "actions": [
+   "Translate texts",
+   "Local sacred art & music",
+   "Culturally sensitive evangelisation",
+   "Develop local leaders"
+  ]
+ },
+ {
+  "id": "diplomacy",
+  "name": "Diplomacy",
+  "minYear": 30,
+  "costPerLevel": 5,
+  "personnelPerLevel": 1,
+  "desc": "Negotiate freedom and permission for missions; protect communities.",
+  "actions": [
+   "Negotiate religious freedom",
+   "Seek permission for missions",
+   "Agreements",
+   "Request protection",
+   "Respond to persecution"
+  ]
+ },
+ {
+  "id": "orders",
+  "name": "Religious Orders",
+  "minYear": 350,
+  "costPerLevel": 6,
+  "personnelPerLevel": 4,
+  "desc": "Monasteries and the great orders as centres of prayer and learning.",
+  "actions": [
+   "Found monasteries",
+   "Invite Benedictines, Franciscans, Dominicans, Jesuits",
+   "Fund communities",
+   "Centres of learning"
+  ]
+ },
+ {
+  "id": "communications",
+  "name": "Printing and Communications",
+  "minYear": 1455,
+  "costPerLevel": 6,
+  "personnelPerLevel": 1,
+  "desc": "Presses, newspapers, radio, television, digital and future networks.",
+  "actions": [
+   "Printing presses",
+   "Publications",
+   "Newspapers",
+   "Radio",
+   "Television",
+   "Digital"
+  ]
+ },
+ {
+  "id": "pilgrimage",
+  "name": "Pilgrimage and Religious Centres",
+  "minYear": 30,
+  "costPerLevel": 5,
+  "personnelPerLevel": 1,
+  "desc": "Shrines, basilicas, festivals and pilgrimage routes.",
+  "actions": [
+   "Shrines",
+   "Pilgrimage routes",
+   "Basilicas",
+   "Festivals"
+  ]
+ },
+ {
+  "id": "localChurch",
+  "name": "Local Church Development",
+  "minYear": 30,
+  "costPerLevel": 5,
+  "personnelPerLevel": 2,
+  "desc": "Mission → Apostolic Prefecture → Vicariate → Diocese; local bishops and clergy.",
+  "actions": [
+   "Missions",
+   "Apostolic prefectures",
+   "Apostolic vicariates",
+   "Dioceses",
+   "Appoint bishops",
+   "Train local clergy"
+  ]
+ }
+]

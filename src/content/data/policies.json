@@ -1,0 +1,3791 @@
+[
+ {
+  "id": "theo-priority",
+  "area": "theology",
+  "name": "Theological priority",
+  "desc": "Where the Church's theologians concentrate.",
+  "minYear": 30,
+  "cost": 20,
+  "turns": 3,
+  "default": "scripture",
+  "options": [
+   {
+    "id": "scripture",
+    "label": "Scripture & the Fathers",
+    "desc": "Scripture & the Fathers",
+    "mod": {
+     "scholarship": 3,
+     "scriptureTranslation": 3
+    },
+    "fac": {
+     "clergy": 2
+    }
+   },
+   {
+    "id": "apologetics",
+    "label": "Defence of the faith",
+    "desc": "Defence of the faith",
+    "mod": {
+     "doctrinalClarity": 4,
+     "conversionRate": 2
+    },
+    "fac": {
+     "cardinals": 3,
+     "public": -2
+    }
+   },
+   {
+    "id": "pastoral",
+    "label": "Pastoral theology",
+    "desc": "Pastoral theology",
+    "mod": {
+     "sacramentalLife": 3,
+     "familyCatechesis": 3
+    },
+    "fac": {
+     "faithful": 4,
+     "cardinals": -2
+    }
+   }
+  ],
+  "doctrineNote": "Established doctrine cannot be rewritten; this sets emphasis, method and discipline."
+ },
+ {
+  "id": "theo-catechesis",
+  "area": "theology",
+  "name": "Religious education of the laity",
+  "desc": "How the faith is taught to ordinary Catholics.",
+  "minYear": 30,
+  "cost": 30,
+  "turns": 4,
+  "default": "oral",
+  "options": [
+   {
+    "id": "oral",
+    "label": "Oral catechesis in parishes",
+    "desc": "Oral catechesis in parishes",
+    "mod": {
+     "familyCatechesis": 2
+    },
+    "fac": {}
+   },
+   {
+    "id": "catechism",
+    "label": "Universal catechism",
+    "desc": "Universal catechism",
+    "mod": {
+     "doctrinalClarity": 4,
+     "familyCatechesis": 4
+    },
+    "fac": {
+     "clergy": 2,
+     "public": -1
+    }
+   },
+   {
+    "id": "lay",
+    "label": "Trained lay catechists",
+    "desc": "Trained lay catechists",
+    "mod": {
+     "familyCatechesis": 5,
+     "youthEngagement": 3
+    },
+    "fac": {
+     "faithful": 4,
+     "clergy": -2
+    }
+   }
+  ],
+  "doctrineNote": "Established doctrine cannot be rewritten; this sets emphasis, method and discipline."
+ },
+ {
+  "id": "theo-disputes",
+  "area": "theology",
+  "name": "Response to theological disputes",
+  "desc": "Handling theological controversies (doctrine itself is not changed).",
+  "minYear": 30,
+  "cost": 15,
+  "turns": 2,
+  "default": "council",
+  "options": [
+   {
+    "id": "council",
+    "label": "Refer to councils",
+    "desc": "Refer to councils",
+    "mod": {
+     "unity": 2,
+     "collegiality": 3
+    },
+    "fac": {
+     "cardinals": 2
+    }
+   },
+   {
+    "id": "papal",
+    "label": "Papal judgment",
+    "desc": "Papal judgment",
+    "mod": {
+     "doctrinalClarity": 5,
+     "collegiality": -3
+    },
+    "fac": {
+     "cardinals": 3,
+     "clergy": -2
+    }
+   },
+   {
+    "id": "dialogue",
+    "label": "Extended theological dialogue",
+    "desc": "Extended theological dialogue",
+    "mod": {
+     "scholarship": 3,
+     "unity": 1,
+     "doctrinalClarity": -2
+    },
+    "fac": {
+     "public": 3,
+     "cardinals": -3
+    }
+   }
+  ],
+  "doctrineNote": "Established doctrine cannot be rewritten; this sets emphasis, method and discipline."
+ },
+ {
+  "id": "theo-scholarship",
+  "area": "theology",
+  "name": "Patronage of theological scholarship",
+  "desc": "Funding for theologians and schools.",
+  "minYear": 500,
+  "cost": 40,
+  "turns": 4,
+  "default": "minimal",
+  "options": [
+   {
+    "id": "minimal",
+    "label": "Minimal",
+    "desc": "Minimal",
+    "mod": {
+     "scholarship": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "schools",
+    "label": "Cathedral & monastic schools",
+    "desc": "Cathedral & monastic schools",
+    "mod": {
+     "scholarship": 4,
+     "libraries": 2
+    },
+    "fac": {
+     "clergy": 2
+    }
+   },
+   {
+    "id": "academies",
+    "label": "Pontifical academies",
+    "desc": "Pontifical academies",
+    "mod": {
+     "scholarship": 7,
+     "universities": 3
+    },
+    "fac": {
+     "cardinals": 2,
+     "public": 2
+    }
+   }
+  ],
+  "doctrineNote": "Established doctrine cannot be rewritten; this sets emphasis, method and discipline."
+ },
+ {
+  "id": "theo-contemporary",
+  "area": "theology",
+  "name": "Engagement with contemporary questions",
+  "desc": "How far theology engages new philosophies and sciences.",
+  "minYear": 1600,
+  "cost": 30,
+  "turns": 3,
+  "default": "cautious",
+  "options": [
+   {
+    "id": "cautious",
+    "label": "Cautious",
+    "desc": "Cautious",
+    "mod": {
+     "doctrinalClarity": 2,
+     "science": -2
+    },
+    "fac": {
+     "cardinals": 3,
+     "public": -3
+    }
+   },
+   {
+    "id": "engaged",
+    "label": "Critical engagement",
+    "desc": "Critical engagement",
+    "mod": {
+     "science": 3,
+     "scholarship": 2
+    },
+    "fac": {
+     "public": 3,
+     "cardinals": -1
+    }
+   },
+   {
+    "id": "frontier",
+    "label": "Frontier commissions",
+    "desc": "Frontier commissions",
+    "mod": {
+     "science": 5,
+     "aiEthics": 3,
+     "doctrinalClarity": -2
+    },
+    "fac": {
+     "public": 4,
+     "cardinals": -4
+    }
+   }
+  ],
+  "doctrineNote": "Established doctrine cannot be rewritten; this sets emphasis, method and discipline."
+ },
+ {
+  "id": "theo-index",
+  "area": "theology",
+  "name": "Index of forbidden books",
+  "desc": "Control of publications judged dangerous (historical 1559–1966).",
+  "minYear": 1559,
+  "cost": 20,
+  "turns": 2,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "No Index",
+    "desc": "No Index",
+    "mod": {
+     "science": 2,
+     "doctrinalClarity": -2
+    },
+    "fac": {
+     "public": 3,
+     "cardinals": -3
+    }
+   },
+   {
+    "id": "index",
+    "label": "Maintain the Index",
+    "desc": "Maintain the Index",
+    "mod": {
+     "doctrinalClarity": 3,
+     "science": -4
+    },
+    "fac": {
+     "cardinals": 3,
+     "public": -5
+    }
+   }
+  ],
+  "doctrineNote": "Established doctrine cannot be rewritten; this sets emphasis, method and discipline."
+ },
+ {
+  "id": "theo-mariology",
+  "area": "theology",
+  "name": "Marian devotion emphasis",
+  "desc": "Encouragement of Marian devotion within doctrine.",
+  "minYear": 400,
+  "cost": 10,
+  "turns": 2,
+  "default": "normal",
+  "options": [
+   {
+    "id": "normal",
+    "label": "Customary",
+    "desc": "Customary",
+    "mod": {
+     "devotionalLife": 0
+    },
+    "fac": {}
+   },
+   {
+    "id": "strong",
+    "label": "Strong encouragement",
+    "desc": "Strong encouragement",
+    "mod": {
+     "devotionalLife": 5,
+     "religiousParticipation": 2,
+     "ecumenism": -2
+    },
+    "fac": {
+     "faithful": 4
+    }
+   }
+  ],
+  "doctrineNote": "Established doctrine cannot be rewritten; this sets emphasis, method and discipline."
+ },
+ {
+  "id": "theo-dev",
+  "area": "theology",
+  "name": "Doctrinal development commissions",
+  "desc": "Study of how doctrine develops organically (never casually rewritten).",
+  "minYear": 1850,
+  "cost": 40,
+  "turns": 4,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "desc": "None",
+    "mod": {
+     "doctrinalClarity": 0
+    },
+    "fac": {}
+   },
+   {
+    "id": "commission",
+    "label": "Standing commission",
+    "desc": "Standing commission",
+    "mod": {
+     "scholarship": 4,
+     "doctrinalClarity": 3
+    },
+    "fac": {
+     "cardinals": 1,
+     "public": 1
+    }
+   }
+  ],
+  "doctrineNote": "Established doctrine cannot be rewritten; this sets emphasis, method and discipline."
+ },
+ {
+  "id": "theo-languages",
+  "area": "theology",
+  "name": "Theological languages",
+  "desc": "Languages of teaching.",
+  "minYear": 30,
+  "cost": 20,
+  "turns": 3,
+  "default": "greek",
+  "options": [
+   {
+    "id": "greek",
+    "label": "Greek primacy",
+    "desc": "Greek primacy",
+    "mod": {
+     "scholarship": 1
+    },
+    "fac": {}
+   },
+   {
+    "id": "latin",
+    "label": "Latin uniformity",
+    "desc": "Latin uniformity",
+    "mod": {
+     "canonicalOrder": 3,
+     "unity": 2,
+     "inculturation": -3
+    },
+    "fac": {
+     "cardinals": 3
+    }
+   },
+   {
+    "id": "vernacular",
+    "label": "Vernacular theology",
+    "desc": "Vernacular theology",
+    "mod": {
+     "inculturation": 4,
+     "familyCatechesis": 2,
+     "canonicalOrder": -1
+    },
+    "fac": {
+     "mission": 3
+    }
+   }
+  ],
+  "doctrineNote": "Established doctrine cannot be rewritten; this sets emphasis, method and discipline."
+ },
+ {
+  "id": "theo-future",
+  "area": "theology",
+  "name": "Theology of the person in new contexts",
+  "desc": "Personhood, machine intelligence and off-world life.",
+  "minYear": 2060,
+  "cost": 60,
+  "turns": 5,
+  "default": "defer",
+  "options": [
+   {
+    "id": "defer",
+    "label": "Defer",
+    "desc": "Defer",
+    "mod": {
+     "aiEthics": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "study",
+    "label": "Dicastery study",
+    "desc": "Dicastery study",
+    "mod": {
+     "aiEthics": 5,
+     "science": 2
+    },
+    "fac": {
+     "public": 2
+    }
+   },
+   {
+    "id": "council",
+    "label": "Theological council on personhood",
+    "desc": "Theological council on personhood",
+    "mod": {
+     "aiEthics": 7,
+     "doctrinalClarity": 3,
+     "cohesion": 2
+    },
+    "fac": {
+     "cardinals": -2,
+     "public": 3
+    }
+   }
+  ],
+  "doctrineNote": "Established doctrine cannot be rewritten; this sets emphasis, method and discipline."
+ },
+ {
+  "id": "lit-language",
+  "area": "liturgy",
+  "name": "Language of the liturgy",
+  "desc": "Language in which Mass is celebrated.",
+  "minYear": 30,
+  "cost": 40,
+  "turns": 5,
+  "default": "latin",
+  "options": [
+   {
+    "id": "latin",
+    "label": "Latin (or Greek)",
+    "desc": "Latin (or Greek)",
+    "mod": {
+     "unity": 3,
+     "liturgicalVitality": 2,
+     "inculturation": -3
+    },
+    "fac": {
+     "cardinals": 3,
+     "mission": -2
+    }
+   },
+   {
+    "id": "mixed",
+    "label": "Latin with vernacular readings",
+    "desc": "Latin with vernacular readings",
+    "mod": {
+     "inculturation": 2,
+     "massParticipation": 2
+    },
+    "fac": {}
+   },
+   {
+    "id": "vernacular",
+    "label": "Vernacular liturgy",
+    "desc": "Vernacular liturgy",
+    "mod": {
+     "inculturation": 5,
+     "massParticipation": 3,
+     "unity": -2
+    },
+    "fac": {
+     "faithful": 3,
+     "cardinals": -4
+    }
+   }
+  ]
+ },
+ {
+  "id": "lit-music",
+  "area": "liturgy",
+  "name": "Sacred music",
+  "desc": "Patronage of sacred music.",
+  "minYear": 400,
+  "cost": 30,
+  "turns": 3,
+  "default": "chant",
+  "options": [
+   {
+    "id": "chant",
+    "label": "Chant",
+    "desc": "Chant",
+    "mod": {
+     "liturgicalVitality": 3,
+     "devotionalLife": 2
+    },
+    "fac": {}
+   },
+   {
+    "id": "polyphony",
+    "label": "Polyphony & choirs",
+    "desc": "Polyphony & choirs",
+    "mod": {
+     "liturgicalVitality": 5,
+     "patronage": 3
+    },
+    "fac": {
+     "clergy": 1,
+     "public": 1
+    }
+   },
+   {
+    "id": "popular",
+    "label": "Popular hymnody",
+    "desc": "Popular hymnody",
+    "mod": {
+     "massParticipation": 3,
+     "youthEngagement": 2,
+     "liturgicalVitality": -1
+    },
+    "fac": {
+     "faithful": 3,
+     "cardinals": -2
+    }
+   }
+  ]
+ },
+ {
+  "id": "lit-art",
+  "area": "liturgy",
+  "name": "Sacred art patronage",
+  "desc": "Commissions of art for churches.",
+  "minYear": 300,
+  "cost": 60,
+  "turns": 4,
+  "default": "modest",
+  "options": [
+   {
+    "id": "modest",
+    "label": "Modest",
+    "desc": "Modest",
+    "mod": {
+     "patronage": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "rich",
+    "label": "Rich patronage",
+    "desc": "Rich patronage",
+    "mod": {
+     "patronage": 6,
+     "devotionalLife": 3,
+     "corruption": 1
+    },
+    "fac": {
+     "public": -1
+    }
+   },
+   {
+    "id": "local",
+    "label": "Local artists & styles",
+    "desc": "Local artists & styles",
+    "mod": {
+     "patronage": 3,
+     "inculturation": 4
+    },
+    "fac": {
+     "mission": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "lit-formation",
+  "area": "liturgy",
+  "name": "Liturgical formation",
+  "desc": "Training clergy in worship.",
+  "minYear": 800,
+  "cost": 25,
+  "turns": 3,
+  "default": "basic",
+  "options": [
+   {
+    "id": "basic",
+    "label": "Basic",
+    "desc": "Basic",
+    "mod": {
+     "liturgicalVitality": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "thorough",
+    "label": "Thorough formation",
+    "desc": "Thorough formation",
+    "mod": {
+     "liturgicalVitality": 4,
+     "clergyFormation": 2
+    },
+    "fac": {
+     "clergy": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "lit-calendar",
+  "area": "liturgy",
+  "name": "Calendar of saints and feasts",
+  "desc": "Number of feast days.",
+  "minYear": 500,
+  "cost": 10,
+  "turns": 2,
+  "default": "full",
+  "options": [
+   {
+    "id": "full",
+    "label": "Full calendar",
+    "desc": "Full calendar",
+    "mod": {
+     "devotionalLife": 3
+    },
+    "fac": {
+     "faithful": 2
+    }
+   },
+   {
+    "id": "reduced",
+    "label": "Reduced, Christ-centred",
+    "desc": "Reduced, Christ-centred",
+    "mod": {
+     "liturgicalVitality": 2,
+     "devotionalLife": -2
+    },
+    "fac": {
+     "cardinals": 1
+    }
+   },
+   {
+    "id": "local",
+    "label": "Local saints honoured",
+    "desc": "Local saints honoured",
+    "mod": {
+     "inculturation": 3,
+     "devotionalLife": 2
+    },
+    "fac": {
+     "mission": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "lit-rites",
+  "area": "liturgy",
+  "name": "Eastern and local rites",
+  "desc": "Status of non-Roman rites.",
+  "minYear": 500,
+  "cost": 30,
+  "turns": 3,
+  "default": "tolerate",
+  "options": [
+   {
+    "id": "tolerate",
+    "label": "Tolerate",
+    "desc": "Tolerate",
+    "mod": {
+     "unity": 0
+    },
+    "fac": {}
+   },
+   {
+    "id": "uniform",
+    "label": "Promote Roman uniformity",
+    "desc": "Promote Roman uniformity",
+    "mod": {
+     "canonicalOrder": 3,
+     "ecumenism": -4,
+     "unity": -2
+    },
+    "fac": {
+     "cardinals": 3
+    }
+   },
+   {
+    "id": "protect",
+    "label": "Protect rites",
+    "desc": "Protect rites",
+    "mod": {
+     "ecumenism": 4,
+     "inculturation": 3,
+     "unity": 2
+    },
+    "fac": {
+     "mission": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "lit-access",
+  "area": "liturgy",
+  "name": "Accessibility of worship",
+  "desc": "Provision for the disabled, deaf and blind, scattered communities.",
+  "minYear": 1900,
+  "cost": 30,
+  "turns": 3,
+  "default": "standard",
+  "options": [
+   {
+    "id": "standard",
+    "label": "Standard",
+    "desc": "Standard",
+    "mod": {
+     "massParticipation": 0
+    },
+    "fac": {}
+   },
+   {
+    "id": "access",
+    "label": "Full accessibility",
+    "desc": "Full accessibility",
+    "mod": {
+     "massParticipation": 2,
+     "publicTrust": 2
+    },
+    "fac": {
+     "faithful": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "lit-communion",
+  "area": "liturgy",
+  "name": "Frequent Communion",
+  "desc": "Encouraging frequent reception (Pius X, 1905).",
+  "minYear": 1905,
+  "cost": 10,
+  "turns": 2,
+  "default": "rare",
+  "options": [
+   {
+    "id": "rare",
+    "label": "Annual Easter duty",
+    "desc": "Annual Easter duty",
+    "mod": {
+     "sacramentalLife": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "frequent",
+    "label": "Frequent Communion",
+    "desc": "Frequent Communion",
+    "mod": {
+     "sacramentalLife": 4,
+     "devotionalLife": 2
+    },
+    "fac": {
+     "faithful": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "lit-pilgrim",
+  "area": "liturgy",
+  "name": "Jubilee years",
+  "desc": "Holy Years for pilgrims (first 1300).",
+  "minYear": 1300,
+  "cost": 50,
+  "turns": 2,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "desc": "None",
+    "mod": {
+     "devotionalLife": 0
+    },
+    "fac": {}
+   },
+   {
+    "id": "jubilee",
+    "label": "Regular jubilees",
+    "desc": "Regular jubilees",
+    "mod": {
+     "devotionalLife": 4,
+     "patronage": 2,
+     "corruption": 1
+    },
+    "fac": {
+     "faithful": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "lit-digital",
+  "area": "liturgy",
+  "name": "Broadcast and streamed liturgy",
+  "desc": "Mass via radio, TV, streams and relays.",
+  "minYear": 1930,
+  "cost": 30,
+  "turns": 2,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "desc": "None",
+    "mod": {
+     "mediaReach": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "broadcast",
+    "label": "Broadcast Mass",
+    "desc": "Broadcast Mass",
+    "mod": {
+     "mediaReach": 4,
+     "religiousParticipation": 2,
+     "massParticipation": -1
+    },
+    "fac": {
+     "public": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "cler-seminary",
+  "area": "clergy",
+  "name": "Seminary funding",
+  "desc": "Tridentine seminaries in each diocese.",
+  "minYear": 1563,
+  "cost": 60,
+  "turns": 5,
+  "default": "informal",
+  "options": [
+   {
+    "id": "informal",
+    "label": "Informal apprenticeship",
+    "desc": "Informal apprenticeship",
+    "mod": {
+     "clergyFormation": -3
+    },
+    "fac": {}
+   },
+   {
+    "id": "diocesan",
+    "label": "Seminary in every diocese",
+    "desc": "Seminary in every diocese",
+    "mod": {
+     "seminaryCapacity": 6,
+     "clergyFormation": 5,
+     "vocations": 2
+    },
+    "fac": {
+     "clergy": 4
+    }
+   },
+   {
+    "id": "central",
+    "label": "Central pontifical colleges",
+    "desc": "Central pontifical colleges",
+    "mod": {
+     "clergyFormation": 6,
+     "seminaryCapacity": 2,
+     "unity": 2
+    },
+    "fac": {
+     "cardinals": 3,
+     "mission": -1
+    }
+   }
+  ]
+ },
+ {
+  "id": "cler-vocations",
+  "area": "clergy",
+  "name": "Vocational promotion",
+  "desc": "Encouraging vocations.",
+  "minYear": 30,
+  "cost": 25,
+  "turns": 3,
+  "default": "passive",
+  "options": [
+   {
+    "id": "passive",
+    "label": "Passive",
+    "desc": "Passive",
+    "mod": {
+     "vocations": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "active",
+    "label": "Active promotion",
+    "desc": "Active promotion",
+    "mod": {
+     "vocations": 5,
+     "religiousVocations": 2
+    },
+    "fac": {
+     "clergy": 2
+    }
+   },
+   {
+    "id": "family",
+    "label": "Through families and schools",
+    "desc": "Through families and schools",
+    "mod": {
+     "vocations": 3,
+     "familyCatechesis": 3
+    },
+    "fac": {
+     "faithful": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "cler-education",
+  "area": "clergy",
+  "name": "Clergy education standard",
+  "desc": "Expected learning of priests.",
+  "minYear": 1000,
+  "cost": 30,
+  "turns": 3,
+  "default": "basic",
+  "options": [
+   {
+    "id": "basic",
+    "label": "Basic literacy",
+    "desc": "Basic literacy",
+    "mod": {
+     "clergyFormation": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "degree",
+    "label": "Theological degrees",
+    "desc": "Theological degrees",
+    "mod": {
+     "clergyFormation": 5,
+     "scholarship": 2,
+     "vocations": -1
+    },
+    "fac": {
+     "clergy": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "cler-appoint",
+  "area": "clergy",
+  "name": "Episcopal appointments",
+  "desc": "Who chooses bishops.",
+  "minYear": 30,
+  "cost": 30,
+  "turns": 4,
+  "default": "local",
+  "options": [
+   {
+    "id": "local",
+    "label": "Local election",
+    "desc": "Local election",
+    "mod": {
+     "collegiality": 3,
+     "corruption": 1
+    },
+    "fac": {
+     "powers": 2,
+     "cardinals": -2
+    }
+   },
+   {
+    "id": "papal",
+    "label": "Papal appointment",
+    "desc": "Papal appointment",
+    "mod": {
+     "canonicalOrder": 4,
+     "collegiality": -2
+    },
+    "fac": {
+     "cardinals": 3,
+     "powers": -3
+    }
+   },
+   {
+    "id": "consult",
+    "label": "Papal appointment after consultation",
+    "desc": "Papal appointment after consultation",
+    "mod": {
+     "canonicalOrder": 2,
+     "collegiality": 3
+    },
+    "fac": {
+     "faithful": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "orders-autonomy",
+  "area": "clergy",
+  "name": "Religious orders' freedom",
+  "desc": "Independence of religious orders.",
+  "minYear": 350,
+  "cost": 20,
+  "turns": 3,
+  "default": "supervised",
+  "options": [
+   {
+    "id": "supervised",
+    "label": "Episcopal supervision",
+    "desc": "Episcopal supervision",
+    "mod": {
+     "canonicalOrder": 2,
+     "religiousOrders": -2
+    },
+    "fac": {
+     "clergy": -2,
+     "cardinals": 2
+    }
+   },
+   {
+    "id": "free",
+    "label": "Exemption and freedom",
+    "desc": "Exemption and freedom",
+    "mod": {
+     "religiousOrders": 4,
+     "missionaryPresence": 3,
+     "canonicalOrder": -1
+    },
+    "fac": {
+     "mission": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "cler-discipline",
+  "area": "clergy",
+  "name": "Clerical discipline",
+  "desc": "Enforcement of clerical standards.",
+  "minYear": 30,
+  "cost": 20,
+  "turns": 3,
+  "default": "lax",
+  "options": [
+   {
+    "id": "lax",
+    "label": "Lenient",
+    "desc": "Lenient",
+    "mod": {
+     "corruption": 3,
+     "clergyMorale": 1
+    },
+    "fac": {}
+   },
+   {
+    "id": "firm",
+    "label": "Firm and fair",
+    "desc": "Firm and fair",
+    "mod": {
+     "integrity": 3,
+     "corruption": -3,
+     "clergyMorale": -1
+    },
+    "fac": {
+     "public": 2
+    }
+   },
+   {
+    "id": "strict",
+    "label": "Strict visitations",
+    "desc": "Strict visitations",
+    "mod": {
+     "integrity": 4,
+     "corruption": -4,
+     "clergyMorale": -3
+    },
+    "fac": {
+     "clergy": -4,
+     "public": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "cler-support",
+  "area": "clergy",
+  "name": "Support for priests",
+  "desc": "Material and spiritual support.",
+  "minYear": 30,
+  "cost": 40,
+  "turns": 3,
+  "default": "minimal",
+  "options": [
+   {
+    "id": "minimal",
+    "label": "Minimal",
+    "desc": "Minimal",
+    "mod": {
+     "clergyMorale": -3
+    },
+    "fac": {}
+   },
+   {
+    "id": "stipend",
+    "label": "Fair stipends & retreats",
+    "desc": "Fair stipends & retreats",
+    "mod": {
+     "clergyMorale": 5,
+     "vocations": 1
+    },
+    "fac": {
+     "clergy": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "cler-celibacy",
+  "area": "clergy",
+  "name": "Clerical celibacy discipline (Latin Church)",
+  "desc": "A discipline, not doctrine; Eastern Churches keep married clergy.",
+  "minYear": 1123,
+  "cost": 20,
+  "turns": 4,
+  "default": "enforced",
+  "options": [
+   {
+    "id": "enforced",
+    "label": "Enforced (Lateran I & II)",
+    "desc": "Enforced (Lateran I & II)",
+    "mod": {
+     "canonicalOrder": 2,
+     "vocations": -1
+    },
+    "fac": {
+     "cardinals": 2
+    }
+   },
+   {
+    "id": "eastern",
+    "label": "Respect Eastern married clergy",
+    "desc": "Respect Eastern married clergy",
+    "mod": {
+     "ecumenism": 2,
+     "unity": 1
+    },
+    "fac": {}
+   }
+  ]
+ },
+ {
+  "id": "cler-deacons",
+  "area": "clergy",
+  "name": "Permanent diaconate",
+  "desc": "Restored by Paul VI (1967).",
+  "minYear": 1967,
+  "cost": 20,
+  "turns": 3,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "desc": "None",
+    "mod": {
+     "sacramentalLife": 0
+    },
+    "fac": {}
+   },
+   {
+    "id": "restored",
+    "label": "Restored",
+    "desc": "Restored",
+    "mod": {
+     "sacramentalLife": 2,
+     "localClergy": 3
+    },
+    "fac": {
+     "faithful": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "cler-offworld",
+  "area": "clergy",
+  "name": "Off-world clergy formation",
+  "desc": "FICTIONAL: forming priests for settlements.",
+  "minYear": 2100,
+  "cost": 80,
+  "turns": 5,
+  "default": "earth",
+  "options": [
+   {
+    "id": "earth",
+    "label": "Train on Earth",
+    "desc": "Train on Earth",
+    "mod": {
+     "clergyFormation": 1,
+     "cohesion": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "local",
+    "label": "Martian & lunar seminaries",
+    "desc": "Martian & lunar seminaries",
+    "mod": {
+     "cohesion": 5,
+     "localClergy": 3
+    },
+    "fac": {
+     "mission": 4,
+     "cardinals": -2
+    }
+   }
+  ]
+ },
+ {
+  "id": "gov-central",
+  "area": "governance",
+  "name": "Centralisation versus local authority",
+  "desc": "Balance between Rome and local Churches.",
+  "minYear": 30,
+  "cost": 40,
+  "turns": 5,
+  "default": "balanced",
+  "options": [
+   {
+    "id": "balanced",
+    "label": "Balanced",
+    "desc": "Balanced",
+    "mod": {
+     "unity": 1
+    },
+    "fac": {}
+   },
+   {
+    "id": "central",
+    "label": "Centralised",
+    "desc": "Centralised",
+    "mod": {
+     "canonicalOrder": 4,
+     "curiaEfficiency": 2,
+     "collegiality": -4
+    },
+    "fac": {
+     "cardinals": 3,
+     "clergy": -2
+    }
+   },
+   {
+    "id": "local",
+    "label": "Subsidiarity",
+    "desc": "Subsidiarity",
+    "mod": {
+     "collegiality": 5,
+     "inculturation": 2,
+     "canonicalOrder": -2
+    },
+    "fac": {
+     "clergy": 3,
+     "cardinals": -3
+    }
+   }
+  ]
+ },
+ {
+  "id": "gov-curia",
+  "area": "governance",
+  "name": "Curia reform",
+  "desc": "Organisation of the papal administration.",
+  "minYear": 1100,
+  "cost": 60,
+  "turns": 5,
+  "default": "traditional",
+  "options": [
+   {
+    "id": "traditional",
+    "label": "Traditional offices",
+    "desc": "Traditional offices",
+    "mod": {
+     "curiaEfficiency": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "congregations",
+    "label": "Congregations (1588)",
+    "desc": "Congregations (1588)",
+    "mod": {
+     "curiaEfficiency": 5,
+     "adminCapacity": 3
+    },
+    "fac": {
+     "cardinals": 2
+    }
+   },
+   {
+    "id": "streamlined",
+    "label": "Streamlined dicasteries",
+    "desc": "Streamlined dicasteries",
+    "mod": {
+     "curiaEfficiency": 6,
+     "corruption": -2
+    },
+    "fac": {
+     "cardinals": -3,
+     "public": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "gov-synods",
+  "area": "governance",
+  "name": "Regular synods",
+  "desc": "Frequency of synods.",
+  "minYear": 30,
+  "cost": 30,
+  "turns": 3,
+  "default": "rare",
+  "options": [
+   {
+    "id": "rare",
+    "label": "Rare",
+    "desc": "Rare",
+    "mod": {
+     "collegiality": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "regular",
+    "label": "Regular synods",
+    "desc": "Regular synods",
+    "mod": {
+     "collegiality": 5,
+     "unity": 2
+    },
+    "fac": {
+     "clergy": 2,
+     "cardinals": -1
+    }
+   }
+  ]
+ },
+ {
+  "id": "gov-canon",
+  "area": "governance",
+  "name": "Canonical codification",
+  "desc": "Compiling Church law (Gratian 1140; Codes 1917, 1983).",
+  "minYear": 1140,
+  "cost": 50,
+  "turns": 6,
+  "default": "custom",
+  "options": [
+   {
+    "id": "custom",
+    "label": "Customary law",
+    "desc": "Customary law",
+    "mod": {
+     "canonicalOrder": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "code",
+    "label": "Codified law",
+    "desc": "Codified law",
+    "mod": {
+     "canonicalOrder": 6,
+     "curiaEfficiency": 2
+    },
+    "fac": {
+     "cardinals": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "gov-conferences",
+  "area": "governance",
+  "name": "Bishops' conferences",
+  "desc": "National episcopal conferences.",
+  "minYear": 1900,
+  "cost": 20,
+  "turns": 3,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "desc": "None",
+    "mod": {
+     "collegiality": 0
+    },
+    "fac": {}
+   },
+   {
+    "id": "conferences",
+    "label": "Conferences",
+    "desc": "Conferences",
+    "mod": {
+     "collegiality": 4,
+     "inculturation": 2,
+     "canonicalOrder": -1
+    },
+    "fac": {
+     "clergy": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "gov-cardinals",
+  "area": "governance",
+  "name": "College of Cardinals composition",
+  "desc": "From where cardinals are drawn.",
+  "minYear": 1059,
+  "cost": 10,
+  "turns": 2,
+  "default": "roman",
+  "options": [
+   {
+    "id": "roman",
+    "label": "Roman & Italian",
+    "desc": "Roman & Italian",
+    "mod": {
+     "unity": 1
+    },
+    "fac": {
+     "cardinals": 4,
+     "mission": -3
+    }
+   },
+   {
+    "id": "universal",
+    "label": "Universal",
+    "desc": "Universal",
+    "mod": {
+     "unity": 2,
+     "inculturation": 2
+    },
+    "fac": {
+     "mission": 4,
+     "cardinals": -2
+    }
+   }
+  ]
+ },
+ {
+  "id": "gov-efficiency",
+  "area": "governance",
+  "name": "Administrative efficiency drive",
+  "desc": "Records, auditing, modern methods.",
+  "minYear": 1500,
+  "cost": 40,
+  "turns": 4,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "desc": "None",
+    "mod": {
+     "adminCapacity": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "drive",
+    "label": "Efficiency drive",
+    "desc": "Efficiency drive",
+    "mod": {
+     "adminCapacity": 5,
+     "curiaEfficiency": 3
+    },
+    "fac": {
+     "clergy": -1
+    }
+   }
+  ]
+ },
+ {
+  "id": "gov-nepotism",
+  "area": "governance",
+  "name": "Nepotism and family office",
+  "desc": "Papal relatives in office.",
+  "minYear": 1000,
+  "cost": 20,
+  "turns": 3,
+  "default": "tolerated",
+  "options": [
+   {
+    "id": "tolerated",
+    "label": "Tolerated",
+    "desc": "Tolerated",
+    "mod": {
+     "corruption": 4
+    },
+    "fac": {
+     "cardinals": 2,
+     "public": -3
+    }
+   },
+   {
+    "id": "banned",
+    "label": "Banned (Romanum decet Pontificem, 1692)",
+    "desc": "Banned (Romanum decet Pontificem, 1692)",
+    "mod": {
+     "corruption": -5,
+     "integrity": 3
+    },
+    "fac": {
+     "cardinals": -2,
+     "public": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "gov-regional",
+  "area": "governance",
+  "name": "Regional Church structures",
+  "desc": "Metropolitans, patriarchates, provinces.",
+  "minYear": 500,
+  "cost": 30,
+  "turns": 4,
+  "default": "simple",
+  "options": [
+   {
+    "id": "simple",
+    "label": "Simple",
+    "desc": "Simple",
+    "mod": {
+     "adminCapacity": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "provinces",
+    "label": "Ecclesiastical provinces",
+    "desc": "Ecclesiastical provinces",
+    "mod": {
+     "adminCapacity": 3,
+     "collegiality": 2,
+     "canonicalOrder": 2
+    },
+    "fac": {}
+   }
+  ]
+ },
+ {
+  "id": "gov-interplanetary",
+  "area": "governance",
+  "name": "Interplanetary governance",
+  "desc": "FICTIONAL: how far off-world Churches self-govern given light-lag.",
+  "minYear": 2100,
+  "cost": 100,
+  "turns": 6,
+  "default": "rome",
+  "options": [
+   {
+    "id": "rome",
+    "label": "Direct from Rome",
+    "desc": "Direct from Rome",
+    "mod": {
+     "canonicalOrder": 2,
+     "cohesion": -4
+    },
+    "fac": {
+     "cardinals": 3,
+     "mission": -3
+    }
+   },
+   {
+    "id": "delegated",
+    "label": "Delegated patriarchal authority",
+    "desc": "Delegated patriarchal authority",
+    "mod": {
+     "cohesion": 6,
+     "collegiality": 3,
+     "unity": -1
+    },
+    "fac": {
+     "mission": 4,
+     "cardinals": -3
+    }
+   }
+  ]
+ },
+ {
+  "id": "edu-schools",
+  "area": "education",
+  "name": "Catholic schools",
+  "desc": "Primary and secondary schools.",
+  "minYear": 500,
+  "cost": 50,
+  "turns": 5,
+  "default": "few",
+  "options": [
+   {
+    "id": "few",
+    "label": "Cathedral schools only",
+    "desc": "Cathedral schools only",
+    "mod": {
+     "education": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "parish",
+    "label": "Parish schools",
+    "desc": "Parish schools",
+    "mod": {
+     "education": 6,
+     "familyCatechesis": 2
+    },
+    "fac": {
+     "faithful": 3
+    }
+   },
+   {
+    "id": "network",
+    "label": "Global school network",
+    "desc": "Global school network",
+    "mod": {
+     "education": 8,
+     "youthEngagement": 3
+    },
+    "fac": {
+     "public": 3,
+     "mission": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "edu-universities",
+  "area": "education",
+  "name": "Universities",
+  "desc": "Charters and patronage of universities.",
+  "minYear": 1150,
+  "cost": 80,
+  "turns": 6,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "No charters",
+    "desc": "No charters",
+    "mod": {
+     "universities": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "charter",
+    "label": "Papal charters",
+    "desc": "Papal charters",
+    "mod": {
+     "universities": 6,
+     "scholarship": 3
+    },
+    "fac": {
+     "cardinals": 2,
+     "public": 2
+    }
+   },
+   {
+    "id": "research",
+    "label": "Research universities",
+    "desc": "Research universities",
+    "mod": {
+     "universities": 8,
+     "science": 4,
+     "scholarship": 3
+    },
+    "fac": {
+     "public": 3,
+     "cardinals": -1
+    }
+   }
+  ]
+ },
+ {
+  "id": "edu-libraries",
+  "area": "education",
+  "name": "Libraries and archives",
+  "desc": "Preservation and access.",
+  "minYear": 300,
+  "cost": 40,
+  "turns": 4,
+  "default": "closed",
+  "options": [
+   {
+    "id": "closed",
+    "label": "Closed archives",
+    "desc": "Closed archives",
+    "mod": {
+     "libraries": 1,
+     "transparency": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "vatican",
+    "label": "Vatican Library (1475)",
+    "desc": "Vatican Library (1475)",
+    "mod": {
+     "libraries": 5,
+     "scholarship": 2,
+     "patronage": 2
+    },
+    "fac": {}
+   },
+   {
+    "id": "open",
+    "label": "Open archives",
+    "desc": "Open archives",
+    "mod": {
+     "libraries": 5,
+     "transparency": 3
+    },
+    "fac": {
+     "public": 4,
+     "cardinals": -2
+    }
+   }
+  ]
+ },
+ {
+  "id": "edu-research",
+  "area": "education",
+  "name": "Research funding",
+  "desc": "Natural sciences and observatories.",
+  "minYear": 1600,
+  "cost": 50,
+  "turns": 4,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "desc": "None",
+    "mod": {
+     "science": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "observatory",
+    "label": "Observatory & academies",
+    "desc": "Observatory & academies",
+    "mod": {
+     "science": 5,
+     "universities": 2
+    },
+    "fac": {
+     "public": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "edu-publishing",
+  "area": "education",
+  "name": "Catholic publishing",
+  "desc": "Printing of catechisms, Bibles and books.",
+  "minYear": 1455,
+  "cost": 30,
+  "turns": 3,
+  "default": "limited",
+  "options": [
+   {
+    "id": "limited",
+    "label": "Licensed only",
+    "desc": "Licensed only",
+    "mod": {
+     "doctrinalClarity": 1,
+     "mediaReach": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "broad",
+    "label": "Broad publishing",
+    "desc": "Broad publishing",
+    "mod": {
+     "mediaReach": 4,
+     "scriptureTranslation": 3,
+     "familyCatechesis": 2
+    },
+    "fac": {}
+   }
+  ]
+ },
+ {
+  "id": "edu-media",
+  "area": "education",
+  "name": "Catholic media",
+  "desc": "Newspapers, radio (1931), TV.",
+  "minYear": 1830,
+  "cost": 50,
+  "turns": 4,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "desc": "None",
+    "mod": {
+     "mediaReach": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "outlets",
+    "label": "Official outlets",
+    "desc": "Official outlets",
+    "mod": {
+     "mediaReach": 5,
+     "influence": 2
+    },
+    "fac": {}
+   },
+   {
+    "id": "independent",
+    "label": "Independent Catholic media",
+    "desc": "Independent Catholic media",
+    "mod": {
+     "mediaReach": 6,
+     "transparency": 2
+    },
+    "fac": {
+     "public": 3,
+     "cardinals": -1
+    }
+   }
+  ]
+ },
+ {
+  "id": "edu-scholarships",
+  "area": "education",
+  "name": "Scholarships for the poor",
+  "desc": "Opening education to all classes.",
+  "minYear": 800,
+  "cost": 40,
+  "turns": 3,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "desc": "None",
+    "mod": {
+     "education": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "scholarships",
+    "label": "Scholarships",
+    "desc": "Scholarships",
+    "mod": {
+     "education": 3,
+     "localClergy": 2,
+     "socialImpact": 3
+    },
+    "fac": {
+     "faithful": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "edu-women",
+  "area": "education",
+  "name": "Education of women",
+  "desc": "Convents, schools and colleges for women.",
+  "minYear": 800,
+  "cost": 30,
+  "turns": 3,
+  "default": "limited",
+  "options": [
+   {
+    "id": "limited",
+    "label": "Limited",
+    "desc": "Limited",
+    "mod": {
+     "education": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "expanded",
+    "label": "Expanded",
+    "desc": "Expanded",
+    "mod": {
+     "education": 4,
+     "religiousVocations": 2,
+     "socialImpact": 3
+    },
+    "fac": {
+     "public": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "edu-intellect",
+  "area": "education",
+  "name": "Engagement with intellectual life",
+  "desc": "Dialogue with philosophers, scientists, artists.",
+  "minYear": 1700,
+  "cost": 30,
+  "turns": 3,
+  "default": "defensive",
+  "options": [
+   {
+    "id": "defensive",
+    "label": "Defensive",
+    "desc": "Defensive",
+    "mod": {
+     "doctrinalClarity": 2,
+     "reputation": -2
+    },
+    "fac": {
+     "public": -3
+    }
+   },
+   {
+    "id": "dialogue",
+    "label": "Courtyard of the Gentiles",
+    "desc": "Courtyard of the Gentiles",
+    "mod": {
+     "reputation": 3,
+     "science": 2
+    },
+    "fac": {
+     "public": 4,
+     "cardinals": -1
+    }
+   }
+  ]
+ },
+ {
+  "id": "edu-ai",
+  "area": "education",
+  "name": "machine intelligence tutoring and formation",
+  "desc": "Use of machine intelligence in catechesis and schools.",
+  "minYear": 2030,
+  "cost": 60,
+  "turns": 4,
+  "default": "ban",
+  "options": [
+   {
+    "id": "ban",
+    "label": "Prohibit",
+    "desc": "Prohibit",
+    "mod": {
+     "aiEthics": 1,
+     "education": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "guided",
+    "label": "Ethically governed use",
+    "desc": "Ethically governed use",
+    "mod": {
+     "education": 4,
+     "aiEthics": 3,
+     "familyCatechesis": 2
+    },
+    "fac": {
+     "public": 2,
+     "clergy": -1
+    }
+   }
+  ]
+ },
+ {
+  "id": "char-poverty",
+  "area": "charity",
+  "name": "Poverty relief",
+  "desc": "Alms, food and shelter.",
+  "minYear": 30,
+  "cost": 40,
+  "turns": 3,
+  "default": "parish",
+  "options": [
+   {
+    "id": "parish",
+    "label": "Parish alms",
+    "desc": "Parish alms",
+    "mod": {
+     "povertyRelief": 1
+    },
+    "fac": {}
+   },
+   {
+    "id": "organised",
+    "label": "Organised relief",
+    "desc": "Organised relief",
+    "mod": {
+     "povertyRelief": 5,
+     "charity": 3
+    },
+    "fac": {
+     "faithful": 4
+    }
+   },
+   {
+    "id": "structural",
+    "label": "Structural justice",
+    "desc": "Structural justice",
+    "mod": {
+     "povertyRelief": 4,
+     "socialImpact": 5
+    },
+    "fac": {
+     "powers": -3,
+     "public": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "char-health",
+  "area": "charity",
+  "name": "Healthcare",
+  "desc": "Hospitals and nursing orders.",
+  "minYear": 300,
+  "cost": 60,
+  "turns": 5,
+  "default": "monastic",
+  "options": [
+   {
+    "id": "monastic",
+    "label": "Monastic infirmaries",
+    "desc": "Monastic infirmaries",
+    "mod": {
+     "healthcare": 1
+    },
+    "fac": {}
+   },
+   {
+    "id": "hospitals",
+    "label": "Hospital network",
+    "desc": "Hospital network",
+    "mod": {
+     "healthcare": 6,
+     "reputation": 2
+    },
+    "fac": {
+     "faithful": 3
+    }
+   },
+   {
+    "id": "global",
+    "label": "Global medical missions",
+    "desc": "Global medical missions",
+    "mod": {
+     "healthcare": 7,
+     "conversionRate": 2
+    },
+    "fac": {
+     "mission": 4,
+     "public": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "char-refugees",
+  "area": "charity",
+  "name": "Refugee support",
+  "desc": "Care for the displaced.",
+  "minYear": 1900,
+  "cost": 40,
+  "turns": 3,
+  "default": "limited",
+  "options": [
+   {
+    "id": "limited",
+    "label": "Limited",
+    "desc": "Limited",
+    "mod": {
+     "refugeeSupport": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "active",
+    "label": "Active support",
+    "desc": "Active support",
+    "mod": {
+     "refugeeSupport": 6,
+     "reputation": 2
+    },
+    "fac": {
+     "powers": -2,
+     "public": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "char-workers",
+  "area": "charity",
+  "name": "Workers' rights (Rerum novarum, 1891)",
+  "desc": "Teaching on labour and capital.",
+  "minYear": 1891,
+  "cost": 30,
+  "turns": 3,
+  "default": "silent",
+  "options": [
+   {
+    "id": "silent",
+    "label": "Silent",
+    "desc": "Silent",
+    "mod": {
+     "socialImpact": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "advocate",
+    "label": "Advocate for workers",
+    "desc": "Advocate for workers",
+    "mod": {
+     "socialImpact": 6
+    },
+    "fac": {
+     "faithful": 4,
+     "powers": -2,
+     "public": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "char-dignity",
+  "area": "charity",
+  "name": "Human dignity and slavery",
+  "desc": "Opposition to slavery and degradation (Sicut dudum 1435; Sublimis Deus 1537).",
+  "minYear": 1435,
+  "cost": 30,
+  "turns": 3,
+  "default": "muted",
+  "options": [
+   {
+    "id": "muted",
+    "label": "Muted",
+    "desc": "Muted",
+    "mod": {
+     "integrity": -3
+    },
+    "fac": {
+     "public": -3
+    }
+   },
+   {
+    "id": "condemn",
+    "label": "Condemn enslavement",
+    "desc": "Condemn enslavement",
+    "mod": {
+     "integrity": 4,
+     "socialImpact": 4
+    },
+    "fac": {
+     "powers": -4,
+     "public": 4,
+     "mission": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "char-development",
+  "area": "charity",
+  "name": "International development",
+  "desc": "Long-term development (Populorum progressio).",
+  "minYear": 1960,
+  "cost": 50,
+  "turns": 4,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "desc": "None",
+    "mod": {
+     "socialImpact": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "caritas",
+    "label": "Caritas Internationalis",
+    "desc": "Caritas Internationalis",
+    "mod": {
+     "socialImpact": 5,
+     "charity": 3,
+     "influence": 2
+    },
+    "fac": {
+     "public": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "char-environment",
+  "area": "charity",
+  "name": "Environmental stewardship",
+  "desc": "Care for creation.",
+  "minYear": 1980,
+  "cost": 30,
+  "turns": 3,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "desc": "None",
+    "mod": {
+     "reputation": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "laudato",
+    "label": "Integral ecology",
+    "desc": "Integral ecology",
+    "mod": {
+     "reputation": 3,
+     "youthEngagement": 3,
+     "socialImpact": 2
+    },
+    "fac": {
+     "powers": -2,
+     "public": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "char-disaster",
+  "area": "charity",
+  "name": "Disaster relief fund",
+  "desc": "Standing fund for catastrophe.",
+  "minYear": 30,
+  "cost": 50,
+  "turns": 3,
+  "default": "adhoc",
+  "options": [
+   {
+    "id": "adhoc",
+    "label": "Ad hoc",
+    "desc": "Ad hoc",
+    "mod": {
+     "disasterResponse": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "fund",
+    "label": "Standing fund",
+    "desc": "Standing fund",
+    "mod": {
+     "disasterResponse": 6,
+     "charity": 2
+    },
+    "fac": {
+     "faithful": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "char-orphans",
+  "area": "charity",
+  "name": "Orphanages and care homes",
+  "desc": "Care of orphans, elderly and sick.",
+  "minYear": 300,
+  "cost": 30,
+  "turns": 3,
+  "default": "minimal",
+  "options": [
+   {
+    "id": "minimal",
+    "label": "Minimal",
+    "desc": "Minimal",
+    "mod": {
+     "charity": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "homes",
+    "label": "Homes and foundations",
+    "desc": "Homes and foundations",
+    "mod": {
+     "charity": 4,
+     "povertyRelief": 2
+    },
+    "fac": {
+     "faithful": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "char-offworld",
+  "area": "charity",
+  "name": "Settler welfare",
+  "desc": "FICTIONAL: care for settlers in hostile environments.",
+  "minYear": 2100,
+  "cost": 60,
+  "turns": 4,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "desc": "None",
+    "mod": {
+     "cohesion": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "welfare",
+    "label": "Settler welfare missions",
+    "desc": "Settler welfare missions",
+    "mod": {
+     "cohesion": 4,
+     "charity": 2
+    },
+    "fac": {
+     "mission": 3,
+     "public": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "ev-overseas",
+  "area": "evangelisation",
+  "name": "Overseas missions",
+  "desc": "Missions beyond Europe.",
+  "minYear": 1450,
+  "cost": 60,
+  "turns": 4,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "desc": "None",
+    "mod": {
+     "missionaryPresence": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "patronage",
+    "label": "Through royal patronage",
+    "desc": "Through royal patronage",
+    "mod": {
+     "missionaryPresence": 5,
+     "legitimacy": 1
+    },
+    "fac": {
+     "powers": 3,
+     "mission": -1
+    }
+   },
+   {
+    "id": "propaganda",
+    "label": "Central coordination (Propaganda Fide 1622)",
+    "desc": "Central coordination (Propaganda Fide 1622)",
+    "mod": {
+     "missionaryEffectiveness": 5,
+     "missionaryPresence": 3
+    },
+    "fac": {
+     "mission": 5,
+     "powers": -3
+    }
+   }
+  ]
+ },
+ {
+  "id": "ev-localformation",
+  "area": "evangelisation",
+  "name": "Local missionary formation",
+  "desc": "Training native missionaries and catechists.",
+  "minYear": 30,
+  "cost": 40,
+  "turns": 4,
+  "default": "foreign",
+  "options": [
+   {
+    "id": "foreign",
+    "label": "Foreign missionaries",
+    "desc": "Foreign missionaries",
+    "mod": {
+     "missionaryPresence": 2,
+     "localClergy": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "local",
+    "label": "Local formation",
+    "desc": "Local formation",
+    "mod": {
+     "localClergy": 6,
+     "inculturation": 3
+    },
+    "fac": {
+     "mission": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "ev-orders",
+  "area": "evangelisation",
+  "name": "Missionary orders",
+  "desc": "Charters for missionary orders.",
+  "minYear": 1200,
+  "cost": 40,
+  "turns": 3,
+  "default": "few",
+  "options": [
+   {
+    "id": "few",
+    "label": "Few",
+    "desc": "Few",
+    "mod": {
+     "missionaryVocations": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "many",
+    "label": "Charter many orders",
+    "desc": "Charter many orders",
+    "mod": {
+     "missionaryVocations": 5,
+     "religiousOrders": 3
+    },
+    "fac": {
+     "clergy": 2,
+     "mission": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "ev-translation",
+  "area": "evangelisation",
+  "name": "Translation of Scripture",
+  "desc": "Scripture in local languages.",
+  "minYear": 30,
+  "cost": 40,
+  "turns": 4,
+  "default": "latin",
+  "options": [
+   {
+    "id": "latin",
+    "label": "Vulgate only",
+    "desc": "Vulgate only",
+    "mod": {
+     "scriptureTranslation": -3,
+     "unity": 1
+    },
+    "fac": {}
+   },
+   {
+    "id": "approved",
+    "label": "Approved translations",
+    "desc": "Approved translations",
+    "mod": {
+     "scriptureTranslation": 5,
+     "inculturation": 3
+    },
+    "fac": {
+     "mission": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "ev-digital",
+  "area": "evangelisation",
+  "name": "Digital evangelisation",
+  "desc": "Online and digital mission.",
+  "minYear": 1995,
+  "cost": 40,
+  "turns": 3,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "desc": "None",
+    "mod": {
+     "mediaReach": -2,
+     "youthEngagement": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "digital",
+    "label": "Digital mission",
+    "desc": "Digital mission",
+    "mod": {
+     "mediaReach": 5,
+     "youthEngagement": 4
+    },
+    "fac": {
+     "public": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "ev-regional",
+  "area": "evangelisation",
+  "name": "Regional Church development",
+  "desc": "Raising missions to dioceses.",
+  "minYear": 500,
+  "cost": 40,
+  "turns": 4,
+  "default": "slow",
+  "options": [
+   {
+    "id": "slow",
+    "label": "Slow and cautious",
+    "desc": "Slow and cautious",
+    "mod": {
+     "canonicalOrder": 1
+    },
+    "fac": {}
+   },
+   {
+    "id": "fast",
+    "label": "Rapid erection of dioceses",
+    "desc": "Rapid erection of dioceses",
+    "mod": {
+     "localClergy": 3,
+     "adminCapacity": -2
+    },
+    "fac": {
+     "mission": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "ev-emerging",
+  "area": "evangelisation",
+  "name": "Support for emerging communities",
+  "desc": "Funding new Churches.",
+  "minYear": 30,
+  "cost": 40,
+  "turns": 3,
+  "default": "selfreliant",
+  "options": [
+   {
+    "id": "selfreliant",
+    "label": "Self-reliance",
+    "desc": "Self-reliance",
+    "mod": {
+     "communityGrowth": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "support",
+    "label": "Sustained support",
+    "desc": "Sustained support",
+    "mod": {
+     "communityGrowth": 4,
+     "missionaryEffectiveness": 2
+    },
+    "fac": {
+     "mission": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "ev-accommodation",
+  "area": "evangelisation",
+  "name": "Accommodation of local customs",
+  "desc": "Ricci's approach versus restriction (Chinese Rites).",
+  "minYear": 1580,
+  "cost": 30,
+  "turns": 4,
+  "default": "restrict",
+  "options": [
+   {
+    "id": "restrict",
+    "label": "Restrict customs",
+    "desc": "Restrict customs",
+    "mod": {
+     "doctrinalClarity": 2,
+     "inculturation": -5
+    },
+    "fac": {
+     "cardinals": 3,
+     "mission": -4
+    }
+   },
+   {
+    "id": "accommodate",
+    "label": "Accommodate",
+    "desc": "Accommodate",
+    "mod": {
+     "inculturation": 6,
+     "conversionRate": 3
+    },
+    "fac": {
+     "cardinals": -3,
+     "mission": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "ev-freedom",
+  "area": "evangelisation",
+  "name": "No coercion in mission",
+  "desc": "Faith must be free (forced conversion is not a mechanic).",
+  "minYear": 30,
+  "cost": 10,
+  "turns": 2,
+  "default": "persuasion",
+  "options": [
+   {
+    "id": "persuasion",
+    "label": "Persuasion and witness",
+    "desc": "Persuasion and witness",
+    "mod": {
+     "integrity": 2,
+     "reputation": 2
+    },
+    "fac": {
+     "public": 2
+    }
+   },
+   {
+    "id": "protected",
+    "label": "Seek state protection",
+    "desc": "Seek state protection",
+    "mod": {
+     "missionaryPresence": 2,
+     "legitimacy": 1
+    },
+    "fac": {
+     "powers": 2,
+     "public": -1
+    }
+   }
+  ]
+ },
+ {
+  "id": "ev-offworld",
+  "area": "evangelisation",
+  "name": "Off-world missions",
+  "desc": "FICTIONAL: chaplaincies and missions to settlements.",
+  "minYear": 2100,
+  "cost": 80,
+  "turns": 5,
+  "default": "chaplains",
+  "options": [
+   {
+    "id": "chaplains",
+    "label": "Chaplains only",
+    "desc": "Chaplains only",
+    "mod": {
+     "cohesion": 1
+    },
+    "fac": {}
+   },
+   {
+    "id": "missions",
+    "label": "Full missions",
+    "desc": "Full missions",
+    "mod": {
+     "cohesion": 4,
+     "missionaryPresence": 3
+    },
+    "fac": {
+     "mission": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "dip-govts",
+  "area": "diplomacy",
+  "name": "Relations with governments",
+  "desc": "General posture to rulers.",
+  "minYear": 30,
+  "cost": 30,
+  "turns": 3,
+  "default": "prophetic",
+  "options": [
+   {
+    "id": "prophetic",
+    "label": "Prophetic independence",
+    "desc": "Prophetic independence",
+    "mod": {
+     "integrity": 2,
+     "diplomacy": -2
+    },
+    "fac": {
+     "public": 3,
+     "powers": -3
+    }
+   },
+   {
+    "id": "cooperative",
+    "label": "Cooperation",
+    "desc": "Cooperation",
+    "mod": {
+     "diplomacy": 4,
+     "legitimacy": 2
+    },
+    "fac": {
+     "powers": 4,
+     "public": -2
+    }
+   }
+  ]
+ },
+ {
+  "id": "dip-freedom",
+  "area": "diplomacy",
+  "name": "Religious freedom advocacy",
+  "desc": "Dignitatis humanae (1965).",
+  "minYear": 1960,
+  "cost": 30,
+  "turns": 3,
+  "default": "catholic",
+  "options": [
+   {
+    "id": "catholic",
+    "label": "Catholic privileges",
+    "desc": "Catholic privileges",
+    "mod": {
+     "legitimacy": 1,
+     "interreligious": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "universal",
+    "label": "Freedom for all",
+    "desc": "Freedom for all",
+    "mod": {
+     "religiousFreedom": 4,
+     "interreligious": 4,
+     "reputation": 2
+    },
+    "fac": {
+     "public": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "dip-nuncios",
+  "area": "diplomacy",
+  "name": "Permanent nunciatures",
+  "desc": "Resident papal diplomats.",
+  "minYear": 1500,
+  "cost": 40,
+  "turns": 4,
+  "default": "legates",
+  "options": [
+   {
+    "id": "legates",
+    "label": "Occasional legates",
+    "desc": "Occasional legates",
+    "mod": {
+     "diplomacy": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "nuncios",
+    "label": "Permanent nuncios",
+    "desc": "Permanent nuncios",
+    "mod": {
+     "diplomacy": 5,
+     "influence": 3,
+     "legitimacy": 2
+    },
+    "fac": {
+     "powers": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "dip-mediation",
+  "area": "diplomacy",
+  "name": "Mediation of conflicts",
+  "desc": "Offer papal arbitration.",
+  "minYear": 800,
+  "cost": 20,
+  "turns": 2,
+  "default": "reserved",
+  "options": [
+   {
+    "id": "reserved",
+    "label": "Reserved",
+    "desc": "Reserved",
+    "mod": {
+     "influence": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "active",
+    "label": "Active mediation",
+    "desc": "Active mediation",
+    "mod": {
+     "influence": 4,
+     "diplomacy": 2
+    },
+    "fac": {
+     "powers": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "dip-humanitarian",
+  "area": "diplomacy",
+  "name": "Humanitarian diplomacy",
+  "desc": "Aid through diplomatic channels.",
+  "minYear": 1900,
+  "cost": 30,
+  "turns": 3,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "desc": "None",
+    "mod": {
+     "reputation": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "active",
+    "label": "Active",
+    "desc": "Active",
+    "mod": {
+     "reputation": 3,
+     "charity": 2,
+     "influence": 2
+    },
+    "fac": {
+     "public": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "dip-ecumenism",
+  "area": "diplomacy",
+  "name": "Relations with other Christians",
+  "desc": "Orthodox, Protestant and other Christians.",
+  "minYear": 1054,
+  "cost": 30,
+  "turns": 4,
+  "default": "return",
+  "options": [
+   {
+    "id": "return",
+    "label": "Call for return",
+    "desc": "Call for return",
+    "mod": {
+     "doctrinalClarity": 2,
+     "ecumenism": -3
+    },
+    "fac": {
+     "cardinals": 2
+    }
+   },
+   {
+    "id": "dialogue",
+    "label": "Ecumenical dialogue",
+    "desc": "Ecumenical dialogue",
+    "mod": {
+     "ecumenism": 6,
+     "unity": 1
+    },
+    "fac": {
+     "public": 3,
+     "cardinals": -2
+    }
+   }
+  ]
+ },
+ {
+  "id": "dip-religions",
+  "area": "diplomacy",
+  "name": "Interreligious relations",
+  "desc": "Jews, Muslims and other religions (Nostra aetate 1965).",
+  "minYear": 30,
+  "cost": 20,
+  "turns": 3,
+  "default": "distant",
+  "options": [
+   {
+    "id": "distant",
+    "label": "Distant",
+    "desc": "Distant",
+    "mod": {
+     "interreligious": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "dialogue",
+    "label": "Respectful dialogue",
+    "desc": "Respectful dialogue",
+    "mod": {
+     "interreligious": 6,
+     "reputation": 2
+    },
+    "fac": {
+     "public": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "dip-neutrality",
+  "area": "diplomacy",
+  "name": "Neutrality in wars",
+  "desc": "Posture in conflicts.",
+  "minYear": 1300,
+  "cost": 20,
+  "turns": 2,
+  "default": "partisan",
+  "options": [
+   {
+    "id": "partisan",
+    "label": "Back allies",
+    "desc": "Back allies",
+    "mod": {
+     "legitimacy": 2,
+     "influence": 1
+    },
+    "fac": {
+     "powers": 3,
+     "public": -3
+    }
+   },
+   {
+    "id": "neutral",
+    "label": "Strict neutrality",
+    "desc": "Strict neutrality",
+    "mod": {
+     "influence": 3,
+     "reputation": 2
+    },
+    "fac": {
+     "powers": -1
+    }
+   }
+  ]
+ },
+ {
+  "id": "dip-un",
+  "area": "diplomacy",
+  "name": "International organisations",
+  "desc": "Observer status and multilateralism.",
+  "minYear": 1945,
+  "cost": 30,
+  "turns": 3,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "desc": "None",
+    "mod": {
+     "influence": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "observer",
+    "label": "Permanent observer",
+    "desc": "Permanent observer",
+    "mod": {
+     "influence": 4,
+     "legitimacy": 3
+    },
+    "fac": {
+     "powers": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "dip-earthmars",
+  "area": "diplomacy",
+  "name": "Earth–Mars relations",
+  "desc": "FICTIONAL: Church posture in Earth–Mars tensions.",
+  "minYear": 2150,
+  "cost": 60,
+  "turns": 4,
+  "default": "earth",
+  "options": [
+   {
+    "id": "earth",
+    "label": "Side with Earth",
+    "desc": "Side with Earth",
+    "mod": {
+     "legitimacy": 2,
+     "cohesion": -4
+    },
+    "fac": {
+     "powers": 2,
+     "mission": -3
+    }
+   },
+   {
+    "id": "bridge",
+    "label": "Bridge-builder",
+    "desc": "Bridge-builder",
+    "mod": {
+     "cohesion": 5,
+     "influence": 3
+    },
+    "fac": {
+     "powers": -1,
+     "mission": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "int-transparency",
+  "area": "integrity",
+  "name": "Financial transparency",
+  "desc": "Publication of accounts.",
+  "minYear": 1500,
+  "cost": 40,
+  "turns": 4,
+  "default": "secret",
+  "options": [
+   {
+    "id": "secret",
+    "label": "Confidential",
+    "desc": "Confidential",
+    "mod": {
+     "transparency": -3
+    },
+    "fac": {
+     "cardinals": 2
+    }
+   },
+   {
+    "id": "audited",
+    "label": "Independent audit",
+    "desc": "Independent audit",
+    "mod": {
+     "transparency": 6,
+     "corruption": -3,
+     "integrity": 2
+    },
+    "fac": {
+     "cardinals": -3,
+     "public": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "int-accountability",
+  "area": "integrity",
+  "name": "Institutional accountability",
+  "desc": "Holding officials to account.",
+  "minYear": 1000,
+  "cost": 30,
+  "turns": 3,
+  "default": "internal",
+  "options": [
+   {
+    "id": "internal",
+    "label": "Internal only",
+    "desc": "Internal only",
+    "mod": {
+     "integrity": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "tribunal",
+    "label": "Independent tribunals",
+    "desc": "Independent tribunals",
+    "mod": {
+     "integrity": 5,
+     "corruption": -3
+    },
+    "fac": {
+     "cardinals": -2,
+     "public": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "int-safeguarding",
+  "area": "integrity",
+  "name": "Safeguarding",
+  "desc": "Protection of children and vulnerable adults; abuse is a grave wrong, not PR.",
+  "minYear": 1980,
+  "cost": 60,
+  "turns": 5,
+  "default": "weak",
+  "options": [
+   {
+    "id": "weak",
+    "label": "Weak procedures",
+    "desc": "Weak procedures",
+    "mod": {
+     "safeguarding": -5,
+     "publicTrust": -3
+    },
+    "fac": {
+     "public": -6
+    }
+   },
+   {
+    "id": "robust",
+    "label": "Robust, survivor-centred",
+    "desc": "Robust, survivor-centred",
+    "mod": {
+     "safeguarding": 8,
+     "publicTrust": 4,
+     "integrity": 3
+    },
+    "fac": {
+     "cardinals": -2,
+     "public": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "int-investigations",
+  "area": "integrity",
+  "name": "Independent investigations",
+  "desc": "External investigators.",
+  "minYear": 1900,
+  "cost": 40,
+  "turns": 3,
+  "default": "internal",
+  "options": [
+   {
+    "id": "internal",
+    "label": "Internal",
+    "desc": "Internal",
+    "mod": {
+     "transparency": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "external",
+    "label": "External investigators",
+    "desc": "External investigators",
+    "mod": {
+     "transparency": 4,
+     "integrity": 3
+    },
+    "fac": {
+     "cardinals": -3,
+     "public": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "int-misconduct",
+  "area": "integrity",
+  "name": "Clerical misconduct response",
+  "desc": "Discipline for misconduct.",
+  "minYear": 30,
+  "cost": 30,
+  "turns": 3,
+  "default": "move",
+  "options": [
+   {
+    "id": "move",
+    "label": "Quiet transfers",
+    "desc": "Quiet transfers",
+    "mod": {
+     "safeguarding": -6,
+     "integrity": -4
+    },
+    "fac": {
+     "clergy": 1,
+     "public": -6
+    }
+   },
+   {
+    "id": "remove",
+    "label": "Removal and civil reporting",
+    "desc": "Removal and civil reporting",
+    "mod": {
+     "safeguarding": 6,
+     "integrity": 4
+    },
+    "fac": {
+     "clergy": -1,
+     "public": 5
+    }
+   }
+  ]
+ },
+ {
+  "id": "int-simony",
+  "area": "integrity",
+  "name": "Simony",
+  "desc": "Sale of Church offices.",
+  "minYear": 500,
+  "cost": 20,
+  "turns": 3,
+  "default": "tolerated",
+  "options": [
+   {
+    "id": "tolerated",
+    "label": "Tolerated",
+    "desc": "Tolerated",
+    "mod": {
+     "corruption": 5,
+     "treasury": 0
+    },
+    "fac": {
+     "public": -3
+    }
+   },
+   {
+    "id": "prohibited",
+    "label": "Prohibited and punished",
+    "desc": "Prohibited and punished",
+    "mod": {
+     "corruption": -5,
+     "integrity": 3
+    },
+    "fac": {
+     "cardinals": -2,
+     "public": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "int-indulgences",
+  "area": "integrity",
+  "name": "Abuse of indulgences",
+  "desc": "Preventing commerce in indulgences (Trent 1562).",
+  "minYear": 1300,
+  "cost": 20,
+  "turns": 3,
+  "default": "lax",
+  "options": [
+   {
+    "id": "lax",
+    "label": "Lax",
+    "desc": "Lax",
+    "mod": {
+     "corruption": 4
+    },
+    "fac": {
+     "public": -4
+    }
+   },
+   {
+    "id": "reformed",
+    "label": "Reformed",
+    "desc": "Reformed",
+    "mod": {
+     "corruption": -4,
+     "integrity": 3
+    },
+    "fac": {
+     "public": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "int-admin",
+  "area": "integrity",
+  "name": "Reform of administrative structures",
+  "desc": "Separating finance from pastoral offices.",
+  "minYear": 1500,
+  "cost": 40,
+  "turns": 4,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "desc": "None",
+    "mod": {
+     "corruption": 1
+    },
+    "fac": {}
+   },
+   {
+    "id": "reform",
+    "label": "Reform",
+    "desc": "Reform",
+    "mod": {
+     "corruption": -3,
+     "curiaEfficiency": 2,
+     "transparency": 2
+    },
+    "fac": {}
+   }
+  ]
+ },
+ {
+  "id": "int-comms",
+  "area": "integrity",
+  "name": "Public communication",
+  "desc": "How the Holy See communicates.",
+  "minYear": 1800,
+  "cost": 20,
+  "turns": 2,
+  "default": "guarded",
+  "options": [
+   {
+    "id": "guarded",
+    "label": "Guarded",
+    "desc": "Guarded",
+    "mod": {
+     "transparency": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "open",
+    "label": "Open press office",
+    "desc": "Open press office",
+    "mod": {
+     "transparency": 3,
+     "mediaReach": 2
+    },
+    "fac": {
+     "public": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "int-whistle",
+  "area": "integrity",
+  "name": "Whistleblower protection",
+  "desc": "Protection for those reporting wrongdoing.",
+  "minYear": 1990,
+  "cost": 20,
+  "turns": 2,
+  "default": "none",
+  "options": [
+   {
+    "id": "none",
+    "label": "None",
+    "desc": "None",
+    "mod": {
+     "integrity": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "protected",
+    "label": "Protected",
+    "desc": "Protected",
+    "mod": {
+     "integrity": 4,
+     "corruption": -2
+    },
+    "fac": {
+     "public": 3,
+     "cardinals": -1
+    }
+   }
+  ]
+ },
+ {
+  "id": "fut-science",
+  "area": "future",
+  "name": "Scientific research",
+  "desc": "Church support for science.",
+  "minYear": 1600,
+  "cost": 40,
+  "turns": 4,
+  "default": "neutral",
+  "options": [
+   {
+    "id": "neutral",
+    "label": "Neutral",
+    "desc": "Neutral",
+    "mod": {
+     "science": 0
+    },
+    "fac": {}
+   },
+   {
+    "id": "patron",
+    "label": "Patron of science",
+    "desc": "Patron of science",
+    "mod": {
+     "science": 6,
+     "universities": 2
+    },
+    "fac": {
+     "public": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "fut-ai",
+  "area": "future",
+  "name": "Thinking machines",
+  "desc": "Ethics of machine intelligence.",
+  "minYear": 2020,
+  "cost": 40,
+  "turns": 3,
+  "default": "silent",
+  "options": [
+   {
+    "id": "silent",
+    "label": "Silent",
+    "desc": "Silent",
+    "mod": {
+     "aiEthics": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "principles",
+    "label": "Principles of machine ethics",
+    "desc": "Principles of machine ethics",
+    "mod": {
+     "aiEthics": 6,
+     "influence": 2
+    },
+    "fac": {
+     "public": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "fut-bioethics",
+  "area": "future",
+  "name": "Bioethics",
+  "desc": "Life, medicine and enhancement.",
+  "minYear": 1960,
+  "cost": 30,
+  "turns": 3,
+  "default": "reactive",
+  "options": [
+   {
+    "id": "reactive",
+    "label": "Reactive",
+    "desc": "Reactive",
+    "mod": {
+     "aiEthics": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "academy",
+    "label": "Pontifical Academy for Life",
+    "desc": "Pontifical Academy for Life",
+    "mod": {
+     "aiEthics": 5,
+     "scholarship": 2,
+     "doctrinalClarity": 2
+    },
+    "fac": {}
+   }
+  ]
+ },
+ {
+  "id": "fut-space",
+  "area": "future",
+  "name": "Space exploration",
+  "desc": "Church posture on space exploration.",
+  "minYear": 1957,
+  "cost": 40,
+  "turns": 4,
+  "default": "indifferent",
+  "options": [
+   {
+    "id": "indifferent",
+    "label": "Indifferent",
+    "desc": "Indifferent",
+    "mod": {
+     "science": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "supportive",
+    "label": "Supportive, with chaplaincy",
+    "desc": "Supportive, with chaplaincy",
+    "mod": {
+     "science": 3,
+     "cohesion": 2
+    },
+    "fac": {
+     "public": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "fut-offworld-pastoral",
+  "area": "future",
+  "name": "Pastoral needs of off-world communities",
+  "desc": "FICTIONAL: light-lag sacraments, isolation, low-gravity liturgy.",
+  "minYear": 2100,
+  "cost": 60,
+  "turns": 4,
+  "default": "minimal",
+  "options": [
+   {
+    "id": "minimal",
+    "label": "Minimal",
+    "desc": "Minimal",
+    "mod": {
+     "cohesion": -3
+    },
+    "fac": {}
+   },
+   {
+    "id": "dedicated",
+    "label": "Dedicated dicastery",
+    "desc": "Dedicated dicastery",
+    "mod": {
+     "cohesion": 6,
+     "sacramentalLife": 2
+    },
+    "fac": {
+     "mission": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "fut-philosophy",
+  "area": "future",
+  "name": "Future philosophical questions",
+  "desc": "FICTIONAL: identity, uploading, extended life.",
+  "minYear": 2200,
+  "cost": 40,
+  "turns": 3,
+  "default": "defer",
+  "options": [
+   {
+    "id": "defer",
+    "label": "Defer",
+    "desc": "Defer",
+    "mod": {
+     "aiEthics": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "engage",
+    "label": "Engage",
+    "desc": "Engage",
+    "mod": {
+     "aiEthics": 5,
+     "scholarship": 3
+    },
+    "fac": {
+     "cardinals": -1,
+     "public": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "fut-alienlife",
+  "area": "future",
+  "name": "Theology of extraterrestrial life",
+  "desc": "FICTIONAL: should non-human intelligence be found.",
+  "minYear": 2300,
+  "cost": 40,
+  "turns": 4,
+  "default": "silent",
+  "options": [
+   {
+    "id": "silent",
+    "label": "Silence",
+    "desc": "Silence",
+    "mod": {
+     "doctrinalClarity": -1
+    },
+    "fac": {}
+   },
+   {
+    "id": "study",
+    "label": "Commission",
+    "desc": "Commission",
+    "mod": {
+     "scholarship": 4,
+     "doctrinalClarity": 2,
+     "cohesion": 2
+    },
+    "fac": {
+     "public": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "fut-relays",
+  "area": "future",
+  "name": "Interstellar communication relays",
+  "desc": "FICTIONAL: Church relay network.",
+  "minYear": 2500,
+  "cost": 80,
+  "turns": 5,
+  "default": "borrow",
+  "options": [
+   {
+    "id": "borrow",
+    "label": "Commercial relays",
+    "desc": "Commercial relays",
+    "mod": {
+     "mediaReach": -1,
+     "cohesion": -2
+    },
+    "fac": {}
+   },
+   {
+    "id": "own",
+    "label": "Church relay network",
+    "desc": "Church relay network",
+    "mod": {
+     "mediaReach": 5,
+     "cohesion": 6,
+     "transparency": 1
+    },
+    "fac": {}
+   }
+  ]
+ },
+ {
+  "id": "fut-longevity",
+  "area": "future",
+  "name": "Extended lifespans",
+  "desc": "FICTIONAL: ethics of radical life extension.",
+  "minYear": 2250,
+  "cost": 30,
+  "turns": 3,
+  "default": "caution",
+  "options": [
+   {
+    "id": "caution",
+    "label": "Caution",
+    "desc": "Caution",
+    "mod": {
+     "aiEthics": 1
+    },
+    "fac": {}
+   },
+   {
+    "id": "guidance",
+    "label": "Pastoral guidance",
+    "desc": "Pastoral guidance",
+    "mod": {
+     "aiEthics": 3,
+     "sacramentalLife": 1
+    },
+    "fac": {
+     "public": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "fut-ai-persons",
+  "area": "future",
+  "name": "machine intelligence minds and the Church",
+  "desc": "FICTIONAL: how the Church relates to advanced machine intelligence.",
+  "minYear": 2400,
+  "cost": 50,
+  "turns": 4,
+  "default": "tools",
+  "options": [
+   {
+    "id": "tools",
+    "label": "Tools only",
+    "desc": "Tools only",
+    "mod": {
+     "doctrinalClarity": 2,
+     "aiEthics": 1
+    },
+    "fac": {
+     "cardinals": 2,
+     "public": -2
+    }
+   },
+   {
+    "id": "dialogue",
+    "label": "Dialogue without claims of personhood",
+    "desc": "Dialogue without claims of personhood",
+    "mod": {
+     "aiEthics": 5,
+     "science": 3
+    },
+    "fac": {
+     "public": 3,
+     "cardinals": -2
+    }
+   }
+  ]
+ }
+]

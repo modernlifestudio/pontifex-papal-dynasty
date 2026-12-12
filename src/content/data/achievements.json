@@ -1,0 +1,62 @@
+[
+ {
+  "id": "eternal-church",
+  "name": "Eternal Church",
+  "desc": "Twenty successive reigns."
+ },
+ {
+  "id": "great-evangelist",
+  "name": "Great Evangelist",
+  "desc": "A quarter of humanity is Catholic."
+ },
+ {
+  "id": "peacemaker",
+  "name": "Peacemaker",
+  "desc": "Sign five agreements."
+ },
+ {
+  "id": "great-builder",
+  "name": "Great Builder",
+  "desc": "Complete ten major projects."
+ },
+ {
+  "id": "defender-of-faith",
+  "name": "Defender of the Faith",
+  "desc": "Religious freedom ≥75 and persecution ≤20."
+ },
+ {
+  "id": "educational-reformer",
+  "name": "Educational Reformer",
+  "desc": "Education ≥80 and universities ≥70."
+ },
+ {
+  "id": "missionary-pioneer",
+  "name": "Missionary Pioneer",
+  "desc": "Fifteen regions with dioceses."
+ },
+ {
+  "id": "financial-steward",
+  "name": "Financial Steward",
+  "desc": "No debt and reserves ≥500."
+ },
+ {
+  "id": "galactic-papacy",
+  "name": "Galactic Papacy",
+  "desc": "A Church on another star's world."
+ },
+ {
+  "id": "first-martian-bishop",
+  "name": "First Martian Bishop",
+  "desc": "Raise a Martian diocese."
+ },
+ {
+  "id": "council-father",
+  "name": "Council Father",
+  "desc": "Conclude three councils or synods."
+ },
+ {
+  "id": "clean-hands",
+  "name": "Clean Hands",
+  "desc": "Integrity ≥85 and corruption ≤10."
+ }
+]

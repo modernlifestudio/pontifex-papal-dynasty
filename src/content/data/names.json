@@ -1,0 +1,151 @@
+{
+ "default": [
+  "Marcus",
+  "Lucius",
+  "Paulus",
+  "Felix",
+  "Julius",
+  "Anselm",
+  "Bernard",
+  "Thomas",
+  "Giovanni",
+  "Pietro",
+  "Francesco",
+  "Antonio",
+  "Luis",
+  "Miguel",
+  "José",
+  "Karl",
+  "Johann",
+  "Jan",
+  "Stanisław",
+  "Patrick",
+  "Kwame",
+  "Joseph",
+  "Emmanuel",
+  "Francis",
+  "Augustine",
+  "Peter",
+  "Michael",
+  "Gabriel"
+ ],
+ "italia": [
+  "Giovanni",
+  "Pietro",
+  "Francesco",
+  "Lorenzo",
+  "Matteo",
+  "Carlo",
+  "Angelo",
+  "Ercole"
+ ],
+ "gallia": [
+  "Louis",
+  "Jean",
+  "Pierre",
+  "Guillaume",
+  "Henri",
+  "Jacques"
+ ],
+ "hispania": [
+  "Rodrigo",
+  "Diego",
+  "Alonso",
+  "Juan",
+  "Francisco",
+  "Pedro"
+ ],
+ "germania": [
+  "Konrad",
+  "Otto",
+  "Heinrich",
+  "Johann",
+  "Friedrich"
+ ],
+ "centralafrica": [
+  "Laurent",
+  "Fridolin",
+  "Christophe",
+  "Emmanuel"
+ ],
+ "westafrica": [
+  "Francis",
+  "Peter",
+  "John",
+  "Anthony",
+  "Kwasi"
+ ],
+ "india": [
+  "George",
+  "Thomas",
+  "Oswald",
+  "Ivan",
+  "Telesphore"
+ ],
+ "philippines": [
+  "Luis",
+  "Jaime",
+  "Jose",
+  "Ricardo"
+ ],
+ "brazil": [
+  "Cláudio",
+  "Odilo",
+  "João",
+  "Sérgio"
+ ],
+ "future": [
+  "Arun",
+  "Mei",
+  "Tomas",
+  "Kofi",
+  "Elena",
+  "Ravi",
+  "Juno",
+  "Ilya",
+  "Amara",
+  "Teodor",
+  "Nia",
+  "Soren"
+ ],
+ "surnames": [
+  "Rossi",
+  "Moreau",
+  "García",
+  "Weber",
+  "Kowalski",
+  "O'Brien",
+  "Okafor",
+  "Mensah",
+  "D'Souza",
+  "Santos",
+  "Reyes",
+  "Tanaka",
+  "Nguyen",
+  "Kim",
+  "Abebe",
+  "Silva",
+  "Haddad",
+  "Novak",
+  "Bianchi",
+  "Lindqvist"
+ ],
+ "regnal": [
+  "Gregory",
+  "Leo",
+  "Innocent",
+  "Clement",
+  "Benedict",
+  "Pius",
+  "John",
+  "Paul",
+  "Urban",
+  "Sixtus",
+  "Alexander",
+  "Celestine",
+  "Martin",
+  "Nicholas",
+  "Francis",
+  "Adrian"
+ ]
+}
