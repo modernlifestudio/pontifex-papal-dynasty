@@ -9,7 +9,7 @@
     "ios": {
       "bundleIdentifier": "com.modernlife.pontifex",
       "supportsTablet": true,
-      "buildNumber": "2",
+      "buildNumber": "3",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       },
