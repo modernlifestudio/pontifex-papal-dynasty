@@ -44,7 +44,15 @@ export const TRAITS: Record<string, { label: string; fx: Fx }> = {
 };
 export const FREE_MONTHS = 30;
 export const SUPPORT = { email: 'hello@modernlife.studio', privacyUrl: 'https://modernlife.studio/privacy-policy/', termsUrl: 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/' };
-const DIFF: Record<Difficulty, { drift: number; inf: number; odds: number; label: string }> = { easy: { drift: 0.7, inf: 1, odds: 8, label: 'Gentle' }, normal: { drift: 1, inf: 0, odds: 0, label: 'Standard' }, hard: { drift: 1.4, inf: -0.5, odds: -8, label: 'Hardcore' } };
+/** Difficulty tuning (Build 5 balance review, see BUILD-5-BALANCE.md).
+ * drift: secular and news-cycle pressure each month. inf: base Influence per month. odds: Council goodwill.
+ * gain / harm: scale on good and bad effects to the Church's measures. income: scale on regular income.
+ * revert: the mood the groups of the faithful drift towards each month. shock: monthly chance of a major crisis. */
+export const DIFF: Record<Difficulty, { drift: number; inf: number; odds: number; gain: number; harm: number; income: number; revert: number; shock: number; label: string }> = {
+  easy: { drift: 0.8, inf: 1, odds: 8, gain: 0.9, harm: 1, income: 1, revert: 51, shock: 0.01, label: 'Gentle' },
+  normal: { drift: 1.4, inf: -0.5, odds: 0, gain: 0.72, harm: 1.15, income: 1, revert: 48.9, shock: 0.035, label: 'Standard' },
+  hard: { drift: 1.4, inf: -1, odds: -8, gain: 0.72, harm: 1.3, income: 0.95, revert: 49.4, shock: 0.04, label: 'Hardcore' },
+};
 export const DIFFICULTY_LABEL = (d: Difficulty) => DIFF[d].label;
 
 /** Gains shrink as a score nears 100, so excellence is hard won. */
@@ -80,8 +88,9 @@ export function newGame(opts: { name: string; origin: RegionId; trait: string; d
 
 /** Applies an effect bundle. Region effects go to fx.regionId or the given region. */
 export function applyFx(s: PapalState, fx: Fx, _label = '', region?: RegionId, scale = 1) {
-  for (const [k, v] of Object.entries(fx.k ?? {}) as [KpiId, number][]) s.kpi[k] = k === 'treasury' ? r1(s.kpi[k] + v * scale) : clamp(r1(s.kpi[k] + soften(s.kpi[k], v * scale)));
-  for (const [g, v] of Object.entries(fx.g ?? {}) as [GroupId, number][]) s.groups[g] = clamp(r1(s.groups[g] + soften(s.groups[g], v * scale)));
+  const t = DIFF[s.difficulty] ?? DIFF.normal; const dm = (v: number) => v * scale * (v > 0 ? t.gain : t.harm);
+  for (const [k, v] of Object.entries(fx.k ?? {}) as [KpiId, number][]) s.kpi[k] = k === 'treasury' ? r1(s.kpi[k] + v * scale) : clamp(r1(s.kpi[k] + soften(s.kpi[k], dm(v))));
+  for (const [g, v] of Object.entries(fx.g ?? {}) as [GroupId, number][]) s.groups[g] = clamp(r1(s.groups[g] + soften(s.groups[g], dm(v))));
   if (fx.inf) s.influence = clamp(r1(s.influence + fx.inf * scale), 0, 60);
   if (fx.age) s.pope.age += fx.age;
   const rid = fx.regionId ?? region; if (rid && fx.region) { const r = s.regions[rid]; for (const [k, v] of Object.entries(fx.region) as [keyof Region, number][]) (r as any)[k] = clamp(r1((r as any)[k] + v * scale)); }
@@ -126,11 +135,14 @@ export function incomeStreams(s: PapalState, plan: Plan = currentPlan(s)): { tot
     investments: 0.8 + 0.5 * i.invest + Math.max(0, k.treasury) * (0.001 + 0.001 * i.invest),
     feasts: feastIncome(s).value,
   };
+  const mult = (DIFF[s.difficulty] ?? DIFF.normal).income; vals.pence *= mult; vals.museums *= mult; vals.dioceses *= mult;
   const parts = (Object.keys(STREAM_INFO) as StreamId[]).map((id) => ({ id, label: STREAM_INFO[id].label, value: r1(vals[id]), driver: STREAM_INFO[id].driver }));
   return { total: r1(parts.reduce((a, p) => a + p.value, 0)), parts };
 }
 /** Back-compatible alias. */
 export const income = (s: PapalState, plan: Plan = currentPlan(s)) => incomeStreams(s, plan);
+/** Reserves above this draw press scrutiny: money is for mission, not hoarding. */
+export const WEALTH_LINE = 120;
 export const RUNNING_COSTS = 3.2; export const COST_CREEP = 0.01;
 /** Curia running costs creep up with inflation (about €1.2m a month more after ten years). */
 export const runningCosts = (s: PapalState) => r1(RUNNING_COSTS + Math.min(1.5, COST_CREEP * s.turn) - (s.fin?.savings ?? 0)); export const MAX_SAVINGS = 1.2;
@@ -148,6 +160,22 @@ export const dipChance = (lvl: number) => Math.max(0, lvl - 2) * 0.03;
 export const influenceIncome = (s: PapalState): Driver[] => { const d: Driver[] = [ { label: 'Base', value: 1.5 + DIFF[s.difficulty].inf }, { label: 'Moral Authority', value: r1(s.kpi.authority / 40) }, { label: 'Curia Unity', value: r1(s.kpi.unity / 50) } ];
   if ((s.inc?.pence ?? 2) >= 4) d.push({ label: 'Appeal fatigue (Peter’s Pence)', value: r1(-0.3 * (s.inc.pence - 3)) }); return d; };
 export const influencePerMonth = (s: PapalState) => r1(influenceIncome(s).reduce((a, d) => a + d.value, 0));
+
+// ---------- Major crises ----------
+/** Rare shocks that hit hard and linger for six months. A stable Church absorbs them better. */
+export const SHOCKS: { id: string; title: string; fx: Fx; after: Fx }[] = [
+  { id: 'scandal', title: 'A financial scandal engulfs the Vatican Bank', fx: { k: { treasury: -10, authority: -5, stability: -3 }, g: { laity: -3 } }, after: { k: { authority: -0.3 } } },
+  { id: 'abuse', title: 'An abuse cover-up is exposed in a major diocese', fx: { k: { authority: -6, faith: -4 }, g: { laity: -4, youth: -3 } }, after: { k: { faith: -0.3 } } },
+  { id: 'schism', title: 'A group of bishops threatens schism', fx: { k: { unity: -7, stability: -3 }, g: { bishops: -4, trad: -3 } }, after: { k: { unity: -0.3 } } },
+  { id: 'persecution', title: 'A wave of persecution sweeps across the Middle East', fx: { k: { reach: -5, faith: -2 }, g: { south: -3 }, region: { strength: -8, freedom: -10 }, regionId: 'mideast' }, after: { k: { reach: -0.3 } } },
+  { id: 'disaster', title: 'A devastating earthquake strikes Latin America', fx: { k: { treasury: -8, stability: -4, reach: -2 }, g: { south: -2 }, region: { strength: -6 }, regionId: 'latam' }, after: { k: { stability: -0.3 } } },
+  { id: 'leak', title: 'Leaked Curia documents embarrass the Holy See', fx: { k: { unity: -5, authority: -4 }, g: { clergy: -3 } }, after: { k: { unity: -0.25 } } },
+];
+export const shockChance = (s: PapalState) => (s.turn - s.pope.startTurn < 6 ? 0 : (DIFF[s.difficulty] ?? DIFF.normal).shock);
+function maybeShock(s: PapalState, lines: string[]) {
+  if (rand(s) >= shockChance(s)) return; const sh = SHOCKS[Math.floor(rand(s) * SHOCKS.length)]; const sev = Math.max(0.6, 1.3 - s.kpi.stability / 100);
+  applyFx(s, sh.fx, sh.title, undefined, sev); s.ongoing.push({ label: 'Aftermath: ' + sh.title, left: 6, fx: sh.after }); lines.push('Crisis: ' + sh.title); log(s, 'Crisis: ' + sh.title + '.');
+}
 
 // ---------- Fundraising ----------
 export interface FundraiserDef { id: string; title: string; desc: string; inf: number; cd: number; fx: Fx; note: string }
@@ -188,13 +216,15 @@ function tickEconomy(s: PapalState, add: (k: KpiId, v: number, label: string) =>
   add('authority', (appr - s.kpi.authority) * 0.05, 'Mood of the faithful');
   add('unity', ((s.groups.clergy + s.groups.bishops + s.groups.trad) / 3 - s.kpi.unity) * 0.04, 'Clergy and bishops');
   add('stability', (50 - s.kpi.stability) * 0.02, 'Everyday wear');
+  const gn = DIFF[s.difficulty]?.gain ?? 1;
   for (const l of LEVER_IDS) { const n = s.levers[l] - LEVER_BASE; if (!n) continue; const fx = LEVER_INFO[l].fx;
-    for (const [k, v] of Object.entries(fx.k ?? {}) as [KpiId, number][]) add(k, v * n, LEVER_INFO[l].label);
+    for (const [k, v] of Object.entries(fx.k ?? {}) as [KpiId, number][]) add(k, v * n * (v * n > 0 ? gn : 1), LEVER_INFO[l].label);
     for (const [g, v] of Object.entries(fx.g ?? {}) as [GroupId, number][]) s.groups[g] = clamp(s.groups[g] + v * n); }
   const inc = s.inc ?? INCOME_BASE; for (const l of INCOME_IDS) { const n = inc[l] - INCOME_BASE[l]; if (!n) continue; const fx = INCOME_INFO[l].fx;
     for (const [k, v] of Object.entries(fx.k ?? {}) as [KpiId, number][]) add(k, v * n, INCOME_INFO[l].label);
     for (const [g, v] of Object.entries(fx.g ?? {}) as [GroupId, number][]) s.groups[g] = clamp(s.groups[g] + v * n); }
-  for (const g of GROUP_IDS) s.groups[g] = clamp(r1(s.groups[g] + (50 - s.groups[g]) * 0.025));
+  const rv = DIFF[s.difficulty]?.revert ?? 50; for (const g of GROUP_IDS) s.groups[g] = clamp(r1(s.groups[g] + (rv - s.groups[g]) * 0.025));
+  if (s.kpi.treasury > WEALTH_LINE) { const w = Math.min(2, (s.kpi.treasury - WEALTH_LINE) * 0.01); add('authority', -w, 'Questions over idle Vatican wealth'); s.groups.laity = clamp(s.groups.laity - w * 0.5); }
   for (const o of s.ongoing) { for (const [k, v] of Object.entries(o.fx.k ?? {}) as [KpiId, number][]) add(k, v, o.label); for (const [g, v] of Object.entries(o.fx.g ?? {}) as [GroupId, number][]) s.groups[g] = clamp(s.groups[g] + v); o.left--; }
   s.ongoing = s.ongoing.filter((o) => o.left > 0);
   const streams = incomeStreams(s); for (const p of streams.parts) add('treasury', p.value, p.label);
@@ -349,6 +379,7 @@ export function advanceMonth(s: PapalState): { lines: string[] } {
   const add = (k: KpiId, v: number, label: string) => { v = k === 'treasury' ? v : soften(s.kpi[k], v); s.kpi[k] += v; const m = (drivers[k] ??= {}); m[label] = (m[label] ?? 0) + v; };
   tickEconomy(s, add);
   const lvl = s.inc.invest; if (dipChance(lvl) > 0 && rand(s) < dipChance(lvl)) { const loss = r1(2 * (lvl - 2) + Math.max(0, s.kpi.treasury) * 0.01 * (lvl - 2)); add('treasury', -loss, 'Market dip on investments'); add('authority', -1, 'Market dip on investments'); s.fin.dips++; lines.push('Market dip: investments lost €' + loss + 'm'); log(s, 'A market dip cost the Vatican €' + loss + 'm.'); }
+  maybeShock(s, lines);
   const inf = influencePerMonth(s); s.influence = clamp(r1(s.influence + inf), 0, 60);
   for (const x of s.drafting) x.left--;
   for (const x of s.drafting.filter((x) => x.left <= 0)) { const d = decree(x.id); applyFx(s, d.fx, d.title); if (d.ongoing) s.ongoing.push({ label: d.title, left: d.ongoing.months, fx: d.ongoing.fx }); s.promulgated.push({ id: d.id, turn: s.turn }); s.stats.decrees++; lines.push('Promulgated: ' + d.title); log(s, 'Promulgated ' + d.title + '.'); }
