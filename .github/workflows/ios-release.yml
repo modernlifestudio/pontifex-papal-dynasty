@@ -10,13 +10,20 @@ concurrency:
 
 jobs:
   ios:
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 90
     env:
       TEAM_ID: S9T6GF59C6
       CI: "1"
     steps:
       - uses: actions/checkout@v4
+
+      - name: Select Xcode 26.3 and show SDKs
+        run: |
+          set -euo pipefail
+          sudo xcode-select -s /Applications/Xcode_26.3.app
+          xcodebuild -version
+          xcodebuild -showsdks
 
       - uses: actions/setup-node@v4
         with:
