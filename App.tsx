@@ -12,11 +12,12 @@ import { ThemeCtx, Card, Kicker, H, Body, Btn, Chip, FxChips, Tag, Bar, Row, Seg
 import { Icon, type IconName } from './src/ui/icons';
 import { WORLD_LAND_PATH } from './src/ui/worldmap';
 import { FREE_ENTITLEMENTS, type Entitlements } from './src/engine/entitlements';
+import { nudgeAfterMonth, markNudge, NUDGE_START, NUDGE_COPY, FULL_GAME_FEATURES, type NudgeState, type NudgeId } from './src/papal/upsell';
 import { loadEntitlements, purchaseFullUnlock, restorePurchases, fetchProduct } from './src/ui/iap';
 
 const SAVE_KEY = 'pontifex.desk.v1'; const SETTINGS_KEY = 'pontifex.settings.v2';
-interface Settings { dark: boolean; haptics: boolean; motion: boolean; seenQuickStart: boolean }
-const DEFAULT_SETTINGS: Settings = { dark: false, haptics: true, motion: true, seenQuickStart: false };
+interface Settings { dark: boolean; haptics: boolean; motion: boolean; seenQuickStart: boolean; nudge: NudgeState }
+const DEFAULT_SETTINGS: Settings = { dark: false, haptics: true, motion: true, seenQuickStart: false, nudge: NUDGE_START };
 const TABS: [TabId, IconName, string][] = [['desk', 'home', 'Papal Desk'], ['treasury', 'coins', 'Treasury'], ['decrees', 'scroll', 'Decrees'], ['faithful', 'people', 'Faithful'], ['world', 'globe', 'World']];
 const QUICK = [
   { k: 'Welcome, Holy Father', t: 'Each turn is one month', b: 'Answer the matters on your Papal Desk, then tap Advance Month. That is the whole loop.' },
@@ -29,7 +30,7 @@ export default function App() {
   const [loaded, setLoaded] = useState(false); const [hasSave, setHasSave] = useState(false); const [screen, setScreen] = useState<'title' | 'setup' | 'game'>('title');
   const [tab, setTab] = useState<TabId>('desk'); const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS); const [ent, setEnt] = useState<Entitlements>(FREE_ENTITLEMENTS); const [price, setPrice] = useState<string | undefined>();
   const [inspect, setInspect] = useState<KpiId | null>(null); const [showSettings, setShowSettings] = useState(false); const [pay, setPay] = useState<string | null>(null); const [qs, setQs] = useState(-1); const [toastMsg, setToast] = useState('');
-  const [report, setReport] = useState(false); const [showInf, setShowInf] = useState(false);
+  const [report, setReport] = useState(false); const [nudge, setNudge] = useState<NudgeId | null>(null); const [showInf, setShowInf] = useState(false);
   const t = useMemo(() => themeFor(settings.dark), [settings.dark]);
   const toast = useCallback((m: string) => { setToast(m); setTimeout(() => setToast(''), 2600); }, []);
   const tap = useCallback(() => { if (settings.haptics && Platform.OS !== 'web') { Haptics.selectionAsync().catch(() => undefined); } }, [settings.haptics]);
@@ -39,7 +40,9 @@ export default function App() {
   const updSettings = (p: Partial<Settings>) => { const n = { ...settings, ...p }; setSettings(n); AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify(n)).catch(() => undefined); };
   const act = (fn: (g: PapalState) => string | null | void, ok?: string) => { if (!s) return; const err = fn(s); if (err) { toast(err); return; } tap(); if (ok) toast(ok); save(s); bump(); };
   const advance = () => { if (!s) return; const c = P.canAdvance(s, ent.fullUnlock); if (!c.ok) { if (c.reason === 'free') setPay(c.text ?? ''); else toast(c.text ?? ''); return; }
-    P.advanceMonth(s); if (settings.haptics && Platform.OS !== 'web') { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => undefined); } save(s); bump(); setReport(true); };
+    const budgets = s.stats.budgets; P.advanceMonth(s); const milestone = (s.report?.lines ?? []).some((l) => l.startsWith('Promulgated')) || s.stats.budgets > budgets;
+    const nid = nudgeAfterMonth(s, ent.fullUnlock, settings.nudge ?? NUDGE_START, { milestone }); if (nid) { updSettings({ nudge: markNudge(settings.nudge ?? NUDGE_START, nid, s.turn) }); setTimeout(() => setNudge(nid), 900); }
+    if (settings.haptics && Platform.OS !== 'web') { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => undefined); } save(s); bump(); setReport(true); };
   const startGame = (g: PapalState) => { setS(g); save(g); setScreen('game'); setTab('desk'); if (!settings.seenQuickStart) setQs(0); };
   const doShare = async () => { if (!s) return; const c = P.shareCard(s); try { await Share.share({ title: c.title, message: c.text }); } catch { toast('Sharing is not available here.'); } };
   const rate = () => Linking.openURL('https://apps.apple.com/gb/search?term=Pontifex%20The%20Papal%20Dynasty').catch(() => toast('Please rate us on the App Store.'));
@@ -70,12 +73,20 @@ export default function App() {
       </View> : null}
     <SettingsSheet visible={showSettings} onClose={() => setShowSettings(false)} settings={settings} upd={updSettings} full={ent.fullUnlock} onUnlock={() => { setShowSettings(false); setPay('Unlock everything Pontifex has to offer.'); }} onRestore={restore} onShare={doShare} onRate={rate} onQuick={() => { setShowSettings(false); setQs(0); }}
       onNew={() => { setShowSettings(false); setScreen('setup'); }} onRenounce={() => { if (s) { P.renounce(s); save(s); bump(); setShowSettings(false); setTab('desk'); } }} inGame={screen === 'game' && !!s} />
-    <Sheet visible={pay !== null} onClose={() => setPay(null)} title="Pontifex Full Game" kicker="One payment · no subscription">
-      <Body>{pay}</Body>
-      {['Unlimited months in every pontificate', 'Elect successors and build a papal dynasty', 'Hardcore difficulty and every successor trait', 'All future decrees, events and world missions', 'One payment. No ads. No subscriptions.'].map((f) => <Row key={f} style={{ marginTop: 10 }}><Icon name="check" size={18} color={t.good} /><Body style={{ marginLeft: 8, flex: 1 }}>{f}</Body></Row>)}
+    <Sheet visible={pay !== null} onClose={() => setPay(null)} title="Pontifex Full Game" kicker="One payment · no subscription · no ads">
+      {pay ? <Body>{pay}</Body> : null}
+      {s && !ent.fullUnlock ? <Body sub style={{ marginTop: 6 }}>{Math.max(0, P.FREE_MONTHS - s.turn) > 0 ? Math.max(0, P.FREE_MONTHS - s.turn) + ' of ' + P.FREE_MONTHS + ' free months left in this pontificate.' : 'You have played all ' + P.FREE_MONTHS + ' free months.'}</Body> : null}
+      {FULL_GAME_FEATURES.map((f) => <Row key={f.title} style={{ marginTop: 12, alignItems: 'flex-start' }}><Icon name="check" size={18} color={t.good} /><View style={{ marginLeft: 8, flex: 1 }}><Body style={{ fontWeight: '800' }}>{f.title}</Body><Body sub>{f.body}</Body></View></Row>)}
       <Btn testID="buy" label={'Unlock Full Game' + (price ? ' · ' + price : '')} onPress={buy} />
+      <Body sub style={{ textAlign: 'center', marginTop: 6 }}>{price ? 'One-off purchase of ' + price + '. Yours for good on this Apple ID.' : 'One-off purchase. The price is shown by the App Store.'}</Body>
       <Btn label="Restore Purchases" kind="secondary" onPress={restore} />
+      <Btn label="Not now" kind="secondary" onPress={() => setPay(null)} />
       <Row style={{ justifyContent: 'center', marginTop: 12 }}><Text onPress={() => Linking.openURL(P.SUPPORT.privacyUrl)} style={{ color: t.sub, textDecorationLine: 'underline', marginRight: 16 }}>Privacy Policy</Text><Text onPress={() => Linking.openURL(P.SUPPORT.termsUrl)} style={{ color: t.sub, textDecorationLine: 'underline' }}>Terms of Use</Text></Row>
+    </Sheet>
+    <Sheet visible={nudge !== null && pay === null && !ent.fullUnlock} onClose={() => setNudge(null)} title={nudge ? NUDGE_COPY[nudge].title : ''} kicker="Pontifex Full Game">
+      <Body>{nudge ? NUDGE_COPY[nudge].body : ''}</Body>
+      <Btn testID="nudge-see" label="See the Full Game" onPress={() => { setNudge(null); setPay(''); }} />
+      <Btn testID="nudge-later" label="Not now" kind="secondary" onPress={() => setNudge(null)} />
     </Sheet>
     <Sheet visible={qs >= 0} onClose={() => { setQs(-1); updSettings({ seenQuickStart: true }); }} title={QUICK[Math.max(0, qs)].t} kicker={'Quick start ' + (Math.max(0, qs) + 1) + ' of 3 · ' + QUICK[Math.max(0, qs)].k}>
       <Body>{QUICK[Math.max(0, qs)].b}</Body>
