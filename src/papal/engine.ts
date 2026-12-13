@@ -1,5 +1,5 @@
 // Pontifex Papal Desk engine: a clear month-by-month loop modelled on President Sim. Pure functions over JSON state.
-import type { PapalState, KpiId, GroupId, LeverId, RegionId, Fx, Difficulty, Driver, StatId, DecreeDef, ActionDef, Region } from './types';
+import type { PapalState, KpiId, GroupId, LeverId, RegionId, Fx, Difficulty, Driver, StatId, DecreeDef, ActionDef, Region, IncomeId, StreamId } from './types';
 import { DECREES, ACTIONS, WORLD_ACTIONS, EVENTS, OBJECTIVES, REGION_START } from './content';
 export * from './types';
 export { DECREES, ACTIONS, WORLD_ACTIONS, EVENTS, OBJECTIVES };
@@ -9,7 +9,7 @@ export const START_YEAR = 2029;
 export const KPI_IDS: KpiId[] = ['faith', 'treasury', 'unity', 'reach', 'stability', 'authority'];
 export const KPI_INFO: Record<KpiId, { label: string; short: string; desc: string; movedBy: { tab: TabId; how: string }[] }> = {
   faith: { label: 'Faith & Devotion', short: 'Faith', desc: 'How alive the faith is: Mass attendance, prayer and conversions. Falls slowly each month as the world grows more secular.', movedBy: [{ tab: 'decrees', how: 'Doctrine & Liturgy decrees' }, { tab: 'treasury', how: 'Media & Evangelisation funding' }, { tab: 'faithful', how: 'Canonisations, Christmas and Easter' }] },
-  treasury: { label: 'Vatican Treasury', short: 'Treasury', desc: 'Funds of the Holy See in millions of euros. Income comes from Peter’s Pence, the Museums and donors; spending comes from your budget.', movedBy: [{ tab: 'treasury', how: 'Budget levers set monthly spending' }, { tab: 'faithful', how: 'Benefactors, Museums, Peter’s Pence' }, { tab: 'decrees', how: 'Finance reforms in Curia Reform' }] },
+  treasury: { label: 'Vatican Treasury', short: 'Treasury', desc: 'Funds of the Holy See in millions of euros. Five income streams pay in each month (Peter’s Pence, Museums & Pilgrimages, Diocesan Contributions, Investments and Feast Collections); your six spending sliders pay out.', movedBy: [{ tab: 'treasury', how: 'Income sliders: Peter’s Pence, Museums, Levy, Investments' }, { tab: 'treasury', how: 'Spending sliders and fundraising actions' }, { tab: 'faithful', how: 'Benefactors, Museums Late Opening, concerts' }, { tab: 'decrees', how: 'Finance reforms in Curia Reform' }] },
   unity: { label: 'Curia Unity', short: 'Unity', desc: 'How united the cardinals, bishops and Vatican offices are behind you. Unity makes budgets easier to pass.', movedBy: [{ tab: 'treasury', how: 'Curia Administration funding' }, { tab: 'faithful', how: 'Consistories and Synods' }, { tab: 'decrees', how: 'Curia Reform pays off over time' }] },
   reach: { label: 'Global Reach', short: 'Reach', desc: 'How far the Church’s voice and presence extend across the world. Follows the strength and ties of your regions.', movedBy: [{ tab: 'world', how: 'Missionary Orders and Diplomatic Ties' }, { tab: 'treasury', how: 'Missionary Work funding' }, { tab: 'faithful', how: 'Apostolic Journeys' }] },
   stability: { label: 'Church Stability', short: 'Stability', desc: 'Strong seminaries, sound finances and calm dioceses. Falls when the treasury is in deficit.', movedBy: [{ tab: 'treasury', how: 'Seminaries & Schools funding' }, { tab: 'decrees', how: 'Safeguarding and audits' }, { tab: 'world', how: 'Diplomatic Ties' }] },
@@ -23,7 +23,7 @@ export const LEVER_INFO: Record<LeverId, { label: string; cost: number; desc: st
   charity: { label: 'Charities & the Poor', cost: 1.4, desc: 'Raises Moral Authority and the Global South.', fx: { k: { authority: 0.3, faith: 0.05 }, g: { south: 0.3, laity: 0.1 } } },
   missions: { label: 'Missionary Work', cost: 1.2, desc: 'Grows Global Reach and every region’s Church.', fx: { k: { reach: 0.3, faith: 0.05 }, g: { south: 0.2 } } },
   seminaries: { label: 'Seminaries & Schools', cost: 1.0, desc: 'Builds Stability and wins the Clergy.', fx: { k: { stability: 0.3 }, g: { clergy: 0.3, trad: 0.1, youth: 0.1 } } },
-  heritage: { label: 'Vatican Heritage & Basilica', cost: 0.8, desc: 'Each level earns €1.5m a month from the Museums.', fx: { k: { authority: 0.05 }, g: { trad: 0.25 } } },
+  heritage: { label: 'Vatican Heritage & Basilica', cost: 0.8, desc: 'Restores the Basilica and Museums: each level adds visitor income and pleases Traditionalists.', fx: { k: { authority: 0.05 }, g: { trad: 0.25 } } },
   media: { label: 'Media & Evangelisation', cost: 0.9, desc: 'Lifts Faith and Youth; Traditionalists grumble.', fx: { k: { faith: 0.25, reach: 0.1 }, g: { youth: 0.3, trad: -0.1 } } },
   curia: { label: 'Curia Administration', cost: 1.1, desc: 'Keeps the Curia united and offices running.', fx: { k: { unity: 0.35, stability: 0.1 }, g: { bishops: 0.2, laity: -0.05 } } },
 };
@@ -68,6 +68,7 @@ export function newGame(opts: { name: string; origin: RegionId; trait: string; d
     kpi: { faith: 55, treasury: 80, unity: 60, reach: 48, stability: 58, authority: 60 },
     groups: { laity: 58, clergy: 56, bishops: 55, youth: 46, south: 56, trad: 52 }, influence: 10,
     levers: { charity: 2, missions: 2, seminaries: 2, heritage: 2, media: 2, curia: 2 }, draft: { charity: 2, missions: 2, seminaries: 2, heritage: 2, media: 2, curia: 2 }, negotiation: { used: [], bonus: 0 }, budgetTried: -1,
+    inc: { ...INCOME_BASE }, incDraft: { ...INCOME_BASE }, fin: { bonds: [], savings: 0, jubilee: 0, feast: 0, dips: 0 },
     drafting: [], promulgated: [], ongoing: [], regions: JSON.parse(JSON.stringify(REGION_START)), cooldowns: {}, pending: [], seen: {},
     objectives: [], stats: { decrees: 0, journeys: 0, synods: 0, canonisations: 0, world: 0, budgets: 0, actions: 0 }, completed: 0,
     history: { faith: [], treasury: [], unity: [], reach: [], stability: [], authority: [], approval: [] }, report: null, log: [],
@@ -87,15 +88,95 @@ export function applyFx(s: PapalState, fx: Fx, _label = '', region?: RegionId, s
 }
 
 // ---------- Treasury ----------
-export function income(s: PapalState, levers = s.levers): { total: number; parts: Driver[] } {
-  const parts: Driver[] = [ { label: 'Peter’s Pence', value: r1(4 + s.kpi.faith * 0.06 + s.kpi.authority * 0.04) }, { label: 'Global donations', value: r1(s.kpi.reach * 0.05) }, { label: 'Vatican Museums', value: r1(levers.heritage * 1.5) } ];
+export const INCOME_IDS: IncomeId[] = ['pence', 'museums', 'levy', 'invest'];
+export const INCOME_BASE: Record<IncomeId, number> = { pence: 2, museums: 2, levy: 2, invest: 2 };
+export const INCOME_INFO: Record<IncomeId, { label: string; steps: string[]; desc: string; fx: Fx }> = {
+  pence: { label: 'Peter’s Pence Appeal', steps: ['Silent', 'Gentle', 'Standard', 'Strong', 'Pressing', 'Relentless'], desc: 'More worldwide donations. Pushing hard tires the Laity and, from Pressing, costs Influence each month.', fx: { g: { laity: -0.12 } } },
+  museums: { label: 'Museums & Pilgrimage Admission', steps: ['Open', 'Low', 'Standard', 'Raised', 'High', 'Premium'], desc: 'Higher prices earn more from visitors but cool Reach, Faith and the Laity. Low prices lift them.', fx: { k: { reach: -0.08, faith: -0.05 }, g: { laity: -0.08, youth: -0.05 } } },
+  levy: { label: 'Diocesan Contribution Levy', steps: ['Waived', 'Light', 'Standard', 'Firm', 'Heavy', 'Crushing'], desc: 'Steady income from dioceses. Heavy levies frustrate Bishops and Clergy and strain Curia Unity.', fx: { k: { unity: -0.1 }, g: { bishops: -0.25, clergy: -0.15 } } },
+  invest: { label: 'Vatican Investment Posture', steps: ['Ethical', 'Cautious', 'Balanced', 'Bold', 'Growth', 'Speculative'], desc: 'Higher yield on reserves. Growth investing erodes Moral Authority and risks a market dip.', fx: { k: { authority: -0.1 } } },
+};
+export const STREAM_INFO: Record<StreamId, { label: string; driver: string }> = {
+  pence: { label: 'Peter’s Pence', driver: 'Global donations · Faith, Reach and your appeal' },
+  museums: { label: 'Museums & Pilgrimages', driver: 'Stability, Reach, Heritage and your prices' },
+  dioceses: { label: 'Diocesan Contributions', driver: 'Clergy and Bishops approval and your levy' },
+  investments: { label: 'Heritage & Investments', driver: 'Reserves and your investment posture' },
+  feasts: { label: 'Feast & Jubilee Collections', driver: 'Surges at Easter, Christmas, Jubilees and canonisations' },
+};
+export interface Plan { levers: Record<LeverId, number>; inc: Record<IncomeId, number> }
+export const currentPlan = (s: PapalState): Plan => ({ levers: s.levers, inc: s.inc });
+export const draftPlan = (s: PapalState): Plan => ({ levers: s.draft, inc: s.incDraft });
+export const isHolyYear = (y: number) => y % 25 === 0 || y === 2033;
+/** Feast collections for the current month, with the reason for any surge. */
+export function feastIncome(s: PapalState): { value: number; reasons: string[] } {
+  const m = monthOf(s); const f = Math.max(0.3, s.kpi.faith / 55); let v = 0.6; const reasons: string[] = [];
+  if (m === 11) { v += 5 * f; reasons.push('Christmas'); } if (m === 3) { v += 4 * f; reasons.push('Easter'); }
+  if ((s.fin?.jubilee ?? 0) > 0) { v += 3; reasons.push('Special Jubilee'); } if ((s.fin?.feast ?? 0) > 0) { v += 2; reasons.push('Canonisation pilgrims'); }
+  if (isHolyYear(yearOf(s))) { v += 1.5; reasons.push('Holy Year ' + yearOf(s)); }
+  return { value: r1(v), reasons };
+}
+/** The next seasonal surge, for the balance sheet hint. */
+export function nextFeast(s: PapalState): string { const m = monthOf(s); const toEaster = (3 - m + 12) % 12, toXmas = (11 - m + 12) % 12; return toEaster < toXmas ? (toEaster ? 'Easter collections in ' + toEaster + ' month' + (toEaster > 1 ? 's' : '') : 'Easter collections this month') : (toXmas ? 'Christmas collections in ' + toXmas + ' month' + (toXmas > 1 ? 's' : '') : 'Christmas collections this month'); }
+export function incomeStreams(s: PapalState, plan: Plan = currentPlan(s)): { total: number; parts: { id: StreamId; label: string; value: number; driver: string }[] } {
+  const i = plan.inc ?? INCOME_BASE; const k = s.kpi, g = s.groups;
+  const vals: Record<StreamId, number> = {
+    pence: (1.2 + k.faith * 0.05 + k.reach * 0.04) * (0.7 + 0.15 * i.pence),
+    museums: (1 + k.stability * 0.02 + k.reach * 0.02 + plan.levers.heritage * 0.5) * (0.6 + 0.2 * i.museums),
+    dioceses: (1.5 + (g.clergy + g.bishops) * 0.015) * (0.5 + 0.25 * i.levy),
+    investments: 0.8 + 0.5 * i.invest + Math.max(0, k.treasury) * (0.001 + 0.001 * i.invest),
+    feasts: feastIncome(s).value,
+  };
+  const parts = (Object.keys(STREAM_INFO) as StreamId[]).map((id) => ({ id, label: STREAM_INFO[id].label, value: r1(vals[id]), driver: STREAM_INFO[id].driver }));
   return { total: r1(parts.reduce((a, p) => a + p.value, 0)), parts };
 }
-export const RUNNING_COSTS = 2.5;
-export function spending(s: PapalState, levers = s.levers): number { return r1(RUNNING_COSTS + LEVER_IDS.reduce((a, l) => a + levers[l] * LEVER_INFO[l].cost, 0)); }
-export const monthlyNet = (s: PapalState, levers = s.levers) => r1(income(s, levers).total - spending(s, levers));
-export const influenceIncome = (s: PapalState): Driver[] => [ { label: 'Base', value: 1.5 + DIFF[s.difficulty].inf }, { label: 'Moral Authority', value: r1(s.kpi.authority / 40) }, { label: 'Curia Unity', value: r1(s.kpi.unity / 50) } ];
+/** Back-compatible alias. */
+export const income = (s: PapalState, plan: Plan = currentPlan(s)) => incomeStreams(s, plan);
+export const RUNNING_COSTS = 3.2; export const COST_CREEP = 0.01;
+/** Curia running costs creep up with inflation (about €1.2m a month more after ten years). */
+export const runningCosts = (s: PapalState) => r1(RUNNING_COSTS + Math.min(1.5, COST_CREEP * s.turn) - (s.fin?.savings ?? 0)); export const MAX_SAVINGS = 1.2;
+export const bondServicing = (s: PapalState) => r1((s.fin?.bonds ?? []).reduce((a, b) => a + b.pay, 0));
+export function spendingParts(s: PapalState, plan: Plan = currentPlan(s)): Driver[] {
+  const out: Driver[] = LEVER_IDS.map((l) => ({ label: LEVER_INFO[l].label, value: r1(plan.levers[l] * LEVER_INFO[l].cost) }));
+  out.push({ label: 'Curia running costs', value: runningCosts(s) });
+  const b = bondServicing(s); if (b) out.push({ label: 'Restoration Bond repayments', value: b });
+  return out;
+}
+export function spending(s: PapalState, plan: Plan = currentPlan(s)): number { return r1(spendingParts(s, plan).reduce((a, d) => a + d.value, 0)); }
+export const monthlyNet = (s: PapalState, plan: Plan = currentPlan(s)) => r1(incomeStreams(s, plan).total - spending(s, plan));
+/** Monthly chance of a market dip at the current investment posture. */
+export const dipChance = (lvl: number) => Math.max(0, lvl - 2) * 0.03;
+export const influenceIncome = (s: PapalState): Driver[] => { const d: Driver[] = [ { label: 'Base', value: 1.5 + DIFF[s.difficulty].inf }, { label: 'Moral Authority', value: r1(s.kpi.authority / 40) }, { label: 'Curia Unity', value: r1(s.kpi.unity / 50) } ];
+  if ((s.inc?.pence ?? 2) >= 4) d.push({ label: 'Appeal fatigue (Peter’s Pence)', value: r1(-0.3 * (s.inc.pence - 3)) }); return d; };
 export const influencePerMonth = (s: PapalState) => r1(influenceIncome(s).reduce((a, d) => a + d.value, 0));
+
+// ---------- Fundraising ----------
+export interface FundraiserDef { id: string; title: string; desc: string; inf: number; cd: number; fx: Fx; note: string }
+export const FUNDRAISERS: FundraiserDef[] = [
+  { id: 'appeal', title: 'Launch Global Peter’s Pence Appeal', desc: 'A special collection in every parish on earth.', inf: 4, cd: 6, fx: { g: { laity: -2 } }, note: 'Larger when Faith and Reach are high.' },
+  { id: 'gala', title: 'Host Vatican Art & Heritage Gala', desc: 'Patrons and broadcasters dine beneath the Sistine ceiling.', inf: 2, cd: 5, fx: { k: { reach: 1, authority: -1 }, g: { trad: -3 } }, note: 'Larger with more Heritage funding.' },
+  { id: 'jubilee', title: 'Proclaim Special Jubilee Collection', desc: 'A Holy Year of pilgrimage. Collections surge for 6 months.', inf: 6, cd: 24, fx: { k: { faith: 3, stability: -1 }, g: { laity: 2 } }, note: '+€6m now and +€3m a month for 6 months.' },
+  { id: 'audit', title: 'Audit & Trim Curia Waste', desc: 'Auditors close duplicate offices and recover waste.', inf: 3, cd: 12, fx: { k: { unity: -3 }, g: { bishops: -2 } }, note: 'Refund now and lowers Curia running costs by €0.4m a month for good.' },
+  { id: 'bond', title: 'Issue Vatican Restoration Bond', desc: 'Borrow against the Basilica restoration fund.', inf: 1, cd: 12, fx: { k: { stability: -1 } }, note: 'Repay €2.4m a month for 12 months (€28.8m in total).' },
+];
+export const BOND = { cash: 25, pay: 2.4, months: 12 };
+export function fundGain(s: PapalState, id: string): number {
+  if (id === 'appeal') return r1(6 + s.kpi.faith * 0.08 + s.kpi.reach * 0.06);
+  if (id === 'gala') return r1(5 + s.kpi.reach * 0.06 + s.levers.heritage * 1);
+  if (id === 'jubilee') return 6; if (id === 'audit') return 4; if (id === 'bond') return BOND.cash; return 0;
+}
+export function fundStatus(s: PapalState, id: string): string | null {
+  const f = FUNDRAISERS.find((x) => x.id === id); if (!f) return 'Unknown fundraiser.';
+  const cd = s.cooldowns['f:' + id] ?? 0; if (cd > s.turn) return 'Available in ' + (cd - s.turn) + ' month' + (cd - s.turn === 1 ? '' : 's');
+  if (id === 'audit' && s.fin.savings >= MAX_SAVINGS - 0.01) return 'No waste left to trim';
+  if (id === 'bond' && s.fin.bonds.length) return 'Repay the current bond first';
+  if (s.influence < f.inf) return 'Needs ' + f.inf + ' Influence'; return null;
+}
+export function doFundraiser(s: PapalState, id: string): string | null {
+  const err = fundStatus(s, id); if (err) return err; const f = FUNDRAISERS.find((x) => x.id === id)!; const gain = fundGain(s, id);
+  s.influence = r1(s.influence - f.inf); s.kpi.treasury = r1(s.kpi.treasury + gain); applyFx(s, f.fx, f.title);
+  if (id === 'jubilee') s.fin.jubilee = 6; if (id === 'audit') s.fin.savings = r1(Math.min(MAX_SAVINGS, s.fin.savings + 0.4)); if (id === 'bond') s.fin.bonds.push({ left: BOND.months, pay: BOND.pay });
+  s.cooldowns['f:' + id] = s.turn + f.cd; s.stats.actions++; log(s, f.title + ' raised €' + gain + 'm.'); return null;
+}
 
 /** One month of the world without events: drift, levers, ongoing effects, money and regions. */
 function tickEconomy(s: PapalState, add: (k: KpiId, v: number, label: string) => void) {
@@ -110,10 +191,15 @@ function tickEconomy(s: PapalState, add: (k: KpiId, v: number, label: string) =>
   for (const l of LEVER_IDS) { const n = s.levers[l] - LEVER_BASE; if (!n) continue; const fx = LEVER_INFO[l].fx;
     for (const [k, v] of Object.entries(fx.k ?? {}) as [KpiId, number][]) add(k, v * n, LEVER_INFO[l].label);
     for (const [g, v] of Object.entries(fx.g ?? {}) as [GroupId, number][]) s.groups[g] = clamp(s.groups[g] + v * n); }
+  const inc = s.inc ?? INCOME_BASE; for (const l of INCOME_IDS) { const n = inc[l] - INCOME_BASE[l]; if (!n) continue; const fx = INCOME_INFO[l].fx;
+    for (const [k, v] of Object.entries(fx.k ?? {}) as [KpiId, number][]) add(k, v * n, INCOME_INFO[l].label);
+    for (const [g, v] of Object.entries(fx.g ?? {}) as [GroupId, number][]) s.groups[g] = clamp(s.groups[g] + v * n); }
   for (const g of GROUP_IDS) s.groups[g] = clamp(r1(s.groups[g] + (50 - s.groups[g]) * 0.025));
   for (const o of s.ongoing) { for (const [k, v] of Object.entries(o.fx.k ?? {}) as [KpiId, number][]) add(k, v, o.label); for (const [g, v] of Object.entries(o.fx.g ?? {}) as [GroupId, number][]) s.groups[g] = clamp(s.groups[g] + v); o.left--; }
   s.ongoing = s.ongoing.filter((o) => o.left > 0);
-  const net = monthlyNet(s); add('treasury', net, net >= 0 ? 'Budget surplus' : 'Budget deficit');
+  const streams = incomeStreams(s); for (const p of streams.parts) add('treasury', p.value, p.label);
+  add('treasury', -spending(s), 'Spending and running costs');
+  if (s.fin) { s.fin.bonds = s.fin.bonds.map((b) => ({ ...b, left: b.left - 1 })).filter((b) => b.left > 0); if (s.fin.jubilee > 0) s.fin.jubilee--; if (s.fin.feast > 0) s.fin.feast--; }
   if (s.kpi.treasury < 0) { add('stability', -1, 'Treasury in debt'); add('unity', -0.5, 'Treasury in debt'); }
   const mis = s.levers.missions - LEVER_BASE;
   for (const id of REGION_IDS) { const r = s.regions[id];
@@ -128,19 +214,22 @@ function tickEconomy(s: PapalState, add: (k: KpiId, v: number, label: string) =>
 }
 
 /** Projects every KPI forward with no new choices. Used for the inspector trajectory and budget previews. */
-export function project(s: PapalState, months: number, levers?: Record<LeverId, number>): Record<KpiId, number[]> {
-  const c: PapalState = JSON.parse(JSON.stringify(s)); if (levers) c.levers = { ...levers };
+export function project(s: PapalState, months: number, plan?: Plan | Record<LeverId, number>): Record<KpiId, number[]> {
+  const c: PapalState = migrate(JSON.parse(JSON.stringify(s))); if (plan) { if ('levers' in plan) { c.levers = { ...(plan as Plan).levers }; c.inc = { ...(plan as Plan).inc }; } else c.levers = { ...(plan as Record<LeverId, number>) }; }
   const out = Object.fromEntries(KPI_IDS.map((k) => [k, [] as number[]])) as Record<KpiId, number[]>;
-  for (let i = 0; i < months; i++) { tickEconomy(c, (k, v) => { c.kpi[k] += k === 'treasury' ? v : soften(c.kpi[k], v); }); for (const k of KPI_IDS) out[k].push(c.kpi[k]); }
+  for (let i = 0; i < months; i++) { tickEconomy(c, (k, v) => { c.kpi[k] += k === 'treasury' ? v : soften(c.kpi[k], v); }); c.turn++; for (const k of KPI_IDS) out[k].push(c.kpi[k]); }
   return out;
 }
 
 // ---------- Budget approval ----------
-export function budgetChange(s: PapalState) { return LEVER_IDS.reduce((a, l) => a + Math.abs(s.draft[l] - s.levers[l]), 0); }
+export function budgetChange(s: PapalState) { return LEVER_IDS.reduce((a, l) => a + Math.abs(s.draft[l] - s.levers[l]), 0) + INCOME_IDS.reduce((a, l) => a + Math.abs(s.incDraft[l] - s.inc[l]), 0); }
 export function budgetOdds(s: PapalState): { odds: number; factors: Driver[] } {
   const f: Driver[] = [ { label: 'Starting goodwill', value: 66 }, { label: 'Curia Unity', value: Math.round((s.kpi.unity - 50) * 0.6) }, { label: 'Moral Authority', value: Math.round((s.kpi.authority - 50) * 0.3) } ];
   const ch = budgetChange(s); if (ch > 1) f.push({ label: 'Size of the changes', value: -(ch - 1) * 4 });
-  if (monthlyNet(s, s.draft) < -1) f.push({ label: 'Deficit worries the Council', value: -10 });
+  const netDraft = monthlyNet(s, draftPlan(s));
+  if (netDraft < -1) f.push({ label: 'Deficit worries the Council', value: -10 }); else if (netDraft >= 1 && monthlyNet(s) < 1) f.push({ label: 'Plan balances the books', value: 6 });
+  if (s.incDraft.levy > s.inc.levy) f.push({ label: 'Bishops resist a heavier levy', value: -5 * (s.incDraft.levy - s.inc.levy) });
+  if (s.incDraft.invest > s.inc.invest && s.incDraft.invest > 2) f.push({ label: 'Cardinals wary of riskier investments', value: -3 * (s.incDraft.invest - Math.max(2, s.inc.invest)) });
   if (s.draft.curia < s.levers.curia) f.push({ label: 'Curia funding cut', value: -8 });
   if (s.turn - s.pope.startTurn < 6) f.push({ label: 'New pontificate honeymoon', value: 10 });
   if (DIFF[s.difficulty].odds) f.push({ label: 'Difficulty', value: DIFF[s.difficulty].odds });
@@ -158,10 +247,10 @@ export function negotiate(s: PapalState, id: string): string | null {
   s.influence -= n.inf; s.kpi.treasury = r1(s.kpi.treasury - n.cost); s.negotiation.used.push(id); s.negotiation.bonus += n.bonus; return null;
 }
 export function submitBudget(s: PapalState, roll = rand(s)): { ok: boolean; text: string } {
-  if (budgetChange(s) === 0) return { ok: false, text: 'Change a lever first.' };
+  if (budgetChange(s) === 0) return { ok: false, text: 'Move a slider first.' };
   if (s.budgetTried === s.turn) return { ok: false, text: 'The Council meets again next month.' };
   const { odds } = budgetOdds(s); s.budgetTried = s.turn;
-  if (roll * 100 < odds) { s.levers = { ...s.draft }; s.negotiation = { used: [], bonus: 0 }; s.stats.budgets++; applyFx(s, { k: { unity: 1 } }); log(s, 'The Council approved your budget.'); return { ok: true, text: 'Budget approved. New spending starts this month.' }; }
+  if (roll * 100 < odds) { s.levers = { ...s.draft }; s.inc = { ...s.incDraft }; s.negotiation = { used: [], bonus: 0 }; s.stats.budgets++; applyFx(s, { k: { unity: 1 } }); log(s, 'The Council approved your budget.'); return { ok: true, text: 'Budget approved. New spending starts this month.' }; }
   applyFx(s, { k: { unity: -2 }, inf: -1 }); log(s, 'The Council rejected your budget.');
   return { ok: false, text: 'The Council rejected the budget. Negotiate or trim the changes and try again next month.' };
 }
@@ -200,7 +289,7 @@ const KIND_STAT: Partial<Record<ActionDef['kind'], StatId>> = { journey: 'journe
 export function doAction(s: PapalState, id: string): string | null {
   const a = action(id); const err = actionStatus(s, a); if (err) return err;
   s.influence = r1(s.influence - a.inf); s.kpi.treasury = r1(s.kpi.treasury - a.cost); applyFx(s, a.fx, a.title);
-  s.cooldowns['a:' + id] = s.turn + a.cd; s.stats.actions++; const st = KIND_STAT[a.kind]; if (st) s.stats[st]++; log(s, a.title + '.'); return null;
+  if (a.kind === 'canonisation') s.fin.feast = 2; s.cooldowns['a:' + id] = s.turn + a.cd; s.stats.actions++; const st = KIND_STAT[a.kind]; if (st) s.stats[st]++; log(s, a.title + '.'); return null;
 }
 export function worldStatus(s: PapalState, rid: RegionId, wid: string): string | null {
   const w = WORLD_ACTIONS.find((x) => x.id === wid)!; const cd = s.cooldowns['w:' + rid + ':' + wid] ?? 0;
@@ -259,6 +348,7 @@ export function advanceMonth(s: PapalState): { lines: string[] } {
   const before = { ...s.kpi }; const drivers: Partial<Record<KpiId, Record<string, number>>> = {}; const lines: string[] = [];
   const add = (k: KpiId, v: number, label: string) => { v = k === 'treasury' ? v : soften(s.kpi[k], v); s.kpi[k] += v; const m = (drivers[k] ??= {}); m[label] = (m[label] ?? 0) + v; };
   tickEconomy(s, add);
+  const lvl = s.inc.invest; if (dipChance(lvl) > 0 && rand(s) < dipChance(lvl)) { const loss = r1(2 * (lvl - 2) + Math.max(0, s.kpi.treasury) * 0.01 * (lvl - 2)); add('treasury', -loss, 'Market dip on investments'); add('authority', -1, 'Market dip on investments'); s.fin.dips++; lines.push('Market dip: investments lost €' + loss + 'm'); log(s, 'A market dip cost the Vatican €' + loss + 'm.'); }
   const inf = influencePerMonth(s); s.influence = clamp(r1(s.influence + inf), 0, 60);
   for (const x of s.drafting) x.left--;
   for (const x of s.drafting.filter((x) => x.left <= 0)) { const d = decree(x.id); applyFx(s, d.fx, d.title); if (d.ongoing) s.ongoing.push({ label: d.title, left: d.ongoing.months, fx: d.ongoing.fx }); s.promulgated.push({ id: d.id, turn: s.turn }); s.stats.decrees++; lines.push('Promulgated: ' + d.title); log(s, 'Promulgated ' + d.title + '.'); }
@@ -291,7 +381,7 @@ export function successor(s: PapalState, c: { origin: RegionId; trait: string; a
   for (const g of GROUP_IDS) s.groups[g] = r1((s.groups[g] + 55) / 2);
   for (const k of ['faith', 'unity', 'stability'] as KpiId[]) s.kpi[k] = Math.max(s.kpi[k], 25);
   if (s.kpi.treasury < 0) s.kpi.treasury = 10;
-  s.drafting = []; s.promulgated = []; s.pending = []; s.objectives = []; s.negotiation = { used: [], bonus: 0 };
+  s.drafting = []; s.promulgated = []; s.pending = []; s.objectives = []; s.negotiation = { used: [], bonus: 0 }; s.draft = { ...s.levers }; s.incDraft = { ...s.inc };
   applyFx(s, TRAITS[c.trait]?.fx ?? {}); fillObjectives(s); s.seen['first-blessing'] = -99; s.pending.push({ id: 'first-blessing' }); log(s, popeTitle(s.pope) + ' elected.');
 }
 export function shareCard(s: PapalState) { return { title: 'My Pontifex pontificate', text: popeTitle(s.pope) + ' · ' + dateLabel(s) + '\nFaith ' + Math.round(s.kpi.faith) + ' · Unity ' + Math.round(s.kpi.unity) + ' · Reach ' + Math.round(s.kpi.reach) + ' · Authority ' + Math.round(s.kpi.authority) + '\nLegacy score ' + legacyScore(s) + '. Can you guide the Church better? Pontifex: The Papal Dynasty on the App Store.' }; }
@@ -304,4 +394,6 @@ export function fxList(fx: Fx): { key: string; label: string; v: number }[] {
   return out;
 }
 export function serialise(s: PapalState) { return JSON.stringify(s); }
-export function deserialise(j: string | null): PapalState | null { if (!j) return null; try { const o = JSON.parse(j); return o && o.v === 1 && o.kpi && o.pope ? o : null; } catch { return null; } }
+/** Upgrades saves from Build 3 and earlier with the Build 4 finance fields. */
+export function migrate(o: PapalState): PapalState { o.inc ??= { ...INCOME_BASE }; o.incDraft ??= { ...o.inc }; o.fin ??= { bonds: [], savings: 0, jubilee: 0, feast: 0, dips: 0 }; return o; }
+export function deserialise(j: string | null): PapalState | null { if (!j) return null; try { const o = JSON.parse(j); return o && o.v === 1 && o.kpi && o.pope ? migrate(o) : null; } catch { return null; } }

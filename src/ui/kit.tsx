@@ -53,3 +53,26 @@ export function Spark({ history, projection, width = 330, height = 120 }: { hist
     <Circle cx={x(last)} cy={y(history[last])} r={4} fill={t.accent} /></Svg>;
 }
 export const fmtKpi = (k: P.KpiId, v: number) => (k === 'treasury' ? '€' + Math.round(v) + 'm' : String(Math.round(v)));
+
+/** Touch-friendly stepped slider: drag or tap the track, or use − and + for precision. */
+export function StepSlider({ value, max, onChange, testID, color, label }: { value: number; max: number; onChange: (v: number) => void; testID: string; color?: string; label: string }) {
+  const t = useT(); const w = React.useRef(1); const origin = React.useRef(0); const cur = React.useRef(value); cur.current = value; const PAD = 14;
+  const setFrom = (x: number) => { const W = Math.max(1, w.current - PAD * 2); const v = Math.max(0, Math.min(max, Math.round(((x - PAD) / W) * max))); if (v !== cur.current) { cur.current = v; onChange(v); } };
+  const pct = (value / max) * 100; const c = color ?? t.gold;
+  const Step = ({ d, id }: { d: number; id: string }) => <Pressable testID={id} accessibilityLabel={(d < 0 ? 'Lower ' : 'Raise ') + label} hitSlop={4} onPress={() => { const v = value + d; if (v >= 0 && v <= max) onChange(v); }} style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 20, backgroundColor: t.pill, alignItems: 'center', justifyContent: 'center', opacity: (d < 0 ? value <= 0 : value >= max) ? 0.4 : pressed ? 0.7 : 1 })}><Text style={{ fontSize: 22, color: t.text, fontWeight: '700' }}>{d < 0 ? '−' : '+'}</Text></Pressable>;
+  return <Row style={{ marginTop: 6 }}>
+    <Step d={-1} id={testID + '-minus'} />
+    <View testID={testID + '-track'} accessibilityRole="adjustable" accessibilityLabel={label} accessibilityValue={{ min: 0, max, now: value }}
+      onLayout={(e) => { w.current = e.nativeEvent.layout.width; }} style={{ flex: 1, height: 44, justifyContent: 'center', paddingHorizontal: PAD, marginHorizontal: 4 }}
+      onStartShouldSetResponder={() => true} onMoveShouldSetResponder={() => true} onResponderTerminationRequest={() => false}
+      onResponderGrant={(e) => { origin.current = e.nativeEvent.pageX - e.nativeEvent.locationX; setFrom(e.nativeEvent.locationX); }}
+      onResponderMove={(e) => setFrom(e.nativeEvent.pageX - origin.current)}>
+      <View pointerEvents="none" style={{ height: 8, borderRadius: 4, backgroundColor: t.pill }}>
+        <View style={{ width: (pct + '%') as `${number}%`, height: 8, borderRadius: 4, backgroundColor: c }} />
+        {Array.from({ length: max + 1 }).map((_, i) => <View key={i} style={{ position: 'absolute', left: ((i / max) * 100 + '%') as `${number}%`, top: 2, width: 4, height: 4, marginLeft: -2, borderRadius: 2, backgroundColor: i <= value ? '#FFFFFF' : t.border }} />)}
+        <View style={{ position: 'absolute', left: (pct + '%') as `${number}%`, top: -9, width: 26, height: 26, marginLeft: -13, borderRadius: 13, backgroundColor: t.card, borderWidth: 3, borderColor: c }} />
+      </View>
+    </View>
+    <Step d={1} id={testID + '-plus'} />
+  </Row>;
+}

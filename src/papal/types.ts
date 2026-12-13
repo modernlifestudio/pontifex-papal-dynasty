@@ -6,6 +6,9 @@ export type RegionStat = 'strength' | 'ties' | 'freedom';
 export type Pressure = 'none' | 'secularism' | 'persecution';
 export type DecreeCat = 'doctrine' | 'charity' | 'missions' | 'curia' | 'peace';
 export type ActionKind = 'journey' | 'canonisation' | 'audience' | 'synod' | 'event' | 'media';
+export type IncomeId = 'pence' | 'museums' | 'levy' | 'invest';
+export type StreamId = 'pence' | 'museums' | 'dioceses' | 'investments' | 'feasts';
+export interface Finance { bonds: { left: number; pay: number }[]; savings: number; jubilee: number; feast: number; dips: number }
 export type Difficulty = 'easy' | 'normal' | 'hard';
 export type StatId = 'decrees' | 'journeys' | 'synods' | 'canonisations' | 'world' | 'budgets' | 'actions';
 export interface Fx { k?: Partial<Record<KpiId, number>>; g?: Partial<Record<GroupId, number>>; inf?: number; region?: Partial<Record<RegionStat, number>>; regionId?: RegionId; age?: number }
@@ -22,7 +25,7 @@ export interface PapalState {
   v: 1; rng: number; turn: number; startYear: number; difficulty: Difficulty;
   pope: Pope; popes: PastPope[];
   kpi: Record<KpiId, number>; groups: Record<GroupId, number>; influence: number;
-  levers: Record<LeverId, number>; draft: Record<LeverId, number>; negotiation: { used: string[]; bonus: number }; budgetTried: number;
+  levers: Record<LeverId, number>; draft: Record<LeverId, number>; inc: Record<IncomeId, number>; incDraft: Record<IncomeId, number>; fin: Finance; negotiation: { used: string[]; bonus: number }; budgetTried: number;
   drafting: { id: string; left: number }[]; promulgated: { id: string; turn: number }[];
   ongoing: { label: string; left: number; fx: Fx }[];
   regions: Record<RegionId, Region>;
