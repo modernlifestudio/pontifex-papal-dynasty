@@ -24,7 +24,9 @@ jobs:
           cache: npm
 
       - name: Xcode
-        run: xcodebuild -version
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
 
       - name: Install JS dependencies
         run: npm ci
