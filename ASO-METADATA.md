@@ -1,10 +1,10 @@
 # PONTIFEX — App Store Connect metadata & ASO pack (Build 6)
 
-Updated 13 Dec 2026 to match ASO-CORRECTED-BUILD6.md. The earlier version of this file described the old 8-era engine, which Build 3 replaced with the Papal Desk. That content is not reachable in the shipped app, so every claim that came from it has been removed.
+Updated 13 Dec 2026 (Build 7) to match ASO-CORRECTED-BUILD6.md. The earlier version of this file described the old 8-era engine, which Build 3 replaced with the Papal Desk. That content is not reachable in the shipped app, so every claim that came from it has been removed.
 
 The numbers below come from the code: src/papal/content.ts, src/papal/content-chains.ts, src/papal/hook.ts and src/papal/engine.ts.
-- 80 matters for decision (48 original and 32 new), with 183 answers.
-- 6 multi-month story chains, with 14 follow-up chapters.
+- 152 matters for decision (48 original and 104 new), with 328 answers.
+- 11 multi-month story chains, with 29 follow-up chapters.
 - 41 decrees, 24 papal actions and 6 world missions.
 - 16 objectives and 24 achievements.
 - 6 measures, 6 groups of the faithful and 6 world regions.
@@ -29,9 +29,11 @@ ASO rules applied:
 | Field | Value | Length |
 |---|---|---|
 | App Name | Pontifex: Pope Simulator | 24/30 |
-| Subtitle | Lead the Church as Pope | 23/30 |
-| Keywords (en-US & en-GB) | papal,vatican,catholic,cardinal,conclave,church,bishop,saint,strategy,politics,decision,dynasty,rome | 100/100 |
+| Subtitle | Vatican Strategy Game | 21/30 |
+| Keywords (en-US & en-GB) | papal,catholic,cardinal,conclave,church,bishop,saint,politics,decision,dynasty,rome,pontiff,curia | 97/100 |
 | Promotional Text | Every month brings new matters: scandals, councils, disasters and conclaves. Your advisers counsel you, the papers judge you. Free to start, one-off unlock, no ads. | 164/170 |
+
+**Why the subtitle changed:** "Pope" is already in the app name, so the old subtitle wasted indexed space. "Vatican Strategy Game" adds "vatican", "strategy" and "game" as indexed words, which frees the keyword field for "pontiff" and "curia".
 
 **Store brand note:** the in-app title stays *Pontifex: The Papal Dynasty*. The App Store name uses "Pope Simulator" because that is the highest-intent search phrase in this niche.
 
@@ -44,8 +46,8 @@ Every matter on your desk has a cost. Every decision is reported in the morning 
 Free to start, with a one-off Full Game unlock. No ads, no subscriptions, no tracking.
 
 **YOUR PAPAL DESK**
-- 80 matters for decision, from Vatican Bank scandals to earthquakes, apparitions and youth festivals.
-- 6 story chains that return months later, so the consequences of your answers catch up with you.
+- 152 matters for decision, from Vatican Bank scandals to earthquakes, apparitions, refugee crises and youth festivals.
+- 11 story chains that return months later, so the consequences of your answers catch up with you.
 - A Curia adviser counsels you on every matter, and the morning papers react to every month.
 
 **GOVERN THE CHURCH**
@@ -100,13 +102,13 @@ Pontifex is a work of fiction. Its popes, cardinals and events are invented.
 | # | Caption (big, 2–4 words) | Visual callout | Hook / keyword |
 |---|---|---|---|
 | 1 | Rule as Pope | The Papal Desk with an adviser line | pope simulator, papal |
-| 2 | Every Choice Costs | A matter card with effect chips | decision, strategy |
+| 2 | Stories Return Later | A story-chain matter with the note that it returns | decision, strategy |
 | 3 | The Papers Judge You | The monthly report with the morning papers | politics |
 | 4 | Balance the Books | The Treasury sliders | vatican |
 | 5 | Choose Your Successor | The conclave screen | conclave, cardinal, dynasty |
-| 6 | Free to Start | Achievements and the Full Game sheet | free, church |
+| 6 | 24 Achievements | The achievements list | free, church |
 
-Use high-contrast 2–4 word captions readable on mobile, with the key benefit in the first two screenshots.
+Finished 6.9in, 6.5in and iPad 13in screenshots are in appstore/. Use high-contrast 2–4 word captions readable on mobile, with the key benefit in the first two screenshots.
 
 ## Remaining before submission
 - The six screenshots above and an app preview video.

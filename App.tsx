@@ -48,7 +48,7 @@ export default function App() {
     if (settings.haptics && Platform.OS !== 'web') { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => undefined); } save(s); checkAch(s); bump(); setReport(true); };
   const startGame = (g: PapalState) => { setS(g); save(g); setScreen('game'); setTab('desk'); if (!settings.seenQuickStart) setQs(0); };
   const doShare = async () => { if (!s) return; const c = P.shareCard(s); try { await Share.share({ title: c.title, message: c.text }); } catch { toast('Sharing is not available here.'); } };
-  const rate = () => Linking.openURL('https://apps.apple.com/gb/search?term=Pontifex%20The%20Papal%20Dynasty').catch(() => toast('Please rate us on the App Store.'));
+  const rate = () => Linking.openURL('https://apps.apple.com/app/id6846537971?action=write-review').catch(() => toast('Please rate us on the App Store.'));
   const buy = async () => { const r = await purchaseFullUnlock(); setEnt(r.entitlements); toast(r.message); if (r.ok) setPay(null); };
   const restore = async () => { const r = await restorePurchases(); setEnt(r.entitlements); toast(r.message); if (r.ok) setPay(null); };
   if (!loaded) return <View style={{ flex: 1, backgroundColor: t.bg }} />;
@@ -57,7 +57,7 @@ export default function App() {
       : screen === 'setup' ? <Setup full={ent.fullUnlock} onPay={(m) => setPay(m)} onBack={() => setScreen('title')} onStart={startGame} />
       : s ? <View style={{ flex: 1 }}>
         <Header s={s} onInspect={(k) => { tap(); setInspect(k); }} onSettings={() => setShowSettings(true)} onInfluence={() => setShowInf(true)} />
-        <ScrollView key={tab} testID="main-scroll" contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+        <ScrollView key={tab} testID="main-scroll" contentContainerStyle={{ padding: 16, paddingBottom: 40, width: '100%', maxWidth: 720, alignSelf: 'center' }}>
           {tab === 'desk' ? <Desk s={s} act={act} advance={advance} full={ent.fullUnlock} onSuccessor={() => { if (!ent.fullUnlock) { setPay('Unlock the Full Game to elect a successor and continue your papal dynasty.'); return false; } return true; }} onBump={() => { save(s); checkAch(s); bump(); }} goTab={setTab} advisers={settings.advisers !== false} />
             : tab === 'treasury' ? <Treasury s={s} act={act} bump={bump} />
             : tab === 'decrees' ? <Decrees s={s} act={act} />

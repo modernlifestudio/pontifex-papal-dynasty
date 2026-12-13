@@ -1,3 +1,5 @@
+> **SHIPPED GAME (Build 7):** the app that ships is the Papal Desk game in App.tsx and src/papal (152 matters, 11 story chains, 41 decrees, 24 achievements, 6 regions). The sections below describe the older 8-era engine in src/engine and src/content, which still has tests but is not loaded by the app. For store copy see ASO-METADATA.md.
+
 # PONTIFEX: The Papal Dynasty — Phase 3
 
 Expo / React Native (TypeScript) iOS game. Spec: `MASTER-GAME-DEVELOPMENT-PROMPT.txt` (1,088 lines, verbatim).

@@ -1,10 +1,10 @@
-# Pontifex: corrected App Store copy (Build 6, 13 Dec 2026)
+# Pontifex: corrected App Store copy (Build 7, 13 Dec 2026)
 
 **Why this file exists:** the Build 3 overhaul replaced the old 8-era engine with the Papal Desk. The live game (the one App.tsx actually loads) is set from 2029 onwards in 6 world regions. ASO-METADATA.md and the App Store Connect IAP description still advertise the old engine: "1,000+ decisions, 8 eras, 48 regions, 51 achievements, 8 scenarios, three save slots, 3,000 years". The shipped build has none of that. Under App Review Guideline 2.3.1 (accurate metadata), that copy risks rejection and 1-star "not as described" reviews. **Replace it with the text below before anyone submits.**
 
 Every number below comes from the code at this commit (src/papal/content.ts, content-chains.ts, hook.ts and engine.ts):
-- 80 matters for decision (48 original and 32 new), with 183 answers.
-- 6 multi-month story chains (14 follow-up chapters).
+- 152 matters for decision (48 original and 104 new), with 328 answers.
+- 11 multi-month story chains (29 follow-up chapters).
 - 41 decrees, 24 papal actions and 6 world missions.
 - 16 objectives and 24 achievements.
 - 6 measures and 6 groups of the faithful.
@@ -27,8 +27,8 @@ Apple caps the IAP description at 55 characters, so use the second line.
 | Field | Value | Length |
 |---|---|---|
 | App Name | Pontifex: Pope Simulator | 24/30 |
-| Subtitle | Lead the Church as Pope | 23/30 |
-| Keywords | papal,vatican,catholic,cardinal,conclave,church,bishop,saint,strategy,politics,decision,dynasty,rome | 100/100 |
+| Subtitle | Vatican Strategy Game | 21/30 |
+| Keywords | papal,catholic,cardinal,conclave,church,bishop,saint,politics,decision,dynasty,rome,pontiff,curia | 97/100 |
 
 ## Promotional text (170 max)
 Every month brings new matters: scandals, councils, disasters and conclaves. Your advisers counsel you, the papers judge you. Free to start, one-off unlock, no ads.
@@ -40,8 +40,8 @@ Every matter on your desk has a cost. Every decision is reported in the morning 
 Free to start, with a one-off Full Game unlock. No ads, no subscriptions, no tracking.
 
 **YOUR PAPAL DESK**
-- 80 matters for decision, from Vatican Bank scandals to earthquakes, apparitions and youth festivals.
-- 6 story chains that return months later, so the consequences of your answers catch up with you.
+- 152 matters for decision, from Vatican Bank scandals to earthquakes, apparitions, refugee crises and youth festivals.
+- 11 story chains that return months later, so the consequences of your answers catch up with you.
 - A Curia adviser counsels you on every matter, and the morning papers react to every month.
 
 **GOVERN THE CHURCH**

@@ -63,7 +63,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { id: 'rich', title: 'Patrimony of Peter', desc: 'Hold €150m in the Treasury.', test: (s) => s.kpi.treasury >= 150 },
   { id: 'beloved', title: 'Beloved Shepherd', desc: 'Reach 75% approval of the faithful.', test: (s) => approval(s) >= 75 },
   { id: 'all-ties', title: 'Catholic Means Universal', desc: 'Raise ties above 70 in every region.', test: (s) => REGION_IDS.every((r) => s.regions[r].ties >= 70) },
-  { id: 'chain-done', title: 'Seen It Through', desc: 'Finish a story chain to its last chapter.', test: (s) => ['wb-3', 'ap-3', 'pb-3', 'cf-3', 'yf-3', 'sc-2a', 'sc-2b'].some((id) => s.seen[id] !== undefined && !s.pending.some((p) => p.id === id)) },
+  { id: 'chain-done', title: 'Seen It Through', desc: 'Finish a story chain to its last chapter.', test: (s) => ['wb-3', 'ap-3', 'pb-3', 'cf-3', 'yf-3', 'sc-2a', 'sc-2b', 'lf-3', 'rn-3', 'pv-3a', 'pv-3b', 'ab-3', 'rf-3'].some((id) => s.seen[id] !== undefined && !s.pending.some((p) => p.id === id)) },
   { id: 'legacy-100', title: 'A Legacy for the Ages', desc: 'Reach a legacy score of 100.', test: (s) => legacyScore(s) >= 100 },
   { id: 'dynasty', title: 'Papal Dynasty', desc: 'See a successor elected.', test: (s) => s.popes.length >= 1 },
   { id: 'hardcore-year', title: 'Through the Fire', desc: 'Complete a year on Hardcore.', test: (s) => s.difficulty === 'hard' && s.turn - s.pope.startTurn >= 12 },

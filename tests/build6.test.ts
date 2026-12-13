@@ -15,7 +15,7 @@ describe('Build 6 content: story chains', () => {
     expect(targets.size).toBeGreaterThanOrEqual(12);
   });
   it('the event pool has grown and ids and titles are unique', () => {
-    expect(EVENTS.length).toBeGreaterThanOrEqual(78); expect(CHAIN_EVENTS.length).toBeGreaterThanOrEqual(30);
+    expect(EVENTS.length).toBeGreaterThanOrEqual(150); expect(CHAIN_EVENTS.length).toBeGreaterThanOrEqual(30);
     expect(new Set(EVENTS.map((e) => e.id)).size).toBe(EVENTS.length); expect(new Set(EVENTS.map((e) => e.title)).size).toBe(EVENTS.length);
   });
   it('copy never uses the banned word or American spellings', () => {
