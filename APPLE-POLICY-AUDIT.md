@@ -11,7 +11,7 @@ Status key: PASS = verified in code/config and tests; ACTION = needs a step outs
 ## 5.1.1 / 5.1.2 Privacy and required-reason APIs
 - PASS: `app.json` `ios.privacyManifests`: NSPrivacyTracking false, no tracking domains, NSPrivacyCollectedDataTypes [], accessed API reasons for UserDefaults (CA92.1), FileTimestamp (C617.1, 0A2A.1, 3B52.1), SystemBootTime (35F9.1), DiskSpace (E174.1, 85F4.1).
 - PASS: `ITSAppUsesNonExemptEncryption: false`.
-- PASS: In-app Privacy Policy (https://modernlife.studio/privacy-policy/, HTTP 200 on 12 Dec 2026) and Terms of Use (Apple Standard EULA) links on the menu, in Settings and on the Paywall.
+- PASS: In-app Privacy Policy (https://modernlife.studio/pontifex-privacy-policy/, the Pontifex policy, HTTP 200 on 13 Dec 2026) and Terms of Use (Apple Standard EULA) links on the menu, in Settings and on the Paywall.
 - PASS: No analytics, ads, accounts or tracking SDKs. App Privacy answer: Data Not Collected.
 
 ## 2.1 App completeness / 4.0 Design

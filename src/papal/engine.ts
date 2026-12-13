@@ -43,7 +43,7 @@ export const TRAITS: Record<string, { label: string; fx: Fx }> = {
   steward: { label: 'Steward', fx: { k: { treasury: 15, unity: 2 } } },
 };
 export const FREE_MONTHS = 30;
-export const SUPPORT = { email: 'hello@modernlife.studio', privacyUrl: 'https://modernlife.studio/privacy-policy/', termsUrl: 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/' };
+export const SUPPORT = { email: 'hello@modernlife.studio', privacyUrl: 'https://modernlife.studio/pontifex-privacy-policy/', termsUrl: 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/' };
 /** Difficulty tuning (Build 5 balance review, see BUILD-5-BALANCE.md).
  * drift: secular and news-cycle pressure each month. inf: base Influence per month. odds: Council goodwill.
  * gain / harm: scale on good and bad effects to the Church's measures. income: scale on regular income.

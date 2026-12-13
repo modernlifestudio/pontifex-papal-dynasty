@@ -71,7 +71,7 @@ Tests: 45 Vitest tests. The new ones cover content minimums and integrity, tradi
 - Art, icon, audio, screenshots and app preview video.
 - GitHub repo, plus a free GitHub Actions or EAS TestFlight build (the workflow file is unverified).
 - Apple developer signing.
-- App Store Connect record, privacy and support URLs, and the price tier.
+- App Store Connect record, privacy URL (https://modernlife.studio/pontifex-privacy-policy/), support URL (https://modernlife.studio/contact/), and the price (£1.99 / $1.99).
 - Testing on a real device, including save export/import.
 
 

@@ -8,6 +8,6 @@ Evidence from the code at this commit:
 - The only network traffic is StoreKit for the in-app purchase. Apple handles it and no purchase data is sent to us.
 - The app has no account, no identifiers and no tracking. `NSPrivacyTracking` is false and `NSPrivacyCollectedDataTypes` is empty in the privacy manifest in app.json.
 
-**Tracking:** No. **Privacy Policy URL:** see the blocker in SUBMISSION-AUDIT.md: the live page does not yet cover Pontifex. A draft that does is in PRIVACY-POLICY-PONTIFEX.md.
+**Tracking:** No. **Privacy Policy URL:** https://modernlife.studio/pontifex-privacy-policy/ (published 13 Dec 2026; covers Pontifex only).
 
 Privacy manifest (app.json) declares required-reason APIs: UserDefaults CA92.1; File timestamp C617.1, 0A2A.1, 3B52.1; System boot time 35F9.1; Disk space E174.1, 85F4.1.

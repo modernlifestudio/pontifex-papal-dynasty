@@ -1,4 +1,4 @@
-# Draft: Pontifex privacy policy (publish at a URL such as https://modernlife.studio/pontifex/privacy-policy/)
+# Pontifex privacy policy: published at https://modernlife.studio/pontifex-privacy-policy/
 
 **Why:** the policy the app currently links to (https://modernlife.studio/privacy-policy/) is titled and written for Catholic Prayer Life only, and it also says the strategy games offer optional iCloud save sync. Pontifex does not use iCloud. Apple expects the Privacy Policy URL to cover the app. Publish this page, then change `SUPPORT.privacyUrl` in src/papal/engine.ts and the URL in App Store Connect to match. Do not point the app at a page that does not exist yet.
 

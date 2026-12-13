@@ -82,7 +82,7 @@ Pontifex is a work of fiction. Its popes, cardinals and events are invented.
 - **Primary category:** Games > Strategy. **Secondary:** Games > Simulation.
 - **Age rating:** confirm the questionnaire in App Store Connect. Persecution, disasters and scandals are described in text only, with no gore.
 - **Price positioning:** **Free download** with one **One-Time Full Game Unlock** in-app purchase. Product ID `com.modernlife.pontifex.fullunlock`, a non-consumable IAP on Apple App ID 6846537971.
-  - Full Game price: **TBC (recommend £3.99/$3.99)**. Tom has not decided.
+  - Full Game price: **£1.99 / $1.99**, one straight price after the free start. Tom set this on 13 Dec 2026. No launch price and no later increase.
   - No ads, no subscriptions, no data collection. App Privacy answer: "Data Not Collected".
 - **Free tier:** the first 30 months of your pontificate, on Gentle or Standard. Achievements are earned in the free tier too.
 - **Full Game unlock adds:**
@@ -113,6 +113,7 @@ Finished 6.9in, 6.5in and iPad 13in screenshots are in appstore/. Use high-contr
 ## Remaining before submission
 - The six screenshots above and an app preview video.
 - Confirm the age rating questionnaire in App Store Connect.
-- Set the Full Game price (TBC).
-- Privacy policy URL and support URL.
+- Set the Full Game price to £1.99 / $1.99.
+- Privacy policy URL: https://modernlife.studio/pontifex-privacy-policy/
+- Support URL: https://modernlife.studio/contact/
 - Update the IAP description in App Store Connect to the 53-character text above.

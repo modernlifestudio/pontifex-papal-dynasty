@@ -21,4 +21,6 @@ Pontifex: The Papal Dynasty is a single-player, offline, turn-based strategy gam
 - **Subscriptions:** none. One payment, no ads.
 - **iCloud / push notifications / HealthKit / location:** none are used. No entitlements are requested.
 - **Encryption:** ITSAppUsesNonExemptEncryption is false.
-- **Links:** Privacy Policy, Terms of Use (Apple standard EULA) and a support email are in Settings and on the Full Game sheet.
+- **Links:** Privacy Policy (https://modernlife.studio/pontifex-privacy-policy/), Terms of Use (Apple standard EULA) and a support email are in Settings and on the Full Game sheet.
+- **Price:** free to start; the Full Game is one non-consumable purchase at £1.99 / $1.99. No subscription.
+- **Support URL:** https://modernlife.studio/contact/

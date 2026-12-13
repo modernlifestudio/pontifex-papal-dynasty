@@ -1,11 +1,11 @@
-# Pontifex: submission audit against the App Review Guidelines (13 Dec 2026, Build 7)
+# Pontifex: submission audit against the App Review Guidelines (13 Dec 2026, Build 8)
 
 Checked against the code at this commit, the live URLs, and the web export. Items marked BLOCKER must be fixed before pressing Submit.
 
 | Area | Result | Evidence and action |
 |---|---|---|
-| **Privacy policy URL (5.1.1)** | **BLOCKER** | https://modernlife.studio/privacy-policy/ returns 200 but the page is "Privacy Policy – Catholic Prayer Life". It never mentions Pontifex, and it says the strategy games offer optional iCloud sync, which Pontifex does not. Publish the draft in appstore/PRIVACY-POLICY-PONTIFEX.md at its own URL, then change `SUPPORT.privacyUrl` (src/papal/engine.ts) and the App Store Connect field. I did not change the website or any link in the app, because the new page does not exist yet. |
-| **Support URL (1.5)** | **BLOCKER (small)** | https://modernlife.studio/support/ is a 404. Use https://modernlife.studio/contact/ (listed in the site's sitemap) or the homepage in App Store Connect. The in-app contact is mailto:hello@modernlife.studio, which works. |
+| **Privacy policy URL (5.1.1)** | Pass | The Pontifex policy is published at https://modernlife.studio/pontifex-privacy-policy/ (HTTP 200 on 13 Dec 2026, identical to appstore/privacy-page/index.html). `SUPPORT.privacyUrl` now points there, so Settings and the Full Game sheet open it. |
+| **Support URL (1.5)** | Pass | Use https://modernlife.studio/contact/ in App Store Connect (HTTP 200). https://modernlife.studio/support/ is a 404. The in-app contact is mailto:hello@modernlife.studio. |
 | Terms of Use | Pass | Apple's standard EULA, https://www.apple.com/legal/internet-services/itunes/dev/stdeula/ returns 200. Linked in Settings and on the Full Game sheet. |
 | Privacy manifest | Pass | app.json `ios.privacyManifests`: no tracking, no collected data, five required-reason API categories with reason codes. |
 | App Privacy answers | Pass | "Data Not Collected". Evidence in APP-PRIVACY-ANSWERS.md. |
@@ -26,4 +26,4 @@ Checked against the code at this commit, the live URLs, and the web export. Item
 | Game Center | Gap | Not wired. It needs a native module and an entitlement, so it was left out as agreed. |
 
 ## Verdict
-**Not ready to press Submit today.** The build itself is a reasonable release candidate. Two hard blockers sit outside the code: the privacy policy does not cover Pontifex, and there is no working support URL. After those are fixed, upload the Build 7 binary, then test on a real iPhone and iPad, replace screenshots if wanted, and enter the store copy. Estimated remaining effort: about an hour for the web page and App Store Connect, plus whatever the device test turns up.
+**Code and web blockers are cleared; not yet confirmed ready.** The privacy policy and support URL blockers are fixed. Still needed: upload the Build 8 binary to TestFlight, test it on a real iPhone and iPad (nothing has run on a device yet), set the Full Game price to £1.99 / $1.99 in App Store Connect, enter the store copy, screenshots and review notes, then get Tom's submission approval.
