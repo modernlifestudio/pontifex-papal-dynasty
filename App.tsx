@@ -14,15 +14,16 @@ import { WORLD_LAND_PATH } from './src/ui/worldmap';
 import { FREE_ENTITLEMENTS, type Entitlements } from './src/engine/entitlements';
 import { nudgeAfterMonth, markNudge, NUDGE_START, NUDGE_COPY, FULL_GAME_FEATURES, type NudgeState, type NudgeId } from './src/papal/upsell';
 import { loadEntitlements, purchaseFullUnlock, restorePurchases, fetchProduct } from './src/ui/iap';
+import { advice, pressHeadlines, newAchievements, ACHIEVEMENTS } from './src/papal/hook';
 
 const SAVE_KEY = 'pontifex.desk.v1'; const SETTINGS_KEY = 'pontifex.settings.v2';
-interface Settings { dark: boolean; haptics: boolean; motion: boolean; seenQuickStart: boolean; nudge: NudgeState }
-const DEFAULT_SETTINGS: Settings = { dark: false, haptics: true, motion: true, seenQuickStart: false, nudge: NUDGE_START };
+interface Settings { dark: boolean; haptics: boolean; motion: boolean; seenQuickStart: boolean; nudge: NudgeState; advisers: boolean; ach: string[] }
+const DEFAULT_SETTINGS: Settings = { dark: false, haptics: true, motion: true, seenQuickStart: false, nudge: NUDGE_START, advisers: true, ach: [] };
 const TABS: [TabId, IconName, string][] = [['desk', 'home', 'Papal Desk'], ['treasury', 'coins', 'Treasury'], ['decrees', 'scroll', 'Decrees'], ['faithful', 'people', 'Faithful'], ['world', 'globe', 'World']];
 const QUICK = [
   { k: 'Welcome, Holy Father', t: 'Each turn is one month', b: 'Answer the matters on your Papal Desk, then tap Advance Month. That is the whole loop.' },
   { k: 'Six measures', t: 'Tap any box at the top', b: 'Faith, Treasury, Unity, Reach, Stability and Authority. Tap a box to see its trend, where it is heading and what moves it.' },
-  { k: 'Spend Influence wisely', t: 'Every choice shows its effect', b: 'Green arrows rise, red arrows fall. Use Influence for decrees, journeys and missions. You earn more every month.' },
+  { k: 'Spend Influence wisely', t: 'Every choice shows its effect', b: 'Green arrows rise, red arrows fall. An adviser suggests an answer on each matter, and the morning papers react every month. Use Influence for decrees, journeys and missions.' },
 ];
 
 export default function App() {
@@ -30,19 +31,21 @@ export default function App() {
   const [loaded, setLoaded] = useState(false); const [hasSave, setHasSave] = useState(false); const [screen, setScreen] = useState<'title' | 'setup' | 'game'>('title');
   const [tab, setTab] = useState<TabId>('desk'); const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS); const [ent, setEnt] = useState<Entitlements>(FREE_ENTITLEMENTS); const [price, setPrice] = useState<string | undefined>();
   const [inspect, setInspect] = useState<KpiId | null>(null); const [showSettings, setShowSettings] = useState(false); const [pay, setPay] = useState<string | null>(null); const [qs, setQs] = useState(-1); const [toastMsg, setToast] = useState('');
-  const [report, setReport] = useState(false); const [nudge, setNudge] = useState<NudgeId | null>(null); const [showInf, setShowInf] = useState(false);
+  const [report, setReport] = useState(false); const [showAch, setShowAch] = useState(false); const [nudge, setNudge] = useState<NudgeId | null>(null); const [showInf, setShowInf] = useState(false);
   const t = useMemo(() => themeFor(settings.dark), [settings.dark]);
   const toast = useCallback((m: string) => { setToast(m); setTimeout(() => setToast(''), 2600); }, []);
   const tap = useCallback(() => { if (settings.haptics && Platform.OS !== 'web') { Haptics.selectionAsync().catch(() => undefined); } }, [settings.haptics]);
   useEffect(() => { (async () => { try { const [g, st] = await Promise.all([AsyncStorage.getItem(SAVE_KEY), AsyncStorage.getItem(SETTINGS_KEY)]); const game = P.deserialise(g); if (game) { setS(game); setHasSave(true); } if (st) setSettings({ ...DEFAULT_SETTINGS, ...JSON.parse(st) }); } catch { /* fresh start */ } setLoaded(true);
     setEnt(await loadEntitlements()); fetchProduct().then((p) => setPrice(p?.price)).catch(() => undefined); })(); }, []);
   const save = useCallback((g: PapalState | null) => { if (g) AsyncStorage.setItem(SAVE_KEY, P.serialise(g)).catch(() => undefined); }, []);
-  const updSettings = (p: Partial<Settings>) => { const n = { ...settings, ...p }; setSettings(n); AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify(n)).catch(() => undefined); };
-  const act = (fn: (g: PapalState) => string | null | void, ok?: string) => { if (!s) return; const err = fn(s); if (err) { toast(err); return; } tap(); if (ok) toast(ok); save(s); bump(); };
+  const updSettings = (p: Partial<Settings>) => setSettings((prev) => { const n = { ...prev, ...p }; AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify(n)).catch(() => undefined); return n; });
+  const checkAch = (g: PapalState) => { const have = settings.ach ?? []; const got = newAchievements(g, have); if (!got.length) return; updSettings({ ach: [...have, ...got.map((a) => a.id)] });
+    setTimeout(() => toast('Achievement unlocked: ' + got[0].title + (got.length > 1 ? ' (+' + (got.length - 1) + ' more)' : '')), 400); if (settings.haptics && Platform.OS !== 'web') { Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined); } };
+  const act = (fn: (g: PapalState) => string | null | void, ok?: string) => { if (!s) return; const err = fn(s); if (err) { toast(err); return; } tap(); if (ok) toast(ok); save(s); checkAch(s); bump(); };
   const advance = () => { if (!s) return; const c = P.canAdvance(s, ent.fullUnlock); if (!c.ok) { if (c.reason === 'free') setPay(c.text ?? ''); else toast(c.text ?? ''); return; }
     const budgets = s.stats.budgets; P.advanceMonth(s); const milestone = (s.report?.lines ?? []).some((l) => l.startsWith('Promulgated')) || s.stats.budgets > budgets;
     const nid = nudgeAfterMonth(s, ent.fullUnlock, settings.nudge ?? NUDGE_START, { milestone }); if (nid) { updSettings({ nudge: markNudge(settings.nudge ?? NUDGE_START, nid, s.turn) }); setTimeout(() => setNudge(nid), 900); }
-    if (settings.haptics && Platform.OS !== 'web') { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => undefined); } save(s); bump(); setReport(true); };
+    if (settings.haptics && Platform.OS !== 'web') { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => undefined); } save(s); checkAch(s); bump(); setReport(true); };
   const startGame = (g: PapalState) => { setS(g); save(g); setScreen('game'); setTab('desk'); if (!settings.seenQuickStart) setQs(0); };
   const doShare = async () => { if (!s) return; const c = P.shareCard(s); try { await Share.share({ title: c.title, message: c.text }); } catch { toast('Sharing is not available here.'); } };
   const rate = () => Linking.openURL('https://apps.apple.com/gb/search?term=Pontifex%20The%20Papal%20Dynasty').catch(() => toast('Please rate us on the App Store.'));
@@ -55,7 +58,7 @@ export default function App() {
       : s ? <View style={{ flex: 1 }}>
         <Header s={s} onInspect={(k) => { tap(); setInspect(k); }} onSettings={() => setShowSettings(true)} onInfluence={() => setShowInf(true)} />
         <ScrollView key={tab} testID="main-scroll" contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
-          {tab === 'desk' ? <Desk s={s} act={act} advance={advance} full={ent.fullUnlock} onSuccessor={() => { if (!ent.fullUnlock) { setPay('Unlock the Full Game to elect a successor and continue your papal dynasty.'); return false; } return true; }} onBump={() => { save(s); bump(); }} goTab={setTab} />
+          {tab === 'desk' ? <Desk s={s} act={act} advance={advance} full={ent.fullUnlock} onSuccessor={() => { if (!ent.fullUnlock) { setPay('Unlock the Full Game to elect a successor and continue your papal dynasty.'); return false; } return true; }} onBump={() => { save(s); checkAch(s); bump(); }} goTab={setTab} advisers={settings.advisers !== false} />
             : tab === 'treasury' ? <Treasury s={s} act={act} bump={bump} />
             : tab === 'decrees' ? <Decrees s={s} act={act} />
             : tab === 'faithful' ? <Faithful s={s} act={act} onInfluence={() => setShowInf(true)} />
@@ -71,8 +74,12 @@ export default function App() {
         <ReportSheet s={s} visible={report} onClose={() => setReport(false)} />
         <InfluenceSheet s={s} visible={showInf} onClose={() => setShowInf(false)} />
       </View> : null}
-    <SettingsSheet visible={showSettings} onClose={() => setShowSettings(false)} settings={settings} upd={updSettings} full={ent.fullUnlock} onUnlock={() => { setShowSettings(false); setPay('Unlock everything Pontifex has to offer.'); }} onRestore={restore} onShare={doShare} onRate={rate} onQuick={() => { setShowSettings(false); setQs(0); }}
+    <SettingsSheet visible={showSettings} onClose={() => setShowSettings(false)} settings={settings} upd={updSettings} full={ent.fullUnlock} onUnlock={() => { setShowSettings(false); setPay('Unlock everything Pontifex has to offer.'); }} onRestore={restore} onShare={doShare} onRate={rate} onQuick={() => { setShowSettings(false); setQs(0); }} achCount={(settings.ach ?? []).length} onAch={() => { setShowSettings(false); setShowAch(true); }}
       onNew={() => { setShowSettings(false); setScreen('setup'); }} onRenounce={() => { if (s) { P.renounce(s); save(s); bump(); setShowSettings(false); setTab('desk'); } }} inGame={screen === 'game' && !!s} />
+    <Sheet visible={showAch} onClose={() => setShowAch(false)} title="Achievements" kicker={(settings.ach ?? []).length + ' of ' + ACHIEVEMENTS.length + ' earned · kept on this device'}>
+      {ACHIEVEMENTS.map((a) => { const got = (settings.ach ?? []).includes(a.id); return <Row key={a.id} style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: t.border, opacity: got ? 1 : 0.55 }}><Icon name="star" size={20} color={got ? t.gold : t.border} /><View style={{ marginLeft: 10, flex: 1 }}><Body style={{ fontWeight: '800' }}>{a.title}</Body><Body sub>{a.desc}</Body></View>{got ? <Tag label="Earned" color={t.good} /> : null}</Row>; })}
+      <Btn label="Close" kind="secondary" onPress={() => setShowAch(false)} />
+    </Sheet>
     <Sheet visible={pay !== null} onClose={() => setPay(null)} title="Pontifex Full Game" kicker="One payment · no subscription · no ads">
       {pay ? <Body>{pay}</Body> : null}
       {s && !ent.fullUnlock ? <Body sub style={{ marginTop: 6 }}>{Math.max(0, P.FREE_MONTHS - s.turn) > 0 ? Math.max(0, P.FREE_MONTHS - s.turn) + ' of ' + P.FREE_MONTHS + ' free months left in this pontificate.' : 'You have played all ' + P.FREE_MONTHS + ' free months.'}</Body> : null}
@@ -158,6 +165,7 @@ function Inspector({ s, k, onClose, goTab }: { s: PapalState; k: KpiId | null; o
 function ReportSheet({ s, visible, onClose }: { s: PapalState; visible: boolean; onClose: () => void }) {
   const t = useT(); const r = s.report; if (!visible || !r) return null;
   return <Sheet visible onClose={onClose} title={'Report for ' + P.dateLabel(s).split(' · ')[0]} kicker="Monthly report">
+    <Card testID="morning-papers" style={{ marginBottom: 8 }}><Kicker>The morning papers</Kicker>{pressHeadlines(s).map((h) => <View key={h.headline} style={{ paddingVertical: 6 }}><Text style={{ fontSize: 11, fontWeight: '800', color: t.sub, letterSpacing: 0.6 }}>{h.paper.toUpperCase()}</Text><Text style={{ fontFamily: 'Georgia', fontSize: 17, fontWeight: '700', color: t.text }}>{h.headline}</Text></View>)}</Card>
     <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>{P.KPI_IDS.map((k) => r.deltas[k] ? <Chip key={k} label={P.KPI_INFO[k].short} v={r.deltas[k]!} unit={k === 'treasury' ? '€' : undefined} /> : null)}</View>
     {r.lines.map((l) => <Card key={l} style={{ marginTop: 8 }}><Body>{l}</Body></Card>)}
     <Body sub style={{ marginTop: 8 }}>{s.pending.length ? s.pending.length + ' new matter' + (s.pending.length > 1 ? 's await' : ' awaits') + ' your decision.' : 'Your desk is clear.'}</Body>
@@ -180,7 +188,7 @@ function InfluenceSheet({ s, visible, onClose }: { s: PapalState; visible: boole
 }
 
 type Act = (fn: (g: PapalState) => string | null | void, ok?: string) => void;
-function Desk({ s, act, advance, full, onSuccessor, onBump, goTab }: { s: PapalState; act: Act; advance: () => void; full: boolean; onSuccessor: () => boolean; onBump: () => void; goTab: (t: TabId) => void }) {
+function Desk({ s, act, advance, full, onSuccessor, onBump, goTab, advisers }: { s: PapalState; act: Act; advance: () => void; full: boolean; onSuccessor: () => boolean; onBump: () => void; goTab: (t: TabId) => void; advisers: boolean }) {
   const t = useT(); const c = P.canAdvance(s, full); const [pickName, setPickName] = useState<string>('Gregory'); const [cand, setCand] = useState(0);
   if (s.ended) { const cs = P.candidates(s); return <View>
     <Card><Kicker color={t.accent}>Sede vacante</Kicker><H>{s.ended.text}</H><Body sub>Legacy score {P.legacyScore(s)} · {s.turn - s.pope.startTurn} months · {s.completed} objectives · {s.stats.decrees} decrees</Body></Card>
@@ -193,10 +201,11 @@ function Desk({ s, act, advance, full, onSuccessor, onBump, goTab }: { s: PapalS
     <Pressable testID="next-month" accessibilityRole="button" onPress={advance} style={({ pressed }) => ({ backgroundColor: c.ok ? t.accent : t.card, borderWidth: c.ok ? 0 : 1, borderColor: t.border, borderRadius: 12, padding: 16, marginBottom: 14, opacity: pressed ? 0.85 : 1 })}>
       <Row><Icon name={c.ok ? 'arrow' : 'alert'} size={22} color={c.ok ? '#fff' : t.warn} /><View style={{ marginLeft: 10, flex: 1 }}><Text style={{ fontSize: 18, fontWeight: '800', color: c.ok ? '#fff' : t.text }}>{c.ok ? 'Advance Month' : c.reason === 'free' ? 'Unlock to continue' : c.text}</Text>
         <Text style={{ color: c.ok ? '#FBEFEF' : t.sub, fontSize: 13 }}>{c.ok ? 'Treasury ' + money(P.monthlyNet(s)) + ' a month · Influence +' + P.influencePerMonth(s) + (full ? '' : ' · ' + Math.max(0, P.FREE_MONTHS - s.turn) + ' free months left') : c.reason === 'pending' ? 'Choose an option on each card below' : 'Free edition complete'}</Text></View></Row></Pressable>
-    {s.pending.map((p) => { const e = P.eventDef(p.id); return <Card key={p.id} testID={'ev-' + p.id}>
+    {s.pending.map((p) => { const e = P.eventDef(p.id); const adv = advisers ? advice(s, p.id) : null; return <Card key={p.id} testID={'ev-' + p.id}>
       <Kicker color={t.accent}>{e.region ? P.REGION_INFO[e.region].name : 'Rome'} · Matter for decision</Kicker><H size={19}>{e.title}</H><Body>{e.text}</Body>
+      {adv ? <View testID={'advice-' + p.id} style={{ marginTop: 10, borderLeftWidth: 3, borderLeftColor: t.gold, paddingLeft: 10 }}><Text style={{ fontSize: 12, fontWeight: '800', color: t.gold, letterSpacing: 0.5 }}>{adv.who.toUpperCase()} ADVISES</Text><Body sub>{adv.text}</Body></View> : null}
       {e.choices.map((ch, i) => <Pressable key={i} testID={'opt-' + i} onPress={() => act((g) => P.resolveEvent(g, p.id, i), 'Decision made: ' + ch.label)} style={({ pressed }) => ({ borderWidth: 1, borderColor: t.border, borderRadius: 10, padding: 12, marginTop: 10, backgroundColor: pressed ? t.pill : t.card })}>
-        <Text style={{ fontSize: 16, fontWeight: '700', color: t.text }}>{ch.label}</Text><FxChips fx={ch.fx} /></Pressable>)}
+        <Row style={{ justifyContent: 'space-between' }}><Text style={{ fontSize: 16, fontWeight: '700', color: t.text, flex: 1 }}>{ch.label}</Text>{adv && adv.choice === i ? <Tag label="Advised" color={t.gold} /> : null}</Row><FxChips fx={ch.fx} />{ch.follow ? <Text style={{ fontSize: 12, color: t.sub, marginTop: 4 }}>This story will return in a later month.</Text> : null}</Pressable>)}
     </Card>; })}
     {P.monthlyNet(s) < 0 && s.kpi.treasury < 40 ? <Card testID="deficit-warning" onPress={() => goTab('treasury')} style={{ borderColor: t.bad, borderWidth: 2 }}><Kicker color={t.bad}>Treasury warning</Kicker><Body>Spending exceeds income by €{Math.abs(P.monthlyNet(s))}m a month. Raise an income slider, trim spending or run a fundraiser in Treasury.</Body></Card> : null}
     <Card testID="objectives"><Kicker>Objectives</Kicker>{s.objectives.map((o) => { const d = P.OBJECTIVES.find((x) => x.id === o.id)!; const pr = P.objectiveProgress(s, o); return <View key={o.id} style={{ paddingVertical: 8 }}>
@@ -344,14 +353,14 @@ function World({ s, act }: { s: PapalState; act: Act }) {
   </View>;
 }
 
-function SettingsSheet(p: { visible: boolean; onClose: () => void; settings: Settings; upd: (x: Partial<Settings>) => void; full: boolean; onUnlock: () => void; onRestore: () => void; onShare: () => void; onRate: () => void; onQuick: () => void; onNew: () => void; onRenounce: () => void; inGame: boolean }) {
+function SettingsSheet(p: { visible: boolean; onClose: () => void; settings: Settings; upd: (x: Partial<Settings>) => void; full: boolean; onUnlock: () => void; onRestore: () => void; onShare: () => void; onRate: () => void; onQuick: () => void; onNew: () => void; onRenounce: () => void; inGame: boolean; achCount: number; onAch: () => void }) {
   const t = useT(); const [confirm, setConfirm] = useState(false);
   const Toggle = ({ label, v, k, id }: { label: string; v: boolean; k: keyof Settings; id: string }) => <Pressable testID={id} onPress={() => p.upd({ [k]: !v } as Partial<Settings>)} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48 }}><Body>{label}</Body><View style={{ width: 50, height: 30, borderRadius: 15, backgroundColor: v ? t.good : t.border, padding: 3, alignItems: v ? 'flex-end' : 'flex-start' }}><View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: '#fff' }} /></View></Pressable>;
   const Link = ({ label, onPress, id }: { label: string; onPress: () => void; id?: string }) => <Pressable testID={id} onPress={onPress} style={{ minHeight: 48, justifyContent: 'center', borderBottomWidth: 1, borderBottomColor: t.border }}><Row style={{ justifyContent: 'space-between' }}><Body>{label}</Body><Text style={{ color: t.sub, fontSize: 18 }}>›</Text></Row></Pressable>;
   return <Sheet visible={p.visible} onClose={p.onClose} title="Settings" kicker="Pontifex">
-    <Card><Kicker>Display</Kicker><Toggle id="toggle-dark" label="Vatican Night (dark mode)" v={p.settings.dark} k="dark" /><Toggle id="toggle-haptics" label="Haptics" v={p.settings.haptics} k="haptics" /><Toggle id="toggle-motion" label="Animations" v={p.settings.motion} k="motion" /></Card>
+    <Card><Kicker>Display</Kicker><Toggle id="toggle-dark" label="Vatican Night (dark mode)" v={p.settings.dark} k="dark" /><Toggle id="toggle-haptics" label="Haptics" v={p.settings.haptics} k="haptics" /><Toggle id="toggle-motion" label="Animations" v={p.settings.motion} k="motion" /><Toggle id="toggle-advisers" label="Adviser tips on each matter" v={p.settings.advisers !== false} k="advisers" /></Card>
     <Card><Kicker>Full Game</Kicker><Body sub>{p.full ? 'Thank you. The Full Game is unlocked.' : 'Free edition: the first ' + P.FREE_MONTHS + ' months of your pontificate.'}</Body>{!p.full ? <Btn label="Unlock Full Game" onPress={p.onUnlock} /> : null}<Btn kind="secondary" label="Restore Purchases" onPress={p.onRestore} /></Card>
-    <Card><Kicker>Play</Kicker><Link label="Replay quick start" onPress={p.onQuick} /><Link id="share" label="Share my pontificate" onPress={p.onShare} /><Link label="Rate Pontifex" onPress={p.onRate} />{p.inGame ? <Link label="Renounce the papacy (elect a successor)" onPress={() => setConfirm(true)} /> : null}<Link label="Begin a new pontificate" onPress={p.onNew} /></Card>
+    <Card><Kicker>Play</Kicker><Link id="achievements" label={'Achievements · ' + p.achCount + ' of ' + ACHIEVEMENTS.length} onPress={p.onAch} /><Link label="Replay quick start" onPress={p.onQuick} /><Link id="share" label="Share my pontificate" onPress={p.onShare} /><Link label="Rate Pontifex" onPress={p.onRate} />{p.inGame ? <Link label="Renounce the papacy (elect a successor)" onPress={() => setConfirm(true)} /> : null}<Link label="Begin a new pontificate" onPress={p.onNew} /></Card>
     {confirm ? <Card><Body>Renounce now? Your pontificate ends and the conclave meets.</Body><Btn label="Yes, renounce" onPress={() => { setConfirm(false); p.onRenounce(); }} /><Btn kind="ghost" label="Cancel" onPress={() => setConfirm(false)} /></Card> : null}
     <Card><Kicker>Help and legal</Kicker><Link label="Privacy Policy" onPress={() => Linking.openURL(P.SUPPORT.privacyUrl)} /><Link label="Terms of Use" onPress={() => Linking.openURL(P.SUPPORT.termsUrl)} /><Link label={'Contact us · ' + P.SUPPORT.email} onPress={() => Linking.openURL('mailto:' + P.SUPPORT.email + '?subject=Pontifex')} />
       <Body sub style={{ fontSize: 12, marginTop: 8 }}>Pontifex is a work of fiction. Popes, cardinals and events in the game are invented. No ads, no tracking, no account needed.</Body></Card>

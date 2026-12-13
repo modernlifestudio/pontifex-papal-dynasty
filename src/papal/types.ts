@@ -15,7 +15,7 @@ export interface Fx { k?: Partial<Record<KpiId, number>>; g?: Partial<Record<Gro
 export interface DecreeDef { id: string; cat: DecreeCat; kind: string; title: string; summary: string; inf: number; cost: number; months: number; fx: Fx; ongoing?: { months: number; fx: Fx }; tags: DecreeCat[] }
 export interface ActionDef { id: string; kind: ActionKind; title: string; desc: string; inf: number; cost: number; cd: number; fx: Fx; months?: number[] }
 export interface WorldActionDef { id: string; title: string; desc: string; inf: number; cost: number; fx: Fx; needs?: Pressure }
-export interface EventDef { id: string; title: string; text: string; choices: { label: string; fx: Fx }[]; region?: RegionId; minTurn?: number; once?: boolean; fixedTurn?: number; minKpi?: [KpiId, number]; maxKpi?: [KpiId, number] }
+export interface EventDef { id: string; title: string; text: string; choices: { label: string; fx: Fx; follow?: { id: string; months: number } }[]; chainOnly?: boolean; region?: RegionId; minTurn?: number; once?: boolean; fixedTurn?: number; minKpi?: [KpiId, number]; maxKpi?: [KpiId, number] }
 export interface ObjectiveDef { id: string; title: string; kpi?: [KpiId, number]; group?: [GroupId, number]; stat?: [StatId, number]; regionTies?: number; reward: Fx }
 export interface Region { strength: number; ties: number; freedom: number; pressure: Pressure }
 export interface Driver { label: string; value: number }
@@ -29,7 +29,7 @@ export interface PapalState {
   drafting: { id: string; left: number }[]; promulgated: { id: string; turn: number }[];
   ongoing: { label: string; left: number; fx: Fx }[];
   regions: Record<RegionId, Region>;
-  cooldowns: Record<string, number>; pending: { id: string }[]; seen: Record<string, number>;
+  cooldowns: Record<string, number>; pending: { id: string }[]; seen: Record<string, number>; queued?: { id: string; at: number }[];
   objectives: { id: string; base: number }[]; stats: Record<StatId, number>; completed: number;
   history: Record<KpiId | 'approval', number[]>;
   report: { turn: number; deltas: Partial<Record<KpiId, number>>; drivers: Partial<Record<KpiId, Driver[]>>; lines: string[] } | null;

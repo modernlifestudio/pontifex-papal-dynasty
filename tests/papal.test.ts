@@ -102,7 +102,7 @@ describe('Balance soak (multi-year autoplay)', () => {
   it('hardcore is harder than gentle', () => {
     let easy = 0, hard = 0; for (let seed = 1; seed <= 10; seed++) { easy += run(seed, 60, false, 'easy').s.kpi.faith; hard += run(seed, 60, false, 'hard').s.kpi.faith; } expect(hard).toBeLessThan(easy);
   });
-  it('every event can appear and no month runs dry', () => { const seen = new Set<string>(); for (let seed = 1; seed <= 30; seed++) { const s = mk(seed); for (let m = 0; m < 120; m++) { s.pending.forEach((p) => seen.add(p.id)); bot(s, true); if (s.ended) break; P.advanceMonth(s); if (!s.ended) expect(s.pending.length).toBeGreaterThan(0); else break; } } expect(seen.size).toBeGreaterThanOrEqual(P.EVENTS.length - 4); });
+  it('every event can appear and no month runs dry', () => { const seen = new Set<string>(); for (let seed = 1; seed <= 30; seed++) { const s = mk(seed); for (let m = 0; m < 120; m++) { s.pending.forEach((p) => seen.add(p.id)); bot(s, true); if (s.ended) break; P.advanceMonth(s); if (!s.ended) expect(s.pending.length).toBeGreaterThan(0); else break; } } const rnd = P.EVENTS.filter((e) => !e.chainOnly); expect(rnd.filter((e) => seen.has(e.id)).length).toBeGreaterThanOrEqual(rnd.length - 4); expect(P.EVENTS.filter((e) => e.chainOnly && seen.has(e.id)).length).toBeGreaterThanOrEqual(6); });
 });
 
 

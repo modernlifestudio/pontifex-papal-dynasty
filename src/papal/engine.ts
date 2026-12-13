@@ -77,7 +77,7 @@ export function newGame(opts: { name: string; origin: RegionId; trait: string; d
     groups: { laity: 58, clergy: 56, bishops: 55, youth: 46, south: 56, trad: 52 }, influence: 10,
     levers: { charity: 2, missions: 2, seminaries: 2, heritage: 2, media: 2, curia: 2 }, draft: { charity: 2, missions: 2, seminaries: 2, heritage: 2, media: 2, curia: 2 }, negotiation: { used: [], bonus: 0 }, budgetTried: -1,
     inc: { ...INCOME_BASE }, incDraft: { ...INCOME_BASE }, fin: { bonds: [], savings: 0, jubilee: 0, feast: 0, dips: 0 },
-    drafting: [], promulgated: [], ongoing: [], regions: JSON.parse(JSON.stringify(REGION_START)), cooldowns: {}, pending: [], seen: {},
+    drafting: [], promulgated: [], ongoing: [], regions: JSON.parse(JSON.stringify(REGION_START)), cooldowns: {}, pending: [], seen: {}, queued: [],
     objectives: [], stats: { decrees: 0, journeys: 0, synods: 0, canonisations: 0, world: 0, budgets: 0, actions: 0 }, completed: 0,
     history: { faith: [], treasury: [], unity: [], reach: [], stability: [], authority: [], approval: [] }, report: null, log: [],
   };
@@ -336,19 +336,21 @@ export function doWorld(s: PapalState, rid: RegionId, wid: string): string | nul
 // ---------- Events ----------
 export const eventDef = (id: string) => EVENTS.find((e) => e.id === id)!;
 function eligible(s: PapalState, e: (typeof EVENTS)[number]) {
-  if (e.fixedTurn !== undefined) return false; if (e.once && s.seen[e.id] !== undefined) return false;
+  if (e.fixedTurn !== undefined || e.chainOnly) return false; if (e.once && s.seen[e.id] !== undefined) return false;
   if (s.seen[e.id] !== undefined && s.turn - s.seen[e.id] < 24) return false; if ((e.minTurn ?? 0) > s.turn - s.pope.startTurn) return false;
   if (e.minKpi && s.kpi[e.minKpi[0]] < e.minKpi[1]) return false; if (e.maxKpi && s.kpi[e.maxKpi[0]] > e.maxKpi[1]) return false; return true;
 }
 function drawEvents(s: PapalState) {
   const fixed = EVENTS.filter((e) => e.fixedTurn === s.turn - s.pope.startTurn && s.seen[e.id] === undefined);
+  const q = s.queued ?? []; const due = q.filter((x) => x.at <= s.turn).slice(0, 2); s.queued = q.filter((x) => !due.includes(x));
+  for (const x of due) if (!s.pending.some((p) => p.id === x.id) && EVENTS.some((e) => e.id === x.id)) { s.pending.push({ id: x.id }); s.seen[x.id] = s.turn; }
   const pick = (n: number) => { for (let i = 0; i < n; i++) { const pool = EVENTS.filter((e) => eligible(s, e) && !s.pending.some((p) => p.id === e.id)); if (!pool.length) return; const urgent = pool.filter((e) => e.maxKpi); const src = urgent.length && rand(s) < 0.6 ? urgent : pool; const e = src[Math.floor(rand(s) * src.length)]; s.pending.push({ id: e.id }); s.seen[e.id] = s.turn; } };
   for (const e of fixed) { s.pending.push({ id: e.id }); s.seen[e.id] = s.turn; }
-  if (!fixed.length) pick(s.turn - s.pope.startTurn >= 12 && rand(s) < 0.3 ? 2 : 1);
+  if (!fixed.length && !due.length) pick(s.turn - s.pope.startTurn >= 12 && rand(s) < 0.3 ? 2 : 1);
 }
 export function resolveEvent(s: PapalState, id: string, choice: number): string | null {
   const i = s.pending.findIndex((p) => p.id === id); if (i < 0) return 'No such matter.'; const e = eventDef(id); const c = e.choices[choice]; if (!c) return 'No such choice.';
-  applyFx(s, c.fx, e.title, e.region); s.pending.splice(i, 1); log(s, e.title + ': ' + c.label + '.'); return null;
+  applyFx(s, c.fx, e.title, e.region); s.pending.splice(i, 1); if (c.follow) (s.queued ??= []).push({ id: c.follow.id, at: s.turn + c.follow.months }); log(s, e.title + ': ' + c.label + '.'); return null;
 }
 
 // ---------- Objectives ----------
@@ -426,5 +428,5 @@ export function fxList(fx: Fx): { key: string; label: string; v: number }[] {
 }
 export function serialise(s: PapalState) { return JSON.stringify(s); }
 /** Upgrades saves from Build 3 and earlier with the Build 4 finance fields. */
-export function migrate(o: PapalState): PapalState { o.inc ??= { ...INCOME_BASE }; o.incDraft ??= { ...o.inc }; o.fin ??= { bonds: [], savings: 0, jubilee: 0, feast: 0, dips: 0 }; return o; }
+export function migrate(o: PapalState): PapalState { o.inc ??= { ...INCOME_BASE }; o.incDraft ??= { ...o.inc }; o.fin ??= { bonds: [], savings: 0, jubilee: 0, feast: 0, dips: 0 }; o.queued ??= []; return o; }
 export function deserialise(j: string | null): PapalState | null { if (!j) return null; try { const o = JSON.parse(j); return o && o.v === 1 && o.kpi && o.pope ? migrate(o) : null; } catch { return null; } }
