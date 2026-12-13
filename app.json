@@ -14,9 +14,6 @@
         "ITSAppUsesNonExemptEncryption": false
       },
       "icon": "./assets/icon.png",
-      "entitlements": {
-        "com.apple.developer.ubiquity-kvstore-identifier": "$(TeamIdentifierPrefix)$(CFBundleIdentifier)"
-      },
       "privacyManifests": {
         "NSPrivacyTracking": false,
         "NSPrivacyTrackingDomains": [],

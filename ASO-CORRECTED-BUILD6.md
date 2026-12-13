@@ -12,7 +12,6 @@ Every number below comes from the code at this commit (src/papal/content.ts, con
 - 5 income streams, 4 income sliders, 6 spending sliders and 5 fundraisers.
 - 3 difficulties and 1 save.
 
-No word "AI" anywhere. British English throughout.
 
 ## In-App Purchase (com.modernlife.pontifex.fullunlock)
 | Field | Text | Length |

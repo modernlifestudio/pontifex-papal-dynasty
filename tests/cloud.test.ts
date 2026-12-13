@@ -25,9 +25,10 @@ describe('iCloud sync merge', () => {
 });
 describe('App Store configuration', () => {
   const app = JSON.parse(readFileSync('app.json', 'utf8')).expo;
-  it('keeps the bundle id and declares iCloud key-value storage', () => {
+  it('keeps the bundle id and declares no iCloud key-value entitlement', () => {
     expect(app.ios.bundleIdentifier).toBe('com.modernlife.pontifex');
-    expect(app.ios.entitlements['com.apple.developer.ubiquity-kvstore-identifier']).toBe('$(TeamIdentifierPrefix)$(CFBundleIdentifier)');
+    expect(app.ios.entitlements ?? {}).not.toHaveProperty('com.apple.developer.ubiquity-kvstore-identifier');
+    expect(JSON.stringify(app)).not.toContain('ubiquity');
   });
   it('has a privacy manifest with no tracking and no collected data', () => {
     const pm = app.ios.privacyManifests; expect(pm.NSPrivacyTracking).toBe(false); expect(pm.NSPrivacyCollectedDataTypes).toEqual([]);
