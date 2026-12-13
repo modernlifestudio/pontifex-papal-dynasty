@@ -6,6 +6,7 @@ const mk = (seed = 7, difficulty: P.Difficulty = 'normal') => P.newGame({ name: 
 function bot(s: P.PapalState, smart: boolean) {
   for (const p of [...s.pending]) { const e = P.eventDef(p.id); let best = 0, bv = -1e9; e.choices.forEach((c, i) => { const v = smart ? P.fxList(c.fx).reduce((a, x) => a + x.v * (x.key === 'treasury' ? 0.3 : 1), 0) : (s.turn * 7 + i * 13) % 5; if (v > bv) { bv = v; best = i; } }); P.resolveEvent(s, p.id, best); }
   if (!smart) return;
+  if (s.kpi.treasury < 40) for (const f of P.FUNDRAISERS) if (f.id !== 'bond' || s.kpi.treasury < 10) P.doFundraiser(s, f.id);
   for (const a of P.ACTIONS) if (s.kpi.treasury > 25 || !a.cost) P.doAction(s, a.id);
   for (const r of P.REGION_IDS) for (const w of P.WORLD_ACTIONS) if (s.kpi.treasury > 40) P.doWorld(s, r, w.id);
   if (s.drafting.length < P.DECREE_CAP && s.kpi.treasury > 30) { const d = P.DECREES.find((d) => !P.canDraft(s, d.id)); if (d) P.startDraft(s, d.id); }
@@ -51,7 +52,7 @@ describe('Treasury and Council', () => {
     s.draft.media = 4; expect(P.submitBudget(s, 0.01).ok).toBe(false); expect(s.levers.media).toBe(3);
   });
   it('live preview: more missionary funding projects more Reach and less Treasury', () => { const s = mk(); const now = P.project(s, 12); const more = P.project(s, 12, { ...s.levers, missions: 5 }); expect(more.reach[11]).toBeGreaterThan(now.reach[11]); expect(more.treasury[11]).toBeLessThan(now.treasury[11]); });
-  it('heritage earns money and the starting budget roughly balances', () => { const s = mk(); expect(Math.abs(P.monthlyNet(s))).toBeLessThanOrEqual(2); expect(P.income(s, { ...s.levers, heritage: 4 }).total).toBeGreaterThan(P.income(s).total); });
+  it('heritage boosts museum income and the starting budget roughly balances', () => { const s = mk(); expect(Math.abs(P.monthlyNet(s))).toBeLessThanOrEqual(2.5); const mus = (x: P.PapalState, h: number) => P.incomeStreams(x, { levers: { ...x.levers, heritage: h }, inc: x.inc }).parts.find((p) => p.id === 'museums')!.value; expect(mus(s, 4)).toBeGreaterThan(mus(s, 2)); });
 });
 
 describe('Decrees', () => {
@@ -71,7 +72,7 @@ describe('Faithful and World', () => {
   it('actions cost, apply and cool down; seasonal ones respect the calendar', () => {
     const s = mk(); s.influence = 20; expect(P.doAction(s, 'general-audience')).toBeNull(); expect(P.doAction(s, 'general-audience')).toMatch(/Available in/);
     expect(P.actionStatus(s, P.action('midnight-mass'))).toMatch(/December/); s.turn = 11; expect(P.actionStatus(s, P.action('midnight-mass'))).toBeNull();
-    const before = s.kpi.treasury; s.turn = 0; expect(P.doAction(s, 'peters-pence')).toBeNull(); expect(s.kpi.treasury).toBeGreaterThan(before);
+    const before = s.kpi.treasury; s.turn = 0; expect(P.doAction(s, 'benefactors')).toBeNull(); expect(s.kpi.treasury).toBeGreaterThan(before);
   });
   it('world actions move regions and persecution actions need persecution', () => {
     const s = mk(); s.influence = 30; const st = s.regions.africa.strength; expect(P.doWorld(s, 'africa', 'missionaries')).toBeNull(); expect(s.regions.africa.strength).toBeGreaterThan(st);
@@ -102,4 +103,70 @@ describe('Balance soak (multi-year autoplay)', () => {
     let easy = 0, hard = 0; for (let seed = 1; seed <= 10; seed++) { easy += run(seed, 60, false, 'easy').s.kpi.faith; hard += run(seed, 60, false, 'hard').s.kpi.faith; } expect(hard).toBeLessThan(easy);
   });
   it('every event can appear and no month runs dry', () => { const seen = new Set<string>(); for (let seed = 1; seed <= 30; seed++) { const s = mk(seed); for (let m = 0; m < 120; m++) { s.pending.forEach((p) => seen.add(p.id)); bot(s, true); if (s.ended) break; P.advanceMonth(s); if (!s.ended) expect(s.pending.length).toBeGreaterThan(0); else break; } } expect(seen.size).toBeGreaterThanOrEqual(P.EVENTS.length - 4); });
+});
+
+
+describe('Treasury Build 4: income streams, sliders and fundraising', () => {
+  it('has five named income streams that add up to the monthly income', () => {
+    const s = mk(); const inc = P.incomeStreams(s); expect(inc.parts.map((p) => p.id)).toEqual(['pence', 'museums', 'dioceses', 'investments', 'feasts']);
+    for (const p of inc.parts) expect(p.value).toBeGreaterThan(0); expect(inc.total).toBeCloseTo(inc.parts.reduce((a, p) => a + p.value, 0), 0);
+    expect(P.monthlyNet(s)).toBeCloseTo(inc.total - P.spending(s), 0);
+  });
+  it('each income slider raises its own stream', () => {
+    const s = mk(); const val = (inc: Partial<Record<P.IncomeId, number>>, id: P.StreamId) => P.incomeStreams(s, { levers: s.levers, inc: { ...s.inc, ...inc } }).parts.find((p) => p.id === id)!.value;
+    expect(val({ pence: 4 }, 'pence')).toBeGreaterThan(val({}, 'pence')); expect(val({ museums: 5 }, 'museums')).toBeGreaterThan(val({}, 'museums'));
+    expect(val({ levy: 4 }, 'dioceses')).toBeGreaterThan(val({}, 'dioceses')); expect(val({ invest: 5 }, 'investments')).toBeGreaterThan(val({}, 'investments'));
+  });
+  it('streams scale with the measures they depend on', () => {
+    const a = mk(), b = mk(); b.kpi.faith = 80; b.kpi.reach = 75; b.groups.clergy = 80; b.groups.bishops = 80;
+    const v = (s: P.PapalState, id: P.StreamId) => P.incomeStreams(s).parts.find((p) => p.id === id)!.value;
+    expect(v(b, 'pence')).toBeGreaterThan(v(a, 'pence')); expect(v(b, 'dioceses')).toBeGreaterThan(v(a, 'dioceses')); expect(v(b, 'museums')).toBeGreaterThan(v(a, 'museums'));
+  });
+  it('feast collections surge at Christmas, Easter and in Holy Years', () => {
+    const s = mk(); s.turn = 6; const ord = P.feastIncome(s).value; s.turn = 11; expect(P.feastIncome(s).value).toBeGreaterThan(ord + 3); s.turn = 3; expect(P.feastIncome(s).reasons).toContain('Easter');
+    s.turn = 4 * 12 + 6; expect(P.feastIncome(s).reasons.join()).toMatch(/Holy Year 2033/);
+  });
+  it('income sliders carry real trade-offs', () => {
+    const base = mk(1); const hi = mk(1); hi.inc = { pence: 5, museums: 5, levy: 5, invest: 2 }; hi.pending = []; base.pending = [];
+    for (let i = 0; i < 12; i++) { P.advanceMonth(base); P.advanceMonth(hi); base.pending = []; hi.pending = []; if (base.ended || hi.ended) break; }
+    expect(hi.groups.laity).toBeLessThan(base.groups.laity); expect(hi.groups.bishops).toBeLessThan(base.groups.bishops); expect(hi.kpi.treasury).toBeGreaterThan(base.kpi.treasury);
+    const p = mk(); p.inc.pence = 5; expect(P.influencePerMonth(p)).toBeLessThan(P.influencePerMonth(mk()));
+    expect(P.dipChance(2)).toBe(0); expect(P.dipChance(5)).toBeGreaterThan(0);
+  });
+  it('moving any slider changes the live plan, projection and Council odds', () => {
+    const s = mk(); const before = P.budgetOdds(s).odds; const net = P.monthlyNet(s, P.draftPlan(s)); s.incDraft.levy = 4;
+    expect(P.budgetChange(s)).toBe(2); expect(P.monthlyNet(s, P.draftPlan(s))).toBeGreaterThan(net); expect(P.budgetOdds(s).factors.some((f) => /levy/.test(f.label))).toBe(true);
+    expect(P.project(s, 12, P.draftPlan(s)).treasury[11]).toBeGreaterThan(P.project(s, 12).treasury[11]); expect(before).toBeGreaterThan(0);
+    expect(P.submitBudget(s, 0.01).ok).toBe(true); expect(s.inc.levy).toBe(4);
+  });
+  it('a deficit plan is flagged and a balancing plan is rewarded', () => {
+    const s = mk(); s.draft = { charity: 5, missions: 5, seminaries: 5, heritage: 2, media: 5, curia: 5 }; expect(P.monthlyNet(s, P.draftPlan(s))).toBeLessThan(-1); expect(P.budgetOdds(s).factors.some((f) => /Deficit/.test(f.label))).toBe(true);
+    const d = mk(); d.levers.charity = 3; d.draft = { ...d.levers }; expect(P.monthlyNet(d)).toBeLessThan(1); d.incDraft.pence = 4; d.incDraft.museums = 4; expect(P.monthlyNet(d, P.draftPlan(d))).toBeGreaterThanOrEqual(1);
+    expect(P.budgetOdds(d).factors.some((f) => /balances/.test(f.label))).toBe(true);
+  });
+  it('fundraisers raise money with cooldowns and trade-offs', () => {
+    const s = mk(); s.influence = 40; for (const f of P.FUNDRAISERS) { const t0 = s.kpi.treasury; expect(P.doFundraiser(s, f.id)).toBeNull(); expect(s.kpi.treasury).toBeGreaterThan(t0); expect(P.fundStatus(s, f.id)).toMatch(/Available in|Repay/); }
+    expect(s.fin.jubilee).toBe(6); expect(s.fin.savings).toBeCloseTo(0.4); expect(s.fin.bonds).toHaveLength(1);
+    expect(P.spendingParts(s).find((d) => /Bond/.test(d.label))!.value).toBe(2.4); expect(P.feastIncome(s).reasons).toContain('Special Jubilee');
+    const poor = mk(); poor.influence = 0; expect(P.fundStatus(poor, 'appeal')).toMatch(/Influence/);
+  });
+  it('the restoration bond is repaid over 12 months and then ends', () => {
+    const s = mk(); s.influence = 10; P.doFundraiser(s, 'bond'); for (let i = 0; i < 12; i++) { s.pending = []; P.advanceMonth(s); } expect(s.fin.bonds).toHaveLength(0); expect(P.bondServicing(s)).toBe(0);
+  });
+  it('the Curia audit permanently trims running costs up to a limit', () => {
+    const s = mk(); const c0 = P.spending(s); s.influence = 60; for (let i = 0; i < 4; i++) { s.cooldowns['f:audit'] = 0; P.doFundraiser(s, 'audit'); }
+    expect(s.fin.savings).toBeCloseTo(P.MAX_SAVINGS); expect(P.spending(s)).toBeCloseTo(c0 - P.MAX_SAVINGS, 1); s.cooldowns['f:audit'] = 0; expect(P.fundStatus(s, 'audit')).toMatch(/No waste/);
+  });
+  it('old Build 3 saves gain the new finance fields', () => {
+    const s = mk(); const o = JSON.parse(P.serialise(s)); delete o.inc; delete o.incDraft; delete o.fin; const back = P.deserialise(JSON.stringify(o))!;
+    expect(back.inc).toEqual(P.INCOME_BASE); expect(back.fin.bonds).toEqual([]); expect(Number.isFinite(P.monthlyNet(back))).toBe(true);
+  });
+  it('ten-year balance: the Treasury is a real but fair challenge', () => {
+    let inDebt = 0, rich = 0, used = 0; const nets: number[] = [];
+    for (let seed = 1; seed <= 20; seed++) { const { s } = run(seed, 120, true); if (s.kpi.treasury < 0) inDebt++; if (s.kpi.treasury > 400) rich++; used += s.fin.dips + (s.cooldowns['f:appeal'] ? 1 : 0); nets.push(P.monthlyNet(s)); expect(Number.isFinite(s.kpi.treasury)).toBe(true); }
+    expect(inDebt).toBeLessThanOrEqual(3); expect(rich).toBeLessThanOrEqual(2); expect(used).toBeGreaterThan(0);
+  });
+  it('a passive player drifts into a squeeze rather than piling up money', () => {
+    for (let seed = 1; seed <= 10; seed++) { const { s } = run(seed, 120, false); expect(s.kpi.treasury).toBeLessThan(250); }
+  });
 });

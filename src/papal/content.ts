@@ -76,7 +76,7 @@ export const ACTIONS: ActionDef[] = [
   A('concert', 'event', 'Charity Concert in St Peter’s Square', 'A summer concert that raises money for the poor. Earns funds.', 2, 0, 4, { k: { treasury: 5 }, g: { youth: 3 } }),
   A('social-post', 'media', 'Message on Social Media', 'A short reflection to millions of followers.', 1, 0, 1, { k: { reach: 1 }, g: { youth: 2, trad: -1 } }),
   A('tv-interview', 'media', 'Television Interview', 'An open conversation with a respected broadcaster.', 2, 0, 3, { k: { reach: 2, authority: 1 }, g: { laity: 2 } }),
-  A('peters-pence', 'media', 'Peter’s Pence Appeal', 'Ask parishes worldwide to support the Holy See. Earns funds.', 2, 0, 4, { k: { treasury: 10 }, g: { laity: -2 } }),
+  A('media-archive', 'media', 'License the Vatican Film Archive', 'Broadcasters pay to use historic papal footage. Earns funds.', 2, 0, 4, { k: { treasury: 6, reach: 1 }, g: { trad: -1 } }),
   A('youth-message', 'media', 'Message to Young People', 'A letter read aloud at youth Masses everywhere.', 2, 0, 4, { k: { faith: 1 }, g: { youth: 4 } }),
 ];
 
