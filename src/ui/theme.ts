@@ -1,8 +1,8 @@
-import type { EraId } from '../engine/types';
-/** Vatican palette: deep crimson, antique gold, warm parchment and ivory cards, obsidian ink. */
-export const PALETTE = { parchment: '#F4EBD8', parchmentDark: '#E6D7B5', ivory: '#FFFAEF', crimson: '#8E1328', gilt: '#B08D3C', slate: '#2F3A45', ink: '#15110E', muted: '#6E5E4A' };
-export const SCIFI = { bg: '#0D1420', panel: '#16223A', accent: '#59C3E8', gilt: '#D9B45A', ink: '#E6EEF7', muted: '#8DA2BD', crimson: '#C2405A' };
-export function themeFor(era: EraId) { const sci = era === 'interplanetary' || era === 'galactic';
-  return sci ? { bg: SCIFI.bg, panel: SCIFI.panel, ink: SCIFI.ink, muted: SCIFI.muted, accent: SCIFI.accent, gilt: SCIFI.gilt, crimson: SCIFI.crimson, font: 'Avenir Next', sci }
-             : { bg: PALETTE.parchment, panel: PALETTE.ivory, ink: PALETTE.ink, muted: PALETTE.muted, accent: PALETTE.crimson, gilt: PALETTE.gilt, crimson: PALETTE.crimson, font: 'System', sci }; }
-export type Theme = ReturnType<typeof themeFor>;
+/** Pontifex "Papal Daily Brief" design system: warm vellum, white briefing cards, Vatican gold, papal crimson, Roman slate. */
+export const VATICAN = { vellum: '#F8F4EC', paper: '#FFFFFF', gold: '#B08D2B', crimson: '#8C1D2C', slate: '#1E293B', slateSoft: '#526072', olive: '#2E6B4E', hairline: '#E4DCCB', amber: '#B26B12' } as const;
+export interface Theme { dark: boolean; bg: string; card: string; text: string; sub: string; gold: string; accent: string; good: string; bad: string; warn: string; border: string; pill: string; head: string }
+export function themeFor(dark: boolean): Theme {
+  return dark
+    ? { dark, bg: '#0F141C', card: '#18202B', text: '#F4EFE4', sub: '#A6B0BD', gold: '#D4B45A', accent: '#D9566A', good: '#4FB07E', bad: '#E06A6A', warn: '#E0A040', border: '#2A3442', pill: '#222C38', head: '#121922' }
+    : { dark, bg: VATICAN.vellum, card: VATICAN.paper, text: VATICAN.slate, sub: VATICAN.slateSoft, gold: VATICAN.gold, accent: VATICAN.crimson, good: VATICAN.olive, bad: VATICAN.crimson, warn: VATICAN.amber, border: VATICAN.hairline, pill: '#F1EBDD', head: VATICAN.paper };
+}

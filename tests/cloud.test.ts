@@ -36,12 +36,11 @@ describe('App Store configuration', () => {
     expect(app.ios.infoPlist.ITSAppUsesNonExemptEncryption).toBe(false);
   });
   it('UI offers Restore Purchases on the paywall and in settings, plus legal links', () => {
-    const appSrc = readFileSync('App.tsx', 'utf8'); const pay = readFileSync('src/ui/flagship.tsx', 'utf8');
-    expect(pay).toContain('Restore Purchases'); expect(appSrc.split('Restore Purchases').length - 1).toBeGreaterThanOrEqual(2);
-    for (const f of [appSrc, pay]) { expect(f).toContain('modernlife.studio/privacy-policy'); expect(f).toContain('Terms of Use'); }
-    expect(appSrc).toContain('Start Grand Campaign'); expect(appSrc).toContain('Choose');
+    const appSrc = readFileSync('App.tsx', 'utf8');
+    expect(appSrc.split('Restore Purchases').length - 1).toBeGreaterThanOrEqual(2);
+    expect(appSrc).toContain('Privacy Policy'); expect(appSrc).toContain('Terms of Use'); expect(appSrc).toContain('SUPPORT.email');
   });
   it('no placeholder text ships in the UI', () => {
-    for (const f of ['App.tsx', 'src/ui/screens.tsx', 'src/ui/flagship.tsx', 'src/ui/polish.tsx']) expect(readFileSync(f, 'utf8')).not.toMatch(/lorem ipsum|TODO|FIXME|placeholder text|coming soon/i);
+    for (const f of ['App.tsx', 'src/ui/kit.tsx', 'src/papal/engine.ts', 'src/papal/content.ts']) expect(readFileSync(f, 'utf8')).not.toMatch(/lorem ipsum|TODO|FIXME|placeholder text|coming soon/i);
   });
 });

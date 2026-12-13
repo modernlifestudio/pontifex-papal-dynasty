@@ -1,0 +1,34 @@
+export type KpiId = 'faith' | 'treasury' | 'unity' | 'reach' | 'stability' | 'authority';
+export type GroupId = 'laity' | 'clergy' | 'bishops' | 'youth' | 'south' | 'trad';
+export type LeverId = 'charity' | 'missions' | 'seminaries' | 'heritage' | 'media' | 'curia';
+export type RegionId = 'europe' | 'latam' | 'africa' | 'asia' | 'namerica' | 'mideast';
+export type RegionStat = 'strength' | 'ties' | 'freedom';
+export type Pressure = 'none' | 'secularism' | 'persecution';
+export type DecreeCat = 'doctrine' | 'charity' | 'missions' | 'curia' | 'peace';
+export type ActionKind = 'journey' | 'canonisation' | 'audience' | 'synod' | 'event' | 'media';
+export type Difficulty = 'easy' | 'normal' | 'hard';
+export type StatId = 'decrees' | 'journeys' | 'synods' | 'canonisations' | 'world' | 'budgets' | 'actions';
+export interface Fx { k?: Partial<Record<KpiId, number>>; g?: Partial<Record<GroupId, number>>; inf?: number; region?: Partial<Record<RegionStat, number>>; regionId?: RegionId; age?: number }
+export interface DecreeDef { id: string; cat: DecreeCat; kind: string; title: string; summary: string; inf: number; cost: number; months: number; fx: Fx; ongoing?: { months: number; fx: Fx }; tags: DecreeCat[] }
+export interface ActionDef { id: string; kind: ActionKind; title: string; desc: string; inf: number; cost: number; cd: number; fx: Fx; months?: number[] }
+export interface WorldActionDef { id: string; title: string; desc: string; inf: number; cost: number; fx: Fx; needs?: Pressure }
+export interface EventDef { id: string; title: string; text: string; choices: { label: string; fx: Fx }[]; region?: RegionId; minTurn?: number; once?: boolean; fixedTurn?: number; minKpi?: [KpiId, number]; maxKpi?: [KpiId, number] }
+export interface ObjectiveDef { id: string; title: string; kpi?: [KpiId, number]; group?: [GroupId, number]; stat?: [StatId, number]; regionTies?: number; reward: Fx }
+export interface Region { strength: number; ties: number; freedom: number; pressure: Pressure }
+export interface Driver { label: string; value: number }
+export interface Pope { name: string; age: number; origin: RegionId; trait: string; startTurn: number }
+export interface PastPope { name: string; months: number; legacy: number; reason: string }
+export interface PapalState {
+  v: 1; rng: number; turn: number; startYear: number; difficulty: Difficulty;
+  pope: Pope; popes: PastPope[];
+  kpi: Record<KpiId, number>; groups: Record<GroupId, number>; influence: number;
+  levers: Record<LeverId, number>; draft: Record<LeverId, number>; negotiation: { used: string[]; bonus: number }; budgetTried: number;
+  drafting: { id: string; left: number }[]; promulgated: { id: string; turn: number }[];
+  ongoing: { label: string; left: number; fx: Fx }[];
+  regions: Record<RegionId, Region>;
+  cooldowns: Record<string, number>; pending: { id: string }[]; seen: Record<string, number>;
+  objectives: { id: string; base: number }[]; stats: Record<StatId, number>; completed: number;
+  history: Record<KpiId | 'approval', number[]>;
+  report: { turn: number; deltas: Partial<Record<KpiId, number>>; drivers: Partial<Record<KpiId, Driver[]>>; lines: string[] } | null;
+  log: string[]; ended?: { reason: 'death' | 'crisis' | 'renounced'; text: string };
+}
