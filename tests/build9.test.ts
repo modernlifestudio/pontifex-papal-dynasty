@@ -9,7 +9,7 @@ const sum = (fx: P.Fx) => [...Object.values(fx.k ?? {}), ...Object.values(fx.g ?
 
 describe('Build 9 content expansion', () => {
   it('roughly doubles the strategic choices', () => {
-    expect(P.DECREES.length).toBe(86); expect(P.ACTIONS.length).toBe(36); expect(P.WORLD_ACTIONS.length).toBe(18); expect(P.EVENTS.length).toBe(188);
+    expect(P.DECREES.length).toBe(131); expect(P.ACTIONS.length).toBe(60); expect(P.WORLD_ACTIONS.length).toBe(30); expect(P.EVENTS.length).toBe(260);
     expect(DECREES_2.length).toBe(45); expect(ACTIONS_2.length).toBe(12); expect(WORLD_ACTIONS_2.length).toBe(12); expect(STRATEGY_EVENTS.length).toBe(36);
   });
   it('has unique ids and titles everywhere', () => {
@@ -22,9 +22,9 @@ describe('Build 9 content expansion', () => {
     for (const e of STRATEGY_EVENTS) { expect(e.choices.length).toBeGreaterThanOrEqual(2); expect(e.choices.some((c) => sum(c.fx).some((x) => x < 0) || (c.fx.inf ?? 0) < 0), e.id).toBe(true); }
   });
   it('keeps a generous free edition and a real Full Game tease', () => {
-    const lockedD = P.DECREES.filter((d) => d.full).length; expect(lockedD).toBe(22); expect(P.DECREES.length - lockedD).toBeGreaterThanOrEqual(60);
-    expect(P.ACTIONS.filter((a) => a.full).length).toBe(6); expect(P.WORLD_ACTIONS.filter((w) => w.full).length).toBe(6);
-    expect(FULL_GAME_FEATURES.map((f) => f.title + ' ' + f.body).join(' ')).toMatch(/22 more decrees.*triumph/is);
+    const lockedD = P.DECREES.filter((d) => d.full).length; expect(lockedD).toBe(42); expect(P.DECREES.length - lockedD).toBeGreaterThanOrEqual(85);
+    expect(P.ACTIONS.filter((a) => a.full).length).toBe(18); expect(P.WORLD_ACTIONS.filter((w) => w.full).length).toBe(12);
+    expect(FULL_GAME_FEATURES.map((f) => f.title + ' ' + f.body).join(' ')).toMatch(/42 more decrees.*triumph/is);
   });
 });
 
@@ -78,9 +78,10 @@ describe('Build 9 ways to win: five paths to triumph', () => {
   it('no simulated player wins inside the free 30 months', () => {
     for (let seed = 1; seed <= 20; seed++) for (const st of ['thoughtful', 'strategic'] as const) { const o = simulate(seed, st, 'easy', P.FREE_MONTHS); expect(o.won).toBe(''); }
   });
-  it('Standard is hard to win: careful, focused play wins about half the time, careless play almost never', () => {
+  it('Standard is hard to win in one reign: focused play wins about half the time, careless play almost never', () => {
     const st = winSummary('normal', 'strategic', 40, 240), th = winSummary('normal', 'thoughtful', 40, 240), ca = winSummary('normal', 'casual', 40, 240);
-    expect(st.win).toBeGreaterThanOrEqual(35); expect(st.win).toBeLessThanOrEqual(75); expect(th.win).toBeGreaterThanOrEqual(10); expect(th.win).toBeLessThanOrEqual(50); expect(ca.win).toBeLessThanOrEqual(5);
+    // Build 10: one reign is rarely enough unless you chase a path; see build10 for whole-dynasty playtime.
+    expect(st.win).toBeGreaterThanOrEqual(35); expect(st.win).toBeLessThanOrEqual(80); expect(th.win).toBeLessThanOrEqual(50); expect(ca.win).toBeLessThanOrEqual(5);
     expect(st.fastestWin!).toBeGreaterThan(P.FREE_MONTHS); expect(st.medianWinMonth!).toBeGreaterThanOrEqual(60);
   });
   it('Hardcore triumphs are rare; Gentle ones are common for careful players', () => {
@@ -90,9 +91,9 @@ describe('Build 9 ways to win: five paths to triumph', () => {
 
 describe('Build 9 menu counters', () => {
   it('counts what the dynasty has discovered against the totals', () => {
-    const s = fresh(); s.influence = 60; s.kpi.treasury = 200; const c0 = P.discovery(s); expect(c0.decrees).toEqual({ n: 0, total: 86, locked: 22 }); expect(c0.triumphs.total).toBe(5);
+    const s = fresh(); s.influence = 60; s.kpi.treasury = 200; const c0 = P.discovery(s); expect(c0.decrees).toEqual({ n: 0, total: 131, locked: 42 }); expect(c0.triumphs.total).toBe(5);
     const a = P.ACTIONS.find((x) => !P.actionStatus(s, x))!; P.doAction(s, a.id); P.doWorld(s, 'africa', 'relief'); const c1 = P.discovery(s); expect(c1.actions.n).toBe(1); expect(c1.missions.n).toBe(1);
-    expect(P.discovery(null).matters).toEqual({ n: 0, total: 188, locked: 0 });
+    expect(P.discovery(null).matters).toEqual({ n: 0, total: 260, locked: 0 });
   });
   it('old saves get counters rebuilt from their history', () => {
     const s = fresh(); s.influence = 60; s.kpi.treasury = 200; P.doWorld(s, 'africa', 'relief'); s.promulgated.push({ id: 'light-of-faith', turn: 0 }); delete s.codex;

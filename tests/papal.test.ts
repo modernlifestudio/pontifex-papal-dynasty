@@ -15,9 +15,9 @@ function run(seed: number, months: number, smart: boolean, difficulty: P.Difficu
 
 describe('Papal Desk content', () => {
   it('has plenty of content in clean categories', () => {
-    expect(P.DECREES.length).toBeGreaterThanOrEqual(40); expect(P.ACTIONS.length).toBe(36); expect(P.EVENTS.length).toBeGreaterThanOrEqual(45); expect(P.OBJECTIVES.length).toBeGreaterThanOrEqual(15);
+    expect(P.DECREES.length).toBeGreaterThanOrEqual(40); expect(P.ACTIONS.length).toBe(60); expect(P.EVENTS.length).toBeGreaterThanOrEqual(45); expect(P.OBJECTIVES.length).toBeGreaterThanOrEqual(15);
     for (const c of Object.keys(P.CATEGORY_INFO)) expect(P.DECREES.filter((d) => d.cat === c).length).toBeGreaterThanOrEqual(8);
-    for (const k of Object.keys(P.ACTION_KINDS)) expect(P.ACTIONS.filter((a) => a.kind === k).length).toBe(6);
+    for (const k of Object.keys(P.ACTION_KINDS)) expect(P.ACTIONS.filter((a) => a.kind === k).length).toBe(10);
   });
   it('ids are unique and every choice has a visible effect', () => {
     for (const list of [P.DECREES, P.ACTIONS, P.EVENTS, P.OBJECTIVES]) { const ids = list.map((x) => x.id); expect(new Set(ids).size).toBe(ids.length); }

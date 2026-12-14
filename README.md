@@ -1,4 +1,4 @@
-> **SHIPPED GAME (Build 9):** the app that ships is the Papal Desk game in App.tsx and src/papal (188 matters, 11 story chains, 86 decrees, 24 achievements, 6 regions). The sections below describe the older 8-era engine in src/engine and src/content, which still has tests but is not loaded by the app. For store copy see ASO-METADATA.md.
+> **SHIPPED GAME (Build 10):** the app that ships is the Papal Desk game in App.tsx and src/papal (260 matters, 13 story chains, 131 decrees, 24 achievements, 6 regions). The sections below describe the older 8-era engine in src/engine and src/content, which still has tests but is not loaded by the app. For store copy see ASO-METADATA.md.
 
 # PONTIFEX: The Papal Dynasty — Phase 3
 

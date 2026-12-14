@@ -346,13 +346,15 @@ function eligible(s: PapalState, e: (typeof EVENTS)[number]) {
   if (s.seen[e.id] !== undefined && s.turn - s.seen[e.id] < 24) return false; if ((e.minTurn ?? 0) > s.turn - s.pope.startTurn) return false;
   if (e.minKpi && s.kpi[e.minKpi[0]] < e.minKpi[1]) return false; if (e.maxKpi && s.kpi[e.maxKpi[0]] > e.maxKpi[1]) return false; return true;
 }
+/** Chance of a second matter in a month after the first year (Build 10: more to decide each month, less idle time). */
+export const SECOND_MATTER = 0.5;
 function drawEvents(s: PapalState) {
   const fixed = EVENTS.filter((e) => e.fixedTurn === s.turn - s.pope.startTurn && s.seen[e.id] === undefined);
   const q = s.queued ?? []; const due = q.filter((x) => x.at <= s.turn).slice(0, 2); s.queued = q.filter((x) => !due.includes(x));
   for (const x of due) if (!s.pending.some((p) => p.id === x.id) && EVENTS.some((e) => e.id === x.id)) { s.pending.push({ id: x.id }); s.seen[x.id] = s.turn; }
   const pick = (n: number) => { for (let i = 0; i < n; i++) { const pool = EVENTS.filter((e) => eligible(s, e) && !s.pending.some((p) => p.id === e.id)); if (!pool.length) return; const urgent = pool.filter((e) => e.maxKpi); const src = urgent.length && rand(s) < 0.6 ? urgent : pool; const e = src[Math.floor(rand(s) * src.length)]; s.pending.push({ id: e.id }); s.seen[e.id] = s.turn; } };
   for (const e of fixed) { s.pending.push({ id: e.id }); s.seen[e.id] = s.turn; }
-  if (!fixed.length && !due.length) pick(s.turn - s.pope.startTurn >= 12 && rand(s) < 0.3 ? 2 : 1);
+  if (!fixed.length && !due.length) pick(s.turn - s.pope.startTurn >= 12 && rand(s) < SECOND_MATTER ? 2 : 1);
 }
 export function resolveEvent(s: PapalState, id: string, choice: number): string | null {
   const i = s.pending.findIndex((p) => p.id === id); if (i < 0) return 'No such matter.'; const e = eventDef(id); const c = e.choices[choice]; if (!c) return 'No such choice.';
@@ -447,7 +449,8 @@ export function deserialise(j: string | null): PapalState | null { if (!j) retur
 /** Below LOCK_LEVEL a power bloc starts locking actions. Approval under PUSH_LEVEL for pushMonths() in a row ends the reign. */
 export const LOCK_LEVEL = 30; export const APPROVAL_LOCK = 40; export const PUSH_LEVEL = 38; export const TRIUMPH_HOLD = 12; export const TRIUMPH_MIN_REIGN = 24;
 /** Win-path targets shift with difficulty; decree counts do not. */
-export function triumphTarget(s: PapalState, target: number) { return target <= 20 ? target : target + (s.difficulty === 'easy' ? 2 : s.difficulty === 'hard' ? 0 : 0); }
+export const TRIUMPH_SHIFT: Record<Difficulty, number> = { easy: 4, normal: 2, hard: 3 };
+export function triumphTarget(s: PapalState, target: number) { return target <= 20 ? target : target + TRIUMPH_SHIFT[s.difficulty]; }
 export function pushMonths(s: PapalState) { return s.difficulty === 'easy' ? 9 : s.difficulty === 'hard' ? 4 : 6; }
 export type BlocId = 'curia' | 'faithful' | 'powers';
 export const BLOC_INFO: Record<BlocId, { label: string; desc: string }> = {
@@ -481,15 +484,15 @@ const avgReg = (s: PapalState, k: 'strength' | 'ties' | 'freedom') => r1(REGION_
 export interface TriumphDef { id: string; title: string; desc: string; epilogue: string; conds: { label: string; now: (s: PapalState) => number; target: number }[] }
 export const TRIUMPHS: TriumphDef[] = [
   { id: 'unity', title: 'Pope of Unity', desc: 'Heal the Church’s divisions without losing the traditionalists.', epilogue: 'The Church has rarely been so united.', conds: [
-    { label: 'Curia Unity', now: (s) => s.kpi.unity, target: 70 }, { label: 'Traditionalists', now: (s) => s.groups.trad, target: 50 }, { label: 'Bishops', now: (s) => s.groups.bishops, target: 64 }, { label: 'Approval', now: (s) => approval(s), target: 62 }] },
+    { label: 'Curia Unity', now: (s) => s.kpi.unity, target: 64 }, { label: 'Traditionalists', now: (s) => s.groups.trad, target: 44 }, { label: 'Bishops', now: (s) => s.groups.bishops, target: 64 }, { label: 'Approval', now: (s) => approval(s), target: 61 }] },
   { id: 'mission', title: 'The Missionary Pope', desc: 'Carry the Gospel to every region of the world.', epilogue: 'The Church is stronger on every continent.', conds: [
-    { label: 'Global Reach', now: (s) => s.kpi.reach, target: 78 }, { label: 'Weakest region', now: (s) => Math.min(...REGION_IDS.map((r) => s.regions[r].strength)), target: 50 }, { label: 'Average ties', now: (s) => avgReg(s, 'ties'), target: 60 }, { label: 'Mission decrees', now: (s) => catDone(s, 'missions'), target: 6 }] },
+    { label: 'Global Reach', now: (s) => s.kpi.reach, target: 80 }, { label: 'Weakest region', now: (s) => Math.min(...REGION_IDS.map((r) => s.regions[r].strength)), target: 55 }, { label: 'Average ties', now: (s) => avgReg(s, 'ties'), target: 60 }, { label: 'Mission decrees', now: (s) => catDone(s, 'missions'), target: 8 }] },
   { id: 'reform', title: 'The Reforming Pope', desc: 'Put the Vatican’s house in order, in its finances and its governance.', epilogue: 'Rome is honest, solvent and respected.', conds: [
-    { label: 'Stability', now: (s) => s.kpi.stability, target: 72 }, { label: 'Moral Authority', now: (s) => s.kpi.authority, target: 74 }, { label: 'Treasury €m', now: (s) => s.kpi.treasury, target: 100 }, { label: 'Curia decrees', now: (s) => catDone(s, 'curia'), target: 6 }] },
+    { label: 'Stability', now: (s) => s.kpi.stability, target: 70 }, { label: 'Moral Authority', now: (s) => s.kpi.authority, target: 72 }, { label: 'Treasury €m', now: (s) => s.kpi.treasury, target: 80 }, { label: 'Curia decrees', now: (s) => catDone(s, 'curia'), target: 8 }] },
   { id: 'poor', title: 'Pope of the Poor', desc: 'Make the Church a home for the poor, and keep the faith burning.', epilogue: 'The poor know the Church as their own.', conds: [
-    { label: 'Faith', now: (s) => s.kpi.faith, target: 75 }, { label: 'Global South', now: (s) => s.groups.south, target: 75 }, { label: 'Laity', now: (s) => s.groups.laity, target: 68 }, { label: 'Charity decrees', now: (s) => catDone(s, 'charity'), target: 6 }] },
+    { label: 'Faith', now: (s) => s.kpi.faith, target: 74 }, { label: 'Global South', now: (s) => s.groups.south, target: 70 }, { label: 'Laity', now: (s) => s.groups.laity, target: 68 }, { label: 'Charity decrees', now: (s) => catDone(s, 'charity'), target: 8 }] },
   { id: 'peace', title: 'The Peacemaker', desc: 'Win religious freedom and friendship between nations.', epilogue: 'Nations listen when Rome speaks of peace.', conds: [
-    { label: 'Average freedom', now: (s) => avgReg(s, 'freedom'), target: 66 }, { label: 'Average ties', now: (s) => avgReg(s, 'ties'), target: 63 }, { label: 'Moral Authority', now: (s) => s.kpi.authority, target: 72 }, { label: 'Peace decrees', now: (s) => catDone(s, 'peace'), target: 6 }] },
+    { label: 'Average freedom', now: (s) => avgReg(s, 'freedom'), target: 64 }, { label: 'Average ties', now: (s) => avgReg(s, 'ties'), target: 60 }, { label: 'Moral Authority', now: (s) => s.kpi.authority, target: 71 }, { label: 'Peace decrees', now: (s) => catDone(s, 'peace'), target: 8 }] },
 ];
 export function triumphProgress(s: PapalState, t: TriumphDef) { const met = t.conds.filter((c) => c.now(s) >= triumphTarget(s, c.target)).length; return { met, of: t.conds.length, held: s.triumph?.[t.id] ?? 0 }; }
 function trackTriumphs(s: PapalState, lines: string[]): TriumphDef | null {

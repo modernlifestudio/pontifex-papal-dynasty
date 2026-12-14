@@ -21,6 +21,8 @@ function value(s: P.PapalState, fx: P.Fx): number {
 
 /** A thoughtful human is good but not perfect: some matters misjudged, some months skipped. */
 export const THOUGHTFUL_SLIP = 0.2; export const THOUGHTFUL_BUSY = 0.25;
+/** A strategic (expert) player misjudges fewer matters, skips fewer months and leans towards the nearest path to triumph. */
+export const STRATEGIC_SLIP = 0.1; export const STRATEGIC_BUSY = 0.12;
 export interface RunStats { submits: number; passes: number; path?: string }
 /** Build 9: a strategic player is a thoughtful player who also chases one path to triumph. */
 const FOCUS: Record<string, { k?: Partial<Record<P.KpiId, number>>; g?: Partial<Record<P.GroupId, number>>; region?: Partial<Record<'strength' | 'ties' | 'freedom', number>>; cat: P.DecreeDef['cat'] }> = {
@@ -30,6 +32,8 @@ const FOCUS: Record<string, { k?: Partial<Record<P.KpiId, number>>; g?: Partial<
   poor: { k: { faith: 1.3 }, g: { south: 1.4, laity: 1.4 }, cat: 'charity' },
   peace: { k: { authority: 1.2 }, region: { freedom: 0.6, ties: 0.6 }, cat: 'peace' },
 };
+/** A strategic player re-reads the paths each year and chases the one closest to completion. */
+export function closestPath(s: P.PapalState) { let best = P.TRIUMPHS[0].id, bv = -1; for (const t of P.TRIUMPHS) { const v = t.conds.reduce((acc, c) => acc + Math.min(1, Math.max(0, c.now(s)) / P.triumphTarget(s, c.target)), 0); if (v > bv) { bv = v; best = t.id; } } return best; }
 function focusValue(fx: P.Fx, path?: string): number {
   const f = path ? FOCUS[path] : undefined; if (!f) return 0; let v = 0;
   for (const [k, d] of Object.entries(fx.k ?? {}) as [P.KpiId, number][]) v += d * (f.k?.[k] ?? 0);
@@ -43,10 +47,11 @@ export function playMonth(s: P.PapalState, style: Style, r: () => number, st: Ru
   for (const p of [...s.pending]) { const e = P.eventDef(p.id); let best = 0;
     if (style === 'passive') best = Math.floor(r() * e.choices.length);
     else if (style === 'casual') { if (r() < 0.45) best = Math.floor(r() * e.choices.length); else { let bv = -1e9; e.choices.forEach((c, i) => { const v = P.fxList(c.fx).reduce((a, x) => a + x.v, 0); if (v > bv) { bv = v; best = i; } }); } }
-    else if (r() < THOUGHTFUL_SLIP) best = Math.floor(r() * e.choices.length); // even careful players misjudge some matters
+    else if (r() < (style === 'strategic' ? STRATEGIC_SLIP : THOUGHTFUL_SLIP)) best = Math.floor(r() * e.choices.length); // even careful players misjudge some matters
     else { let bv = -1e9; e.choices.forEach((c, i) => { const v = value(s, c.fx) + (style === 'strategic' ? focusValue(c.fx, st.path) : 0); if (v > bv) { bv = v; best = i; } }); }
     P.resolveEvent(s, p.id, best); }
   if (style === 'passive') return;
+  if (style === 'strategic' && s.turn % 12 === 0) st.path = closestPath(s);
   const val = (fx: P.Fx) => value(s, fx) + (style === 'strategic' ? focusValue(fx, st.path) : 0);
   if (style === 'casual') {
     // A casual player taps something every couple of months and starts a decree when the desk is empty.
@@ -56,7 +61,7 @@ export function playMonth(s: P.PapalState, style: Style, r: () => number, st: Ru
     if (s.kpi.treasury < 5 && r() < 0.5) P.doFundraiser(s, 'appeal');
     return;
   }
-  if (r() < THOUGHTFUL_BUSY) return; // a busy month: no time at the desk beyond answering matters
+  if (r() < (style === 'strategic' ? STRATEGIC_BUSY : THOUGHTFUL_BUSY)) return; // a busy month: no time at the desk beyond answering matters
   // Thoughtful: keep the books healthy, spend Influence on the weakest areas, plan decrees and budgets.
   const net = P.monthlyNet(s);
   if (s.kpi.treasury < 25 || net < -1.5) { for (const id of ['appeal', 'gala', 'audit']) P.doFundraiser(s, id); if (s.kpi.treasury < 0) P.doFundraiser(s, 'bond'); }
@@ -113,4 +118,35 @@ export function winSummary(difficulty: P.Difficulty, style: Style, runs = 40, mo
   for (const x of o) { if (x.won) byPath[x.won] = (byPath[x.won] ?? 0) + 1; ended[x.ended] = (ended[x.ended] ?? 0) + 1; }
   for (const k of Object.keys(ended)) ended[k] = pct(ended[k]);
   return { difficulty, style, runs, win: pct(wins.length), medianWinMonth: wins.length ? wins[Math.floor(wins.length / 2)] : null, fastestWin: wins.length ? wins[0] : null, byPath, ended };
+}
+
+
+// ---------- Build 10: playtime and idle-time model ----------
+/** Estimated seconds a real player spends on each kind of step. Assumptions, documented in BUILD-10-FULL-GAME.md. */
+export const SECONDS = { month: 8, matter: 25, decree: 15, action: 8, mission: 8, budget: 30, conclave: 45 };
+export interface DynastyRun { seed: number; style: Style; difficulty: P.Difficulty; won: string; months: number; seconds: number; popes: number; endings: string[]; idleMonths: number; freeSeconds: number; freeIdle: number }
+/** True when the player has nothing to decide and nothing they can afford or start this month. */
+export function isIdle(s: P.PapalState) {
+  if (s.pending.length) return false;
+  if (P.DECREES.some((d) => !P.canDraft(s, d.id))) return false;
+  if (P.ACTIONS.some((a) => !P.actionStatus(s, a))) return false;
+  if (P.REGION_IDS.some((r) => P.WORLD_ACTIONS.some((w) => !P.worldStatus(s, r, w.id)))) return false;
+  return true;
+}
+/** Plays a whole dynasty (successors included, as a Full Game player would) until the first triumph or maxMonths. */
+export function dynastyRun(seed: number, style: Style, difficulty: P.Difficulty, maxMonths = 900): DynastyRun {
+  const s = P.newGame({ name: 'Leo', origin: 'europe', trait: 'pastor', difficulty, seed }); const r = rng(seed * 31 + STYLES.indexOf(style) + 7);
+  const st: RunStats = { submits: 0, passes: 0, path: P.TRIUMPHS[seed % P.TRIUMPHS.length].id };
+  let sec = 0, idle = 0, popes = 1, freeSec = 0, freeIdle = 0; const endings: string[] = [];
+  for (let m = 0; m < maxMonths; m++) {
+    const matters = s.pending.length; const d0 = s.drafting.length + s.promulgated.length, a0 = s.stats.actions, w0 = s.stats.world, b0 = st.submits;
+    if (isIdle(s)) { idle++; if (m < P.FREE_MONTHS) freeIdle++; }
+    playMonth(s, style, r, st);
+    const t = SECONDS.month + matters * SECONDS.matter + Math.max(0, s.drafting.length + s.promulgated.length - d0) * SECONDS.decree + (s.stats.actions - a0) * SECONDS.action + (s.stats.world - w0) * SECONDS.mission + (st.submits - b0) * SECONDS.budget;
+    sec += t; if (m < P.FREE_MONTHS) freeSec += t;
+    if (!s.ended) P.advanceMonth(s);
+    if (s.ended) { endings.push(s.ended.reason); if (s.ended.reason === 'triumph') return { seed, style, difficulty, won: (s.triumphs ?? []).slice(-1)[0] ?? '', months: m + 1, seconds: sec, popes, endings, idleMonths: idle, freeSeconds: freeSec, freeIdle };
+      const c = P.candidates(s)[0]; P.successor(s, c, 'Gregory ' + (popes + 1)); popes++; sec += SECONDS.conclave; }
+  }
+  return { seed, style, difficulty, won: '', months: maxMonths, seconds: sec, popes, endings, idleMonths: idle, freeSeconds: freeSec, freeIdle };
 }

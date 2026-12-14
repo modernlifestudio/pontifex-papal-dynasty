@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { SafeAreaView, View, Text, Pressable, ScrollView, Linking, Share, TextInput, Platform } from 'react-native';
+import { SafeAreaView, View, Text, Pressable, ScrollView, Linking, Share, TextInput, Platform, useWindowDimensions } from 'react-native';
 const money = (v: number, sign = true) => (v < 0 ? '−' : sign ? '+' : '') + '€' + Math.abs(Math.round(v * 10) / 10) + 'm';
 import { StatusBar } from 'expo-status-bar';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -143,8 +143,8 @@ function Header({ s, onInspect, onSettings, onInfluence }: { s: PapalState; onIn
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 8, marginHorizontal: -3 }}>{P.KPI_IDS.map((k) => { const v = s.kpi[k]; const dv = d[k] ?? 0; const low = k === 'treasury' ? v < 20 : v < 35;
       return <Pressable key={k} testID={'top-' + k} accessibilityLabel={P.KPI_INFO[k].label + ' ' + fmtKpi(k, v)} onPress={() => onInspect(k)} style={({ pressed }) => ({ width: '33.333%', padding: 3, opacity: pressed ? 0.75 : 1 })}>
         <View style={{ backgroundColor: t.card, borderWidth: 1, borderColor: low ? t.bad : t.border, borderRadius: 8, paddingVertical: 7, paddingHorizontal: 9 }}>
-          <Text numberOfLines={1} style={{ fontSize: 11, fontWeight: '700', letterSpacing: 0.6, color: t.sub, textTransform: 'uppercase' }}>{P.KPI_INFO[k].short}</Text>
-          <Row><Text style={{ fontSize: 19, fontWeight: '800', color: low ? t.bad : t.text }}>{fmtKpi(k, v)}</Text>{dv ? <Text style={{ marginLeft: 6, fontSize: 12, fontWeight: '800', color: dv > 0 ? t.good : t.bad }}>{dv > 0 ? '▲' : '▼'}{Math.abs(dv) < 1 ? Math.abs(dv).toFixed(1) : Math.round(Math.abs(dv))}</Text> : null}</Row>
+          <Text numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.3} style={{ fontSize: 11, fontWeight: '700', letterSpacing: 0.6, color: t.sub, textTransform: 'uppercase' }}>{P.KPI_INFO[k].short}</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline' }}><Text numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.3} style={{ fontSize: 19, fontWeight: '800', color: low ? t.bad : t.text, marginRight: 4 }}>{fmtKpi(k, v)}</Text>{dv ? <Text maxFontSizeMultiplier={1.3} style={{ fontSize: 11, fontWeight: '800', color: dv > 0 ? t.good : t.bad }}>{dv > 0 ? '▲' : '▼'}{Math.abs(dv) < 1 ? Math.abs(dv).toFixed(1) : Math.round(Math.abs(dv))}</Text> : null}</View>
         </View></Pressable>; })}</View>
   </View>;
 }
@@ -223,7 +223,7 @@ function StrategyCards({ s, full, goTab }: { s: PapalState; full: boolean; goTab
 function Desk({ s, act, advance, full, onSuccessor, onBump, goTab, advisers }: { s: PapalState; act: Act; advance: () => void; full: boolean; onSuccessor: () => boolean; onBump: () => void; goTab: (t: TabId) => void; advisers: boolean }) {
   const t = useT(); const c = P.canAdvance(s, full); const [pickName, setPickName] = useState<string>('Gregory'); const [cand, setCand] = useState(0);
   if (s.ended) { const cs = P.candidates(s); return <View>
-    <Card testID="ended" style={s.ended.reason === 'triumph' ? { borderColor: t.gold, borderWidth: 2 } : undefined}><Kicker color={s.ended.reason === 'triumph' ? t.gold : t.accent}>{s.ended.reason === 'triumph' ? 'Triumph · Sede vacante' : 'Sede vacante'}</Kicker><H>{s.ended.text}</H><Body sub>Legacy score {P.legacyScore(s)} · {s.turn - s.pope.startTurn} months · {s.completed} objectives · {s.stats.decrees} decrees</Body></Card>
+    <Card testID="ended" style={s.ended.reason === 'triumph' ? { borderColor: t.gold, borderWidth: 2 } : undefined}><Kicker color={s.ended.reason === 'triumph' ? t.gold : t.accent}>{s.ended.reason === 'triumph' ? 'Triumph · Sede vacante' : 'Sede vacante'}</Kicker><H>{s.ended.text}</H><Body sub>Legacy score {P.legacyScore(s)} · {s.turn - s.pope.startTurn} month{s.turn - s.pope.startTurn === 1 ? '' : 's'} · {s.completed} objective{s.completed === 1 ? '' : 's'} · {s.stats.decrees} decrees</Body></Card>
     <Kicker>The conclave · choose the next Pope</Kicker>
     {cs.map((x, i) => <Card key={i} testID={'cand-' + i} onPress={() => setCand(i)} style={{ borderColor: cand === i ? t.accent : t.border, borderWidth: cand === i ? 2 : 1 }}><H size={17}>{x.name}</H><Body sub>{P.REGION_INFO[x.origin].name} · age {x.age} · {P.TRAITS[x.trait].label}</Body><FxChips fx={P.TRAITS[x.trait].fx} /></Card>)}
     <Seg prefix="succ-" items={P.PAPAL_NAMES.map((n) => [n, n] as [string, string])} value={pickName} onChange={setPickName} />
@@ -245,6 +245,7 @@ function Desk({ s, act, advance, full, onSuccessor, onBump, goTab, advisers }: {
       <Row style={{ justifyContent: 'space-between' }}><Body style={{ flex: 1, fontWeight: '700' }}>{d.title}</Body><Text style={{ color: t.sub }}>{Math.round(pr.now)}/{pr.target}</Text></Row><Bar value={pr.now} max={pr.target} color={t.good} /><FxChips fx={d.reward} /></View>; })}</Card>
     <Card><Kicker>At a glance</Kicker>
       <Pressable onPress={() => goTab('faithful')}><Row style={{ justifyContent: 'space-between', paddingVertical: 6 }}><Body>Approval of the faithful</Body><Text style={{ fontWeight: '800', color: t.text }}>{Math.round(P.approval(s))}%</Text></Row></Pressable>
+      <Row style={{ justifyContent: 'space-between', paddingVertical: 6 }}><Body>Matters seen</Body><Text style={{ fontWeight: '800', color: t.text }}>{P.discovery(s).matters.n}/{P.EVENTS.length}</Text></Row>
       <Pressable onPress={() => goTab('decrees')}><Row style={{ justifyContent: 'space-between', paddingVertical: 6 }}><Body>Decrees in drafting</Body><Text style={{ fontWeight: '800', color: t.text }}>{s.drafting.length}/{P.DECREE_CAP}</Text></Row></Pressable>
       <Pressable testID="desk-finances" onPress={() => goTab('treasury')}><Row style={{ justifyContent: 'space-between', paddingTop: 6 }}><Body>Monthly budget</Body><Text style={{ fontWeight: '800', color: P.monthlyNet(s) >= 0 ? t.good : t.bad }}>{money(P.monthlyNet(s))} {P.monthlyNet(s) >= 0 ? 'surplus' : 'deficit'}</Text></Row>
         <Text style={{ fontSize: 13, color: t.sub, paddingBottom: 6 }}>Income <Text style={{ color: t.good, fontWeight: '700' }}>+€{P.incomeStreams(s).total}m</Text> · Spending <Text style={{ color: t.bad, fontWeight: '700' }}>−€{P.spending(s)}m</Text> · <Text style={{ color: t.accent, fontWeight: '700' }}>Balance it ›</Text></Text></Pressable>
@@ -335,7 +336,7 @@ function Decrees({ s, act, full, onPay }: { s: PapalState; act: Act; full: boole
       <Body sub style={{ fontSize: 13 }}>{P.discovery(s).decrees.n} of {P.DECREES.length} decrees promulgated across your dynasty. You can draft up to {P.DECREE_CAP} decrees at once. More than {P.FATIGUE_LIMIT} in a year causes decree fatigue: +2 Influence each and −2 Unity.{fat ? ' Fatigue is active now.' : ''}</Body>
       {s.drafting.map((x) => { const dd = P.decree(x.id); return <View key={x.id} style={{ marginTop: 10 }}><Row style={{ justifyContent: 'space-between' }}><Body style={{ flex: 1, fontWeight: '700' }}>{dd.title}</Body><Text style={{ color: t.sub, fontSize: 13 }}>{x.left} month{x.left > 1 ? 's' : ''} left</Text></Row><Bar value={dd.months - x.left} max={dd.months} />
         <Row style={{ marginTop: 4 }}>{['Drafting', 'Consultation', 'Promulgation'].map((st, i) => <Text key={st} style={{ flex: 1, fontSize: 11, fontWeight: '700', color: (dd.months - x.left) / dd.months >= i / 3 ? t.gold : t.sub }}>{st}</Text>)}</Row></View>; })}</Card>
-    <Seg<DecreeCat | 'all'> prefix="cat-" value={cat} onChange={setCat} items={[['all', 'All'], ...Object.entries(P.CATEGORY_INFO) as [DecreeCat, string][]]} />
+    <Seg<DecreeCat | 'all'> prefix="cat-" value={cat} onChange={setCat} items={[['all', 'All ' + P.DECREES.length], ...(Object.entries(P.CATEGORY_INFO) as [DecreeCat, string][]).map(([c, l]) => [c, l + ' ' + P.DECREES.filter((x) => x.cat === c).length] as [DecreeCat, string])]} />
     {list.map((x) => { const f = P.decreeForecast(x); const drafting = s.drafting.some((y) => y.id === x.id); return <Card key={x.id} testID={'dec-' + x.id} onPress={() => setOpen(x.id)}>
       <Row style={{ flexWrap: 'wrap' }}><Tag label={P.CATEGORY_INFO[x.cat]} color={t.gold} />{x.tags.map((tg) => <Tag key={tg} label={P.CATEGORY_INFO[tg]} />)}{drafting ? <Tag label="Drafting" color={t.accent} /> : null}{x.full && !full ? <Tag label="🔒 Full Game" color={t.warn} /> : null}</Row>
       <H size={17}>{x.title}</H><Body sub style={{ fontSize: 13 }}>{x.kind} · {x.months} month{x.months > 1 ? 's' : ''} · {P.decreeCost(s, x).inf} Influence{x.cost ? ' · €' + x.cost + 'm' : ''}</Body><FxChips fx={{ k: f.k }} /></Card>; })}
@@ -360,7 +361,7 @@ function Faithful({ s, act, onInfluence, full, onPay }: { s: PapalState; act: Ac
       {P.GROUP_IDS.map((g) => <View key={g} style={{ marginTop: 10 }}><Row style={{ justifyContent: 'space-between' }}><Body>{P.GROUP_INFO[g].label}</Body><Text style={{ fontWeight: '800', color: s.groups[g] < 35 ? t.bad : t.text }}>{Math.round(s.groups[g])}</Text></Row><Bar value={s.groups[g]} color={s.groups[g] >= 60 ? t.good : s.groups[g] >= 40 ? t.gold : t.bad} /></View>)}
       <Body sub style={{ fontSize: 13, marginTop: 8 }}>Approval slowly pulls Moral Authority towards it. Clergy, Bishops and Traditionalists shape Curia Unity.</Body></Card>
     <Card onPress={onInfluence} testID="how-earn"><Row><Icon name="star" size={20} color={t.gold} /><View style={{ marginLeft: 10, flex: 1 }}><Text style={{ fontWeight: '800', color: t.text, fontSize: 15 }}>How to earn Influence and funds</Text><Body sub style={{ fontSize: 13 }}>Influence {Math.floor(s.influence)} (+{P.influencePerMonth(s)}/month) · Funds {money(P.monthlyNet(s))}/month · see Treasury</Body></View><Text style={{ color: t.accent, fontWeight: '800' }}>›</Text></Row></Card>
-    <Seg<ActionKind> prefix="kind-" value={kind} onChange={setKind} items={Object.entries(P.ACTION_KINDS) as [ActionKind, string][]} />
+    <Seg<ActionKind> prefix="kind-" value={kind} onChange={setKind} items={(Object.entries(P.ACTION_KINDS) as [ActionKind, string][]).map(([k, l]) => [k, l + ' ' + P.ACTIONS.filter((x) => x.kind === k).length] as [ActionKind, string])} />
     {P.ACTIONS.filter((a) => a.kind === kind).map((a) => { const st = P.actionStatus(s, a); return <Card key={a.id} testID={'act-card-' + a.id}>
       <Row style={{ justifyContent: 'space-between' }}><H size={17}>{a.title}</H>{a.full && !full ? <Tag label="🔒 Full Game" color={t.warn} /> : null}</Row><Body sub style={{ fontSize: 14 }}>{a.desc}</Body>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 8 }}>{a.inf ? <Chip label="Influence" v={-a.inf} /> : null}{a.cost ? <Chip label="Treasury" v={-a.cost} unit="€" /> : null}{P.fxList(a.fx).map((x) => <Chip key={x.key} label={x.label} v={x.v} unit={x.key === 'treasury' ? '€' : undefined} />)}</View>
@@ -369,16 +370,16 @@ function Faithful({ s, act, onInfluence, full, onPay }: { s: PapalState; act: Ac
 }
 
 function World({ s, act, full, onPay }: { s: PapalState; act: Act; full: boolean; onPay: (m: string) => void }) {
-  const t = useT(); const [open, setOpen] = useState<RegionId | null>(null); const W = 358, H2 = 179;
+  const t = useT(); const [open, setOpen] = useState<RegionId | null>(null); const win = useWindowDimensions(); const W = Math.max(240, Math.min(win.width, 720) - 32 - 18), H2 = Math.round(W / 2);
   return <View>
     <Card style={{ padding: 8 }}><Svg width={W} height={H2} viewBox="0 0 1000 500"><Path d={WORLD_LAND_PATH} fill={t.dark ? '#2A3442' : '#E7DFCC'} stroke={t.dark ? '#3A4656' : '#D3C7AE'} strokeWidth={1} />
       {P.REGION_IDS.map((r) => { const g = P.REGION_INFO[r]; const v = s.regions[r].strength; return <Circle key={r} cx={g.x} cy={g.y} r={14 + v / 4} fill={v >= 60 ? t.good : v >= 35 ? t.gold : t.accent} opacity={0.75} onPress={() => setOpen(r)} />; })}</Svg>
-      <Body sub style={{ fontSize: 12, textAlign: 'center' }}>Circle size shows Church strength. Tap a region below to act.</Body></Card>
+      <Body sub style={{ fontSize: 12, textAlign: 'center' }}>Circle size shows Church strength. Tap a region to choose from {P.WORLD_ACTIONS.length} missions ({P.discovery(s).missions.n} tried so far).</Body></Card>
     {P.REGION_IDS.map((r) => { const g = s.regions[r]; return <Card key={r} testID={'region-' + r} onPress={() => setOpen(r)}>
       <Row style={{ justifyContent: 'space-between' }}><H size={17}>{P.REGION_INFO[r].name}</H>{g.pressure !== 'none' ? <Tag label={g.pressure === 'persecution' ? 'Persecution' : 'Secularism'} color={g.pressure === 'persecution' ? t.bad : t.warn} /> : <Tag label="Peaceful" color={t.good} />}</Row>
       {(['strength', 'ties', 'freedom'] as const).map((k) => <View key={k} style={{ marginTop: 6 }}><Row style={{ justifyContent: 'space-between' }}><Body sub style={{ fontSize: 13 }}>{k === 'strength' ? 'Church strength' : k === 'ties' ? 'Diplomatic ties' : 'Religious freedom'}</Body><Text style={{ fontWeight: '700', color: t.text }}>{Math.round(g[k])}</Text></Row><Bar value={g[k]} height={6} color={k === 'strength' ? t.gold : k === 'ties' ? t.good : t.accent} /></View>)}
     </Card>; })}
-    {open ? <Sheet visible onClose={() => setOpen(null)} title={P.REGION_INFO[open].name} kicker="Missions and diplomacy">
+    {open ? <Sheet visible onClose={() => setOpen(null)} title={P.REGION_INFO[open].name} kicker={'Missions and diplomacy · ' + P.WORLD_ACTIONS.length + ' missions'}>
       <Body sub>{s.regions[open].pressure === 'persecution' ? 'Christians here face persecution. Raise religious freedom to 70 to end it.' : s.regions[open].pressure === 'secularism' ? 'Secularism is rising here. Raise Church strength to 66 to turn the tide.' : 'The Church here is at peace. Keep building.'}</Body>
       {P.WORLD_ACTIONS.map((w) => { const st = P.worldStatus(s, open, w.id); return <Card key={w.id} style={{ marginTop: 10 }}><Row style={{ justifyContent: 'space-between' }}><H size={16}>{w.title}</H>{w.full && !full ? <Tag label="🔒 Full Game" color={t.warn} /> : null}</Row><Body sub style={{ fontSize: 13 }}>{w.desc}</Body>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 6 }}>{w.inf ? <Chip label="Influence" v={-w.inf} /> : null}{w.cost ? <Chip label="Treasury" v={-w.cost} unit="€" /> : null}{P.fxList(w.fx).map((x) => <Chip key={x.key} label={x.label} v={x.v} />)}</View>
