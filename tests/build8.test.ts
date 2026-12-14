@@ -20,7 +20,7 @@ describe('Build 8 store links and price', () => {
     expect(readFileSync('ASO-METADATA.md', 'utf8')).toContain('https://modernlife.studio/contact/');
   });
   it('the build number is 8 and the published page is British English', () => {
-    expect(JSON.parse(readFileSync('app.json', 'utf8')).expo.ios.buildNumber).toBe('10'); // Build 10
+    expect(JSON.parse(readFileSync('app.json', 'utf8')).expo.ios.buildNumber).toBe('11'); // Build 11
     const h = readFileSync('appstore/privacy-page/index.html', 'utf8');
     expect(h).toContain('<html lang="en-GB">'); expect(h).toContain('Privacy Policy – Pontifex');
   });

@@ -6,6 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
 import Svg, { Path, Circle } from 'react-native-svg';
 import * as P from './src/papal/engine';
+import { AIM_SHORT, AIM_SECTIONS, AIM_PATHS } from './src/papal/aim';
 import type { PapalState, KpiId, RegionId, DecreeCat, ActionKind, Difficulty, TabId } from './src/papal/engine';
 import { themeFor } from './src/ui/theme';
 import { ThemeCtx, Card, Kicker, H, Body, Btn, Chip, FxChips, Tag, Bar, Row, Seg, Sheet, Spark, StepSlider, fmtKpi, useT } from './src/ui/kit';
@@ -21,6 +22,7 @@ interface Settings { dark: boolean; haptics: boolean; motion: boolean; seenQuick
 const DEFAULT_SETTINGS: Settings = { dark: false, haptics: true, motion: true, seenQuickStart: false, nudge: NUDGE_START, advisers: true, ach: [] };
 const TABS: [TabId, IconName, string][] = [['desk', 'home', 'Papal Desk'], ['treasury', 'coins', 'Treasury'], ['decrees', 'scroll', 'Decrees'], ['faithful', 'people', 'Faithful'], ['world', 'globe', 'World']];
 const QUICK = [
+  { k: 'Your aim', t: 'Earn a historic triumph', b: AIM_SHORT },
   { k: 'Welcome, Holy Father', t: 'Each turn is one month', b: 'Answer the matters on your Papal Desk, then tap Advance Month. That is the whole loop.' },
   { k: 'Six measures', t: 'Tap any box at the top', b: 'Faith, Treasury, Unity, Reach, Stability and Authority. Tap a box to see its trend, where it is heading and what moves it.' },
   { k: 'Spend Influence wisely', t: 'Every choice shows its effect', b: 'Green arrows rise, red arrows fall. An adviser suggests an answer on each matter, and the morning papers react every month. Use Influence for decrees, journeys and missions.' },
@@ -30,7 +32,7 @@ export default function App() {
   const [s, setS] = useState<PapalState | null>(null); const [, setTick] = useState(0); const bump = useCallback(() => setTick((x) => x + 1), []);
   const [loaded, setLoaded] = useState(false); const [hasSave, setHasSave] = useState(false); const [screen, setScreen] = useState<'title' | 'setup' | 'game'>('title');
   const [tab, setTab] = useState<TabId>('desk'); const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS); const [ent, setEnt] = useState<Entitlements>(FREE_ENTITLEMENTS); const [price, setPrice] = useState<string | undefined>();
-  const [inspect, setInspect] = useState<KpiId | null>(null); const [showSettings, setShowSettings] = useState(false); const [pay, setPay] = useState<string | null>(null); const [qs, setQs] = useState(-1); const [toastMsg, setToast] = useState('');
+  const [inspect, setInspect] = useState<KpiId | null>(null); const [showSettings, setShowSettings] = useState(false); const [pay, setPay] = useState<string | null>(null); const [qs, setQs] = useState(-1); const [showAim, setShowAim] = useState(false); const [toastMsg, setToast] = useState('');
   const [report, setReport] = useState(false); const [showAch, setShowAch] = useState(false); const [nudge, setNudge] = useState<NudgeId | null>(null); const [showInf, setShowInf] = useState(false);
   const t = useMemo(() => themeFor(settings.dark), [settings.dark]);
   const toast = useCallback((m: string) => { setToast(m); setTimeout(() => setToast(''), 2600); }, []);
@@ -57,9 +59,9 @@ export default function App() {
     {screen === 'title' ? <TitleScreen counts={P.discovery(hasSave ? s : null)} hasSave={hasSave && !!s} onContinue={() => setScreen('game')} onNew={() => setScreen('setup')} />
       : screen === 'setup' ? <Setup full={ent.fullUnlock} onPay={(m) => setPay(m)} onBack={() => setScreen('title')} onStart={startGame} />
       : s ? <View style={{ flex: 1 }}>
-        <Header s={s} onInspect={(k) => { tap(); setInspect(k); }} onSettings={() => setShowSettings(true)} onInfluence={() => setShowInf(true)} />
+        <Header s={s} onInspect={(k) => { tap(); setInspect(k); }} onSettings={() => setShowSettings(true)} onAim={() => setShowAim(true)} onInfluence={() => setShowInf(true)} />
         <ScrollView key={tab} testID="main-scroll" contentContainerStyle={{ padding: 16, paddingBottom: 40, width: '100%', maxWidth: 720, alignSelf: 'center' }}>
-          {tab === 'desk' ? <Desk s={s} act={act} advance={advance} full={ent.fullUnlock} onSuccessor={() => { if (!ent.fullUnlock) { setPay('Unlock the Full Game to elect a successor and continue your papal dynasty.'); return false; } return true; }} onBump={() => { save(s); checkAch(s); bump(); }} goTab={setTab} advisers={settings.advisers !== false} />
+          {tab === 'desk' ? <Desk s={s} act={act} advance={advance} onAim={() => setShowAim(true)} full={ent.fullUnlock} onSuccessor={() => { if (!ent.fullUnlock) { setPay('Unlock the Full Game to elect a successor and continue your papal dynasty.'); return false; } return true; }} onBump={() => { save(s); checkAch(s); bump(); }} goTab={setTab} advisers={settings.advisers !== false} />
             : tab === 'treasury' ? <Treasury s={s} act={act} bump={bump} />
             : tab === 'decrees' ? <Decrees s={s} act={act} full={ent.fullUnlock} onPay={(m) => setPay(m)} />
             : tab === 'faithful' ? <Faithful s={s} act={act} full={ent.fullUnlock} onPay={(m) => setPay(m)} onInfluence={() => setShowInf(true)} />
@@ -75,7 +77,7 @@ export default function App() {
         <ReportSheet s={s} visible={report} onClose={() => setReport(false)} />
         <InfluenceSheet s={s} visible={showInf} onClose={() => setShowInf(false)} />
       </View> : null}
-    <SettingsSheet visible={showSettings} onClose={() => setShowSettings(false)} settings={settings} upd={updSettings} full={ent.fullUnlock} onUnlock={() => { setShowSettings(false); setPay('Unlock everything Pontifex has to offer.'); }} onRestore={restore} onShare={doShare} onRate={rate} onQuick={() => { setShowSettings(false); setQs(0); }} counts={s ? P.discovery(s) : null} achCount={(settings.ach ?? []).length} onAch={() => { setShowSettings(false); setShowAch(true); }}
+    <SettingsSheet visible={showSettings} onClose={() => setShowSettings(false)} settings={settings} upd={updSettings} full={ent.fullUnlock} onUnlock={() => { setShowSettings(false); setPay('Unlock everything Pontifex has to offer.'); }} onRestore={restore} onShare={doShare} onRate={rate} onQuick={() => { setShowSettings(false); setQs(0); }} onAim={() => { setShowSettings(false); setShowAim(true); }} counts={s ? P.discovery(s) : null} achCount={(settings.ach ?? []).length} onAch={() => { setShowSettings(false); setShowAch(true); }}
       onNew={() => { setShowSettings(false); setScreen('setup'); }} onRenounce={() => { if (s) { P.renounce(s); save(s); bump(); setShowSettings(false); setTab('desk'); } }} inGame={screen === 'game' && !!s} />
     <Sheet visible={showAch} onClose={() => setShowAch(false)} title="Achievements" kicker={(settings.ach ?? []).length + ' of ' + ACHIEVEMENTS.length + ' earned · kept on this device'}>
       {ACHIEVEMENTS.map((a) => { const got = (settings.ach ?? []).includes(a.id); return <Row key={a.id} style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: t.border, opacity: got ? 1 : 0.55 }}><Icon name="star" size={20} color={got ? t.gold : t.border} /><View style={{ marginLeft: 10, flex: 1 }}><Body style={{ fontWeight: '800' }}>{a.title}</Body><Body sub>{a.desc}</Body></View>{got ? <Tag label="Earned" color={t.good} /> : null}</Row>; })}
@@ -96,11 +98,15 @@ export default function App() {
       <Btn testID="nudge-see" label="See the Full Game" onPress={() => { setNudge(null); setPay(''); }} />
       <Btn testID="nudge-later" label="Not now" kind="secondary" onPress={() => setNudge(null)} />
     </Sheet>
-    <Sheet visible={qs >= 0} onClose={() => { setQs(-1); updSettings({ seenQuickStart: true }); }} title={QUICK[Math.max(0, qs)].t} kicker={'Quick start ' + (Math.max(0, qs) + 1) + ' of 3 · ' + QUICK[Math.max(0, qs)].k}>
+    <Sheet visible={showAim} onClose={() => setShowAim(false)} title="The aim of the game" kicker="How to win">
+      <View testID="aim-sheet">{AIM_SECTIONS.map((x) => <View key={x.head} style={{ marginBottom: 14 }}><Kicker>{x.head}</Kicker><Body>{x.body}</Body>{x.paths ? AIM_PATHS().map((p) => <View key={p.id} style={{ marginTop: 8 }}><Text maxFontSizeMultiplier={1.6} style={{ fontSize: 15, fontWeight: '700', color: t.text }}>{p.title}</Text><Body sub style={{ fontSize: 13 }}>{p.desc}</Body></View>) : null}</View>)}</View>
+      <Btn testID="aim-close" label="Back to the game" onPress={() => setShowAim(false)} />
+    </Sheet>
+    <Sheet visible={qs >= 0} onClose={() => { setQs(-1); updSettings({ seenQuickStart: true }); }} title={QUICK[Math.max(0, qs)].t} kicker={'Quick start ' + (Math.max(0, qs) + 1) + ' of ' + QUICK.length + ' · ' + QUICK[Math.max(0, qs)].k}>
       <Body>{QUICK[Math.max(0, qs)].b}</Body>
       <Row style={{ marginTop: 12 }}>{QUICK.map((_, i) => <View key={i} style={{ width: 28, height: 6, borderRadius: 3, marginRight: 6, backgroundColor: i === qs ? t.accent : t.border }} />)}</Row>
-      <Btn testID="qs-next" label={qs >= 2 ? 'Begin my pontificate' : 'Next'} onPress={() => { if (qs >= 2) { setQs(-1); updSettings({ seenQuickStart: true }); } else setQs(qs + 1); }} />
-      {qs < 2 ? <Btn testID="qs-skip" label="Skip" kind="ghost" onPress={() => { setQs(-1); updSettings({ seenQuickStart: true }); }} /> : null}
+      <Btn testID="qs-next" label={qs >= QUICK.length - 1 ? 'Begin my pontificate' : 'Next'} onPress={() => { if (qs >= QUICK.length - 1) { setQs(-1); updSettings({ seenQuickStart: true }); } else setQs(qs + 1); }} />
+      {qs < QUICK.length - 1 ? <Btn testID="qs-skip" label="Skip" kind="ghost" onPress={() => { setQs(-1); updSettings({ seenQuickStart: true }); }} /> : null}
     </Sheet>
     {toastMsg ? <View pointerEvents="none" style={{ position: 'absolute', bottom: 90, left: 20, right: 20, backgroundColor: t.text, borderRadius: 10, padding: 14 }}><Text style={{ color: t.bg, fontWeight: '700', textAlign: 'center' }}>{toastMsg}</Text></View> : null}
   </SafeAreaView></ThemeCtx.Provider>;
@@ -112,7 +118,8 @@ function TitleScreen({ hasSave, onContinue, onNew, counts }: { hasSave: boolean;
     <View style={{ alignItems: 'center', marginBottom: 28 }}><Icon name="crest" size={64} color={t.gold} />
       <Text style={{ fontFamily: 'Georgia', fontSize: 40, fontWeight: '700', color: t.text, marginTop: 12 }}>Pontifex</Text>
       <Text style={{ fontSize: 13, letterSpacing: 2, color: t.gold, fontWeight: '700', marginTop: 4 }}>THE PAPAL DYNASTY</Text>
-      <Body sub style={{ textAlign: 'center', marginTop: 16 }}>Lead the Catholic Church one month at a time. Guide the faith, steady the Curia and carry the Gospel to the whole world.</Body></View>
+      <Body sub style={{ textAlign: 'center', marginTop: 16 }}>Lead the Catholic Church one month at a time. Guide the faith, steady the Curia and carry the Gospel to the whole world.</Body>
+      <Body style={{ textAlign: 'center', marginTop: 10, fontWeight: '700' }}>The aim: earn a historic triumph before the cardinals lose patience.</Body></View>
     <Counters counts={counts} showFound={hasSave} />
     {hasSave ? <Btn testID="continue" label="Continue pontificate" onPress={onContinue} /> : null}
     <Btn testID="new-game" label="Begin a new pontificate" kind={hasSave ? 'secondary' : 'primary'} onPress={onNew} />
@@ -134,11 +141,12 @@ function Setup({ full, onPay, onBack, onStart }: { full: boolean; onPay: (m: str
   </ScrollView>;
 }
 
-function Header({ s, onInspect, onSettings, onInfluence }: { s: PapalState; onInspect: (k: KpiId) => void; onSettings: () => void; onInfluence: () => void }) {
+function Header({ s, onInspect, onSettings, onAim, onInfluence }: { s: PapalState; onInspect: (k: KpiId) => void; onSettings: () => void; onAim: () => void; onInfluence: () => void }) {
   const t = useT(); const d = s.report?.deltas ?? {};
   return <View style={{ backgroundColor: t.head, borderBottomWidth: 1, borderBottomColor: t.border, paddingHorizontal: 12, paddingTop: 8, paddingBottom: 10 }}>
-    <Row><View style={{ flex: 1 }}><Text testID="date-label" style={{ fontSize: 17, fontWeight: '800', color: t.text }}>{P.dateLabel(s)}</Text><Text style={{ fontSize: 13, color: t.sub, fontFamily: 'Georgia' }}>{P.popeTitle(s.pope)} · age {s.pope.age}</Text></View>
-      <Pressable testID="influence" onPress={onInfluence} style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: t.pill, borderRadius: 18, paddingHorizontal: 12, height: 36, marginRight: 8 }}><Icon name="star" size={16} color={t.gold} /><Text style={{ marginLeft: 5, fontWeight: '800', color: t.text }}>{Math.floor(s.influence)}</Text><Text style={{ marginLeft: 4, fontSize: 12, color: t.good, fontWeight: '700' }}>+{P.influencePerMonth(s)}</Text></Pressable>
+    <Row><View style={{ flex: 1 }}><Text testID="date-label" numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.3} style={{ fontSize: 17, fontWeight: '800', color: t.text }}>{P.dateLabel(s)}</Text><Text numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.3} style={{ fontSize: 13, color: t.sub, fontFamily: 'Georgia' }}>{P.popeTitle(s.pope)} · age {s.pope.age}</Text></View>
+      <Pressable testID="influence" onPress={onInfluence} style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: t.pill, borderRadius: 18, paddingHorizontal: 12, minHeight: 36, marginRight: 4 }}><Icon name="star" size={16} color={t.gold} /><Text style={{ marginLeft: 5, fontWeight: '800', color: t.text }}>{Math.floor(s.influence)}</Text><Text style={{ marginLeft: 4, fontSize: 12, color: t.good, fontWeight: '700' }}>+{P.influencePerMonth(s)}</Text></Pressable>
+      <Pressable testID="aim-open" accessibilityRole="button" accessibilityLabel="How to win: the aim of the game" onPress={onAim} style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: t.pill, alignItems: 'center', justifyContent: 'center', marginRight: 2 }}><Text maxFontSizeMultiplier={1.2} style={{ fontSize: 17, fontWeight: '800', color: t.text }}>?</Text></Pressable>
       <Pressable testID="settings" accessibilityLabel="Settings" onPress={onSettings} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}><Icon name="menu" size={24} color={t.text} /></Pressable></Row>
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 8, marginHorizontal: -3 }}>{P.KPI_IDS.map((k) => { const v = s.kpi[k]; const dv = d[k] ?? 0; const low = k === 'treasury' ? v < 20 : v < 35;
       return <Pressable key={k} testID={'top-' + k} accessibilityLabel={P.KPI_INFO[k].label + ' ' + fmtKpi(k, v)} onPress={() => onInspect(k)} style={({ pressed }) => ({ width: '33.333%', padding: 3, opacity: pressed ? 0.75 : 1 })}>
@@ -199,7 +207,7 @@ function Counters({ counts, showFound }: { counts: P.Discovery; showFound: boole
       <Text style={{ fontSize: 11, fontWeight: '700', color: t.sub }}>{label}</Text></View>)}
   </View>;
 }
-function StrategyCards({ s, full, goTab }: { s: PapalState; full: boolean; goTab: (t: TabId) => void }) {
+function StrategyCards({ s, full, goTab, onAim }: { s: PapalState; full: boolean; goTab: (t: TabId) => void; onAim: () => void }) {
   const t = useT(); const [open, setOpen] = useState<string | null>(null); const b = P.blocs(s); const pm = P.pushMonths(s);
   const lockAt: Record<P.BlocId, number> = { curia: P.LOCK_LEVEL, faithful: P.APPROVAL_LOCK, powers: 30 };
   return <View>
@@ -210,8 +218,9 @@ function StrategyCards({ s, full, goTab }: { s: PapalState; full: boolean; goTab
         <Row style={{ justifyContent: 'space-between' }}><Body style={{ fontWeight: '700' }}>{P.BLOC_INFO[k].label}</Body><Text style={{ fontWeight: '800', color: b[k] < lockAt[k] ? t.bad : b[k] < lockAt[k] + 8 ? t.warn : t.text }}>{Math.round(b[k])}{b[k] < lockAt[k] ? ' · locking actions' : ''}</Text></Row>
         <Bar value={b[k]} color={b[k] < lockAt[k] ? t.bad : b[k] < lockAt[k] + 8 ? t.gold : t.good} height={6} />
         <Text style={{ fontSize: 12, color: t.sub, marginTop: 2 }}>{P.BLOC_INFO[k].desc}</Text></Pressable>)}</Card>
-    <Card testID="triumphs"><Kicker>Paths to triumph · how you win</Kicker>
+    <Card testID="triumphs"><Kicker>Your aim · paths to triumph</Kicker>
       <Body sub style={{ fontSize: 13 }}>Meet all four goals of one path and hold them for {P.TRIUMPH_HOLD} months in a row. No path can be held in your first {P.TRIUMPH_MIN_REIGN} months.{full ? '' : ' Most reigns need well beyond the free months to get there.'}</Body>
+      <Pressable testID="aim-link" accessibilityRole="button" onPress={onAim} style={{ minHeight: 40, justifyContent: 'center' }}><Text maxFontSizeMultiplier={1.6} style={{ color: t.accent, fontWeight: '700' }}>The full aim of the game ›</Text></Pressable>
       {P.TRIUMPHS.map((tr) => { const pr = P.triumphProgress(s, tr); return <Pressable key={tr.id} testID={'triumph-' + tr.id} onPress={() => setOpen(open === tr.id ? null : tr.id)} style={{ marginTop: 10 }}>
         <Row style={{ justifyContent: 'space-between' }}><Body style={{ fontWeight: '700', flex: 1 }}>{(s.triumphs ?? []).includes(tr.id) ? '★ ' : ''}{tr.title}</Body><Text style={{ fontWeight: '800', color: pr.met === pr.of ? t.good : t.sub }}>{pr.met}/{pr.of} goals{pr.held ? ' · ' + pr.held + '/' + P.TRIUMPH_HOLD + ' months' : ''}</Text></Row>
         <Bar value={pr.met === pr.of ? pr.held : pr.met} max={pr.met === pr.of ? P.TRIUMPH_HOLD : pr.of} height={6} color={pr.met === pr.of ? t.good : t.gold} />
@@ -220,7 +229,7 @@ function StrategyCards({ s, full, goTab }: { s: PapalState; full: boolean; goTab
   </View>;
 }
 
-function Desk({ s, act, advance, full, onSuccessor, onBump, goTab, advisers }: { s: PapalState; act: Act; advance: () => void; full: boolean; onSuccessor: () => boolean; onBump: () => void; goTab: (t: TabId) => void; advisers: boolean }) {
+function Desk({ s, act, advance, full, onSuccessor, onBump, goTab, advisers, onAim }: { onAim: () => void; s: PapalState; act: Act; advance: () => void; full: boolean; onSuccessor: () => boolean; onBump: () => void; goTab: (t: TabId) => void; advisers: boolean }) {
   const t = useT(); const c = P.canAdvance(s, full); const [pickName, setPickName] = useState<string>('Gregory'); const [cand, setCand] = useState(0);
   if (s.ended) { const cs = P.candidates(s); return <View>
     <Card testID="ended" style={s.ended.reason === 'triumph' ? { borderColor: t.gold, borderWidth: 2 } : undefined}><Kicker color={s.ended.reason === 'triumph' ? t.gold : t.accent}>{s.ended.reason === 'triumph' ? 'Triumph · Sede vacante' : 'Sede vacante'}</Kicker><H>{s.ended.text}</H><Body sub>Legacy score {P.legacyScore(s)} · {s.turn - s.pope.startTurn} month{s.turn - s.pope.startTurn === 1 ? '' : 's'} · {s.completed} objective{s.completed === 1 ? '' : 's'} · {s.stats.decrees} decrees</Body></Card>
@@ -233,6 +242,7 @@ function Desk({ s, act, advance, full, onSuccessor, onBump, goTab, advisers }: {
     <Pressable testID="next-month" accessibilityRole="button" onPress={advance} style={({ pressed }) => ({ backgroundColor: c.ok ? t.accent : t.card, borderWidth: c.ok ? 0 : 1, borderColor: t.border, borderRadius: 12, padding: 16, marginBottom: 14, opacity: pressed ? 0.85 : 1 })}>
       <Row><Icon name={c.ok ? 'arrow' : 'alert'} size={22} color={c.ok ? '#fff' : t.warn} /><View style={{ marginLeft: 10, flex: 1 }}><Text style={{ fontSize: 18, fontWeight: '800', color: c.ok ? '#fff' : t.text }}>{c.ok ? 'Advance Month' : c.reason === 'free' ? 'Unlock to continue' : c.text}</Text>
         <Text style={{ color: c.ok ? '#FBEFEF' : t.sub, fontSize: 13 }}>{c.ok ? 'Treasury ' + money(P.monthlyNet(s)) + ' a month · Influence +' + P.influencePerMonth(s) + (full ? '' : ' · ' + Math.max(0, P.FREE_MONTHS - s.turn) + ' free months left') : c.reason === 'pending' ? 'Choose an option on each card below' : 'Free edition complete'}</Text></View></Row></Pressable>
+    {s.turn - s.pope.startTurn < 3 ? <Card testID="aim-card" onPress={onAim} style={{ borderColor: t.gold, borderWidth: 2 }}><Kicker>Your aim</Kicker><Body>{AIM_SHORT}</Body><Text maxFontSizeMultiplier={1.6} style={{ color: t.accent, fontWeight: '700', marginTop: 6 }}>How to win ›</Text></Card> : null}
     {s.pending.map((p) => { const e = P.eventDef(p.id); const adv = advisers ? advice(s, p.id) : null; return <Card key={p.id} testID={'ev-' + p.id}>
       <Kicker color={t.accent}>{e.region ? P.REGION_INFO[e.region].name : 'Rome'} · Matter for decision</Kicker><H size={19}>{e.title}</H><Body>{e.text}</Body>
       {adv ? <View testID={'advice-' + p.id} style={{ marginTop: 10, borderLeftWidth: 3, borderLeftColor: t.gold, paddingLeft: 10 }}><Text style={{ fontSize: 12, fontWeight: '800', color: t.gold, letterSpacing: 0.5 }}>{adv.who.toUpperCase()} ADVISES</Text><Body sub>{adv.text}</Body></View> : null}
@@ -240,7 +250,7 @@ function Desk({ s, act, advance, full, onSuccessor, onBump, goTab, advisers }: {
         <Row style={{ justifyContent: 'space-between' }}><Text style={{ fontSize: 16, fontWeight: '700', color: t.text, flex: 1 }}>{ch.label}</Text>{adv && adv.choice === i ? <Tag label="Advised" color={t.gold} /> : null}</Row><FxChips fx={ch.fx} />{ch.follow ? <Text style={{ fontSize: 12, color: t.sub, marginTop: 4 }}>This story will return in a later month.</Text> : null}</Pressable>)}
     </Card>; })}
     {P.monthlyNet(s) < 0 && s.kpi.treasury < 40 ? <Card testID="deficit-warning" onPress={() => goTab('treasury')} style={{ borderColor: t.bad, borderWidth: 2 }}><Kicker color={t.bad}>Treasury warning</Kicker><Body>Spending exceeds income by €{Math.abs(P.monthlyNet(s))}m a month. Raise an income slider, trim spending or run a fundraiser in Treasury.</Body></Card> : null}
-    <StrategyCards s={s} full={full} goTab={goTab} />
+    <StrategyCards s={s} full={full} goTab={goTab} onAim={onAim} />
     <Card testID="objectives"><Kicker>Objectives</Kicker>{s.objectives.map((o) => { const d = P.OBJECTIVES.find((x) => x.id === o.id)!; const pr = P.objectiveProgress(s, o); return <View key={o.id} style={{ paddingVertical: 8 }}>
       <Row style={{ justifyContent: 'space-between' }}><Body style={{ flex: 1, fontWeight: '700' }}>{d.title}</Body><Text style={{ color: t.sub }}>{Math.round(pr.now)}/{pr.target}</Text></Row><Bar value={pr.now} max={pr.target} color={t.good} /><FxChips fx={d.reward} /></View>; })}</Card>
     <Card><Kicker>At a glance</Kicker>
@@ -388,7 +398,7 @@ function World({ s, act, full, onPay }: { s: PapalState; act: Act; full: boolean
   </View>;
 }
 
-function SettingsSheet(p: { counts: P.Discovery | null; visible: boolean; onClose: () => void; settings: Settings; upd: (x: Partial<Settings>) => void; full: boolean; onUnlock: () => void; onRestore: () => void; onShare: () => void; onRate: () => void; onQuick: () => void; onNew: () => void; onRenounce: () => void; inGame: boolean; achCount: number; onAch: () => void }) {
+function SettingsSheet(p: { counts: P.Discovery | null; visible: boolean; onClose: () => void; settings: Settings; upd: (x: Partial<Settings>) => void; full: boolean; onUnlock: () => void; onRestore: () => void; onShare: () => void; onRate: () => void; onQuick: () => void; onAim: () => void; onNew: () => void; onRenounce: () => void; inGame: boolean; achCount: number; onAch: () => void }) {
   const t = useT(); const [confirm, setConfirm] = useState(false);
   const Toggle = ({ label, v, k, id }: { label: string; v: boolean; k: keyof Settings; id: string }) => <Pressable testID={id} onPress={() => p.upd({ [k]: !v } as Partial<Settings>)} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48 }}><Body>{label}</Body><View style={{ width: 50, height: 30, borderRadius: 15, backgroundColor: v ? t.good : t.border, padding: 3, alignItems: v ? 'flex-end' : 'flex-start' }}><View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: '#fff' }} /></View></Pressable>;
   const Link = ({ label, onPress, id }: { label: string; onPress: () => void; id?: string }) => <Pressable testID={id} onPress={onPress} style={{ minHeight: 48, justifyContent: 'center', borderBottomWidth: 1, borderBottomColor: t.border }}><Row style={{ justifyContent: 'space-between' }}><Body>{label}</Body><Text style={{ color: t.sub, fontSize: 18 }}>›</Text></Row></Pressable>;
@@ -396,7 +406,7 @@ function SettingsSheet(p: { counts: P.Discovery | null; visible: boolean; onClos
     <Card><Kicker>Display</Kicker><Toggle id="toggle-dark" label="Vatican Night (dark mode)" v={p.settings.dark} k="dark" /><Toggle id="toggle-haptics" label="Haptics" v={p.settings.haptics} k="haptics" /><Toggle id="toggle-motion" label="Animations" v={p.settings.motion} k="motion" /><Toggle id="toggle-advisers" label="Adviser tips on each matter" v={p.settings.advisers !== false} k="advisers" /></Card>
     <Card><Kicker>Full Game</Kicker><Body sub>{p.full ? 'Thank you. The Full Game is unlocked.' : 'Free edition: the first ' + P.FREE_MONTHS + ' months of your pontificate.'}</Body>{!p.full ? <Btn label="Unlock Full Game" onPress={p.onUnlock} /> : null}<Btn kind="secondary" label="Restore Purchases" onPress={p.onRestore} /></Card>
     {p.counts ? <Card testID="settings-counters"><Kicker>Your dynasty has discovered</Kicker><Counters counts={p.counts} showFound /></Card> : null}
-    <Card><Kicker>Play</Kicker><Link id="achievements" label={'Achievements · ' + p.achCount + ' of ' + ACHIEVEMENTS.length} onPress={p.onAch} /><Link label="Replay quick start" onPress={p.onQuick} /><Link id="share" label="Share my pontificate" onPress={p.onShare} /><Link label="Rate Pontifex" onPress={p.onRate} />{p.inGame ? <Link label="Renounce the papacy (elect a successor)" onPress={() => setConfirm(true)} /> : null}<Link label="Begin a new pontificate" onPress={p.onNew} /></Card>
+    <Card><Kicker>Play</Kicker><Link id="achievements" label={'Achievements · ' + p.achCount + ' of ' + ACHIEVEMENTS.length} onPress={p.onAch} /><Link id="settings-aim" label="The aim of the game" onPress={p.onAim} /><Link label="Replay quick start" onPress={p.onQuick} /><Link id="share" label="Share my pontificate" onPress={p.onShare} /><Link label="Rate Pontifex" onPress={p.onRate} />{p.inGame ? <Link label="Renounce the papacy (elect a successor)" onPress={() => setConfirm(true)} /> : null}<Link label="Begin a new pontificate" onPress={p.onNew} /></Card>
     {confirm ? <Card><Body>Renounce now? Your pontificate ends and the conclave meets.</Body><Btn label="Yes, renounce" onPress={() => { setConfirm(false); p.onRenounce(); }} /><Btn kind="ghost" label="Cancel" onPress={() => setConfirm(false)} /></Card> : null}
     <Card><Kicker>Help and legal</Kicker><Link label="Privacy Policy" onPress={() => Linking.openURL(P.SUPPORT.privacyUrl)} /><Link label="Terms of Use" onPress={() => Linking.openURL(P.SUPPORT.termsUrl)} /><Link label={'Contact us · ' + P.SUPPORT.email} onPress={() => Linking.openURL('mailto:' + P.SUPPORT.email + '?subject=Pontifex')} />
       <Body sub style={{ fontSize: 12, marginTop: 8 }}>Pontifex is a work of fiction. Popes, cardinals and events in the game are invented. No ads, no tracking, no account needed.</Body></Card>

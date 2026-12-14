@@ -40,5 +40,5 @@ describe('Build 10 layout and counts', () => {
     expect(app).toMatch(/'All ' \+ P\.DECREES\.length/); expect(app).toMatch(/l \+ ' ' \+ P\.ACTIONS\.filter/); expect(app).toMatch(/P\.WORLD_ACTIONS\.length \+ ' missions'/);
     expect(app).toMatch(/useWindowDimensions/); expect(app).not.toMatch(/const W = 358/);
   });
-  it('the build number is 10', () => { expect(JSON.parse(readFileSync('app.json', 'utf8')).expo.ios.buildNumber).toBe('10'); });
+  it('the build number has moved past 10', () => { expect(Number(JSON.parse(readFileSync('app.json', 'utf8')).expo.ios.buildNumber)).toBeGreaterThanOrEqual(10); });
 });

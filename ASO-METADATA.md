@@ -1,4 +1,4 @@
-# PONTIFEX — App Store Connect metadata & ASO pack (Build 6)
+# PONTIFEX — App Store Connect metadata & ASO pack (Build 11)
 
 Updated 13 Dec 2026 (Build 7) to match ASO-CORRECTED-BUILD6.md. The earlier version of this file described the old 8-era engine, which Build 3 replaced with the Papal Desk. That content is not reachable in the shipped app, so every claim that came from it has been removed.
 
@@ -29,11 +29,15 @@ ASO rules applied:
 | Field | Value | Length |
 |---|---|---|
 | App Name | Pontifex: Pope Simulator | 24/30 |
-| Subtitle | Vatican Strategy Game | 21/30 |
-| Keywords (en-US & en-GB) | papal,catholic,cardinal,conclave,church,bishop,saint,politics,decision,dynasty,rome,pontiff,curia | 97/100 |
-| Promotional Text | Every month brings new matters: scandals, councils, disasters and conclaves. Your advisers counsel you, the papers judge you. Free to start, one-off unlock, no ads. | 164/170 |
+| Subtitle | Catholic Church Strategy Game | 29/30 |
+| Keywords (en-US & en-GB) | vatican,papal,papacy,cardinal,conclave,bishop,clergy,history,religion,leadership,politics,dynasty | 97/100 |
+| Promotional Text | Lead the Church, navigate crises and shape its future. Every month brings new matters, and the papers judge you. Free to start, one-off unlock, no ads. | 151/170 |
 
-**Why the subtitle changed:** "Pope" is already in the app name, so the old subtitle wasted indexed space. "Vatican Strategy Game" adds "vatican", "strategy" and "game" as indexed words, which frees the keyword field for "pontiff" and "curia".
+**Why the subtitle changed (14 Dec 2026, Build 11):** Tom's growth plan suggested "Catholic Church Strategy Simulator", which is 34 characters and over Apple's 30-character limit, so it cannot be pasted as written. "Catholic Church Strategy Game" is 29 and keeps the plan's intent. "Pope" and "Simulator" are already in the app name, so the subtitle adds the new indexed words "catholic", "church", "strategy" and "game". "Vatican" moves to the keyword field, joined by "papacy", "clergy", "history", "religion" and "leadership" from the plan's keyword ideas. The plan's keywords are untested ideas, so check them against App Store search results before the first submission.
+
+**Promotional text:** the plan's wording ("Lead the Church, navigate crises, shape its future and experience the challenges of papal leadership") is kept in spirit, shortened and ending with the free-to-start line. Promotional text can be edited at any time without a new build or review.
+
+**Game Center (14 Dec 2026):** not added. It needs the Game Center capability, which changes the app's entitlements and provisioning profile, plus a native module. That is the signing risk Tom ruled out, and Pontifex already has 24 in-game achievements and a legacy score. Revisit only if Tom approves a profile change.
 
 **Store brand note:** the in-app title stays *Pontifex: The Papal Dynasty*. The App Store name uses "Pope Simulator" because that is the highest-intent search phrase in this niche.
 
@@ -42,6 +46,7 @@ ASO rules applied:
 ## Full App Store description
 
 Lead the Catholic Church one month at a time.
+Your aim: earn a historic triumph. Choose one of five paths, meet its four goals and hold them for a year, without the cardinals losing patience.
 Every matter on your desk has a cost. Every decision is reported in the morning papers. Every pope is mortal.
 Free to start, with a one-off Full Game unlock. No ads, no subscriptions, no tracking.
 
