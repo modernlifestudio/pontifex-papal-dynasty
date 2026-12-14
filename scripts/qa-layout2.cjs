@@ -14,7 +14,7 @@ const fs = require('fs'); fs.mkdirSync(OUT, { recursive: true });
     if (MODE !== 'base' && !(S === Math.max(...SCALES))) continue;
     const tag = w + 'x' + h + (S > 1 ? '-x' + S : '') + (dark ? '-dark' : '');
     const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
-    const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(tag + ': ' + String(e)));
+    const p = await ctx.newPage(); p.setDefaultTimeout(10000); p.on('pageerror', (e) => errs.push(tag + ': ' + String(e)));
     if (S > 1) await p.addInitScript(SCALE_JS, S);
     const tid = (id) => p.getByTestId(id).last();
     const check = async (screen) => {
@@ -42,7 +42,7 @@ const fs = require('fs'); fs.mkdirSync(OUT, { recursive: true });
     const seed = async (fn, arg) => { await p.evaluate(fn, arg); };
     const open = async () => { await p.goto(URL); await p.waitForTimeout(1000); };
     const setSettings = async () => { await p.evaluate((d) => localStorage.setItem('pontifex.settings.v2', JSON.stringify({ dark: d, haptics: false, motion: false, seenQuickStart: true, advisers: true, ach: [] })), dark); };
-    const cont = async (tab) => { await open(); await tid('continue').click(); await p.waitForTimeout(400); if (tab) { await tid('tab-' + tab).click(); await p.waitForTimeout(300); } };
+    const cont = async (tab) => { await open(); await tid('continue').click().catch(async () => { await open(); await tid('continue').click(); }); await p.waitForTimeout(400); if (tab) { await tid('tab-' + tab).click(); await p.waitForTimeout(300); } };
     await open(); await p.evaluate(() => localStorage.clear()); await setSettings(); await open();
     if (MODE === 'base') {
       await check('title-new'); await tid('new-game').click(); await check('setup');
