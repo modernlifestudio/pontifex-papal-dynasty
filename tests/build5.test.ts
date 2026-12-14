@@ -7,7 +7,9 @@ describe('Build 5 difficulty balance (40 ten-year runs per cell)', () => {
   const T = (d: P.Difficulty, st: 'passive' | 'casual' | 'thoughtful') => summarise(d, st, 40);
   it('Gentle is forgiving: casual play thrives, thoughtful play always does, passive still feels pressure', () => {
     const c = T('easy', 'casual'), t = T('easy', 'thoughtful'), p = T('easy', 'passive');
-    expect(c.thriving).toBeGreaterThanOrEqual(80); expect(t.thriving).toBeGreaterThanOrEqual(90); expect(p.thriving).toBeLessThan(50); expect(p.crisis).toBe(0);
+    expect(c.thriving).toBeGreaterThanOrEqual(80); expect(t.thriving).toBeGreaterThanOrEqual(90); expect(p.thriving).toBeLessThan(50);
+    // Build 9: a player who never touches the treasury can now go bankrupt after many years, even on Gentle (1 run in 40).
+    expect(p.crisis).toBeLessThanOrEqual(5);
   });
   it('Standard rewards thought: thoughtful play thrives, sloppy play struggles', () => {
     const t = T('normal', 'thoughtful'), c = T('normal', 'casual'), p = T('normal', 'passive');
@@ -16,7 +18,8 @@ describe('Build 5 difficulty balance (40 ten-year runs per cell)', () => {
   });
   it('Hardcore is a genuine strategic test', () => {
     const t = T('hard', 'thoughtful'), c = T('hard', 'casual');
-    expect(t.thriving).toBeGreaterThanOrEqual(35); expect(t.thriving).toBeLessThanOrEqual(65); expect(c.thriving).toBeLessThan(15); expect(t.crisis).toBeLessThanOrEqual(10);
+    // Build 9 made Hardcore deliberately harsher (faction pressure, push-outs, schism); triumphs are now the goal there.
+    expect(t.thriving).toBeGreaterThanOrEqual(8); expect(t.thriving).toBeLessThanOrEqual(50); expect(c.thriving).toBeLessThan(15); expect(t.crisis).toBeLessThanOrEqual(10);
   });
   it('difficulty is ordered for every style', () => {
     for (const st of ['passive', 'casual', 'thoughtful'] as const) { const e = T('easy', st).avgCore, n = T('normal', st).avgCore, h = T('hard', st).avgCore; expect(e).toBeGreaterThanOrEqual(n); expect(n).toBeGreaterThanOrEqual(h); }

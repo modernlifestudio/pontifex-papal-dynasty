@@ -1,5 +1,5 @@
 // Full Game value prompts, modelled on Catholic Prayer Life: shown only at natural high points, strictly capped, never once unlocked.
-import { FREE_MONTHS, type PapalState } from './engine';
+import { FREE_MONTHS, DECREES, ACTIONS, WORLD_ACTIONS, TRIUMPHS, type PapalState } from './engine';
 
 export type NudgeId = 'year1' | 'milestone' | 'final6' | 'final1';
 export interface NudgeState { shown: NudgeId[]; lastTurn: number }
@@ -29,5 +29,7 @@ export const FULL_GAME_FEATURES: { title: string; body: string }[] = [
   { title: 'Unlimited pontificate', body: 'Play beyond the first ' + FREE_MONTHS + ' months, for as long as your Pope lives.' },
   { title: 'Conclave and papal dynasty', body: 'Elect a successor from three cardinals and build a line of popes.' },
   { title: 'Hardcore mode', body: 'A genuine strategic test: harsher crises, less Influence and a tougher Council.' },
+  { title: 'More strategy, more choices', body: DECREES.filter((d) => d.full).length + ' more decrees, ' + ACTIONS.filter((a) => a.full).length + ' more papal actions and ' + WORLD_ACTIONS.filter((w) => w.full).length + ' more world missions, each with its own trade-offs.' },
+  { title: TRIUMPHS.length + ' paths to triumph', body: 'Win by holding a path for a full year. Most reigns need far longer than the free months to get there.' },
   { title: 'Every future era and challenge', body: 'All future decrees, events and world missions as they arrive.' },
 ];

@@ -1,6 +1,7 @@
 // Pontifex Papal Desk content: decrees, pastoral actions, world actions, events and objectives. British English throughout.
 import { CHAIN_EVENTS } from './content-chains';
 import { CHAIN_EVENTS_2 } from './content-chains-2';
+import { DECREES_2, ACTIONS_2, WORLD_ACTIONS_2, STRATEGY_EVENTS } from './content-strategy';
 import type { Fx, DecreeDef, ActionDef, WorldActionDef, EventDef, ObjectiveDef, RegionId } from './types';
 
 const D = (id: string, cat: DecreeDef['cat'], kind: string, title: string, summary: string, inf: number, cost: number, months: number, fx: Fx, ongoing?: [number, Fx], tags: DecreeDef['cat'][] = []): DecreeDef => ({ id, cat, kind, title, summary, inf, cost, months, fx, ongoing: ongoing ? { months: ongoing[0], fx: ongoing[1] } : undefined, tags });
@@ -172,4 +173,5 @@ export const REGION_START: Record<RegionId, { strength: number; ties: number; fr
   mideast: { strength: 22, ties: 40, freedom: 30, pressure: 'persecution' },
 };
 
-EVENTS.push(...CHAIN_EVENTS, ...CHAIN_EVENTS_2);
+EVENTS.push(...CHAIN_EVENTS, ...CHAIN_EVENTS_2, ...STRATEGY_EVENTS);
+DECREES.push(...DECREES_2); ACTIONS.push(...ACTIONS_2); WORLD_ACTIONS.push(...WORLD_ACTIONS_2);

@@ -3,9 +3,9 @@
 Updated 13 Dec 2026 (Build 7) to match ASO-CORRECTED-BUILD6.md. The earlier version of this file described the old 8-era engine, which Build 3 replaced with the Papal Desk. That content is not reachable in the shipped app, so every claim that came from it has been removed.
 
 The numbers below come from the code: src/papal/content.ts, src/papal/content-chains.ts, src/papal/hook.ts and src/papal/engine.ts.
-- 152 matters for decision (48 original and 104 new), with 328 answers.
+- 188 matters for decision.
 - 11 multi-month story chains, with 29 follow-up chapters.
-- 41 decrees, 24 papal actions and 6 world missions.
+- 86 decrees, 36 papal actions and 18 world missions, plus 5 paths to triumph.
 - 16 objectives and 24 achievements.
 - 6 measures, 6 groups of the faithful and 6 world regions.
 - 5 income streams, 4 income sliders, 6 spending sliders and 5 fundraisers.
@@ -46,15 +46,16 @@ Every matter on your desk has a cost. Every decision is reported in the morning 
 Free to start, with a one-off Full Game unlock. No ads, no subscriptions, no tracking.
 
 **YOUR PAPAL DESK**
-- 152 matters for decision, from Vatican Bank scandals to earthquakes, apparitions, refugee crises and youth festivals.
+- 188 matters for decision, from Vatican Bank scandals to earthquakes, apparitions, refugee crises and youth festivals.
 - 11 story chains that return months later, so the consequences of your answers catch up with you.
 - A Curia adviser counsels you on every matter, and the morning papers react to every month.
 
 **GOVERN THE CHURCH**
 - Balance six measures: Faith, Treasury, Unity, Reach, Stability and Authority.
 - Keep six groups on side: laity, clergy, bishops, youth, the Global South and traditionalists.
-- Draft and promulgate 41 decrees across doctrine, charity, missions, Curia reform and peace.
-- 24 papal actions: apostolic journeys, canonisations, synods, audiences and Vatican events.
+- Draft and promulgate 86 decrees across doctrine, charity, missions, Curia reform and peace.
+- Win by holding one of five paths to triumph for a full year, or lose the cardinals' confidence and be gently asked to step aside.
+- 36 papal actions: apostolic journeys, canonisations, synods, audiences and Vatican events.
 
 **RUN THE VATICAN TREASURY**
 - Five income streams and a live balance sheet.

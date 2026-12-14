@@ -3,9 +3,9 @@
 **Why this file exists:** the Build 3 overhaul replaced the old 8-era engine with the Papal Desk. The live game (the one App.tsx actually loads) is set from 2029 onwards in 6 world regions. ASO-METADATA.md and the App Store Connect IAP description still advertise the old engine: "1,000+ decisions, 8 eras, 48 regions, 51 achievements, 8 scenarios, three save slots, 3,000 years". The shipped build has none of that. Under App Review Guideline 2.3.1 (accurate metadata), that copy risks rejection and 1-star "not as described" reviews. **Replace it with the text below before anyone submits.**
 
 Every number below comes from the code at this commit (src/papal/content.ts, content-chains.ts, hook.ts and engine.ts):
-- 152 matters for decision (48 original and 104 new), with 328 answers.
+- 188 matters for decision.
 - 11 multi-month story chains (29 follow-up chapters).
-- 41 decrees, 24 papal actions and 6 world missions.
+- 86 decrees, 36 papal actions and 18 world missions, plus 5 paths to triumph.
 - 16 objectives and 24 achievements.
 - 6 measures and 6 groups of the faithful.
 - 6 world regions.
@@ -40,15 +40,15 @@ Every matter on your desk has a cost. Every decision is reported in the morning 
 Free to start, with a one-off Full Game unlock. No ads, no subscriptions, no tracking.
 
 **YOUR PAPAL DESK**
-- 152 matters for decision, from Vatican Bank scandals to earthquakes, apparitions, refugee crises and youth festivals.
+- 188 matters for decision, from Vatican Bank scandals to earthquakes, apparitions, refugee crises and youth festivals.
 - 11 story chains that return months later, so the consequences of your answers catch up with you.
 - A Curia adviser counsels you on every matter, and the morning papers react to every month.
 
 **GOVERN THE CHURCH**
 - Balance six measures: Faith, Treasury, Unity, Reach, Stability and Authority.
 - Keep six groups on side: laity, clergy, bishops, youth, the Global South and traditionalists.
-- Draft and promulgate 41 decrees across doctrine, charity, missions, Curia reform and peace.
-- 24 papal actions: apostolic journeys, canonisations, synods, audiences and Vatican events.
+- Draft and promulgate 86 decrees across doctrine, charity, missions, Curia reform and peace.
+- 36 papal actions: apostolic journeys, canonisations, synods, audiences and Vatican events.
 
 **RUN THE VATICAN TREASURY**
 - Five income streams and a live balance sheet.

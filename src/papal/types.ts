@@ -12,9 +12,9 @@ export interface Finance { bonds: { left: number; pay: number }[]; savings: numb
 export type Difficulty = 'easy' | 'normal' | 'hard';
 export type StatId = 'decrees' | 'journeys' | 'synods' | 'canonisations' | 'world' | 'budgets' | 'actions';
 export interface Fx { k?: Partial<Record<KpiId, number>>; g?: Partial<Record<GroupId, number>>; inf?: number; region?: Partial<Record<RegionStat, number>>; regionId?: RegionId; age?: number }
-export interface DecreeDef { id: string; cat: DecreeCat; kind: string; title: string; summary: string; inf: number; cost: number; months: number; fx: Fx; ongoing?: { months: number; fx: Fx }; tags: DecreeCat[] }
-export interface ActionDef { id: string; kind: ActionKind; title: string; desc: string; inf: number; cost: number; cd: number; fx: Fx; months?: number[] }
-export interface WorldActionDef { id: string; title: string; desc: string; inf: number; cost: number; fx: Fx; needs?: Pressure }
+export interface DecreeDef { id: string; cat: DecreeCat; kind: string; title: string; summary: string; inf: number; cost: number; months: number; fx: Fx; ongoing?: { months: number; fx: Fx }; tags: DecreeCat[]; full?: boolean }
+export interface ActionDef { id: string; kind: ActionKind; title: string; desc: string; inf: number; cost: number; cd: number; fx: Fx; months?: number[]; full?: boolean }
+export interface WorldActionDef { id: string; title: string; desc: string; inf: number; cost: number; fx: Fx; needs?: Pressure; full?: boolean }
 export interface EventDef { id: string; title: string; text: string; choices: { label: string; fx: Fx; follow?: { id: string; months: number } }[]; chainOnly?: boolean; region?: RegionId; minTurn?: number; once?: boolean; fixedTurn?: number; minKpi?: [KpiId, number]; maxKpi?: [KpiId, number] }
 export interface ObjectiveDef { id: string; title: string; kpi?: [KpiId, number]; group?: [GroupId, number]; stat?: [StatId, number]; regionTies?: number; reward: Fx }
 export interface Region { strength: number; ties: number; freedom: number; pressure: Pressure }
@@ -33,5 +33,7 @@ export interface PapalState {
   objectives: { id: string; base: number }[]; stats: Record<StatId, number>; completed: number;
   history: Record<KpiId | 'approval', number[]>;
   report: { turn: number; deltas: Partial<Record<KpiId, number>>; drivers: Partial<Record<KpiId, Driver[]>>; lines: string[] } | null;
-  log: string[]; ended?: { reason: 'death' | 'crisis' | 'renounced'; text: string };
+  log: string[]; ended?: { reason: 'death' | 'crisis' | 'renounced' | 'pushed' | 'schism' | 'triumph'; text: string };
+  /** Build 9 strategy layer. free: the free edition is active (Full Game content locked). low/curiaLow: consecutive months under the push-out lines. triumph: months each win path has been held. */
+  free?: boolean; low?: number; curiaLow?: number; triumph?: Record<string, number>; triumphs?: string[]; codex?: { d: string[]; a: string[]; w: string[] };
 }

@@ -12,7 +12,7 @@ Lead the Catholic Church one month at a time. Advisers counsel you, the morning 
 **What makes it special (use these points):**
 - A genuine strategy game on a subject that is very rarely made well: leading the Church through budgets, decrees, a Curia that argues back, and a conclave that decides your successor.
 - A strong turn hook for mobile: the Papal Desk each month, an adviser on every matter, and a front page that reacts to what you did.
-- 152 authored matters and 11 branching story chains that come back months later, so choices have consequences.
+- 188 authored matters and 11 branching story chains that come back months later, so choices have consequences.
 - A real Treasury layer: five income streams, sliders, fundraisers and a Council vote on your budget.
 - Respectful, fictional, accessible: no ads, no timers, no subscriptions and no tracking.
 - Built for iPhone and iPad. Fully offline. Haptics for every choice. Light and dark ("Vatican Night") themes.

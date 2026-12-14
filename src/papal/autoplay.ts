@@ -2,7 +2,7 @@
 // Not used by the app at runtime. Bots use their own seeded generator so runs are reproducible.
 import * as P from './engine';
 
-export type Style = 'passive' | 'casual' | 'thoughtful';
+export type Style = 'passive' | 'casual' | 'thoughtful' | 'strategic';
 export const STYLES: Style[] = ['passive', 'casual', 'thoughtful'];
 export const DIFFICULTIES: P.Difficulty[] = ['easy', 'normal', 'hard'];
 const CORE: P.KpiId[] = ['faith', 'unity', 'reach', 'stability', 'authority'];
@@ -21,7 +21,22 @@ function value(s: P.PapalState, fx: P.Fx): number {
 
 /** A thoughtful human is good but not perfect: some matters misjudged, some months skipped. */
 export const THOUGHTFUL_SLIP = 0.2; export const THOUGHTFUL_BUSY = 0.25;
-export interface RunStats { submits: number; passes: number }
+export interface RunStats { submits: number; passes: number; path?: string }
+/** Build 9: a strategic player is a thoughtful player who also chases one path to triumph. */
+const FOCUS: Record<string, { k?: Partial<Record<P.KpiId, number>>; g?: Partial<Record<P.GroupId, number>>; region?: Partial<Record<'strength' | 'ties' | 'freedom', number>>; cat: P.DecreeDef['cat'] }> = {
+  unity: { k: { unity: 1.6 }, g: { trad: 1.6, bishops: 1.4 }, cat: 'doctrine' },
+  mission: { k: { reach: 1.4 }, region: { strength: 0.6, ties: 0.4 }, cat: 'missions' },
+  reform: { k: { stability: 1.4, authority: 1.2, treasury: 0.25 }, cat: 'curia' },
+  poor: { k: { faith: 1.3 }, g: { south: 1.4, laity: 1.4 }, cat: 'charity' },
+  peace: { k: { authority: 1.2 }, region: { freedom: 0.6, ties: 0.6 }, cat: 'peace' },
+};
+function focusValue(fx: P.Fx, path?: string): number {
+  const f = path ? FOCUS[path] : undefined; if (!f) return 0; let v = 0;
+  for (const [k, d] of Object.entries(fx.k ?? {}) as [P.KpiId, number][]) v += d * (f.k?.[k] ?? 0);
+  for (const [g, d] of Object.entries(fx.g ?? {}) as [P.GroupId, number][]) v += d * (f.g?.[g] ?? 0);
+  for (const [k, d] of Object.entries(fx.region ?? {})) v += (d ?? 0) * ((f.region as Record<string, number> | undefined)?.[k] ?? 0);
+  return v;
+}
 
 export function playMonth(s: P.PapalState, style: Style, r: () => number, st: RunStats) {
   // Events
@@ -29,9 +44,10 @@ export function playMonth(s: P.PapalState, style: Style, r: () => number, st: Ru
     if (style === 'passive') best = Math.floor(r() * e.choices.length);
     else if (style === 'casual') { if (r() < 0.45) best = Math.floor(r() * e.choices.length); else { let bv = -1e9; e.choices.forEach((c, i) => { const v = P.fxList(c.fx).reduce((a, x) => a + x.v, 0); if (v > bv) { bv = v; best = i; } }); } }
     else if (r() < THOUGHTFUL_SLIP) best = Math.floor(r() * e.choices.length); // even careful players misjudge some matters
-    else { let bv = -1e9; e.choices.forEach((c, i) => { const v = value(s, c.fx); if (v > bv) { bv = v; best = i; } }); }
+    else { let bv = -1e9; e.choices.forEach((c, i) => { const v = value(s, c.fx) + (style === 'strategic' ? focusValue(c.fx, st.path) : 0); if (v > bv) { bv = v; best = i; } }); }
     P.resolveEvent(s, p.id, best); }
   if (style === 'passive') return;
+  const val = (fx: P.Fx) => value(s, fx) + (style === 'strategic' ? focusValue(fx, st.path) : 0);
   if (style === 'casual') {
     // A casual player taps something every couple of months and starts a decree when the desk is empty.
     if (r() < 0.5) { const opts = P.ACTIONS.filter((a) => !P.actionStatus(s, a)); if (opts.length) P.doAction(s, opts[Math.floor(r() * opts.length)].id); }
@@ -58,24 +74,26 @@ export function playMonth(s: P.PapalState, style: Style, r: () => number, st: Ru
       st.submits++; if (P.submitBudget(s, r()).ok) st.passes++;
     }
   }
-  if (s.drafting.length < P.DECREE_CAP && s.kpi.treasury > 15) { let best: P.DecreeDef | null = null, bv = 0; for (const d of P.DECREES) { if (P.canDraft(s, d.id)) continue; const v = value(s, P.decreeForecast(d)) / (P.decreeCost(s, d).inf + 1); if (v > bv) { bv = v; best = d; } } if (best && bv > 0.6) P.startDraft(s, best.id); }
-  const acts = P.ACTIONS.filter((a) => !P.actionStatus(s, a) && (a.cost === 0 || s.kpi.treasury > a.cost + 20)).map((a) => ({ a, v: value(s, a.fx) / (a.inf + a.cost * 0.3 + 1) })).sort((x, y) => y.v - x.v);
+  if (s.drafting.length < P.DECREE_CAP && s.kpi.treasury > 15) { let best: P.DecreeDef | null = null, bv = 0; for (const d of P.DECREES) { if (P.canDraft(s, d.id)) continue; const v = (val(P.decreeForecast(d)) + (style === 'strategic' && FOCUS[st.path ?? '']?.cat === d.cat ? 2 : 0)) / (P.decreeCost(s, d).inf + 1); if (v > bv) { bv = v; best = d; } } if (best && bv > 0.6) P.startDraft(s, best.id); }
+  const acts = P.ACTIONS.filter((a) => !P.actionStatus(s, a) && (a.cost === 0 || s.kpi.treasury > a.cost + 20)).map((a) => ({ a, v: val(a.fx) / (a.inf + a.cost * 0.3 + 1) })).sort((x, y) => y.v - x.v);
   for (const { a, v } of acts.slice(0, 2)) if (v > 0.5 && s.influence > a.inf + 3) P.doAction(s, a.id);
-  if (s.kpi.treasury > 30) { const rid = [...P.REGION_IDS].sort((a, b) => s.regions[a].strength - s.regions[b].strength)[0]; for (const w of P.WORLD_ACTIONS) if (!P.worldStatus(s, rid, w.id) && s.influence > w.inf + 5) { P.doWorld(s, rid, w.id); break; } }
+  if (s.kpi.treasury > 30) { const rid = [...P.REGION_IDS].sort((a, b) => s.regions[a].strength - s.regions[b].strength)[0];
+    if (style === 'strategic') { const opts = P.WORLD_ACTIONS.filter((w) => !P.worldStatus(s, rid, w.id) && s.influence > w.inf + 5 && s.kpi.treasury > w.cost + 25).map((w) => ({ w, v: (val(w.fx) + focusValue({ region: w.fx.region }, st.path) + 0.3 * Object.values(w.fx.region ?? {}).reduce((a, x) => a + (x ?? 0), 0)) / (w.inf + w.cost * 0.3 + 1) })).sort((a, b) => b.v - a.v); if (opts[0] && opts[0].v > 0.3) P.doWorld(s, rid, opts[0].w.id); }
+    else for (const w of P.WORLD_ACTIONS) if (!P.worldStatus(s, rid, w.id) && s.influence > w.inf + 5) { P.doWorld(s, rid, w.id); break; } }
 }
 
-export interface Outcome { style: Style; difficulty: P.Difficulty; seed: number; months: number; ended: string; thriving: boolean; crisis: boolean; bankrupt: boolean; surplus: boolean; minTreasury: number; kpi: Record<P.KpiId, number>; approval: number; maxed: number; floored: number; submits: number; passes: number; avgCore: number }
+export interface Outcome { style: Style; difficulty: P.Difficulty; seed: number; months: number; ended: string; thriving: boolean; crisis: boolean; bankrupt: boolean; surplus: boolean; minTreasury: number; kpi: Record<P.KpiId, number>; approval: number; maxed: number; floored: number; submits: number; passes: number; avgCore: number; won: string; wonMonth: number }
 
 /** Thriving: still in office (or died peacefully) with sound books, an approving Church and healthy core measures. */
 export const THRIVE = { avg: 60, approval: 58, min: 35 };
-export function isThriving(s: P.PapalState) { const avg = CORE.reduce((a, k) => a + s.kpi[k], 0) / 5; return (!s.ended || s.ended.reason === 'death') && s.kpi.treasury >= 0 && P.approval(s) >= THRIVE.approval && avg >= THRIVE.avg && Math.min(...CORE.map((k) => s.kpi[k])) >= THRIVE.min; }
+export function isThriving(s: P.PapalState) { const avg = CORE.reduce((a, k) => a + s.kpi[k], 0) / 5; return (!s.ended || s.ended.reason === 'death' || s.ended.reason === 'triumph') && s.kpi.treasury >= 0 && P.approval(s) >= THRIVE.approval && avg >= THRIVE.avg && Math.min(...CORE.map((k) => s.kpi[k])) >= THRIVE.min; }
 
 export function simulate(seed: number, style: Style, difficulty: P.Difficulty, months = 120): Outcome {
-  const s = P.newGame({ name: 'Leo XV', origin: 'europe', trait: 'pastor', difficulty, seed }); const r = rng(seed * 31 + STYLES.indexOf(style)); const st: RunStats = { submits: 0, passes: 0 };
+  const s = P.newGame({ name: 'Leo XV', origin: 'europe', trait: 'pastor', difficulty, seed }); const r = rng(seed * 31 + STYLES.indexOf(style)); const st: RunStats = { submits: 0, passes: 0, path: P.TRIUMPHS[seed % P.TRIUMPHS.length].id };
   let m = 0, minT = s.kpi.treasury, debtMonths = 0;
   for (; m < months; m++) { playMonth(s, style, r, st); if (s.ended) break; P.advanceMonth(s); minT = Math.min(minT, s.kpi.treasury); if (s.kpi.treasury < 0) debtMonths++; if (s.ended) break; }
   const avg = CORE.reduce((a, k) => a + s.kpi[k], 0) / 5;
-  return { style, difficulty, seed, months: m, ended: s.ended?.reason ?? 'alive', thriving: isThriving(s), crisis: s.ended?.reason === 'crisis', bankrupt: debtMonths >= 6 || s.kpi.treasury < 0, surplus: s.kpi.treasury > 150, minTreasury: minT, kpi: { ...s.kpi }, approval: P.approval(s), maxed: CORE.filter((k) => s.kpi[k] >= 95).length, floored: CORE.filter((k) => s.kpi[k] <= 15).length, submits: st.submits, passes: st.passes, avgCore: avg };
+  return { style, difficulty, seed, months: m, ended: s.ended?.reason ?? 'alive', thriving: isThriving(s), crisis: s.ended?.reason === 'crisis', bankrupt: debtMonths >= 6 || s.kpi.treasury < 0, surplus: s.kpi.treasury > 150, minTreasury: minT, kpi: { ...s.kpi }, approval: P.approval(s), maxed: CORE.filter((k) => s.kpi[k] >= 95).length, floored: CORE.filter((k) => s.kpi[k] <= 15).length, submits: st.submits, passes: st.passes, avgCore: avg, won: s.ended?.reason === 'triumph' ? (s.triumphs ?? []).slice(-1)[0] ?? '' : '', wonMonth: s.ended?.reason === 'triumph' ? m + 1 : 0 };
 }
 
 export interface Summary { difficulty: P.Difficulty; style: Style; runs: number; thriving: number; crisis: number; bankrupt: number; surplus: number; budgetPass: number | null; avgCore: number; avgTreasury: number; avgApproval: number; maxedRuns: number; flooredRuns: number }
@@ -86,3 +104,13 @@ export function summarise(difficulty: P.Difficulty, style: Style, runs = 40, mon
     avgCore: Math.round(o.reduce((a, x) => a + x.avgCore, 0) / runs), avgTreasury: Math.round(o.reduce((a, x) => a + x.kpi.treasury, 0) / runs), avgApproval: Math.round(o.reduce((a, x) => a + x.approval, 0) / runs), maxedRuns: pct(o.filter((x) => x.maxed >= 2).length), flooredRuns: pct(o.filter((x) => x.floored >= 1).length) };
 }
 const pct2 = (a: number, b: number) => Math.round((a / b) * 100);
+
+/** Build 9: wins, time to win and how reigns end, over long reigns. */
+export interface WinSummary { difficulty: P.Difficulty; style: Style; runs: number; win: number; medianWinMonth: number | null; fastestWin: number | null; byPath: Record<string, number>; ended: Record<string, number> }
+export function winSummary(difficulty: P.Difficulty, style: Style, runs = 40, months = 240): WinSummary {
+  const o = Array.from({ length: runs }, (_, i) => simulate(i + 1, style, difficulty, months)); const pct = (n: number) => Math.round((n / runs) * 100);
+  const wins = o.filter((x) => x.won).map((x) => x.wonMonth).sort((a, b) => a - b); const byPath: Record<string, number> = {}; const ended: Record<string, number> = {};
+  for (const x of o) { if (x.won) byPath[x.won] = (byPath[x.won] ?? 0) + 1; ended[x.ended] = (ended[x.ended] ?? 0) + 1; }
+  for (const k of Object.keys(ended)) ended[k] = pct(ended[k]);
+  return { difficulty, style, runs, win: pct(wins.length), medianWinMonth: wins.length ? wins[Math.floor(wins.length / 2)] : null, fastestWin: wins.length ? wins[0] : null, byPath, ended };
+}

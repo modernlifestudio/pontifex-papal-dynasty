@@ -290,9 +290,11 @@ export function decreesLast12(s: PapalState) { return s.promulgated.filter((p) =
 export function decreeCost(s: PapalState, d: DecreeDef) { return { inf: d.inf + (decreesLast12(s) >= FATIGUE_LIMIT ? 2 : 0), cost: d.cost }; }
 export function canDraft(s: PapalState, id: string): string | null {
   const d = decree(id); if (!d) return 'Unknown decree.';
+  if (d.full && s.free) return 'Full Game decree 🔒';
   if (s.drafting.some((x) => x.id === id)) return 'Already being drafted.';
   if (s.promulgated.some((p) => p.id === id)) return 'Already promulgated in this pontificate.';
   if (s.drafting.length >= DECREE_CAP) return 'Your desk is full: ' + DECREE_CAP + ' decrees already in drafting.';
+  const cu = blocs(s).curia; if (cu < LOCK_LEVEL) return 'The Curia is stalling: Curia support ' + Math.round(cu) + ', needs ' + LOCK_LEVEL + '.';
   const c = decreeCost(s, d); if (s.influence < c.inf) return 'Needs ' + c.inf + ' Influence.'; if (s.kpi.treasury < c.cost) return 'Needs €' + c.cost + 'm.';
   return null;
 }
@@ -310,6 +312,8 @@ export function decreeForecast(d: DecreeDef): Fx { const k: Record<string, numbe
 
 // ---------- Actions ----------
 export function actionStatus(s: PapalState, a: ActionDef): string | null {
+  if (a.full && s.free) return 'Full Game 🔒';
+  const lk = actionLock(s, a); if (lk) return lk;
   const cd = s.cooldowns['a:' + a.id] ?? 0; if (cd > s.turn) return 'Available in ' + (cd - s.turn) + ' month' + (cd - s.turn === 1 ? '' : 's');
   if (a.months && !a.months.includes(monthOf(s))) return a.months.length > 1 ? 'Only in March or April' : 'Only in December';
   if (s.influence < a.inf) return 'Needs ' + a.inf + ' Influence'; if (s.kpi.treasury < a.cost) return 'Needs €' + a.cost + 'm';
@@ -319,10 +323,12 @@ const KIND_STAT: Partial<Record<ActionDef['kind'], StatId>> = { journey: 'journe
 export function doAction(s: PapalState, id: string): string | null {
   const a = action(id); const err = actionStatus(s, a); if (err) return err;
   s.influence = r1(s.influence - a.inf); s.kpi.treasury = r1(s.kpi.treasury - a.cost); applyFx(s, a.fx, a.title);
-  if (a.kind === 'canonisation') s.fin.feast = 2; s.cooldowns['a:' + id] = s.turn + a.cd; s.stats.actions++; const st = KIND_STAT[a.kind]; if (st) s.stats[st]++; log(s, a.title + '.'); return null;
+  if (a.kind === 'canonisation') s.fin.feast = 2; s.cooldowns['a:' + id] = s.turn + a.cd; s.stats.actions++; const st = KIND_STAT[a.kind]; if (st) s.stats[st]++; note(s, 'a', id); log(s, a.title + '.'); return null;
 }
 export function worldStatus(s: PapalState, rid: RegionId, wid: string): string | null {
   const w = WORLD_ACTIONS.find((x) => x.id === wid)!; const cd = s.cooldowns['w:' + rid + ':' + wid] ?? 0;
+  if (w.full && s.free) return 'Full Game 🔒';
+  if (s.regions[rid].ties < 15 && !OPEN_MISSIONS.includes(wid)) return 'Envoys refused: ties under 15';
   if (w.needs && s.regions[rid].pressure !== w.needs) return w.needs === 'persecution' ? 'Only where Christians are persecuted' : 'Only where secularism is rising';
   if (cd > s.turn) return 'Available in ' + (cd - s.turn) + ' month' + (cd - s.turn === 1 ? '' : 's');
   if (s.influence < w.inf) return 'Needs ' + w.inf + ' Influence'; if (s.kpi.treasury < w.cost) return 'Needs €' + w.cost + 'm'; return null;
@@ -330,7 +336,7 @@ export function worldStatus(s: PapalState, rid: RegionId, wid: string): string |
 export function doWorld(s: PapalState, rid: RegionId, wid: string): string | null {
   const err = worldStatus(s, rid, wid); if (err) return err; const w = WORLD_ACTIONS.find((x) => x.id === wid)!;
   s.influence = r1(s.influence - w.inf); s.kpi.treasury = r1(s.kpi.treasury - w.cost); applyFx(s, w.fx, w.title, rid);
-  s.cooldowns['w:' + rid + ':' + wid] = s.turn + 3; s.stats.world++; log(s, w.title + ': ' + REGION_INFO[rid].name + '.'); return null;
+  s.cooldowns['w:' + rid + ':' + wid] = s.turn + 3; s.stats.world++; note(s, 'w', wid); log(s, w.title + ': ' + REGION_INFO[rid].name + '.'); return null;
 }
 
 // ---------- Events ----------
@@ -382,9 +388,10 @@ export function advanceMonth(s: PapalState): { lines: string[] } {
   tickEconomy(s, add);
   const lvl = s.inc.invest; if (dipChance(lvl) > 0 && rand(s) < dipChance(lvl)) { const loss = r1(2 * (lvl - 2) + Math.max(0, s.kpi.treasury) * 0.01 * (lvl - 2)); add('treasury', -loss, 'Market dip on investments'); add('authority', -1, 'Market dip on investments'); s.fin.dips++; lines.push('Market dip: investments lost €' + loss + 'm'); log(s, 'A market dip cost the Vatican €' + loss + 'm.'); }
   maybeShock(s, lines);
+  factionPressure(s, add, lines);
   const inf = influencePerMonth(s); s.influence = clamp(r1(s.influence + inf), 0, 60);
   for (const x of s.drafting) x.left--;
-  for (const x of s.drafting.filter((x) => x.left <= 0)) { const d = decree(x.id); applyFx(s, d.fx, d.title); if (d.ongoing) s.ongoing.push({ label: d.title, left: d.ongoing.months, fx: d.ongoing.fx }); s.promulgated.push({ id: d.id, turn: s.turn }); s.stats.decrees++; lines.push('Promulgated: ' + d.title); log(s, 'Promulgated ' + d.title + '.'); }
+  for (const x of s.drafting.filter((x) => x.left <= 0)) { const d = decree(x.id); applyFx(s, d.fx, d.title); if (d.ongoing) s.ongoing.push({ label: d.title, left: d.ongoing.months, fx: d.ongoing.fx }); s.promulgated.push({ id: d.id, turn: s.turn }); s.stats.decrees++; note(s, 'd', d.id); lines.push('Promulgated: ' + d.title); log(s, 'Promulgated ' + d.title + '.'); }
   s.drafting = s.drafting.filter((x) => x.left > 0);
   for (const o of [...s.objectives]) { if (objProgress(s, o).done) { const d = OBJECTIVES.find((x) => x.id === o.id)!; applyFx(s, d.reward, d.title); s.completed++; s.objectives = s.objectives.filter((x) => x !== o); lines.push('Objective complete: ' + d.title); } }
   s.turn++; if (monthOf(s) === 0) s.pope.age++;
@@ -395,13 +402,18 @@ export function advanceMonth(s: PapalState): { lines: string[] } {
   pushHistory(s);
   // End of a pontificate
   const age = s.pope.age; const deathChance = age >= 76 ? (age - 75) * 0.0012 : 0;
-  if (rand(s) < deathChance) s.ended = { reason: 'death', text: popeTitle(s.pope) + ' has died peacefully at the age of ' + age + '. The bells of St Peter’s toll.' };
+  const won = trackTriumphs(s, lines); const pm = pushMonths(s); trackPressure(s, lines);
+  if (won) { s.triumphs = [...(s.triumphs ?? []), won.id]; s.ended = { reason: 'triumph', text: popeTitle(s.pope) + ' has achieved a historic triumph: ' + won.title + '. ' + won.epilogue }; }
+  else if (rand(s) < deathChance) s.ended = { reason: 'death', text: popeTitle(s.pope) + ' has died peacefully at the age of ' + age + '. The bells of St Peter’s toll.' };
+  else if ((s.low ?? 0) >= pm) s.ended = { reason: 'pushed', text: 'After ' + pm + ' months of falling support, the cardinals gently asked ' + popeTitle(s.pope) + ' to step aside, and he has resigned.' };
+  else if ((s.curiaLow ?? 0) >= pm) s.ended = { reason: 'pushed', text: 'With the Curia in open revolt for ' + pm + ' months, ' + popeTitle(s.pope) + ' has been persuaded to resign.' };
+  else if (s.groups.trad < 12 && s.kpi.unity < 30) s.ended = { reason: 'schism', text: 'Traditionalist bishops have broken away in schism. Heartbroken, ' + popeTitle(s.pope) + ' has resigned.' };
   else if (s.kpi.faith <= 8 || s.kpi.unity <= 8 || s.kpi.treasury < -60) s.ended = { reason: 'crisis', text: 'With the Church in crisis, ' + popeTitle(s.pope) + ' has renounced the papacy.' };
   if (!s.ended) drawEvents(s);
   return { lines };
 }
 export function renounce(s: PapalState) { s.ended = { reason: 'renounced', text: popeTitle(s.pope) + ' has freely renounced the papacy.' }; s.pending = []; }
-export function legacyScore(s: PapalState) { return Math.round((s.kpi.faith + s.kpi.unity + s.kpi.reach + s.kpi.stability + s.kpi.authority) / 5 + (s.turn - s.pope.startTurn) / 4 + s.completed * 3 + s.stats.decrees * 2); }
+export function legacyScore(s: PapalState) { return Math.round((s.kpi.faith + s.kpi.unity + s.kpi.reach + s.kpi.stability + s.kpi.authority) / 5 + (s.turn - s.pope.startTurn) / 4 + s.completed * 3 + s.stats.decrees * 2 + (s.ended?.reason === 'triumph' ? 50 : 0)); }
 export function candidates(s: PapalState): { name: string; origin: RegionId; trait: string; age: number }[] {
   const firsts = ['Matteo', 'Kwame', 'Luis', 'Jan', 'Joseph', 'Antonio', 'Emmanuel', 'Peter', 'Miguel', 'Francis', 'Charles', 'Pietro'], lasts = ['Cardinal Rossi', 'Cardinal Mensah', 'Cardinal Ortega', 'Cardinal Nowak', 'Cardinal Tagle-Cruz', 'Cardinal Bianchi', 'Cardinal Okafor', 'Cardinal Walsh'];
   const traits = Object.keys(TRAITS); const out = []; const seed = s.rng; let x = seed;
@@ -410,7 +422,7 @@ export function candidates(s: PapalState): { name: string; origin: RegionId; tra
 }
 export function successor(s: PapalState, c: { origin: RegionId; trait: string; age: number }, name: string) {
   s.popes.push({ name: s.pope.name, months: s.turn - s.pope.startTurn, legacy: legacyScore(s), reason: s.ended?.reason ?? 'renounced' });
-  s.pope = { name, age: c.age, origin: c.origin, trait: c.trait, startTurn: s.turn }; s.ended = undefined; s.influence = Math.max(s.influence, 10);
+  s.pope = { name, age: c.age, origin: c.origin, trait: c.trait, startTurn: s.turn }; s.ended = undefined; s.influence = Math.max(s.influence, 10); s.triumph = {}; s.low = 0; s.curiaLow = 0;
   for (const g of GROUP_IDS) s.groups[g] = r1((s.groups[g] + 55) / 2);
   for (const k of ['faith', 'unity', 'stability'] as KpiId[]) s.kpi[k] = Math.max(s.kpi[k], 25);
   if (s.kpi.treasury < 0) s.kpi.treasury = 10;
@@ -428,5 +440,76 @@ export function fxList(fx: Fx): { key: string; label: string; v: number }[] {
 }
 export function serialise(s: PapalState) { return JSON.stringify(s); }
 /** Upgrades saves from Build 3 and earlier with the Build 4 finance fields. */
-export function migrate(o: PapalState): PapalState { o.inc ??= { ...INCOME_BASE }; o.incDraft ??= { ...o.inc }; o.fin ??= { bonds: [], savings: 0, jubilee: 0, feast: 0, dips: 0 }; o.queued ??= []; return o; }
+export function migrate(o: PapalState): PapalState { o.inc ??= { ...INCOME_BASE }; o.incDraft ??= { ...o.inc }; o.fin ??= { bonds: [], savings: 0, jubilee: 0, feast: 0, dips: 0 }; o.queued ??= []; o.triumph ??= {}; o.triumphs ??= []; o.codex ??= { d: o.promulgated.map((p) => p.id), a: Object.keys(o.cooldowns).filter((k) => k.startsWith('a:')).map((k) => k.slice(2)), w: [...new Set(Object.keys(o.cooldowns).filter((k) => k.startsWith('w:')).map((k) => k.split(':')[2]))] }; return o; }
 export function deserialise(j: string | null): PapalState | null { if (!j) return null; try { const o = JSON.parse(j); return o && o.v === 1 && o.kpi && o.pope ? migrate(o) : null; } catch { return null; } }
+
+// ---------- Strategy layer (Build 9) ----------
+/** Below LOCK_LEVEL a power bloc starts locking actions. Approval under PUSH_LEVEL for pushMonths() in a row ends the reign. */
+export const LOCK_LEVEL = 30; export const APPROVAL_LOCK = 40; export const PUSH_LEVEL = 38; export const TRIUMPH_HOLD = 12; export const TRIUMPH_MIN_REIGN = 24;
+/** Win-path targets shift with difficulty; decree counts do not. */
+export function triumphTarget(s: PapalState, target: number) { return target <= 20 ? target : target + (s.difficulty === 'easy' ? 2 : s.difficulty === 'hard' ? 0 : 0); }
+export function pushMonths(s: PapalState) { return s.difficulty === 'easy' ? 9 : s.difficulty === 'hard' ? 4 : 6; }
+export type BlocId = 'curia' | 'faithful' | 'powers';
+export const BLOC_INFO: Record<BlocId, { label: string; desc: string }> = {
+  curia: { label: 'The Curia', desc: 'Clergy, bishops and Curia Unity. Under 35 resentment drains Unity. Under 30 the Curia stalls new decrees, synods and canonisations. Under 22 for too long, the cardinals revolt.' },
+  faithful: { label: 'The faithful', desc: 'Approval of the faithful. Under 45 collections fall. Under 40 journeys, audiences and Vatican events are cancelled. Under 38 for too long, the cardinals will gently ask you to step aside.' },
+  powers: { label: 'Secular powers', desc: 'Average diplomatic ties. Under 30 hostile governments unsettle the Vatican. In any region with ties under 15, most missions are refused.' },
+};
+export function blocs(s: PapalState): Record<BlocId, number> {
+  return { curia: r1((s.groups.clergy + s.groups.bishops + s.kpi.unity) / 3), faithful: r1(approval(s)), powers: r1(REGION_IDS.reduce((a, r) => a + s.regions[r].ties, 0) / REGION_IDS.length) };
+}
+const OPEN_MISSIONS = ['ties', 'quiet-diplomacy', 'relief', 'persecution', 'underground-church', 'recall-nuncio', 'concordat'];
+function actionLock(s: PapalState, a: ActionDef): string | null {
+  const b = blocs(s);
+  if ((a.kind === 'journey' || a.kind === 'audience' || a.kind === 'event') && b.faithful < APPROVAL_LOCK) return 'Cancelled: approval under ' + APPROVAL_LOCK + '%';
+  if ((a.kind === 'synod' || a.kind === 'canonisation') && b.curia < LOCK_LEVEL) return 'Curia stalling: support under ' + LOCK_LEVEL;
+  return null;
+}
+function factionPressure(s: PapalState, add: (k: KpiId, v: number, label: string) => void, lines: string[]) {
+  const b = blocs(s); const sc = s.difficulty === 'easy' ? 0.5 : 1;
+  if (b.curia < 35) { add('unity', -0.6 * sc, 'Curia resentment'); if (b.curia < LOCK_LEVEL) lines.push('The Curia is stalling your decrees'); }
+  if (b.faithful < 45) add('treasury', -1.5 * sc, 'Collections falling');
+  if (b.powers < 30) add('stability', -0.6 * sc, 'Hostile governments');
+}
+function trackPressure(s: PapalState, lines: string[]) {
+  const pm = pushMonths(s); s.low = approval(s) < PUSH_LEVEL ? (s.low ?? 0) + 1 : 0; s.curiaLow = blocs(s).curia < 22 ? (s.curiaLow ?? 0) + 1 : 0;
+  if ((s.low ?? 0) >= 2 && (s.low ?? 0) < pm) lines.push('Cardinals are urging you to resign: ' + s.low + ' of ' + pm + ' months under ' + PUSH_LEVEL + '% approval');
+  if ((s.curiaLow ?? 0) >= 2 && (s.curiaLow ?? 0) < pm) lines.push('The Curia is close to revolt: ' + s.curiaLow + ' of ' + pm + ' months');
+}
+const catDone = (s: PapalState, c: DecreeDef['cat']) => s.promulgated.filter((p) => decree(p.id)?.cat === c).length;
+const avgReg = (s: PapalState, k: 'strength' | 'ties' | 'freedom') => r1(REGION_IDS.reduce((a, r) => a + s.regions[r][k], 0) / REGION_IDS.length);
+export interface TriumphDef { id: string; title: string; desc: string; epilogue: string; conds: { label: string; now: (s: PapalState) => number; target: number }[] }
+export const TRIUMPHS: TriumphDef[] = [
+  { id: 'unity', title: 'Pope of Unity', desc: 'Heal the Church’s divisions without losing the traditionalists.', epilogue: 'The Church has rarely been so united.', conds: [
+    { label: 'Curia Unity', now: (s) => s.kpi.unity, target: 70 }, { label: 'Traditionalists', now: (s) => s.groups.trad, target: 50 }, { label: 'Bishops', now: (s) => s.groups.bishops, target: 64 }, { label: 'Approval', now: (s) => approval(s), target: 62 }] },
+  { id: 'mission', title: 'The Missionary Pope', desc: 'Carry the Gospel to every region of the world.', epilogue: 'The Church is stronger on every continent.', conds: [
+    { label: 'Global Reach', now: (s) => s.kpi.reach, target: 78 }, { label: 'Weakest region', now: (s) => Math.min(...REGION_IDS.map((r) => s.regions[r].strength)), target: 50 }, { label: 'Average ties', now: (s) => avgReg(s, 'ties'), target: 60 }, { label: 'Mission decrees', now: (s) => catDone(s, 'missions'), target: 6 }] },
+  { id: 'reform', title: 'The Reforming Pope', desc: 'Put the Vatican’s house in order, in its finances and its governance.', epilogue: 'Rome is honest, solvent and respected.', conds: [
+    { label: 'Stability', now: (s) => s.kpi.stability, target: 72 }, { label: 'Moral Authority', now: (s) => s.kpi.authority, target: 74 }, { label: 'Treasury €m', now: (s) => s.kpi.treasury, target: 100 }, { label: 'Curia decrees', now: (s) => catDone(s, 'curia'), target: 6 }] },
+  { id: 'poor', title: 'Pope of the Poor', desc: 'Make the Church a home for the poor, and keep the faith burning.', epilogue: 'The poor know the Church as their own.', conds: [
+    { label: 'Faith', now: (s) => s.kpi.faith, target: 75 }, { label: 'Global South', now: (s) => s.groups.south, target: 75 }, { label: 'Laity', now: (s) => s.groups.laity, target: 68 }, { label: 'Charity decrees', now: (s) => catDone(s, 'charity'), target: 6 }] },
+  { id: 'peace', title: 'The Peacemaker', desc: 'Win religious freedom and friendship between nations.', epilogue: 'Nations listen when Rome speaks of peace.', conds: [
+    { label: 'Average freedom', now: (s) => avgReg(s, 'freedom'), target: 66 }, { label: 'Average ties', now: (s) => avgReg(s, 'ties'), target: 63 }, { label: 'Moral Authority', now: (s) => s.kpi.authority, target: 72 }, { label: 'Peace decrees', now: (s) => catDone(s, 'peace'), target: 6 }] },
+];
+export function triumphProgress(s: PapalState, t: TriumphDef) { const met = t.conds.filter((c) => c.now(s) >= triumphTarget(s, c.target)).length; return { met, of: t.conds.length, held: s.triumph?.[t.id] ?? 0 }; }
+function trackTriumphs(s: PapalState, lines: string[]): TriumphDef | null {
+  s.triumph ??= {}; let won: TriumphDef | null = null;
+  const early = s.turn - s.pope.startTurn < TRIUMPH_MIN_REIGN;
+  for (const t of TRIUMPHS) { const ok = !early && t.conds.every((c) => c.now(s) >= triumphTarget(s, c.target)); const n = ok ? (s.triumph[t.id] ?? 0) + 1 : Math.max(0, (s.triumph[t.id] ?? 0) - 2); s.triumph[t.id] = n;
+    if (ok && n === 1) lines.push('Path to triumph open: ' + t.title + '. Hold it for ' + TRIUMPH_HOLD + ' months'); if (n >= TRIUMPH_HOLD && !won) won = t; }
+  return won;
+}
+function note(s: PapalState, k: 'd' | 'a' | 'w', id: string) { s.codex ??= { d: [], a: [], w: [] }; if (!s.codex[k].includes(id)) s.codex[k].push(id); }
+export interface Counter { n: number; total: number; locked: number }
+export interface Discovery { decrees: Counter; matters: Counter; actions: Counter; missions: Counter; triumphs: Counter }
+/** Content counters for the menu: what this dynasty has discovered, against everything in the game. */
+export function discovery(s: PapalState | null): Discovery {
+  const ev = new Set(EVENTS.map((e) => e.id)); const c = s?.codex ?? { d: [], a: [], w: [] };
+  return {
+    decrees: { n: c.d.length, total: DECREES.length, locked: DECREES.filter((d) => d.full).length },
+    matters: { n: s ? Object.keys(s.seen).filter((k) => ev.has(k)).length : 0, total: EVENTS.length, locked: 0 },
+    actions: { n: c.a.length, total: ACTIONS.length, locked: ACTIONS.filter((a) => a.full).length },
+    missions: { n: c.w.length, total: WORLD_ACTIONS.length, locked: WORLD_ACTIONS.filter((w) => w.full).length },
+    triumphs: { n: new Set(s?.triumphs ?? []).size, total: TRIUMPHS.length, locked: 0 },
+  };
+}
