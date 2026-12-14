@@ -43,15 +43,16 @@ export function Sheet({ visible, onClose, title, kicker, children }: { visible: 
       </View></View></Modal>;
 }
 /** History line (solid) with a dashed six-month trajectory. */
-export function Spark({ history, projection, width = 330, height = 120 }: { history: number[]; projection: number[]; width?: number; height?: number }) {
-  const t = useT(); const all = [...history, ...projection]; if (all.length < 2) return null;
+export function Spark({ history, projection, width: maxW = 330, height = 120 }: { history: number[]; projection: number[]; width?: number; height?: number }) {
+  // Fills the width of its card (up to maxW) so it can never run past the edge on a narrow phone.
+  const t = useT(); const [mw, setMw] = React.useState(maxW); const width = Math.max(120, Math.min(maxW, mw)); const all = [...history, ...projection]; if (all.length < 2) return null;
   const min = Math.min(...all) - 2, max = Math.max(...all) + 2; const n = all.length; const x = (i: number) => (i / (n - 1)) * (width - 10) + 5; const y = (v: number) => height - 8 - ((v - min) / (max - min || 1)) * (height - 16);
   const path = (vals: number[], off: number) => vals.map((v, i) => (i ? 'L' : 'M') + x(i + off).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
   const last = history.length - 1;
-  return <Svg width={width} height={height}><Line x1={0} x2={width} y1={height - 4} y2={height - 4} stroke={t.border} strokeWidth={1} />
+  return <View onLayout={(e) => setMw(Math.floor(e.nativeEvent.layout.width))} style={{ alignSelf: 'stretch' }}><Svg width={width} height={height}><Line x1={0} x2={width} y1={height - 4} y2={height - 4} stroke={t.border} strokeWidth={1} />
     <Path d={path(history, 0)} stroke={t.accent} strokeWidth={2.5} fill="none" />
     <Path d={path([history[last], ...projection], last)} stroke={t.gold} strokeWidth={2.5} strokeDasharray="6 5" fill="none" />
-    <Circle cx={x(last)} cy={y(history[last])} r={4} fill={t.accent} /></Svg>;
+    <Circle cx={x(last)} cy={y(history[last])} r={4} fill={t.accent} /></Svg></View>;
 }
 export const fmtKpi = (k: P.KpiId, v: number) => (k === 'treasury' ? '€' + Math.round(v) + 'm' : String(Math.round(v)));
 

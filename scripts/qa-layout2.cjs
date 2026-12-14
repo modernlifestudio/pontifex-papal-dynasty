@@ -32,6 +32,7 @@ const fs = require('fs'); fs.mkdirSync(OUT, { recursive: true });
           // text clipped vertically inside a fixed-height box
           if (el.scrollHeight > el.clientHeight + 3 && ['hidden', 'clip'].includes(getComputedStyle(el).overflowY) && el.clientHeight > 0) out.push('clipped-v: ' + txt);
         }
+        for (const el of Array.from(document.querySelectorAll('svg,img,canvas,[data-testid]'))) { const r = el.getBoundingClientRect(); if (!r.width || !r.height || hscroll(el)) continue; if (r.right > W + 1 || r.left < -1) out.push('wide element: ' + el.tagName + ' ' + (el.getAttribute('data-testid') || '') + ' right=' + Math.round(r.right)); }
         const de = document.documentElement; if (de.scrollWidth > de.clientWidth + 1) out.push('page scrolls sideways (' + de.scrollWidth + ' > ' + de.clientWidth + ')');
         return Array.from(new Set(out));
       });
@@ -48,7 +49,7 @@ const fs = require('fs'); fs.mkdirSync(OUT, { recursive: true });
       for (const k of ['trait-', 'origin-']) { for (const el of await p.locator('[data-testid^="' + k + '"]').all()) { await el.click().catch(() => {}); } await check('setup-' + k); }
       await tid('start').click(); await p.waitForTimeout(300); await p.evaluate(() => { const k = 'pontifex.settings.v2'; const s = JSON.parse(localStorage.getItem(k) || '{}'); s.seenQuickStart = false; localStorage.setItem(k, JSON.stringify(s)); });
       for (let i = 0; i < 6; i++) { await check('quickstart-' + i); if (await p.getByTestId('qs-next').count()) await tid('qs-next').click().catch(() => {}); else break; await p.waitForTimeout(200); }
-      await setSettings(); await cont(); await check('desk');
+      await setSettings(); await cont(); await check('desk'); await tid('aim-open').click().catch(() => {}); await check('aim-sheet'); await tid('aim-close').click().catch(() => {}); await tid('settings').click().catch(() => {}); await tid('settings-aim').click().catch(() => {}); await check('aim-sheet-from-settings');
       for (const id of ['triumph-unity', 'triumph-mission', 'triumph-reform', 'triumph-poor', 'triumph-peace']) await tid(id).click().catch(() => {}); await check('desk-triumphs-open');
       await tid('influence').click().catch(() => {}); await check('influence-sheet');
       await cont(); for (const k of ['faith', 'treasury', 'unity', 'reach', 'stability', 'authority']) { await tid('top-' + k).click().catch(() => {}); await check('inspector-' + k); await tid('sheet-close').click().catch(() => {}); }
@@ -72,12 +73,12 @@ const fs = require('fs'); fs.mkdirSync(OUT, { recursive: true });
     }
     if (MODE === 'events') {
       const ids = await (async () => JSON.parse(fs.readFileSync(OUT + '/ids.json', 'utf8')).events)(); let i = 0;
-      await cont(); // creates save
+      await tid('new-game').click(); await tid('start').click(); await p.waitForTimeout(600); // creates the save
       for (const id of ids) { if ((i++ % sn) !== sk) continue; await seed((e) => { const k = 'pontifex.desk.v1'; const s = JSON.parse(localStorage.getItem(k)); s.pending = [{ id: e }]; s.ended = undefined; localStorage.setItem(k, JSON.stringify(s)); }, id); await cont(); await check('event-' + id); }
     }
     if (MODE === 'items') {
       const ids = JSON.parse(fs.readFileSync(OUT + '/ids.json', 'utf8')); let i = 0;
-      await cont('decrees'); for (const id of ids.decrees) { if ((i++ % sn) !== sk) continue; const el = p.getByTestId('dec-' + id); await el.scrollIntoViewIfNeeded().catch(() => {}); await el.click().catch(() => {}); await check('decree-' + id); await tid('sheet-close').click().catch(() => {}); }
+      await tid('new-game').click(); await tid('start').click(); await p.waitForTimeout(600); await cont('decrees'); for (const id of ids.decrees) { if ((i++ % sn) !== sk) continue; const el = p.getByTestId('dec-' + id); await el.scrollIntoViewIfNeeded().catch(() => {}); await el.click().catch(() => {}); await check('decree-' + id); await tid('sheet-close').click().catch(() => {}); }
     }
     await ctx.close();
   }
