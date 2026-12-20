@@ -24,9 +24,9 @@ describe('Build 11: layout safety nets', () => {
   it('Dynamic Type is capped for every text, and the quick start no longer hard-codes its length', () => {
     expect(readFileSync('index.ts', 'utf8')).toMatch(/maxFontSizeMultiplier: 1\.6/); expect(app).not.toMatch(/ of 3 · /); expect(app).toMatch(/QUICK\.length/);
   });
-  it('the build number is 11', () => { expect(JSON.parse(readFileSync('app.json', 'utf8')).expo.ios.buildNumber).toBe('11'); });
-  it('supports no Game Center entitlement or native module (signing profile stays unchanged)', () => {
-    const j = JSON.parse(readFileSync('app.json', 'utf8')); expect(JSON.stringify(j)).not.toMatch(/game-center|gamecenter/i); expect(JSON.stringify(JSON.parse(readFileSync('package.json', 'utf8')).dependencies)).not.toMatch(/game-center|gamecenter/i);
+  it('the build number is 12', () => { expect(JSON.parse(readFileSync('app.json', 'utf8')).expo.ios.buildNumber).toBe('12'); });
+  it('enables the Game Center entitlement and local native module', () => {
+    const j = JSON.parse(readFileSync('app.json', 'utf8')); expect(j.expo.ios.entitlements['com.apple.developer.game-center']).toBe(true); expect(readFileSync('modules/game-center/expo-module.config.json', 'utf8')).toContain('GameCenterModule');
   });
 });
 
