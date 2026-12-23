@@ -431,7 +431,7 @@ export function successor(s: PapalState, c: { origin: RegionId; trait: string; a
   s.drafting = []; s.promulgated = []; s.pending = []; s.objectives = []; s.negotiation = { used: [], bonus: 0 }; s.draft = { ...s.levers }; s.incDraft = { ...s.inc };
   applyFx(s, TRAITS[c.trait]?.fx ?? {}); fillObjectives(s); s.seen['first-blessing'] = -99; s.pending.push({ id: 'first-blessing' }); log(s, popeTitle(s.pope) + ' elected.');
 }
-export function shareCard(s: PapalState) { return { title: 'My Pontifex pontificate', text: popeTitle(s.pope) + ' · ' + dateLabel(s) + '\nFaith ' + Math.round(s.kpi.faith) + ' · Unity ' + Math.round(s.kpi.unity) + ' · Reach ' + Math.round(s.kpi.reach) + ' · Authority ' + Math.round(s.kpi.authority) + '\nLegacy score ' + legacyScore(s) + '. Can you guide the Church better? Pontifex: The Papal Dynasty on the App Store.' }; }
+export function shareCard(s: PapalState) { return { title: 'My Pontifex pontificate', text: popeTitle(s.pope) + ' · ' + dateLabel(s) + '\nFaith ' + Math.round(s.kpi.faith) + ' · Unity ' + Math.round(s.kpi.unity) + ' · Reach ' + Math.round(s.kpi.reach) + ' · Authority ' + Math.round(s.kpi.authority) + '\nLegacy score ' + legacyScore(s) + '. Can you guide the Church better? Pontifex: The Papal Dynasty on the App Store: https://apps.apple.com/app/id6846537971' }; }
 export function fxList(fx: Fx): { key: string; label: string; v: number }[] {
   const out: { key: string; label: string; v: number }[] = [];
   for (const [k, v] of Object.entries(fx.k ?? {}) as [KpiId, number][]) if (v) out.push({ key: k, label: KPI_INFO[k].short, v });
