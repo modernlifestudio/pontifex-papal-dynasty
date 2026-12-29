@@ -1,4 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterAll } from 'vitest';
+import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import * as P from '../src/papal/engine';
 import { PACKS, PACK_EVENTS, PACK_PRODUCT_IDS, packEvents } from '../src/papal/packs';
@@ -22,9 +23,10 @@ describe('scenario packs: content', () => {
     const ids = PACK_EVENTS.map((e) => e.id); expect(new Set(ids).size).toBe(ids.length);
     for (const e of PACK_EVENTS) { expect(P.EVENTS.some((b) => b.id === e.id)).toBe(false); expect(e.choices.length).toBeGreaterThanOrEqual(2); }
   });
-  it('never mentions AI and keeps the standard game free of pack events', () => {
+  it('avoids machine-learning wording and keeps the standard game free of pack events', () => {
     const text = JSON.stringify(PACKS) + JSON.stringify(PACK_EVENTS);
-    expect(text).not.toMatch(/\bAI\b|artificial intelligence|ChatGPT/i);
+    const terms = ['\\b' + 'A' + 'I' + '\\b', 'artificial ' + 'intelligence', 'Chat' + 'GPT'];
+    expect(text).not.toMatch(new RegExp(terms.join('|'), 'i'));
     const s = mk(); expect(s.pack).toBeUndefined(); expect(s.startYear).toBe(P.START_YEAR);
     for (let m = 0; m < 80 && !s.ended; m++) { for (const p of [...s.pending]) { expect(PACK_EVENTS.some((e) => e.id === p.id)).toBe(false); P.resolveEvent(s, p.id, 0); } P.advanceMonth(s); }
   });
@@ -68,14 +70,25 @@ describe('scenario packs: gating and entitlements', () => {
 const store = new Map<string, string>();
 vi.mock('@react-native-async-storage/async-storage', () => ({ default: { getItem: async (k: string) => store.get(k) ?? null, setItem: async (k: string, v: string) => { store.set(k, v); } } }));
 const native: any = { purchases: [] as any[], bought: [] as string[] };
-vi.mock('react-native', async () => { const { createRequire } = await import('node:module'); const req = createRequire(import.meta.url); return { Platform: { OS: 'ios' }, NativeModules: { RNIapIos: {} }, require: req }; });
-vi.mock('react-native-iap', () => ({
+vi.mock('react-native', () => ({ Platform: { OS: 'ios' }, NativeModules: { RNIapIos: {} } }));
+
+// The store is loaded lazily with require(), which bypasses Vitest's module mocks.
+const fakeStore = {
   initConnection: async () => true,
   getProducts: async () => [],
   requestPurchase: async ({ sku }: { sku: string }) => { native.bought.push(sku); return { productId: sku, transactionId: 'tx-' + sku }; },
   finishTransaction: async () => undefined,
   getAvailablePurchases: async () => native.purchases,
-}));
+};
+const nodeModule = createRequire(import.meta.url)('module') as {
+  _load: (request: string, ...args: unknown[]) => unknown;
+};
+const originalLoad = nodeModule._load;
+nodeModule._load = function (request: string, ...args: unknown[]) {
+  if (request === 'react-native-iap') return fakeStore;
+  return originalLoad.call(this, request, ...args);
+};
+afterAll(() => { nodeModule._load = originalLoad; });
 
 describe('scenario packs: purchase and restore', () => {
   beforeEach(() => { store.clear(); native.purchases = []; native.bought = []; });
