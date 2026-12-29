@@ -1,13 +1,17 @@
 # Pontifex: App Privacy answers (App Store Connect > App Privacy)
 
-**Do you or your third-party partners collect data from this app?** No. Choose "Data Not Collected".
+**Do you or your third-party partners collect data from this app?** Yes, optionally.
 
-Evidence from the code at this commit:
-- No analytics, advertising, attribution or crash-reporting SDK in package.json (dependencies are Expo, React Native, AsyncStorage, expo-haptics, expo-file-system, expo-document-picker, expo-sharing, react-native-svg, react-native-safe-area-context and react-native-iap).
-- Saves, settings and achievements are written only to on-device AsyncStorage.
-- The only network traffic is StoreKit for the in-app purchase. Apple handles it and no purchase data is sent to us.
-- The app has no account, no identifiers and no tracking. `NSPrivacyTracking` is false and `NSPrivacyCollectedDataTypes` is empty in the privacy manifest in app.json.
+Answer from 1.0.3: **Contact Info → Email Address**, **Linked to You**, **Developer's Advertising or Marketing**. **Not used for tracking.** This applies even though email sign-up is optional.
 
-**Tracking:** No. **Privacy Policy URL:** https://modernlife.studio/pontifex-privacy-policy/ (published 13 Dec 2026; covers Pontifex only).
+Evidence from the code:
+- No analytics, advertising, attribution or crash-reporting SDK in package.json.
+- Saves, settings, achievements and on-device usage events are written only to on-device AsyncStorage.
+- Optional email sign-up sends the email address to the Modern Life Substack (modernlifemagazine.substack.com), directly or through its subscription page, to send new prayers, games and updates. The app does not store the email address or write it to analytics; it stores only subscription and dismissal settings and related usage events.
+- If the player connects Game Center, achievements and scores are reported to Apple Game Center.
+- StoreKit handles the in-app purchase. Apple handles it and no purchase data is sent to us.
+- The app has no account and no tracking. `NSPrivacyTracking` is false. The privacy manifest in app.json declares `NSPrivacyCollectedDataTypeEmailAddress`, linked to the user, not used for tracking, with purpose `NSPrivacyCollectedDataTypePurposeDeveloperAdvertising`.
+
+**Tracking:** No. **Privacy Policy URL:** https://modernlife.studio/pontifex-privacy-policy/ (covers Pontifex only; updated 29 Dec 2026).
 
 Privacy manifest (app.json) declares required-reason APIs: UserDefaults CA92.1; File timestamp C617.1, 0A2A.1, 3B52.1; System boot time 35F9.1; Disk space E174.1, 85F4.1.
