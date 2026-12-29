@@ -21,7 +21,7 @@ describe('entitlements: free vs full game', () => {
   });
   it('entitlements parse safely', () => {
     expect(G.parseEntitlements(null).fullUnlock).toBe(false); expect(G.parseEntitlements('not json').fullUnlock).toBe(false); expect(G.parseEntitlements('{"fullUnlock":"yes"}').fullUnlock).toBe(false);
-    const round = G.parseEntitlements(JSON.stringify(G.grantFullUnlock('restore', 'abc', 9))); expect(round).toEqual({ packs: [], fullUnlock: true, source: 'restore', updatedAt: 9, transactionId: 'abc' });
+    const round = G.parseEntitlements(JSON.stringify(G.grantFullUnlock('restore', 'abc', 9))); expect(round).toEqual({ packs: [], audienceArchive: false, fullUnlock: true, source: 'restore', updatedAt: 9, transactionId: 'abc' });
   });
 });
 

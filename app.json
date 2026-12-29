@@ -3,13 +3,13 @@
     "name": "Pontifex: The Papal Dynasty",
     "slug": "pontifex-papal-dynasty",
     "owner": "modern-life-studio",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "orientation": "default",
     "userInterfaceStyle": "light",
     "ios": {
       "bundleIdentifier": "com.modernlife.pontifex",
       "supportsTablet": true,
-      "buildNumber": "15",
+      "buildNumber": "16",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       },

@@ -6,7 +6,7 @@ export const AUDIENCE_ARCHIVE_PRODUCT_ID = 'com.modernlife.pontifex.audience.arc
 export const AUDIENCE_ARCHIVE_FALLBACK_PRICE = '£0.99';
 export const AUDIENCE_LEADERBOARD_ID = 'pontifex_daily_audience';
 /** First day of Daily Audience. Earlier dates are not part of the archive. */
-export const AUDIENCE_EPOCH = '2027-01-01';
+export const AUDIENCE_EPOCH = '2026-12-01';
 export const AUDIENCE_KEY = 'pontifex.audience.v1';
 
 export type AudienceLocale = 'en-GB' | 'en-US';
