@@ -27,6 +27,7 @@ export function markNudge(n: NudgeState, id: NudgeId, turn: number): NudgeState 
 /** The value list on the Full Game screen. */
 export const FULL_GAME_FEATURES: { title: string; body: string }[] = [
   { title: 'Unlimited pontificate', body: 'Play beyond the first ' + FREE_MONTHS + ' months, for as long as your Pope lives.' },
+  { title: 'Found a religious order', body: 'Choose its charism, name and patron. Your order grows through the papacy and shapes events and outcomes.' },
   { title: 'Conclave and papal dynasty', body: 'Elect a successor from three cardinals and build a line of popes.' },
   { title: 'Hardcore mode', body: 'A genuine strategic test: harsher crises, less Influence and a tougher Council.' },
   { title: 'More strategy, more choices', body: DECREES.filter((d) => d.full).length + ' more decrees, ' + ACTIONS.filter((a) => a.full).length + ' more papal actions and ' + WORLD_ACTIONS.filter((w) => w.full).length + ' more world missions, each with its own trade-offs.' },

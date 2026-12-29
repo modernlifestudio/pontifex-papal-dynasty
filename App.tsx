@@ -25,6 +25,8 @@ import * as AUD from './src/papal/audience';
 import * as END from './src/papal/endings';
 import { syncEndingAchievements } from './src/ui/gameCenter';
 import { EndingsGalleryScreen } from './src/ui/EndingsGallery';
+import { ReligiousOrderCard } from './src/ui/ReligiousOrder';
+import * as ORD from './src/papal/orders';
 import { submitAudienceScore, flushAudienceScore } from './src/ui/gameCenter';
 import { advice, pressHeadlines, newAchievements, ACHIEVEMENTS } from './src/papal/hook';
 import * as GR from './src/ui/growth';
@@ -512,11 +514,12 @@ function Desk({ s, act, advance, full, onSuccessor, onBump, onConclave, goTab, a
     <Pressable testID="next-month" accessibilityRole="button" onPress={advance} style={({ pressed }) => ({ backgroundColor: c.ok ? t.accent : t.card, borderWidth: c.ok ? 0 : 1, borderColor: t.border, borderRadius: 12, padding: 16, marginBottom: 14, opacity: pressed ? 0.85 : 1 })}>
       <Row><Icon name={c.ok ? 'arrow' : 'alert'} size={22} color={c.ok ? '#fff' : t.warn} /><View style={{ marginLeft: 10, flex: 1 }}><Text style={{ fontSize: 18, fontWeight: '800', color: c.ok ? '#fff' : t.text }}>{c.ok ? 'Advance Month' : c.reason === 'free' ? 'Unlock to continue' : c.text}</Text>
         <Text style={{ color: c.ok ? '#FBEFEF' : t.sub, fontSize: 13 }}>{c.ok ? 'Treasury ' + money(P.monthlyNet(s)) + ' a month · Influence +' + P.influencePerMonth(s) + (full ? '' : ' · ' + Math.max(0, P.FREE_MONTHS - s.turn) + ' free months left') : c.reason === 'pending' ? 'Choose an option on each card below' : 'Free edition complete'}</Text></View></Row></Pressable>
-    {s.pending.map((p) => { const e = P.eventDef(p.id); const adv = advisers ? advice(s, p.id) : null; return <Card key={p.id} testID={'ev-' + p.id}>
-      <Kicker color={t.accent}>{e.region ? P.REGION_INFO[e.region].name : 'Rome'} · Matter for decision</Kicker><H size={19}>{e.title}</H><Body>{e.text}</Body>
+    {s.pending.map((p) => { const e = ORD.displayOrderEvent(s, P.eventDef(p.id)); const adv = advisers ? advice(s, p.id) : null; return <Card key={p.id} testID={'ev-' + p.id}>
+      <Kicker color={t.accent}>{e.id.startsWith('order-') && s.order ? 'Religious order' : e.region ? P.REGION_INFO[e.region].name : 'Rome'} · Matter for decision</Kicker><H size={19}>{e.title}</H><Body>{e.text}</Body>
+      {ORD.orderHelpsEvent(e, s) ? <Body sub style={{ fontSize: 13, marginTop: 6 }}>{s.order!.name} reduces some losses in this matter.</Body> : null}
       {adv ? <View testID={'advice-' + p.id} style={{ marginTop: 10, borderLeftWidth: 3, borderLeftColor: t.gold, paddingLeft: 10 }}><Text style={{ fontSize: 12, fontWeight: '800', color: t.gold, letterSpacing: 0.5 }}>{adv.who.toUpperCase()} ADVISES</Text><Body sub>{adv.text}</Body></View> : null}
       {e.choices.map((ch, i) => <Pressable key={i} testID={'opt-' + i} onPress={() => act((g) => P.resolveEvent(g, p.id, i), 'Decision made: ' + ch.label)} style={({ pressed }) => ({ borderWidth: 1, borderColor: t.border, borderRadius: 10, padding: 12, marginTop: 10, backgroundColor: pressed ? t.pill : t.card })}>
-        <Row style={{ justifyContent: 'space-between' }}><Text style={{ fontSize: 16, fontWeight: '700', color: t.text, flex: 1 }}>{ch.label}</Text>{adv && adv.choice === i ? <Tag label="Advised" color={t.gold} /> : null}</Row><FxChips fx={ch.fx} />{ch.follow ? <Text style={{ fontSize: 12, color: t.sub, marginTop: 4 }}>This story will return in a later month.</Text> : null}</Pressable>)}
+        <Row style={{ justifyContent: 'space-between' }}><Text style={{ fontSize: 16, fontWeight: '700', color: t.text, flex: 1 }}>{ch.label}</Text>{adv && adv.choice === i ? <Tag label="Advised" color={t.gold} /> : null}</Row><FxChips fx={ORD.orderEventFx(s, e, i)} />{ch.members ? <Text style={{ fontSize: 12, color: t.good, marginTop: 4 }}>+{ch.members} members for {s.order?.name}</Text> : null}{ch.follow ? <Text style={{ fontSize: 12, color: t.sub, marginTop: 4 }}>This story will return in a later month.</Text> : null}</Pressable>)}
     </Card>; })}
     {P.monthlyNet(s) < 0 && s.kpi.treasury < 40 ? <Card testID="deficit-warning" onPress={() => goTab('treasury')} style={{ borderColor: t.bad, borderWidth: 2 }}><Kicker color={t.bad}>Treasury warning</Kicker><Body>Spending exceeds income by €{Math.abs(P.monthlyNet(s))}m a month. Raise an income slider, trim spending or run a fundraiser in Treasury.</Body></Card> : null}
     {s.turn - s.pope.startTurn < 3 ? <Card testID="aim-card" onPress={onAim} style={{ borderColor: t.gold, borderWidth: 2 }}><Kicker>Your aim</Kicker><Body>{AIM_SHORT}</Body><Text maxFontSizeMultiplier={1.6} style={{ color: t.accent, fontWeight: '700', marginTop: 6 }}>How to win ›</Text></Card> : null}
@@ -542,9 +545,12 @@ function LineItem({ label, sub, v, plan, testID }: { label: string; sub?: string
 }
 function BalanceSheet({ s, plan, changed, compact }: { s: PapalState; plan?: P.Plan; changed?: boolean; compact?: boolean }) {
   const t = useT(); const [open, setOpen] = useState(false); const inc = P.incomeStreams(s); const incP = plan ? P.incomeStreams(s, plan) : inc;
-  const sp = P.spending(s), spP = plan ? P.spending(s, plan) : sp; const net = P.monthlyNet(s), netP = plan ? P.monthlyNet(s, plan) : net;
+  const orderCost = -(ORD.orderMonthlyFx(s).k?.treasury ?? 0);
+  const addCost = (v: number) => orderCost ? Math.round((v + orderCost) * 10) / 10 : v;
+  const sp = addCost(P.spending(s)), spP = plan ? addCost(P.spending(s, plan)) : sp; const net = P.monthlyNet(s), netP = plan ? P.monthlyNet(s, plan) : net;
   const show = changed ? netP : net; const proj = P.project(s, 12, changed ? plan : undefined).treasury; const end = proj[11]; const feast = P.feastIncome(s);
-  const parts = P.spendingParts(s), partsP = plan ? P.spendingParts(s, plan) : parts;
+  const addOrder = (list: P.Driver[]) => orderCost && s.order ? [...list, { label: 'Religious order', value: Math.round(orderCost * 100) / 100 }] : list;
+  const parts = addOrder(P.spendingParts(s)), partsP = plan ? addOrder(P.spendingParts(s, plan)) : parts;
   return <Card testID="balance-sheet">
     <Kicker>Vatican balance sheet · this month</Kicker>
     <Row style={{ justifyContent: 'space-between', alignItems: 'flex-end' }}>
@@ -555,7 +561,7 @@ function BalanceSheet({ s, plan, changed, compact }: { s: PapalState; plan?: P.P
     <Row style={{ justifyContent: 'space-between', marginTop: 14 }}><Text style={{ fontSize: 13, fontWeight: '800', letterSpacing: 0.8, color: t.good }}>MONTHLY INCOME</Text><Text style={{ fontSize: 16, fontWeight: '800', color: t.good }}>+€{(changed ? incP : inc).total}m</Text></Row>
     {inc.parts.map((p, i) => <LineItem key={p.id} testID={'stream-' + p.id} label={(i + 1) + '. ' + p.label} sub={compact ? undefined : p.id === 'feasts' && feast.reasons.length ? 'This month: ' + feast.reasons.join(', ') : p.id === 'feasts' ? P.nextFeast(s) : p.driver} v={p.value} plan={changed ? incP.parts[i].value : undefined} />)}
     <Pressable testID="spend-toggle" onPress={() => setOpen(!open)}><Row style={{ justifyContent: 'space-between', marginTop: 12 }}><Text style={{ fontSize: 13, fontWeight: '800', letterSpacing: 0.8, color: t.bad }}>MONTHLY SPENDING {open ? '▾' : '▸'}</Text><Text style={{ fontSize: 16, fontWeight: '800', color: t.bad }}>−€{changed ? spP : sp}m</Text></Row></Pressable>
-    {open ? parts.map((d, i) => <LineItem key={d.label} label={d.label} v={-d.value} plan={changed && partsP[i] ? -partsP[i].value : undefined} />) : <Text style={{ fontSize: 12, color: t.sub, marginTop: 2 }}>6 spending sliders + Curia running costs{P.bondServicing(s) ? ' + bond repayments' : ''} · tap to see each</Text>}
+    {open ? parts.map((d, i) => <LineItem key={d.label} label={d.label} v={-d.value} plan={changed && partsP[i] ? -partsP[i].value : undefined} />) : <Text style={{ fontSize: 12, color: t.sub, marginTop: 2 }}>6 spending sliders + Curia running costs{P.bondServicing(s) ? ' + bond repayments' : ''}{orderCost ? ' + religious order' : ''} · tap to see each</Text>}
     <View style={{ marginTop: 12, paddingTop: 10, borderTopWidth: 2, borderTopColor: t.text }}><Row style={{ justifyContent: 'space-between' }}><Text style={{ fontSize: 15, fontWeight: '800', color: t.text }}>Net monthly balance</Text><Money v={show} size={17} /></Row></View>
     {compact ? null : <View testID="treasury-projection" style={{ marginTop: 10 }}><Row style={{ justifyContent: 'space-between' }}><Text style={{ fontSize: 13, fontWeight: '800', letterSpacing: 0.8, color: t.sub }}>12-MONTH PROJECTION</Text><Text style={{ fontWeight: '800', color: end >= s.kpi.treasury ? t.good : t.bad }}>€{Math.round(s.kpi.treasury)}m → €{Math.round(end)}m</Text></Row>
       <Spark history={s.history.treasury.slice(-12)} projection={proj} width={300} height={90} />
@@ -640,6 +646,7 @@ function Faithful({ s, act, onInfluence, full, onPay }: { s: PapalState; act: Ac
     <Card testID="approval"><Kicker>Approval of the faithful</Kicker><Row><Text style={{ fontSize: 36, fontWeight: '800', color: t.text }}>{Math.round(P.approval(s))}%</Text><Text style={{ marginLeft: 10, fontWeight: '800', color: P.approval(s) >= prev ? t.good : t.bad }}>{P.approval(s) >= prev ? '▲' : '▼'} {Math.abs(Math.round((P.approval(s) - prev) * 10) / 10)}</Text></Row>
       {P.GROUP_IDS.map((g) => <View key={g} style={{ marginTop: 10 }}><Row style={{ justifyContent: 'space-between' }}><Body>{P.GROUP_INFO[g].label}</Body><Text style={{ fontWeight: '800', color: s.groups[g] < 35 ? t.bad : t.text }}>{Math.round(s.groups[g])}</Text></Row><Bar value={s.groups[g]} color={s.groups[g] >= 60 ? t.good : s.groups[g] >= 40 ? t.gold : t.bad} /></View>)}
       <Body sub style={{ fontSize: 13, marginTop: 8 }}>Approval slowly pulls Moral Authority towards it. Clergy, Bishops and Traditionalists shape Curia Unity.</Body></Card>
+    <ReligiousOrderCard s={s} act={act} full={full} onPay={onPay} />
     <Card onPress={onInfluence} testID="how-earn"><Row><Icon name="star" size={20} color={t.gold} /><View style={{ marginLeft: 10, flex: 1 }}><Text style={{ fontWeight: '800', color: t.text, fontSize: 15 }}>How to earn Influence and funds</Text><Body sub style={{ fontSize: 13 }}>Influence {Math.floor(s.influence)} (+{P.influencePerMonth(s)}/month) · Funds {money(P.monthlyNet(s))}/month · see Treasury</Body></View><Text style={{ color: t.accent, fontWeight: '800' }}>›</Text></Row></Card>
     <Seg<ActionKind> prefix="kind-" value={kind} onChange={setKind} items={(Object.entries(P.ACTION_KINDS) as [ActionKind, string][]).map(([k, l]) => [k, l + ' ' + P.ACTIONS.filter((x) => x.kind === k).length] as [ActionKind, string])} />
     {P.ACTIONS.filter((a) => a.kind === kind).map((a) => { const st = P.actionStatus(s, a); return <Card key={a.id} testID={'act-card-' + a.id}>

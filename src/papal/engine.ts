@@ -166,7 +166,7 @@ export function spendingParts(s: PapalState, plan: Plan = currentPlan(s)): Drive
   return out;
 }
 export function spending(s: PapalState, plan: Plan = currentPlan(s)): number { return r1(spendingParts(s, plan).reduce((a, d) => a + d.value, 0)); }
-export const monthlyNet = (s: PapalState, plan: Plan = currentPlan(s)) => r1(incomeStreams(s, plan).total - spending(s, plan));
+export const monthlyNet = (s: PapalState, plan: Plan = currentPlan(s)) => ORD.activeOrder(s) ? r1(incomeStreams(s, plan).total - spending(s, plan) + (ORD.orderMonthlyFx(s).k?.treasury ?? 0)) : r1(incomeStreams(s, plan).total - spending(s, plan));
 /** Monthly chance of a market dip at the current investment posture. */
 export const dipChance = (lvl: number) => Math.max(0, lvl - 2) * 0.03;
 export const influenceIncome = (s: PapalState): Driver[] => { const d: Driver[] = [ { label: 'Base', value: 1.5 + DIFF[s.difficulty].inf }, { label: 'Moral Authority', value: r1(s.kpi.authority / 40) }, { label: 'Curia Unity', value: r1(s.kpi.unity / 50) } ];
@@ -259,7 +259,15 @@ function tickEconomy(s: PapalState, add: (k: KpiId, v: number, label: string) =>
 export function project(s: PapalState, months: number, plan?: Plan | Record<LeverId, number>): Record<KpiId, number[]> {
   const c: PapalState = migrate(JSON.parse(JSON.stringify(s))); if (plan) { if ('levers' in plan) { c.levers = { ...(plan as Plan).levers }; c.inc = { ...(plan as Plan).inc }; } else c.levers = { ...(plan as Record<LeverId, number>) }; }
   const out = Object.fromEntries(KPI_IDS.map((k) => [k, [] as number[]])) as Record<KpiId, number[]>;
-  for (let i = 0; i < months; i++) { tickEconomy(c, (k, v) => { c.kpi[k] += k === 'treasury' ? v : soften(c.kpi[k], v); }); c.turn++; for (const k of KPI_IDS) out[k].push(c.kpi[k]); }
+  for (let i = 0; i < months; i++) { tickEconomy(c, (k, v) => { c.kpi[k] += k === 'treasury' ? v : soften(c.kpi[k], v); }); c.turn++;
+    if (ORD.activeOrder(c)) {
+      ORD.tickOrder(c, (fx, label) => {
+        for (const [k, v] of Object.entries(fx.k ?? {}) as [KpiId, number][]) c.kpi[k] += k === 'treasury' ? v : soften(c.kpi[k], v);
+        if (fx.g) applyFx(c, { g: fx.g }, label);
+      }, []);
+      for (const k of KPI_IDS) c.kpi[k] = k === 'treasury' ? r1(c.kpi[k]) : clamp(r1(c.kpi[k]));
+    }
+    for (const k of KPI_IDS) out[k].push(c.kpi[k]); }
   return out;
 }
 
