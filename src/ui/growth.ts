@@ -288,6 +288,11 @@ const CATALOGUE: (CrossLink & { hidden?: boolean })[] = [
   { id: 'catholic_family', title: 'Catholic Family', subtitle: 'Faith and routines for family life', kind: 'app', appId: '6827214727', url: 'https://apps.apple.com/app/id6827214727', hidden: true },
   { id: 'catholic_books', title: 'Catholic books', subtitle: 'Prayer books and journals from Modern Life Studio', kind: 'web', url: 'https://modernlife.studio/catholic-prayers-book/?from=pontifex' },
   { id: 'modern_life', title: 'Modern Life Studio', subtitle: 'More from Modern Life Studio', kind: 'web', url: 'https://modernlife.studio/?from=pontifex' },
+  // 1.1.0: the modernlife.studio pages for the other faith apps.
+  { id: 'prayer_life_web', title: 'Catholic Prayer Life online', subtitle: 'Daily prayer, saints and Scripture from Modern Life Studio', kind: 'web', url: 'https://modernlife.studio/catholic-prayer-life/?from=pontifex' },
+  { id: 'spread_the_gospel_web', title: 'Spread the Gospel online', subtitle: 'About the missionary strategy game', kind: 'web', url: 'https://modernlife.studio/apps/spread-the-gospel/?from=pontifex' },
+  { id: 'catholic_family_web', title: 'Catholic Family online', subtitle: 'Faith and routines for family life', kind: 'web', url: 'https://modernlife.studio/catholic-family/?from=pontifex' },
+  { id: 'faith_apps_web', title: 'Modern Life faith apps', subtitle: 'All our Catholic apps in one place', kind: 'web', url: 'https://modernlife.studio/apps/?from=pontifex' },
 ];
 
 export function crossLinks(showCatholicFamily: boolean = SHOW_CATHOLIC_FAMILY): CrossLink[] {

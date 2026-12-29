@@ -82,7 +82,7 @@ describe('Deferred Game Center sign-in and progress queue', () => {
     await gc.reportPendingGameCenter();
     expect(h.native.authenticate).not.toHaveBeenCalled();
     expect(h.native.reportAchievement).not.toHaveBeenCalled();
-    expect(h.native.submitScore).not.toHaveBeenCalled();
+    expect(h.native.submitScore.mock.calls.filter((c: any[]) => c[0] === 'pontifex_campaign_score')).toHaveLength(0);
     const saved = JSON.parse(data.get(KEY)!);
     expect(saved.progress.pontifex_first_conclave).toBe(100);
     expect(saved.score).toBe(P.legacyScore(game()));
@@ -122,7 +122,7 @@ describe('Deferred Game Center sign-in and progress queue', () => {
     await gc.reportPendingGameCenter();
     await gc.syncGameCenter(s);
     expect(h.native.reportAchievement).toHaveBeenCalledTimes(calls);
-    expect(h.native.submitScore).not.toHaveBeenCalled();
+    expect(h.native.submitScore.mock.calls.filter((c: any[]) => c[0] === 'pontifex_campaign_score')).toHaveLength(0);
   });
 
   it('keeps queued progress after declined sign-in and allows a later explicit sign-in', async () => {
@@ -226,17 +226,17 @@ describe('Deferred Game Center sign-in and progress queue', () => {
 
     s.ended = { reason: 'renounced' } as typeof s.ended;
     await gc.syncGameCenter(s);
-    expect(h.native.submitScore).toHaveBeenCalledTimes(1);
+    expect(h.native.submitScore.mock.calls.filter((c: any[]) => c[0] === 'pontifex_campaign_score').length).toBe(1);
     await gc.reportPendingGameCenter();
-    expect(h.native.submitScore).toHaveBeenCalledTimes(1);
+    expect(h.native.submitScore.mock.calls.filter((c: any[]) => c[0] === 'pontifex_campaign_score').length).toBe(1);
 
     h.native.submitScore.mockClear().mockResolvedValueOnce(false);
     const later = game(20);
     later.ended = s.ended;
     await gc.syncGameCenter(later);
-    expect(h.native.submitScore).toHaveBeenCalledTimes(1);
+    expect(h.native.submitScore.mock.calls.filter((c: any[]) => c[0] === 'pontifex_campaign_score').length).toBe(1);
     await gc.reportPendingGameCenter();
-    expect(h.native.submitScore).toHaveBeenCalledTimes(2);
+    expect(h.native.submitScore.mock.calls.filter((c: any[]) => c[0] === 'pontifex_campaign_score').length).toBe(2);
   });
 
   it('merges progress earned while saved progress is still loading', async () => {

@@ -73,7 +73,7 @@ describe('Pontifex: review prompt guards (after first monthly report or conclave
   });
   it('milestones come from closing the first monthly report or electing a successor in the conclave', () => {
     expect(app).toContain('<ReportSheet s={s} visible={report} onClose={closeReport} onShare={shareHeadline} />');
-    expect(app).toContain('const closeReport = () => { setReport(false); setReportsClosed((n) => n + 1); };');
+    expect(app).toContain('const closeReport = () => { setReport(false); setReportsClosed((n) => n + 1);');
     expect(app).toContain('if (reportsClosed > 0) updateGrowth((g) => GR.markNotificationMilestone(GR.markReviewMilestone(g)));');
     expect(app).toContain('onConclave(); onBump();');
     expect(app).toContain('if (conclaves > 0) updateGrowth((g) => GR.markReviewMilestone(g));');
@@ -115,7 +115,7 @@ describe('Pontifex: notification pre-prompt timing and cooldowns', () => {
     expect(GR.settingsEnableAction('granted')).toBe('schedule');
     expect(GR.settingsEnableAction('undetermined')).toBe('ask_system');
     expect(GR.settingsEnableAction('denied')).toBe('open_settings');
-    expect(app.split('\n').filter((l) => l.includes('askNotificationPermission()')).length).toBe(2);
+    expect(app.split('\n').filter((l) => l.includes('askNotificationPermission()')).length).toBe(3); // weekly card, Settings, and the 1.1.0 daily reminder card
     expect(app).toContain('testID="toggle-reminders"');
     expect(app).toContain('testID="reminder-card"');
   });
@@ -175,7 +175,7 @@ describe('Pontifex: deep links', () => {
 
 describe('Pontifex: cross-links and brand separation', () => {
   it('links to Prayer Life, Spread the Gospel and Modern Life Studio, with Catholic Family hidden', () => {
-    expect(GR.crossLinks().map((x) => x.id)).toEqual(['prayer_life', 'spread_the_gospel', 'catholic_books', 'modern_life']);
+    expect(GR.crossLinks().map((x) => x.id)).toEqual(['prayer_life', 'spread_the_gospel', 'catholic_books', 'modern_life', 'prayer_life_web', 'spread_the_gospel_web', 'catholic_family_web', 'faith_apps_web']);
     expect(GR.crossLinks().find((x) => x.id === 'prayer_life')?.appId).toBe('6820480958');
     expect(GR.crossLinks().find((x) => x.id === 'spread_the_gospel')?.appId).toBe('6846736972');
     expect(GR.SHOW_CATHOLIC_FAMILY).toBe(false);

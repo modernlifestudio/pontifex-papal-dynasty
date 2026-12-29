@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { NativeModules, Platform } from 'react-native';
-import { FULL_UNLOCK_PRODUCT_ID, type Entitlements, FREE_ENTITLEMENTS, grantFullUnlock, parseEntitlements } from '../engine/entitlements';
+import { FULL_UNLOCK_PRODUCT_ID, type Entitlements, FREE_ENTITLEMENTS, grantFullUnlock, grantPacks, parseEntitlements } from '../engine/entitlements';
+import { PACKS, PACK_PRODUCT_IDS, packForProduct, type PackId } from '../papal/packs';
 
 const KEY = 'pontifex.entitlements.v1';
 export interface StoreProduct { id: string; title: string; price: string; }
@@ -37,7 +38,7 @@ export async function purchaseFullUnlock(): Promise<PurchaseResult> {
     const purchase = Array.isArray(res) ? res[0] : res;
     if (!purchase || purchase.productId !== FULL_UNLOCK_PRODUCT_ID) return { ok: false, entitlements: current, message: 'Purchase was not completed.' };
     try { await rn.finishTransaction({ purchase, isConsumable: false }); } catch { /* will be finished on next launch */ }
-    const e = grantFullUnlock('purchase', purchase.transactionId); await saveEntitlements(e);
+    const e = grantFullUnlock('purchase', purchase.transactionId, Date.now(), current); await saveEntitlements(e);
     return { ok: true, entitlements: e, message: 'Thank you! The Full Game is unlocked.' };
   } catch (err: any) {
     const cancelled = err?.code === 'E_USER_CANCELLED';
@@ -47,14 +48,43 @@ export async function purchaseFullUnlock(): Promise<PurchaseResult> {
 
 export async function restorePurchases(): Promise<PurchaseResult> {
   const current = await loadEntitlements();
-  const rn = storeKit(); if (!rn || !(await connect(rn))) return { ok: current.fullUnlock, entitlements: current, message: current.fullUnlock ? 'Full Game unlocked on this device.' : 'The App Store is not available right now. Please try again later.' };
+  const owned = () => current.fullUnlock || (current.packs ?? []).length > 0;
+  const rn = storeKit(); if (!rn || !(await connect(rn))) return { ok: owned(), entitlements: current, message: owned() ? 'Your purchases are unlocked on this device.' : 'The App Store is not available right now. Please try again later.' };
   try {
     const list: any[] = (await rn.getAvailablePurchases()) ?? [];
     const found = list.find((p) => p.productId === FULL_UNLOCK_PRODUCT_ID);
-    if (!found) return { ok: current.fullUnlock, entitlements: current, message: 'No previous Full Game purchase was found for this Apple ID.' };
-    const e = grantFullUnlock('restore', found.transactionId); await saveEntitlements(e);
-    return { ok: true, entitlements: e, message: 'Purchase restored. The Full Game is unlocked.' };
+    const packs = list.map((p) => packForProduct(p.productId)?.id).filter((x): x is PackId => !!x);
+    if (!found && !packs.length) return { ok: owned(), entitlements: current, message: 'No previous purchases were found for this Apple ID.' };
+    let e = found ? grantFullUnlock('restore', found.transactionId, Date.now(), current) : { ...current };
+    e = grantPacks(e, packs); await saveEntitlements(e);
+    const names = [found ? 'the Full Game' : null, ...packs.map((id) => PACKS.find((p) => p.id === id)!.title)].filter(Boolean);
+    return { ok: true, entitlements: e, message: 'Purchases restored: ' + names.join(', ') + '.' };
   } catch (err: any) { return { ok: false, entitlements: current, message: 'Restore failed: ' + (err?.message ?? 'unknown error') }; }
+}
+
+export interface PackStoreProduct { pack: PackId; price: string }
+/** Localised prices for the scenario packs, when the App Store is reachable. */
+export async function fetchPackProducts(): Promise<PackStoreProduct[]> {
+  const rn = storeKit(); if (!rn || !(await connect(rn))) return [];
+  try { const list: any[] = (await rn.getProducts({ skus: PACKS.map((p) => p.productId) })) ?? []; return list.map((p) => { const d = packForProduct(p.productId); return d ? { pack: d.id, price: p.localizedPrice } : null; }).filter((x): x is PackStoreProduct => !!x); } catch { return []; }
+}
+
+export async function purchasePack(pack: PackId): Promise<PurchaseResult> {
+  const current = await loadEntitlements(); const def = PACKS.find((p) => p.id === pack)!;
+  if ((current.packs ?? []).includes(pack)) return { ok: true, entitlements: current, message: def.title + ' is already yours.' };
+  const rn = storeKit(); if (!rn || !(await connect(rn))) return { ok: false, entitlements: current, message: 'The App Store is not available right now. Please try again later.' };
+  try {
+    await rn.getProducts({ skus: [def.productId] });
+    const res = await rn.requestPurchase({ sku: def.productId, andDangerouslyFinishTransactionAutomaticallyIOS: false });
+    const purchase = Array.isArray(res) ? res[0] : res;
+    if (!purchase || purchase.productId !== def.productId) return { ok: false, entitlements: current, message: 'Purchase was not completed.' };
+    try { await rn.finishTransaction({ purchase, isConsumable: false }); } catch { /* will be finished on next launch */ }
+    const e = grantPacks(current, [pack]); await saveEntitlements(e);
+    return { ok: true, entitlements: e, message: 'Thank you! ' + def.title + ' is unlocked.' };
+  } catch (err: any) {
+    const cancelled = err?.code === 'E_USER_CANCELLED';
+    return { ok: false, entitlements: current, message: cancelled ? 'Purchase cancelled.' : 'Purchase failed: ' + (err?.message ?? 'unknown error') };
+  }
 }
 
 const PROFILE = 'pontifex.profile.achievements.v1';

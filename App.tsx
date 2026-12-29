@@ -15,18 +15,22 @@ import { WORLD_LAND_PATH } from './src/ui/worldmap';
 import { authenticateGameCenterExplicit, authenticateGameCenterForAchievement, configureGameCenterStore, evaluateGameCenterAchievements, openGameCenterDashboard, reportPendingGameCenter, setGameCenterAccessPoint, syncGameCenter } from './src/ui/gameCenter';
 import * as EU from './modules/email-updates/emailUpdates';
 import { EmailUpdatesCard, EmailUpdatesSettings, type EmailPalette } from './modules/email-updates/EmailUpdatesUI';
-import { FREE_ENTITLEMENTS, type Entitlements } from './src/engine/entitlements';
+import { FREE_ENTITLEMENTS, ownsPack, unlimitedPlay, type Entitlements } from './src/engine/entitlements';
+import { PACKS, packDef, PACK_FALLBACK_PRICE, type PackId } from './src/papal/packs';
+import * as DY from './src/papal/daily';
 import { nudgeAfterMonth, markNudge, NUDGE_START, NUDGE_COPY, FULL_GAME_FEATURES, type NudgeState, type NudgeId } from './src/papal/upsell';
-import { loadEntitlements, purchaseFullUnlock, restorePurchases, fetchProduct } from './src/ui/iap';
+import { loadEntitlements, purchaseFullUnlock, restorePurchases, fetchProduct, fetchPackProducts, purchasePack } from './src/ui/iap';
 import { advice, pressHeadlines, newAchievements, ACHIEVEMENTS } from './src/papal/hook';
 import * as GR from './src/ui/growth';
-import { askNotificationPermission, cancelReminders, growthStore, listenForReminderTaps, notificationPermission, openCrossLinkApp, openInAppBrowser, openSystemSettings, openWebLink, requestNativeReview, scheduleWeeklyReminder } from './src/ui/growthNative';
+import { askNotificationPermission, cancelReminders, growthStore, listenForReminderTaps, notificationPermission, openCrossLinkApp, openInAppBrowser, openSystemSettings, openWebLink, requestNativeReview, scheduleWeeklyReminder, scheduleDailyReminder, cancelDailyReminder } from './src/ui/growthNative';
 
 const REMINDER_TITLE = 'Pontifex';
 const REMINDER_BODY = 'The Curia awaits. Return to your Papal Desk and guide the Church through another month.';
 /** Keeps the existing App Store link in shared text, swapping in the matching Custom Product Page link once one is approved. */
 const withShareLink = (text: string, placement: 'pontificate' | 'headline' | 'settings') => { const link = GR.storeLink(GR.SHARE_CPP[placement] ?? null); return text.includes('https://apps.apple.com/app/id' + GR.APP_STORE_ID) ? text.replace('https://apps.apple.com/app/id' + GR.APP_STORE_ID, link) : text + '\n' + link; };
 
+const DAY_KEY = 'pontifex.daily.v1'; const DAILY_REMINDER_KEY = 'pontifex.dailyReminder.v1'; const PACKS_PLAYED_KEY = 'pontifex.packsPlayed.v1';
+const DAILY_TITLE = 'Pontifex'; const DAILY_BODY = 'Your daily goal awaits on the Papal Desk. A few minutes can guide the Church through another month.';
 const SAVE_KEY = 'pontifex.desk.v1'; const SETTINGS_KEY = 'pontifex.settings.v2';
 interface Settings { dark: boolean; haptics: boolean; motion: boolean; seenQuickStart: boolean; nudge: NudgeState; advisers: boolean; ach: string[] }
 const DEFAULT_SETTINGS: Settings = { dark: false, haptics: true, motion: true, seenQuickStart: false, nudge: NUDGE_START, advisers: true, ach: [] };
@@ -51,6 +55,21 @@ export default function App() {
   const [reportsClosed, setReportsClosed] = useState(0); const [conclaves, setConclaves] = useState(0);
   const [emailState, setEmailState] = useState<EU.EmailUpdatesState>(EU.defaultEmailUpdates()); const emailRef = useRef<EU.EmailUpdatesState>(EU.defaultEmailUpdates()); const [emailReady, setEmailReady] = useState(false);
   const [emailCardOpen, setEmailCardOpen] = useState(false);
+  // ---- 1.1.0: scenario packs, daily goal, titles and the daily reminder.
+  const [packsOpen, setPacksOpen] = useState(false); const [previewPack, setPreviewPack] = useState<PackId | null>(null);
+  const [setupPack, setSetupPack] = useState<PackId | null>(null);
+  const [packPrices, setPackPrices] = useState<Partial<Record<PackId, string>>>({});
+  const [dayLog, setDayLog] = useState<DY.DayLog | null>(null); const dayRef = useRef<DY.DayLog | null>(null);
+  const [daily, setDaily] = useState<DY.DailyReminderState>(DY.DAILY_REMINDER_START); const dailyRef = useRef<DY.DailyReminderState>(DY.DAILY_REMINDER_START);
+  const [dailyOffer, setDailyOffer] = useState(false); const [goalJustMet, setGoalJustMet] = useState(false);
+  const [packsPlayed, setPacksPlayed] = useState<string[]>([]);
+  const [showTitles, setShowTitles] = useState(false);
+  const updateDaily = (p: Partial<DY.DailyReminderState>) => { const n = { ...dailyRef.current, ...p }; dailyRef.current = n; setDaily(n); AsyncStorage.setItem(DAILY_REMINDER_KEY, JSON.stringify(n)).catch(() => undefined); };
+  const recordDay = (action: DY.DayAction) => {
+    const r = DY.recordDayAction(dayRef.current, action, DY.dayKey());
+    dayRef.current = r.log; setDayLog(r.log); AsyncStorage.setItem(DAY_KEY, JSON.stringify(r.log)).catch(() => undefined);
+    if (r.newlyMet) { setGoalJustMet(true); toast('Daily goal complete' + (r.log.streak > 1 ? ' · ' + r.log.streak + '-day streak' : '')); }
+  };
   const updateEmail = (fn: (x: EU.EmailUpdatesState) => EU.EmailUpdatesState) => { const n = fn(emailRef.current); if (n === emailRef.current) return; emailRef.current = n; setEmailState(n); EU.saveEmailUpdates(growthStore, n); };
   const pendingLink = useRef<string | null>(null); const linkArrived = useRef(false);
   const updateGrowth = (fn: (g: GR.GrowthState) => GR.GrowthState) => { const cur = growthRef.current; if (!cur) return; const n = fn(cur); if (n === cur) return; growthRef.current = n; setGrowth(n); GR.saveGrowth(growthStore, n); };
@@ -70,6 +89,10 @@ export default function App() {
       if (game && (game.turn >= 1 || (game.popes?.length ?? 0) > 0)) growthRef.current = GR.markReviewMilestone(growthRef.current);
       setGrowth(growthRef.current); GR.saveGrowth(growthStore, growthRef.current); setGrowthReady(true);
     } catch { /* fresh start */ if (!growthRef.current) { const g0 = GR.startSession(null, Date.now(), false); growthRef.current = g0; setGrowth(g0); setGrowthReady(true); } } setLoaded(true);
+    try { const dl = DY.rollDay(DY.parseDayLog(await AsyncStorage.getItem(DAY_KEY)), DY.dayKey()); dayRef.current = dl; setDayLog(dl);
+      const dr = JSON.parse((await AsyncStorage.getItem(DAILY_REMINDER_KEY)) ?? 'null'); if (dr) { dailyRef.current = { ...DY.DAILY_REMINDER_START, ...dr }; setDaily(dailyRef.current); }
+      const pp = JSON.parse((await AsyncStorage.getItem(PACKS_PLAYED_KEY)) ?? '[]'); if (Array.isArray(pp)) setPacksPlayed(pp.filter((x) => typeof x === 'string')); } catch { /* fresh start */ }
+    fetchPackProducts().then((l) => setPackPrices(Object.fromEntries(l.map((x) => [x.pack, x.price])))).catch(() => undefined);
     setEnt(await loadEntitlements()); fetchProduct().then((p) => setPrice(p?.price)).catch(() => undefined); await gcConfigured; })(); }, []);
   const gameCenterRef = useRef<{ s: PapalState | null; title: boolean }>({ s: null, title: true });
   gameCenterRef.current = { s, title: screen === 'title' && !showSettings && !showAch && !showAim && pay === null };
@@ -99,12 +122,15 @@ export default function App() {
     if (!got.length) return;
     updSettings({ ach: [...have, ...got.map((a) => a.id)] });
     setTimeout(() => toast('Achievement unlocked: ' + got[0].title + (got.length > 1 ? ' (+' + (got.length - 1) + ' more)' : '')), 400); if (settings.haptics && Platform.OS !== 'web') { Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined); } };
-  const act = (fn: (g: PapalState) => string | null | void, ok?: string) => { if (!s) return; const err = fn(s); if (err) { toast(err); return; } tap(); if (ok) toast(ok); save(s); checkAch(s); bump(); };
-  const advance = () => { if (!s) return; const c = P.canAdvance(s, ent.fullUnlock); if (!c.ok) { if (c.reason === 'free') setPay(c.text ?? ''); else toast(c.text ?? ''); return; }
+  const act = (fn: (g: PapalState) => string | null | void, ok?: string) => { if (!s) return; const before = s.pending.length; const err = fn(s); if (err) { toast(err); return; } tap(); if (ok) toast(ok); if (s.pending.length < before) recordDay('matter'); save(s); checkAch(s); bump(); };
+  const advance = () => { if (!s) return; const c = P.canAdvance(s, unlimitedPlay(ent, s.pack)); if (!c.ok) { if (c.reason === 'free') setPay(c.text ?? ''); else toast(c.text ?? ''); return; }
     const budgets = s.stats.budgets; P.advanceMonth(s); const milestone = (s.report?.lines ?? []).some((l) => l.startsWith('Promulgated')) || s.stats.budgets > budgets;
     const nid = nudgeAfterMonth(s, ent.fullUnlock, settings.nudge ?? NUDGE_START, { milestone }); if (nid) { updSettings({ nudge: markNudge(settings.nudge ?? NUDGE_START, nid, s.turn) }); setTimeout(() => setNudge(nid), 900); }
-    if (settings.haptics && Platform.OS !== 'web') { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => undefined); } save(s); checkAch(s); bump(); setReport(true); };
-  const startGame = (g: PapalState) => { setS(g); save(g); setScreen('game'); setTab('desk'); if (!settings.seenQuickStart) setQs(0); };
+    if (settings.haptics && Platform.OS !== 'web') { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => undefined); } recordDay('month'); save(s); checkAch(s); bump(); setReport(true); };
+  const startGame = (g: PapalState) => { setS(g); save(g); setHasSave(true); setScreen('game'); setTab('desk'); if (!settings.seenQuickStart) setQs(0);
+    if (g.pack && !packsPlayed.includes(g.pack)) { const n = [...packsPlayed, g.pack]; setPacksPlayed(n); AsyncStorage.setItem(PACKS_PLAYED_KEY, JSON.stringify(n)).catch(() => undefined); } };
+  const buyPack = async (id: PackId) => { const r = await purchasePack(id); if (r.ok) trackGrowth('purchase', { product: 'pack_' + id }); setEnt(r.entitlements); toast(r.message); };
+  const startPack = (id: PackId) => { if (!ownsPack(ent, id)) return; setPacksOpen(false); setSetupPack(id); setScreen('setup'); };
   const doShare = async () => { if (!s) return; const c = P.shareCard(s); trackGrowth('share_tap', { placement: 'settings' }); try { await Share.share({ title: c.title, message: withShareLink(c.text, 'settings') }); } catch { toast('Sharing is not available here.'); } };
   const shareHeadline = async () => { if (!s) return; const h = pressHeadlines(s)[0]; const text = (h ? h.paper + ': ' + h.headline : P.popeTitle(s.pope) + ' · ' + P.dateLabel(s)) + '\nPontifex: The Papal Dynasty on the App Store: https://apps.apple.com/app/id6846537971'; trackGrowth('share_tap', { placement: 'headline' }); try { await Share.share({ message: withShareLink(text, 'headline') }); } catch { toast('Sharing is not available here.'); } };
   const rate = () => Linking.openURL('https://apps.apple.com/app/id6846537971?action=write-review').catch(() => toast('Please rate us on the App Store.'));
@@ -145,7 +171,7 @@ export default function App() {
 
   const paywallOpen = pay !== null || (nudge !== null && !ent.fullUnlock);
   const onboardingNow = screen !== 'game' || qs >= 0;
-  const busyNow = showSettings || showAch || showAim || inspect !== null || showInf || report || moreApps || !!toastMsg || (!!s && !!s.ended);
+  const busyNow = packsOpen || showTitles || dailyOffer || showSettings || showAch || showAim || inspect !== null || showInf || report || moreApps || !!toastMsg || (!!s && !!s.ended);
   const notifDue = !!growth && GR.shouldOfferNotifications(growth, { now: Date.now(), onboarding: onboardingNow, busy: busyNow, purchasing: paywallOpen });
 
   // ---- Native review prompt (Apple decides whether it appears). Never in onboarding or before the 3rd session.
@@ -225,17 +251,26 @@ export default function App() {
   };
 
   const openCrossLink = (x: GR.CrossLink) => { trackGrowth('cross_link_tap', { placement: x.id }); setMoreApps(false); if (x.kind === 'app' && x.appId) openCrossLinkApp(x.appId, x.url); else openWebLink(x.url); };
-  const closeReport = () => { setReport(false); setReportsClosed((n) => n + 1); };
+  const closeReport = () => { setReport(false); setReportsClosed((n) => n + 1); if (goalJustMet) { setGoalJustMet(false); if (DY.shouldOfferDailyReminder(dailyRef.current, { justMetGoal: true, now: Date.now(), busy: false })) setDailyOffer(true); } };
+  const turnOnDaily = async (hour: number) => {
+    setDailyOffer(false);
+    const perm = await notificationPermission();
+    const ok = perm === 'granted' ? true : perm === 'denied' ? false : await askNotificationPermission();
+    if (ok) { await scheduleDailyReminder(hour, DAILY_TITLE, DAILY_BODY, 'play'); updateDaily({ enabled: true, hour, offered: true }); toast('Daily reminder set for ' + hour + ':00.'); }
+    else { updateDaily({ offered: true, declinedUntil: Date.now() + 14 * 86400000 }); toast('Notifications are off for Pontifex in iPhone Settings.'); }
+  };
+  const notNowDaily = () => { setDailyOffer(false); updateDaily({ offered: true, declinedUntil: Date.now() + 14 * 86400000 }); };
+  const toggleDaily = async (on: boolean) => { if (!on) { await cancelDailyReminder(); updateDaily({ enabled: false }); return; } await turnOnDaily(dailyRef.current.hour); };
   useEffect(() => { if (pay !== null) trackGrowth('paywall_view', { placement: 'unlock' }); }, [pay !== null]);
 
   if (!loaded) return <View style={{ flex: 1, backgroundColor: t.bg }} />;
   return <ThemeCtx.Provider value={t}><SafeAreaView style={{ flex: 1, backgroundColor: t.bg }}><StatusBar style={t.dark ? 'light' : 'dark'} />
-    {screen === 'title' ? <TitleScreen counts={P.discovery(hasSave ? s : null)} hasSave={hasSave && !!s} onContinue={() => setScreen('game')} onNew={() => setScreen('setup')} />
-      : screen === 'setup' ? <Setup full={ent.fullUnlock} onPay={(m) => setPay(m)} onBack={() => setScreen('title')} onStart={startGame} />
+    {screen === 'title' ? <TitleScreen counts={P.discovery(hasSave ? s : null)} hasSave={hasSave && !!s} onContinue={() => { if (s?.pack && !ownsPack(ent, s.pack)) { setPacksOpen(true); setPreviewPack(s.pack as PackId); return; } setScreen('game'); }} onNew={() => { setSetupPack(null); setScreen('setup'); }} onPacks={() => setPacksOpen(true)} ownedPacks={(ent.packs ?? []).length} />
+      : screen === 'setup' ? <Setup pack={setupPack} full={ent.fullUnlock} onPay={(m) => setPay(m)} onBack={() => setScreen('title')} onStart={startGame} />
       : s ? <View style={{ flex: 1 }}>
         <Header s={s} onInspect={(k) => { tap(); setInspect(k); }} onSettings={() => setShowSettings(true)} onAim={() => setShowAim(true)} onInfluence={() => setShowInf(true)} />
         <ScrollView key={tab} testID="main-scroll" contentContainerStyle={{ padding: 16, paddingBottom: 40, width: '100%', maxWidth: 720, alignSelf: 'center' }}>
-          {tab === 'desk' ? <Desk s={s} act={act} advance={advance} onAim={() => setShowAim(true)} full={ent.fullUnlock} onSuccessor={() => { if (!ent.fullUnlock) { setPay('Unlock the Full Game to elect a successor and continue your papal dynasty.'); return false; } return true; }} onBump={() => { save(s); checkAch(s); bump(); }} onConclave={() => setConclaves((n) => n + 1)} goTab={setTab} advisers={settings.advisers !== false} />
+          {tab === 'desk' ? <><DailyGoalCard log={dayLog} s={s} packsPlayed={packsPlayed} onTitles={() => setShowTitles(true)} /><Desk s={s} act={act} advance={advance} onAim={() => setShowAim(true)} full={unlimitedPlay(ent, s.pack)} onSuccessor={() => { if (!ent.fullUnlock) { setPay('Unlock the Full Game to elect a successor and continue your papal dynasty.'); return false; } return true; }} onBump={() => { save(s); checkAch(s); bump(); }} onConclave={() => setConclaves((n) => n + 1)} goTab={setTab} advisers={settings.advisers !== false} /></>
             : tab === 'treasury' ? <Treasury s={s} act={act} bump={bump} />
             : tab === 'decrees' ? <Decrees s={s} act={act} full={ent.fullUnlock} onPay={(m) => setPay(m)} />
             : tab === 'faithful' ? <Faithful s={s} act={act} full={ent.fullUnlock} onPay={(m) => setPay(m)} onInfluence={() => setShowInf(true)} />
@@ -255,7 +290,7 @@ export default function App() {
       reminders={!!growth?.notif.enabled} onToggleReminders={toggleReminders} reminderNote={reminderNote} onMoreApps={() => { setShowSettings(false); setMoreApps(true); }}
       emailContent={emailReady ? (close: () => void) => <EmailUpdatesSettings palette={emailPalette} subscribed={emailState.subscribed} browserPending={!!emailState.browserPending} openFallback={openInAppBrowser} onOutcome={settingsEmailOutcome} onConfirmSubscribed={settingsConfirmEmail} onDismiss={close} /> : null}
       onEmailOpen={() => updateEmail((x) => EU.recordEmailEvent(x, 'email_signup_settings_opened', Date.now(), { placement: 'settings' }))}
-      onNew={() => { setShowSettings(false); setScreen('setup'); }} onRenounce={() => { if (s) { P.renounce(s); save(s); bump(); setShowSettings(false); setTab('desk'); } }} inGame={screen === 'game' && !!s} />
+      onPacks={() => { setShowSettings(false); setPacksOpen(true); }} dailyOn={daily.enabled} onToggleDaily={toggleDaily} onNew={() => { setShowSettings(false); setSetupPack(null); setScreen('setup'); }} onRenounce={() => { if (s) { P.renounce(s); save(s); bump(); setShowSettings(false); setTab('desk'); } }} inGame={screen === 'game' && !!s} />
     <Sheet visible={showAch} onClose={() => setShowAch(false)} title="Achievements" kicker={(settings.ach ?? []).length + ' of ' + ACHIEVEMENTS.length + ' earned · kept on this device'}>
       {ACHIEVEMENTS.map((a) => { const got = (settings.ach ?? []).includes(a.id); return <Row key={a.id} style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: t.border, opacity: got ? 1 : 0.55 }}><Icon name="star" size={20} color={got ? t.gold : t.border} /><View style={{ marginLeft: 10, flex: 1 }}><Body style={{ fontWeight: '800' }}>{a.title}</Body><Body sub>{a.desc}</Body></View>{got ? <Tag label="Earned" color={t.good} /> : null}</Row>; })}
       <Btn label="Close" kind="secondary" onPress={() => setShowAch(false)} />
@@ -287,12 +322,15 @@ export default function App() {
     </Sheet>
     {showEmailCard ? <EmailUpdatesCard palette={emailPalette} subscribed={emailState.subscribed} browserPending={!!emailState.browserPending} openFallback={openInAppBrowser} onOutcome={emailOutcome} onConfirmSubscribed={confirmEmailSubscribed} onDismiss={dismissEmail} /> : null}
     {showOffer ? <ReminderCard onTurnOn={turnOnReminders} onNotNow={notNowReminders} /> : null}
+    {dailyOffer && !showOffer && screen === 'game' && !report ? <DailyReminderCard hour={daily.hour} onTurnOn={turnOnDaily} onNotNow={notNowDaily} /> : null}
+    <PackStoreSheet visible={packsOpen} ent={ent} prices={packPrices} preview={previewPack} onPreview={setPreviewPack} onBuy={buyPack} onStart={startPack} onRestore={restore} onClose={() => { setPacksOpen(false); setPreviewPack(null); }} />
+    <TitlesSheet visible={showTitles} s={s} packsPlayed={packsPlayed} bestStreak={dayLog?.bestStreak ?? 0} onClose={() => setShowTitles(false)} />
     <MoreAppsSheet visible={moreApps} onOpen={openCrossLink} onClose={() => setMoreApps(false)} />
     {toastMsg ? <View pointerEvents="none" style={{ position: 'absolute', bottom: 90, left: 20, right: 20, backgroundColor: t.text, borderRadius: 10, padding: 14 }}><Text style={{ color: t.bg, fontWeight: '700', textAlign: 'center' }}>{toastMsg}</Text></View> : null}
   </SafeAreaView></ThemeCtx.Provider>;
 }
 
-function TitleScreen({ hasSave, onContinue, onNew, counts }: { hasSave: boolean; onContinue: () => void; onNew: () => void; counts: P.Discovery }) {
+function TitleScreen({ hasSave, onContinue, onNew, counts, onPacks, ownedPacks }: { onPacks: () => void; ownedPacks: number; hasSave: boolean; onContinue: () => void; onNew: () => void; counts: P.Discovery }) {
   const t = useT();
   return <ScrollView contentContainerStyle={{ padding: 24, flexGrow: 1, justifyContent: 'center' }}>
     <View style={{ alignItems: 'center', marginBottom: 28 }}><Icon name="crest" size={64} color={t.gold} />
@@ -303,20 +341,21 @@ function TitleScreen({ hasSave, onContinue, onNew, counts }: { hasSave: boolean;
     <Counters counts={counts} showFound={hasSave} />
     {hasSave ? <Btn testID="continue" label="Continue pontificate" onPress={onContinue} /> : null}
     <Btn testID="new-game" label="Begin a new pontificate" kind={hasSave ? 'secondary' : 'primary'} onPress={onNew} />
+    <Btn testID="scenario-packs" label={'Scenario packs' + (ownedPacks ? ' · ' + ownedPacks + ' owned' : '')} kind="secondary" onPress={onPacks} />
   </ScrollView>;
 }
 
-function Setup({ full, onPay, onBack, onStart }: { full: boolean; onPay: (m: string) => void; onBack: () => void; onStart: (s: PapalState) => void }) {
-  const t = useT(); const [name, setName] = useState('Leo'); const [num, setNum] = useState('XV'); const [origin, setOrigin] = useState<RegionId>('europe'); const [trait, setTrait] = useState('pastor'); const [diff, setDiff] = useState<Difficulty>('normal');
+function Setup({ full, onPay, onBack, onStart, pack }: { full: boolean; onPay: (m: string) => void; onBack: () => void; onStart: (s: PapalState) => void; pack?: PackId | null }) {
+  const t = useT(); const pk = packDef(pack); const [name, setName] = useState('Leo'); const [num, setNum] = useState('XV'); const [origin, setOrigin] = useState<RegionId>('europe'); const [trait, setTrait] = useState('pastor'); const [diff, setDiff] = useState<Difficulty>('normal');
   return <ScrollView contentContainerStyle={{ padding: 16 }}>
-    <Kicker>The conclave has chosen you</Kicker><H size={26}>Choose your papal name</H>
+    {pk ? <Card testID="setup-pack"><Kicker>{'Scenario pack · ' + pk.era}</Kicker><H size={20}>{pk.title}</H><Body sub>{pk.summary}</Body></Card> : null}<Kicker>The conclave has chosen you</Kicker><H size={26}>Choose your papal name</H>
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 6 }}>{P.PAPAL_NAMES.map((n) => <Pressable key={n} testID={'name-' + n} onPress={() => setName(n)} style={{ paddingHorizontal: 14, minHeight: 40, justifyContent: 'center', borderRadius: 20, marginRight: 8, marginBottom: 8, backgroundColor: name === n ? t.accent : t.card, borderWidth: 1, borderColor: name === n ? t.accent : t.border }}><Text style={{ color: name === n ? '#fff' : t.text, fontWeight: '700' }}>{n}</Text></Pressable>)}</View>
     <Row><Body sub>Regnal number </Body><TextInput testID="regnal" value={num} onChangeText={(v) => setNum(v.toUpperCase().replace(/[^IVXL]/g, '').slice(0, 5))} style={{ borderWidth: 1, borderColor: t.border, backgroundColor: t.card, color: t.text, borderRadius: 8, paddingHorizontal: 12, height: 44, minWidth: 80, fontSize: 16 }} /></Row>
     <Card style={{ marginTop: 16 }}><Kicker>Where are you from?</Kicker><View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>{P.REGION_IDS.map((r) => <Pressable key={r} testID={'origin-' + r} onPress={() => setOrigin(r)} style={{ paddingHorizontal: 12, minHeight: 38, justifyContent: 'center', borderRadius: 19, marginRight: 8, marginBottom: 8, backgroundColor: origin === r ? t.text : t.pill }}><Text style={{ color: origin === r ? t.bg : t.text, fontWeight: '700' }}>{P.REGION_INFO[r].name}</Text></Pressable>)}</View></Card>
     <Card><Kicker>Your gift</Kicker>{Object.entries(P.TRAITS).map(([id, tr]) => <Pressable key={id} testID={'trait-' + id} onPress={() => setTrait(id)} style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: t.border }}><Row><View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: t.accent, backgroundColor: trait === id ? t.accent : 'transparent', marginRight: 10 }} /><Text style={{ fontSize: 16, fontWeight: '700', color: t.text }}>{tr.label}</Text></Row><FxChips fx={tr.fx} /></Pressable>)}</Card>
     <Card><Kicker>Difficulty</Kicker><Seg prefix="diff-" items={[['easy', 'Gentle'], ['normal', 'Standard'], ['hard', 'Hardcore' + (full ? '' : ' 🔒')]]} value={diff} onChange={(d) => { if (d === 'hard' && !full) { onPay('Hardcore difficulty is part of the Full Game.'); return; } setDiff(d); }} />
       <Body sub>{diff === 'easy' ? 'Slower decline and easier budgets. Ideal for a first pontificate.' : diff === 'normal' ? 'The balanced experience.' : 'Faster secular drift and a tougher Curia.'}</Body></Card>
-    <Btn testID="start" label={'Begin as Pope ' + name + ' ' + num} onPress={() => onStart(P.newGame({ name: name + ' ' + num, origin, trait, difficulty: diff }))} />
+    <Btn testID="start" label={'Begin as Pope ' + name + ' ' + num} onPress={() => onStart(P.newGame({ name: name + ' ' + num, origin, trait, difficulty: diff, pack: pk?.id }))} />
     <Btn label="Back" kind="ghost" onPress={onBack} />
   </ScrollView>;
 }
@@ -580,7 +619,7 @@ function World({ s, act, full, onPay, focus }: { s: PapalState; act: Act; full: 
   </View>;
 }
 
-function SettingsSheet(p: { counts: P.Discovery | null; visible: boolean; onClose: () => void; settings: Settings; upd: (x: Partial<Settings>) => void; full: boolean; onUnlock: () => void; onRestore: () => void; onShare: () => void; onRate: () => void; onQuick: () => void; onAim: () => void; onNew: () => void; onRenounce: () => void; inGame: boolean; achCount: number; onAch: () => void; onGameCenter: () => void; reminders: boolean; onToggleReminders: (on: boolean) => void; reminderNote: string | null; onMoreApps: () => void; emailContent: ((close: () => void) => React.ReactNode) | null; onEmailOpen: () => void }) {
+function SettingsSheet(p: { counts: P.Discovery | null; visible: boolean; onClose: () => void; settings: Settings; upd: (x: Partial<Settings>) => void; full: boolean; onUnlock: () => void; onRestore: () => void; onShare: () => void; onRate: () => void; onQuick: () => void; onAim: () => void; onNew: () => void; onRenounce: () => void; inGame: boolean; achCount: number; onAch: () => void; onGameCenter: () => void; reminders: boolean; onToggleReminders: (on: boolean) => void; reminderNote: string | null; onMoreApps: () => void; onPacks: () => void; dailyOn: boolean; onToggleDaily: (on: boolean) => void; emailContent: ((close: () => void) => React.ReactNode) | null; onEmailOpen: () => void }) {
   const t = useT(); const [confirm, setConfirm] = useState(false);
   const Toggle = ({ label, v, k, id }: { label: string; v: boolean; k: keyof Settings; id: string }) => <Pressable testID={id} onPress={() => p.upd({ [k]: !v } as Partial<Settings>)} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48 }}><Body>{label}</Body><View style={{ width: 50, height: 30, borderRadius: 15, backgroundColor: v ? t.good : t.border, padding: 3, alignItems: v ? 'flex-end' : 'flex-start' }}><View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: '#fff' }} /></View></Pressable>;
   const Link = ({ label, onPress, id }: { label: string; onPress: () => void; id?: string }) => <Pressable testID={id} onPress={onPress} style={{ minHeight: 48, justifyContent: 'center', borderBottomWidth: 1, borderBottomColor: t.border }}><Row style={{ justifyContent: 'space-between' }}><Body style={{ flex: 1, paddingVertical: 6 }}>{label}</Body><Text style={{ color: t.sub, fontSize: 18, marginLeft: 8 }}>›</Text></Row></Pressable>;
@@ -589,10 +628,11 @@ function SettingsSheet(p: { counts: P.Discovery | null; visible: boolean; onClos
   return <Sheet visible={p.visible} onClose={p.onClose} title="Settings" kicker="Pontifex">
     <Card><Kicker>Display</Kicker><Toggle id="toggle-dark" label="Vatican Night (dark mode)" v={p.settings.dark} k="dark" /><Toggle id="toggle-haptics" label="Haptics" v={p.settings.haptics} k="haptics" /><Toggle id="toggle-motion" label="Animations" v={p.settings.motion} k="motion" /><Toggle id="toggle-advisers" label="Adviser tips on each matter" v={p.settings.advisers !== false} k="advisers" />
       <Pressable testID="toggle-reminders" accessibilityRole="switch" accessibilityState={{ checked: p.reminders }} onPress={() => p.onToggleReminders(!p.reminders)} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48 }}><Body>Weekly reminder</Body><View style={{ width: 50, height: 30, borderRadius: 15, backgroundColor: p.reminders ? t.good : t.border, padding: 3, alignItems: p.reminders ? 'flex-end' : 'flex-start' }}><View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: '#fff' }} /></View></Pressable>
+      <Pressable testID="toggle-daily" accessibilityRole="switch" accessibilityState={{ checked: p.dailyOn }} onPress={() => p.onToggleDaily(!p.dailyOn)} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48 }}><Body>Daily reminder</Body><View style={{ width: 50, height: 30, borderRadius: 15, backgroundColor: p.dailyOn ? t.good : t.border, padding: 3, alignItems: p.dailyOn ? 'flex-end' : 'flex-start' }}><View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: '#fff' }} /></View></Pressable>
       {p.reminderNote ? <><Body sub>{p.reminderNote}</Body><Btn small kind="secondary" label="Open iPhone Settings" onPress={() => { openSystemSettings(); }} /></> : null}</Card>
     <Card><Kicker>Full Game</Kicker><Body sub>{p.full ? 'Thank you. The Full Game is unlocked.' : 'Free edition: the first ' + P.FREE_MONTHS + ' months of your pontificate.'}</Body>{!p.full ? <Btn label="Unlock Full Game" onPress={p.onUnlock} /> : null}<Btn kind="secondary" label="Restore Purchases" onPress={p.onRestore} /></Card>
     {p.counts ? <Card testID="settings-counters"><Kicker>Your dynasty has discovered</Kicker><Counters counts={p.counts} showFound /></Card> : null}
-    <Card><Kicker>Play</Kicker><Link id="achievements" label={'Achievements · ' + p.achCount + ' of ' + ACHIEVEMENTS.length} onPress={p.onAch} /><Link id="game-center" label="Game Center" onPress={p.onGameCenter} /><Link id="settings-aim" label="The aim of the game" onPress={p.onAim} /><Link label="Replay quick start" onPress={p.onQuick} /><Link id="share" label="Share my pontificate" onPress={p.onShare} /><Link id="more-apps" label="More from Modern Life Studio" onPress={p.onMoreApps} /><Link label="Rate Pontifex" onPress={p.onRate} /><Link id="settings-email-updates" label="Email updates" onPress={() => { if (!emailExpanded) p.onEmailOpen(); setEmailExpanded(!emailExpanded); }} />{emailExpanded && p.emailContent ? p.emailContent(() => setEmailExpanded(false)) : null}{p.inGame ? <Link label="Renounce the papacy (elect a successor)" onPress={() => setConfirm(true)} /> : null}<Link label="Begin a new pontificate" onPress={p.onNew} /></Card>
+    <Card><Kicker>Play</Kicker><Link id="achievements" label={'Achievements · ' + p.achCount + ' of ' + ACHIEVEMENTS.length} onPress={p.onAch} /><Link id="game-center" label="Game Center" onPress={p.onGameCenter} /><Link id="settings-aim" label="The aim of the game" onPress={p.onAim} /><Link label="Replay quick start" onPress={p.onQuick} /><Link id="share" label="Share my pontificate" onPress={p.onShare} /><Link id="settings-packs" label="Scenario packs" onPress={p.onPacks} /><Link id="more-apps" label="More from Modern Life Studio" onPress={p.onMoreApps} /><Link label="Rate Pontifex" onPress={p.onRate} /><Link id="settings-email-updates" label="Email updates" onPress={() => { if (!emailExpanded) p.onEmailOpen(); setEmailExpanded(!emailExpanded); }} />{emailExpanded && p.emailContent ? p.emailContent(() => setEmailExpanded(false)) : null}{p.inGame ? <Link label="Renounce the papacy (elect a successor)" onPress={() => setConfirm(true)} /> : null}<Link label="Begin a new pontificate" onPress={p.onNew} /></Card>
     {confirm ? <Card><Body>Renounce now? Your pontificate ends and the conclave meets.</Body><Btn label="Yes, renounce" onPress={() => { setConfirm(false); p.onRenounce(); }} /><Btn kind="ghost" label="Cancel" onPress={() => setConfirm(false)} /></Card> : null}
     <Card><Kicker>Help and legal</Kicker><Link label="Privacy Policy" onPress={() => Linking.openURL(P.SUPPORT.privacyUrl)} /><Link label="Terms of Use" onPress={() => Linking.openURL(P.SUPPORT.termsUrl)} /><Link label={'Contact us · ' + P.SUPPORT.email} onPress={() => Linking.openURL('mailto:' + P.SUPPORT.email + '?subject=Pontifex')} />
       <Body sub style={{ fontSize: 12, marginTop: 8 }}>Pontifex is a work of fiction. Popes, cardinals and events in the game are invented. No ads, no tracking, no account needed. Your saves and settings stay on this device. If you choose to sign up for email updates, your email address is sent to Substack and used by Modern Life to send you new prayers, games and updates. You can unsubscribe at any time using the link in any email.</Body></Card>
@@ -613,5 +653,62 @@ function MoreAppsSheet({ visible, onOpen, onClose }: { visible: boolean; onOpen:
   return <Sheet visible={visible} onClose={onClose} title="More from Modern Life Studio" kicker="Pontifex">
     {GR.crossLinks().map((x) => <Pressable key={x.id} testID={'cross-' + x.id} onPress={() => onOpen(x)} style={{ paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: t.border }}><Body style={{ fontWeight: '800' }}>{x.title}</Body><Body sub>{x.subtitle}</Body></Pressable>)}
     <Btn label="Close" kind="secondary" onPress={onClose} />
+  </Sheet>;
+}
+
+// ---------------------------------------------------------------- 1.1.0 components
+
+function DailyGoalCard({ log, s, packsPlayed, onTitles }: { log: DY.DayLog | null; s: PapalState; packsPlayed: string[]; onTitles: () => void }) {
+  const t = useT(); const l = DY.rollDay(log, DY.dayKey()); const goal = DY.goalFor(l.day); const done = DY.goalMet(l); const prog = DY.goalProgress(l, goal);
+  const ctx = { packsPlayed, bestStreak: l.bestStreak }; const title = DY.currentTitle(s, ctx); const next = DY.nextTitle(s, ctx);
+  return <Card testID="daily-goal">
+    <Row style={{ justifyContent: 'space-between' }}><Kicker>Today’s goal</Kicker>{l.streak > 0 ? <Tag label={l.streak + '-day streak'} color={t.gold} /> : null}</Row>
+    <Body style={{ fontWeight: '800', marginTop: 2 }}>{done ? '✓ ' : ''}{goal.title}</Body>
+    <Bar value={done ? 100 : (prog / goal.target) * 100} color={done ? t.good : t.accent} />
+    <Body sub style={{ fontSize: 13, marginTop: 4 }}>{done ? 'Goal complete for today. Come back tomorrow for a new one.' : prog + ' of ' + goal.target}</Body>
+    <Pressable testID="titles" onPress={onTitles} style={{ marginTop: 8, minHeight: 36, justifyContent: 'center' }}><Body sub style={{ fontSize: 13 }}>Title: <Text style={{ fontWeight: '800', color: t.text }}>{title.title}</Text>{next ? ' · next: ' + next.title : ''} ›</Body></Pressable>
+  </Card>;
+}
+
+function DailyReminderCard({ hour, onTurnOn, onNotNow }: { hour: number; onTurnOn: (h: number) => void; onNotNow: () => void }) {
+  const t = useT(); const [h, setH] = useState(hour);
+  return <View pointerEvents="box-none" style={{ position: 'absolute', left: 12, right: 12, bottom: 80 }}><View testID="daily-reminder-card" style={{ backgroundColor: t.card, borderRadius: 14, padding: 16, borderWidth: 1, borderColor: t.border }}>
+    <Body style={{ fontWeight: '800' }}>Daily goal complete. A daily reminder?</Body>
+    <Body sub style={{ marginTop: 4 }}>One gentle reminder a day, at a time you choose, so you can keep your streak. Change it any time in Settings.</Body>
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 8 }}>{DY.DAILY_REMINDER_HOURS.map((x) => <Pressable key={x} testID={'daily-hour-' + x} onPress={() => setH(x)} style={{ paddingHorizontal: 12, minHeight: 36, justifyContent: 'center', borderRadius: 18, marginRight: 6, marginBottom: 6, backgroundColor: h === x ? t.accent : t.pill }}><Text style={{ color: h === x ? '#fff' : t.text, fontWeight: '700' }}>{x}:00</Text></Pressable>)}</View>
+    <Row style={{ marginTop: 4 }}><View style={{ flex: 1, marginRight: 8 }}><Btn small testID="daily-on" label="Remind me daily" onPress={() => onTurnOn(h)} /></View><View style={{ flex: 1 }}><Btn small kind="secondary" testID="daily-not-now" label="Not now" onPress={onNotNow} /></View></Row>
+  </View></View>;
+}
+
+function TitlesSheet({ visible, s, packsPlayed, bestStreak, onClose }: { visible: boolean; s: PapalState | null; packsPlayed: string[]; bestStreak: number; onClose: () => void }) {
+  const t = useT(); const ctx = { packsPlayed, bestStreak };
+  return <Sheet visible={visible} onClose={onClose} title="Titles" kicker="Unlock titles as your pontificate grows">
+    {DY.TITLES.map((x) => { const got = !!s && x.earned(s, ctx); return <Row key={x.id} style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: t.border, opacity: got ? 1 : 0.55 }}><Icon name="star" size={20} color={got ? t.gold : t.border} /><View style={{ marginLeft: 10, flex: 1 }}><Body style={{ fontWeight: '800' }}>{x.title}</Body><Body sub>{x.desc}</Body></View>{got ? <Tag label="Unlocked" color={t.good} /> : null}</Row>; })}
+    <Btn label="Close" kind="secondary" onPress={onClose} />
+  </Sheet>;
+}
+
+function PackStoreSheet(p: { visible: boolean; ent: Entitlements; prices: Partial<Record<PackId, string>>; preview: PackId | null; onPreview: (id: PackId | null) => void; onBuy: (id: PackId) => void; onStart: (id: PackId) => void; onRestore: () => void; onClose: () => void }) {
+  const t = useT(); const pv = packDef(p.preview);
+  if (pv) return <Sheet visible={p.visible} onClose={p.onClose} title={pv.title} kicker={'Free preview · ' + pv.era}>
+    <View testID={'preview-' + pv.id}>
+      <Body>{pv.summary}</Body>
+      <Body sub style={{ marginTop: 8 }}>{pv.history}</Body>
+      <Card style={{ marginTop: 12 }}><Kicker>First matter</Kicker><H size={18}>{pv.preview.title}</H><Body>{pv.preview.text}</Body>{pv.preview.choices.map((c) => <View key={c} style={{ marginTop: 6, padding: 10, borderRadius: 10, borderWidth: 1, borderColor: t.border }}><Body>{c}</Body></View>)}</Card>
+      <Body sub style={{ marginTop: 8 }}>Your challenge: {pv.challenge}</Body>
+      <Body sub style={{ marginTop: 4, fontSize: 12 }}>A historical setting. The Pope you lead is invented, as in the rest of Pontifex.</Body>
+    </View>
+    {ownsPack(p.ent, pv.id) ? <Btn testID={'start-pack-' + pv.id} label={'Begin ' + pv.title} onPress={() => p.onStart(pv.id)} /> : <Btn testID={'buy-pack-' + pv.id} label={'Buy pack · ' + (p.prices[pv.id] ?? PACK_FALLBACK_PRICE)} onPress={() => p.onBuy(pv.id)} />}
+    <Btn label="Back to packs" kind="secondary" onPress={() => p.onPreview(null)} />
+  </Sheet>;
+  return <Sheet visible={p.visible} onClose={p.onClose} title="Scenario packs" kicker="Historical scenarios · one-off purchase each">
+    {PACKS.map((x) => { const owned = ownsPack(p.ent, x.id); return <Card key={x.id} testID={'pack-' + x.id}>
+      <Row style={{ justifyContent: 'space-between' }}><Kicker>{x.era}</Kicker>{owned ? <Tag label="Owned" color={t.good} /> : null}</Row>
+      <H size={19}>{x.title}</H><Body sub>{x.tagline}</Body>
+      <Row style={{ marginTop: 8 }}><View style={{ flex: 1, marginRight: 8 }}><Btn small kind="secondary" testID={'preview-btn-' + x.id} label="Free preview" onPress={() => p.onPreview(x.id)} /></View><View style={{ flex: 1 }}>{owned ? <Btn small testID={'start-pack-' + x.id} label="Begin" onPress={() => p.onStart(x.id)} /> : <Btn small testID={'buy-pack-' + x.id} label={'Buy · ' + (p.prices[x.id] ?? PACK_FALLBACK_PRICE)} onPress={() => p.onBuy(x.id)} />}</View></Row>
+    </Card>; })}
+    <Body sub style={{ fontSize: 12, textAlign: 'center' }}>Each pack is a separate one-off purchase. Packs are not included in the Full Game.</Body>
+    <Btn label="Restore Purchases" kind="secondary" onPress={p.onRestore} />
+    <Btn label="Close" kind="secondary" onPress={p.onClose} />
   </Sheet>;
 }

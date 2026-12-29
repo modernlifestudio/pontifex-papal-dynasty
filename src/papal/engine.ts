@@ -1,6 +1,9 @@
 // Pontifex Papal Desk engine: a clear month-by-month loop modelled on President Sim. Pure functions over JSON state.
 import type { PapalState, KpiId, GroupId, LeverId, RegionId, Fx, Difficulty, Driver, StatId, DecreeDef, ActionDef, Region, IncomeId, StreamId } from './types';
 import { DECREES, ACTIONS, WORLD_ACTIONS, EVENTS, OBJECTIVES, REGION_START } from './content';
+import { packDef, PACK_EVENTS } from './packs';
+/** Base events plus scenario pack events. Pack events only appear inside their own pack. */
+const ALL_EVENTS = () => EVENTS.concat(PACK_EVENTS);
 export * from './types';
 export { DECREES, ACTIONS, WORLD_ACTIONS, EVENTS, OBJECTIVES };
 
@@ -69,7 +72,7 @@ export const approval = (s: PapalState) => r1(GROUP_IDS.reduce((a, g) => a + s.g
 export const decree = (id: string) => DECREES.find((d) => d.id === id)!;
 export const action = (id: string) => ACTIONS.find((a) => a.id === id)!;
 
-export function newGame(opts: { name: string; origin: RegionId; trait: string; difficulty: Difficulty; seed?: number }): PapalState {
+export function newGame(opts: { name: string; origin: RegionId; trait: string; difficulty: Difficulty; seed?: number; pack?: string }): PapalState {
   const s: PapalState = {
     v: 1, rng: (opts.seed ?? Date.now()) | 0, turn: 0, startYear: START_YEAR, difficulty: opts.difficulty,
     pope: { name: opts.name, age: 67, origin: opts.origin, trait: opts.trait, startTurn: 0 }, popes: [],
@@ -82,6 +85,14 @@ export function newGame(opts: { name: string; origin: RegionId; trait: string; d
     history: { faith: [], treasury: [], unity: [], reach: [], stability: [], authority: [], approval: [] }, report: null, log: [],
   };
   applyFx(s, TRAITS[opts.trait]?.fx ?? {}, 'Papal gifts');
+  const pack = packDef(opts.pack);
+  if (pack) {
+    s.pack = pack.id; s.startYear = pack.start.year; s.pope.age = pack.start.popeAge;
+    for (const [k, v] of Object.entries(pack.start.kpi) as [KpiId, number][]) s.kpi[k] = v;
+    for (const [g, v] of Object.entries(pack.start.groups) as [GroupId, number][]) s.groups[g] = v;
+    for (const [r, v] of Object.entries(pack.start.regions ?? {}) as [RegionId, Partial<Region>][]) Object.assign(s.regions[r], v);
+    s.history = { faith: [], treasury: [], unity: [], reach: [], stability: [], authority: [], approval: [] };
+  }
   pushHistory(s); fillObjectives(s); drawEvents(s);
   return s;
 }
@@ -340,8 +351,9 @@ export function doWorld(s: PapalState, rid: RegionId, wid: string): string | nul
 }
 
 // ---------- Events ----------
-export const eventDef = (id: string) => EVENTS.find((e) => e.id === id)!;
+export const eventDef = (id: string) => ALL_EVENTS().find((e) => e.id === id)!;
 function eligible(s: PapalState, e: (typeof EVENTS)[number]) {
+  if ((e.pack ?? null) !== (s.pack ?? null) && e.pack) return false; if (!e.pack && s.pack && e.fixedTurn !== undefined) return false;
   if (e.fixedTurn !== undefined || e.chainOnly) return false; if (e.once && s.seen[e.id] !== undefined) return false;
   if (s.seen[e.id] !== undefined && s.turn - s.seen[e.id] < 24) return false; if ((e.minTurn ?? 0) > s.turn - s.pope.startTurn) return false;
   if (e.minKpi && s.kpi[e.minKpi[0]] < e.minKpi[1]) return false; if (e.maxKpi && s.kpi[e.maxKpi[0]] > e.maxKpi[1]) return false; return true;
@@ -349,10 +361,10 @@ function eligible(s: PapalState, e: (typeof EVENTS)[number]) {
 /** Chance of a second matter in a month after the first year (Build 10: more to decide each month, less idle time). */
 export const SECOND_MATTER = 0.5;
 function drawEvents(s: PapalState) {
-  const fixed = EVENTS.filter((e) => e.fixedTurn === s.turn - s.pope.startTurn && s.seen[e.id] === undefined);
+  const fixed = ALL_EVENTS().filter((e) => e.fixedTurn === s.turn - s.pope.startTurn && s.seen[e.id] === undefined && (e.pack ?? null) === (s.pack ?? null));
   const q = s.queued ?? []; const due = q.filter((x) => x.at <= s.turn).slice(0, 2); s.queued = q.filter((x) => !due.includes(x));
-  for (const x of due) if (!s.pending.some((p) => p.id === x.id) && EVENTS.some((e) => e.id === x.id)) { s.pending.push({ id: x.id }); s.seen[x.id] = s.turn; }
-  const pick = (n: number) => { for (let i = 0; i < n; i++) { const pool = EVENTS.filter((e) => eligible(s, e) && !s.pending.some((p) => p.id === e.id)); if (!pool.length) return; const urgent = pool.filter((e) => e.maxKpi); const src = urgent.length && rand(s) < 0.6 ? urgent : pool; const e = src[Math.floor(rand(s) * src.length)]; s.pending.push({ id: e.id }); s.seen[e.id] = s.turn; } };
+  for (const x of due) if (!s.pending.some((p) => p.id === x.id) && ALL_EVENTS().some((e) => e.id === x.id)) { s.pending.push({ id: x.id }); s.seen[x.id] = s.turn; }
+  const pick = (n: number) => { for (let i = 0; i < n; i++) { const pool = ALL_EVENTS().filter((e) => eligible(s, e) && !s.pending.some((p) => p.id === e.id)); if (!pool.length) return; const urgent = pool.filter((e) => e.maxKpi); const packNew = s.pack ? pool.filter((e) => e.pack === s.pack && s.seen[e.id] === undefined) : []; const src = packNew.length && rand(s) < 0.5 ? packNew : urgent.length && rand(s) < 0.6 ? urgent : pool; const e = src[Math.floor(rand(s) * src.length)]; s.pending.push({ id: e.id }); s.seen[e.id] = s.turn; } };
   for (const e of fixed) { s.pending.push({ id: e.id }); s.seen[e.id] = s.turn; }
   if (!fixed.length && !due.length) pick(s.turn - s.pope.startTurn >= 12 && rand(s) < SECOND_MATTER ? 2 : 1);
 }
@@ -507,7 +519,7 @@ export interface Counter { n: number; total: number; locked: number }
 export interface Discovery { decrees: Counter; matters: Counter; actions: Counter; missions: Counter; triumphs: Counter }
 /** Content counters for the menu: what this dynasty has discovered, against everything in the game. */
 export function discovery(s: PapalState | null): Discovery {
-  const ev = new Set(EVENTS.map((e) => e.id)); const c = s?.codex ?? { d: [], a: [], w: [] };
+  const ev = new Set(EVENTS.filter((e) => !e.pack).map((e) => e.id)); const c = s?.codex ?? { d: [], a: [], w: [] };
   return {
     decrees: { n: c.d.length, total: DECREES.length, locked: DECREES.filter((d) => d.full).length },
     matters: { n: s ? Object.keys(s.seen).filter((k) => ev.has(k)).length : 0, total: EVENTS.length, locked: 0 },

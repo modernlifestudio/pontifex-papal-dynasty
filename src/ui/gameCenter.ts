@@ -5,6 +5,20 @@ import type { GameCenterDashboardState, GameCenterNative } from '../../modules/g
 
 export const GAME_CENTER_LEADERBOARD_ID = 'pontifex_campaign_score';
 export const GAME_CENTER_CHALLENGE_ID = 'pontifex_historic_campaign_challenge';
+/** 1.1.0 leaderboards. */
+export const GAME_CENTER_LONGEST_PAPACY_ID = 'pontifex_longest_papacy';
+export const GAME_CENTER_FAITHFUL_REACHED_ID = 'pontifex_faithful_reached';
+
+/** Longest single pontificate so far, in months (including past popes of this dynasty). */
+export function longestPapacyMonths(s: PapalState): number {
+  const past = (s.popes ?? []).map((p) => p.months ?? 0);
+  return Math.max(0, s.turn - s.pope.startTurn, ...past);
+}
+/** Faithful reached: Global Reach (0-100) plus the average strength of the regional Churches, scaled to 0-1000. */
+export function faithfulReachedScore(s: PapalState): number {
+  const rs = Object.values(s.regions ?? {}); const avg = rs.length ? rs.reduce((a, r) => a + r.strength, 0) / rs.length : 0;
+  return Math.max(0, Math.round((s.kpi.reach + avg) * 5));
+}
 
 export interface GameCenterAchievementDef {
   id: string;
@@ -83,6 +97,8 @@ function getNative(): GameCenterNative | null {
 
 const reportedProgress = new Map<string, number>();
 let lastSubmittedScore = -1;
+const lastExtraScores = new Map<string, number>();
+const pendingExtraScores = new Map<string, number>();
 
 export function evaluateGameCenterAchievements(s: PapalState): { id: string; percent: number }[] {
   return GAME_CENTER_ACHIEVEMENTS
@@ -280,6 +296,7 @@ export async function syncGameCenter(s: PapalState): Promise<void> {
     if (item.percent > (pendingProgress.get(item.id) ?? 0)) pendingProgress.set(item.id, item.percent);
   }
   rememberScore(s);
+  for (const [id, v] of [[GAME_CENTER_LONGEST_PAPACY_ID, longestPapacyMonths(s)], [GAME_CENTER_FAITHFUL_REACHED_ID, faithfulReachedScore(s)]] as [string, number][]) if (v > (pendingExtraScores.get(id) ?? 0)) pendingExtraScores.set(id, v);
   await ready();
   await persistPending();
   await flushGameCenter();
@@ -300,6 +317,12 @@ async function flushGameCenter(): Promise<void> {
     }
   }
   jobs.push(flushScore(n));
+  for (const [id, score] of pendingExtraScores) {
+    if (score <= (lastExtraScores.get(id) ?? 0)) continue;
+    lastExtraScores.set(id, score);
+    const failed = () => { if (lastExtraScores.get(id) === score) lastExtraScores.delete(id); };
+    try { jobs.push(n.submitScore(id, score).then((ok) => { if (ok === false) failed(); }, failed)); } catch { failed(); }
+  }
   await Promise.all(jobs);
 }
 
