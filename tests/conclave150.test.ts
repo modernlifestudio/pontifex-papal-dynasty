@@ -207,3 +207,29 @@ describe('Pontifex 1.5.0 causes of canonisation', () => {
     expect(total).toBe(990);
   });
 });
+
+describe('Pontifex 1.5.0 conclave rules and succession', () => {
+  it('always elects with a two-thirds majority', () => {
+    for (let t = 0; t < 30; t++) {
+      const s = fresh(); s.turn = t;
+      P.renounce(s);
+      const o = COL.runConclave(s);
+      const w = o.candidates.find((c) => c.id === o.winner)!;
+      expect(w.votes).toBeGreaterThanOrEqual(o.needed);
+      expect(Object.values(o.ballots[o.ballots.length - 1].votes).reduce((a, b) => a + b, 0)).toBe(o.electors);
+    }
+  });
+
+  it('carries the loyalty of the college into the new pontificate', () => {
+    const run = (loyalty: number) => {
+      const s = fresh();
+      for (const m of s.college!.members) { m.loyalty = loyalty; m.age = 70; }
+      P.renounce(s);
+      const o = COL.runConclave(s);
+      const w = o.candidates.find((c) => c.id === o.winner)!;
+      P.successor(s, w as { origin: P.RegionId; trait: string; age: number }, 'Paul I');
+      return s.kpi.unity;
+    };
+    expect(run(90)).toBeGreaterThan(run(20));
+  });
+});

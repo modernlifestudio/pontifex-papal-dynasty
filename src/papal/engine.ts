@@ -470,7 +470,7 @@ export function candidates(s: PapalState): { name: string; origin: RegionId; tra
   return out;
 }
 export function successor(s: PapalState, c: { origin: RegionId; trait: string; age: number }, name: string) {
-  s.popes.push({ name: s.pope.name, months: s.turn - s.pope.startTurn, legacy: legacyScore(s), reason: s.ended?.reason ?? 'renounced' });
+  s.popes.push({ name: s.pope.name, months: s.turn - s.pope.startTurn, legacy: legacyScore(s), reason: s.ended?.reason ?? 'renounced', trait: s.pope.trait });
   s.pope = { name, age: c.age, origin: c.origin, trait: c.trait, startTurn: s.turn }; s.ended = undefined; s.influence = Math.max(s.influence, 10); s.triumph = {}; s.low = 0; s.curiaLow = 0;
   for (const g of GROUP_IDS) s.groups[g] = r1((s.groups[g] + 55) / 2);
   for (const k of ['faith', 'unity', 'stability'] as KpiId[]) s.kpi[k] = Math.max(s.kpi[k], 25);

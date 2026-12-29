@@ -17,6 +17,7 @@ export function CollegeCard({ s, act, full, onPay }: { s: PapalState; act: Act; 
   const c = COL.ensureCollege(s);
   const counts = COL.leaningCounts(s);
   const lead = COL.leadingLeaning(s);
+  const leaders = COL.LEANING_IDS.filter((l) => counts[l] === counts[lead] && counts[l] > 0);
   const voters = COL.electors(c).length;
   const wait = COL.consistoryWait(s);
   const begin = () => { if (!full) { onPay('The College of Cardinals is included in the Full Game Unlock.'); return; } setPick(null); setError(null); setOpen(true); };
@@ -29,7 +30,7 @@ export function CollegeCard({ s, act, full, onPay }: { s: PapalState; act: Act; 
       </Row>
       <Row>
         <View style={{ flex: 1 }}>
-          <H size={18}>{COL.LEANINGS[lead].label}s lead the college</H>
+          <H size={18}>{leaders.length === 1 ? COL.LEANINGS[lead].label + 's lead the college' : leaders.length >= 4 || leaders.length === 0 ? 'The college has varied outlooks' : 'No single outlook leads the college'}</H>
           <Body sub style={{ fontSize: 14 }}>{voters} cardinal electors · {c.created} created by you. The cardinals you create shape the next conclave.</Body>
         </View>
         <Text style={{ color: t.accent, fontWeight: '800', marginLeft: 10 }}>›</Text>

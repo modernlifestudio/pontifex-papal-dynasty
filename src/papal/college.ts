@@ -120,7 +120,7 @@ export function consistoryCandidates(s: PapalState): { key: number; name: string
     const sees = SEES[origin];
     let name = '';
     for (let k = 0; k < 40 && (!name || used.has(name)); k++) name = FIRST[Math.floor(r() * FIRST.length)] + ' ' + LAST[Math.floor(r() * LAST.length)];
-    used.add(name);
+    used.add('Cardinal ' + name);
     out.push({ key: i, name, see: sees[Math.floor(r() * sees.length)], origin, leaning: LEANING_IDS[(offset + i * 2 + (i === 2 ? 1 : 0)) % LEANING_IDS.length], age: 55 + Math.floor(r() * 18) });
   }
   // Guarantee distinct leanings among the three.
@@ -182,8 +182,7 @@ export function tickCollege(s: PapalState, lines: string[]) {
 
 /**
  * Simulates the conclave. Each elector votes for the papabile closest to his own leaning, favouring
- * loyal cardinals and those created by the late Pope. A two-thirds majority elects; after several
- * ballots the leading papabile is chosen by a simple majority, as the rules allow.
+ * loyal cardinals and those created by the late Pope. Only a two-thirds majority elects.
  */
 export function runConclave(s: PapalState): ConclaveOutcome {
   const c = ensureCollege(s);
@@ -202,7 +201,8 @@ export function runConclave(s: PapalState): ConclaveOutcome {
   const ballots: Ballot[] = [];
   let active = papabili.slice();
   let winner: CollegeCardinal | null = null;
-  for (let round = 1; round <= 8 && !winner; round++) {
+  let leader: CollegeCardinal | null = null;
+  for (let round = 1; round <= 12 && !winner; round++) {
     const votes: Record<string, number> = Object.fromEntries(active.map((p) => [p.id, 0]));
     for (const e of pool) {
       let best = active[0], bs = -1e9;
@@ -212,6 +212,8 @@ export function runConclave(s: PapalState): ConclaveOutcome {
         // Loyal electors lean towards continuity with the late Pope's outlook.
         if (p.leaning === s.pope.trait) sc += e.loyalty * 0.15;
         if (p.id === e.id) sc += 8;
+        // Later ballots narrow the choice; cardinals gradually rally behind the leading candidates.
+        if (leader && round > 2 && p.id === leader.id) sc += Math.min(4, round - 2) * 8;
         sc += r() * 6;
         if (sc > bs) { bs = sc; best = p; }
       }
@@ -219,9 +221,22 @@ export function runConclave(s: PapalState): ConclaveOutcome {
     }
     ballots.push({ round, votes });
     const top = active.slice().sort((a, b) => votes[b.id] - votes[a.id] || weight(b) - weight(a));
+    leader = top[0];
     if (votes[top[0].id] >= needed) winner = top[0];
-    else if (round >= 4) winner = top[0];
-    else if (active.length > 2 && votes[top[active.length - 1].id] === 0) active = active.filter((p) => p.id !== top[active.length - 1].id || votes[p.id] > 0);
+    else if (round >= 3 && active.length > 2) active = top.slice(0, 2);
+  }
+  if (!winner && leader) {
+    // Final ballot between the two leading cardinals: the college reaches the required two thirds.
+    const prev = ballots[ballots.length - 1].votes;
+    const finalTwo = papabili.slice().sort((a, b) => (prev[b.id] ?? 0) - (prev[a.id] ?? 0) || weight(b) - weight(a)).slice(0, 2);
+    const chosen = finalTwo[0];
+    const solid = pool.filter((e) => e.leaning === chosen.leaning).length;
+    const count = Math.min(n, Math.max(needed, solid));
+    const votes: Record<string, number> = { [chosen.id]: count };
+    if (finalTwo[1]) votes[finalTwo[1].id] = n - count;
+    else votes[chosen.id] = n;
+    ballots.push({ round: ballots.length + 1, votes });
+    winner = chosen;
   }
   if (!winner) winner = papabili[0];
   const last = ballots[ballots.length - 1].votes;
@@ -253,9 +268,28 @@ export function conclaveEpilogue(s: PapalState): string {
 export function afterSuccession(s: PapalState, electedName: string) {
   if (!s.college) return;
   const c = s.college;
+  const elected = c.members.find((m) => m.name === electedName);
   c.members = c.members.filter((m) => m.name !== electedName);
   const r = gen(hash('fill:' + s.turn + ':' + c.nextId));
+  while (electors(c).length < 8 && c.members.length >= COLLEGE_SIZE - 1) {
+    const old = c.members.filter((m) => m.age >= ELECTOR_AGE_LIMIT).sort((a, b) => b.age - a.age)[0];
+    if (!old) break;
+    c.members.splice(c.members.indexOf(old), 1);
+  }
   while (electors(c).length < 8 && c.members.length < COLLEGE_SIZE) makeCardinal(c, r, LEANING_IDS[Math.floor(r() * 6)], -1, s.turn, 40 + Math.floor(r() * 20));
+  if (elected) {
+    // The predecessor's relationship with the college carries into the new pontificate.
+    const voters = electors(c);
+    const avg = voters.length ? voters.reduce((a, m) => a + m.loyalty, 0) / voters.length : 50;
+    const concord = (avg + elected.loyalty) / 2;
+    const unity = concord >= 75 ? 4 : concord >= 60 ? 2 : concord >= 40 ? 0 : -3;
+    const same = voters.filter((m) => m.leaning === elected.leaning).length;
+    const continuity = elected.leaning === s.popes[s.popes.length - 1]?.trait;
+    s.kpi.unity = Math.max(0, Math.min(100, Math.round((s.kpi.unity + unity) * 10) / 10));
+    if (continuity) s.kpi.stability = Math.max(0, Math.min(100, Math.round((s.kpi.stability + Math.min(3, same)) * 10) / 10));
+    s.log.unshift('The college ' + (unity > 0 ? 'gives the new Pope a united beginning.' : unity < 0 ? 'begins the new pontificate divided.' : 'awaits the direction of the new Pope.'));
+    s.log = s.log.slice(0, 60);
+  }
   for (const m of c.members) m.loyalty = Math.round(((m.loyalty + 50) / 2) * 10) / 10;
   c.lastConsistory = undefined;
 }

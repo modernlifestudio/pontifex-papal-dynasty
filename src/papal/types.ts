@@ -27,7 +27,7 @@ export interface ObjectiveDef { id: string; title: string; kpi?: [KpiId, number]
 export interface Region { strength: number; ties: number; freedom: number; pressure: Pressure }
 export interface Driver { label: string; value: number }
 export interface Pope { name: string; age: number; origin: RegionId; trait: string; startTurn: number }
-export interface PastPope { name: string; months: number; legacy: number; reason: string }
+export interface PastPope { name: string; months: number; legacy: number; reason: string; trait?: string }
 export interface PapalState {
   v: 1; rng: number; turn: number; startYear: number; difficulty: Difficulty;
   pope: Pope; popes: PastPope[];
