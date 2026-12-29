@@ -288,7 +288,7 @@ export async function authenticateGameCenterExplicit(): Promise<boolean> {
 
 /** Reports everything earned so far, including progress made before sign-in. */
 export async function reportPendingGameCenter(): Promise<void> {
-  try { await ready(); await flushGameCenter(); } catch { /* ignore */ }
+  try { await ready(); await flushGameCenter(); await flushAudienceScore(); } catch { /* ignore */ }
 }
 
 export async function syncGameCenter(s: PapalState): Promise<void> {

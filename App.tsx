@@ -19,7 +19,10 @@ import { FREE_ENTITLEMENTS, ownsPack, unlimitedPlay, type Entitlements } from '.
 import { PACKS, packDef, PACK_FALLBACK_PRICE, type PackId } from './src/papal/packs';
 import * as DY from './src/papal/daily';
 import { nudgeAfterMonth, markNudge, NUDGE_START, NUDGE_COPY, FULL_GAME_FEATURES, type NudgeState, type NudgeId } from './src/papal/upsell';
-import { loadEntitlements, purchaseFullUnlock, restorePurchases, fetchProduct, fetchPackProducts, purchasePack } from './src/ui/iap';
+import { loadEntitlements, purchaseFullUnlock, restorePurchases, fetchProduct, fetchPackProducts, purchasePack, fetchArchivePrice, purchaseAudienceArchive } from './src/ui/iap';
+import { DailyAudienceScreen, ConclavePartyScreen } from './src/ui/AudienceParty';
+import * as AUD from './src/papal/audience';
+import { submitAudienceScore, flushAudienceScore } from './src/ui/gameCenter';
 import { advice, pressHeadlines, newAchievements, ACHIEVEMENTS } from './src/papal/hook';
 import * as GR from './src/ui/growth';
 import { askNotificationPermission, cancelReminders, growthStore, listenForReminderTaps, notificationPermission, openCrossLinkApp, openInAppBrowser, openSystemSettings, openWebLink, requestNativeReview, scheduleWeeklyReminder, scheduleDailyReminder, cancelDailyReminder } from './src/ui/growthNative';
@@ -44,7 +47,7 @@ const QUICK = [
 
 export default function App() {
   const [s, setS] = useState<PapalState | null>(null); const [, setTick] = useState(0); const bump = useCallback(() => setTick((x) => x + 1), []);
-  const [loaded, setLoaded] = useState(false); const [hasSave, setHasSave] = useState(false); const [screen, setScreen] = useState<'title' | 'setup' | 'game'>('title');
+  const [loaded, setLoaded] = useState(false); const [hasSave, setHasSave] = useState(false); const [screen, setScreen] = useState<'title' | 'setup' | 'game' | 'audience' | 'party'>('title');
   const [tab, setTab] = useState<TabId>('desk'); const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS); const [ent, setEnt] = useState<Entitlements>(FREE_ENTITLEMENTS); const [price, setPrice] = useState<string | undefined>();
   const [inspect, setInspect] = useState<KpiId | null>(null); const [showSettings, setShowSettings] = useState(false); const [pay, setPay] = useState<string | null>(null); const [qs, setQs] = useState(-1); const [showAim, setShowAim] = useState(false); const [toastMsg, setToast] = useState('');
   const [report, setReport] = useState(false); const [showAch, setShowAch] = useState(false); const [nudge, setNudge] = useState<NudgeId | null>(null); const [showInf, setShowInf] = useState(false);
@@ -59,7 +62,7 @@ export default function App() {
   const [packsOpen, setPacksOpen] = useState(false); const [previewPack, setPreviewPack] = useState<PackId | null>(null);
   const [setupPack, setSetupPack] = useState<PackId | null>(null);
   const [packPrices, setPackPrices] = useState<Partial<Record<PackId, string>>>({});
-  const [dayLog, setDayLog] = useState<DY.DayLog | null>(null); const dayRef = useRef<DY.DayLog | null>(null);
+  const [dayLog, setDayLog] = useState<DY.DayLog | null>(null); const [audience, setAudience] = useState<AUD.AudienceState>(AUD.emptyAudience()); const audienceRef = useRef<AUD.AudienceState>(AUD.emptyAudience()); const [archivePrice, setArchivePrice] = useState<string | null>(null); const dayRef = useRef<DY.DayLog | null>(null);
   const [daily, setDaily] = useState<DY.DailyReminderState>(DY.DAILY_REMINDER_START); const dailyRef = useRef<DY.DailyReminderState>(DY.DAILY_REMINDER_START);
   const [dailyOffer, setDailyOffer] = useState(false); const [goalJustMet, setGoalJustMet] = useState(false);
   const [packsPlayed, setPacksPlayed] = useState<string[]>([]);
@@ -92,7 +95,9 @@ export default function App() {
     try { const dl = DY.rollDay(DY.parseDayLog(await AsyncStorage.getItem(DAY_KEY)), DY.dayKey()); dayRef.current = dl; setDayLog(dl);
       const dr = JSON.parse((await AsyncStorage.getItem(DAILY_REMINDER_KEY)) ?? 'null'); if (dr) { dailyRef.current = { ...DY.DAILY_REMINDER_START, ...dr }; setDaily(dailyRef.current); }
       const pp = JSON.parse((await AsyncStorage.getItem(PACKS_PLAYED_KEY)) ?? '[]'); if (Array.isArray(pp)) setPacksPlayed(pp.filter((x) => typeof x === 'string')); } catch { /* fresh start */ }
+    try { const au = AUD.parseAudience(await AsyncStorage.getItem(AUD.AUDIENCE_KEY)); audienceRef.current = au; setAudience(au); } catch { /* fresh start */ }
     fetchPackProducts().then((l) => setPackPrices(Object.fromEntries(l.map((x) => [x.pack, x.price])))).catch(() => undefined);
+    fetchArchivePrice().then((x) => setArchivePrice(x)).catch(() => undefined);
     setEnt(await loadEntitlements()); fetchProduct().then((p) => setPrice(p?.price)).catch(() => undefined); await gcConfigured; })(); }, []);
   const gameCenterRef = useRef<{ s: PapalState | null; title: boolean }>({ s: null, title: true });
   gameCenterRef.current = { s, title: screen === 'title' && !showSettings && !showAch && !showAim && pay === null };
@@ -129,6 +134,15 @@ export default function App() {
     if (settings.haptics && Platform.OS !== 'web') { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => undefined); } recordDay('month'); save(s); checkAch(s); bump(); setReport(true); };
   const startGame = (g: PapalState) => { setS(g); save(g); setHasSave(true); setScreen('game'); setTab('desk'); if (!settings.seenQuickStart) setQs(0);
     if (g.pack && !packsPlayed.includes(g.pack)) { const n = [...packsPlayed, g.pack]; setPacksPlayed(n); AsyncStorage.setItem(PACKS_PLAYED_KEY, JSON.stringify(n)).catch(() => undefined); } };
+  const saveAudience = (next: AUD.AudienceState) => { audienceRef.current = next; setAudience(next); AsyncStorage.setItem(AUD.AUDIENCE_KEY, JSON.stringify(next)).catch(() => undefined); };
+  const answerAudience = (day: string, choice: number) => {
+    const today = AUD.utcDay();
+    const r = AUD.answerAudience(audienceRef.current, day, choice, today, !!ent.audienceArchive);
+    if (!r.recorded) return;
+    saveAudience(r.state);
+    if (day === today) submitAudienceScore(r.state.answers[day].score).catch(() => undefined);
+  };
+  const buyArchive = async () => { const r = await purchaseAudienceArchive(); if (r.ok && !ent.audienceArchive) trackGrowth('purchase', { product: 'audience_archive' }); setEnt(r.entitlements); toast(r.message); };
   const buyPack = async (id: PackId) => { const r = await purchasePack(id); if (r.ok) trackGrowth('purchase', { product: 'pack_' + id }); setEnt(r.entitlements); toast(r.message); };
   const startPack = (id: PackId) => { if (!ownsPack(ent, id)) return; setPacksOpen(false); setSetupPack(id); setScreen('setup'); };
   const doShare = async () => { if (!s) return; const c = P.shareCard(s); trackGrowth('share_tap', { placement: 'settings' }); try { await Share.share({ title: c.title, message: withShareLink(c.text, 'settings') }); } catch { toast('Sharing is not available here.'); } };
@@ -163,7 +177,7 @@ export default function App() {
     if (!loaded || !growthReady || pendingLink.current === null) return;
     const u = pendingLink.current; pendingLink.current = null; applyLink(u);
   }, [loaded, growthReady, growth]);
-  useEffect(() => { const sub = AppState.addEventListener('change', (st) => { if (st === 'active') { updateGrowth((g) => GR.resumeSession(g, Date.now())); reportPendingGameCenter().catch(() => undefined); } else updateGrowth((g) => GR.touch(g, Date.now())); }); return () => sub.remove(); }, []);
+  useEffect(() => { const sub = AppState.addEventListener('change', (st) => { if (st === 'active') { updateGrowth((g) => GR.resumeSession(g, Date.now())); reportPendingGameCenter().catch(() => undefined); flushAudienceScore().catch(() => undefined); } else updateGrowth((g) => GR.touch(g, Date.now())); }); return () => sub.remove(); }, []);
 
   // ---- Milestones. Review: first pontificate month cycle completed (first monthly report closed) or a conclave. Reminders: after the first monthly report.
   useEffect(() => { if (reportsClosed > 0) updateGrowth((g) => GR.markNotificationMilestone(GR.markReviewMilestone(g))); }, [reportsClosed]);
@@ -265,7 +279,9 @@ export default function App() {
 
   if (!loaded) return <View style={{ flex: 1, backgroundColor: t.bg }} />;
   return <ThemeCtx.Provider value={t}><SafeAreaView style={{ flex: 1, backgroundColor: t.bg }}><StatusBar style={t.dark ? 'light' : 'dark'} />
-    {screen === 'title' ? <TitleScreen counts={P.discovery(hasSave ? s : null)} hasSave={hasSave && !!s} onContinue={() => { if (s?.pack && !ownsPack(ent, s.pack)) { setPacksOpen(true); setPreviewPack(s.pack as PackId); return; } setScreen('game'); }} onNew={() => { setSetupPack(null); setScreen('setup'); }} onPacks={() => setPacksOpen(true)} ownedPacks={(ent.packs ?? []).length} />
+    {screen === 'audience' ? <DailyAudienceScreen state={audience} archiveOwned={!!ent.audienceArchive} archivePrice={archivePrice} onAnswer={answerAudience} onBuyArchive={buyArchive} onRestore={restore} onClose={() => setScreen('title')} />
+      : screen === 'party' ? <ConclavePartyScreen onClose={() => setScreen('title')} />
+      : screen === 'title' ? <TitleScreen counts={P.discovery(hasSave ? s : null)} hasSave={hasSave && !!s} onContinue={() => { if (s?.pack && !ownsPack(ent, s.pack)) { setPacksOpen(true); setPreviewPack(s.pack as PackId); return; } setScreen('game'); }} onNew={() => { setSetupPack(null); setScreen('setup'); }} onPacks={() => setPacksOpen(true)} ownedPacks={(ent.packs ?? []).length} onAudience={() => setScreen('audience')} onParty={() => setScreen('party')} />
       : screen === 'setup' ? <Setup pack={setupPack} full={ent.fullUnlock} onPay={(m) => setPay(m)} onBack={() => setScreen('title')} onStart={startGame} />
       : s ? <View style={{ flex: 1 }}>
         <Header s={s} onInspect={(k) => { tap(); setInspect(k); }} onSettings={() => setShowSettings(true)} onAim={() => setShowAim(true)} onInfluence={() => setShowInf(true)} />
@@ -330,7 +346,7 @@ export default function App() {
   </SafeAreaView></ThemeCtx.Provider>;
 }
 
-function TitleScreen({ hasSave, onContinue, onNew, counts, onPacks, ownedPacks }: { onPacks: () => void; ownedPacks: number; hasSave: boolean; onContinue: () => void; onNew: () => void; counts: P.Discovery }) {
+function TitleScreen({ hasSave, onContinue, onNew, counts, onPacks, ownedPacks, onAudience, onParty }: { onAudience: () => void; onParty: () => void; onPacks: () => void; ownedPacks: number; hasSave: boolean; onContinue: () => void; onNew: () => void; counts: P.Discovery }) {
   const t = useT();
   return <ScrollView contentContainerStyle={{ padding: 24, flexGrow: 1, justifyContent: 'center' }}>
     <View style={{ alignItems: 'center', marginBottom: 28 }}><Icon name="crest" size={64} color={t.gold} />
@@ -342,6 +358,8 @@ function TitleScreen({ hasSave, onContinue, onNew, counts, onPacks, ownedPacks }
     {hasSave ? <Btn testID="continue" label="Continue pontificate" onPress={onContinue} /> : null}
     <Btn testID="new-game" label="Begin a new pontificate" kind={hasSave ? 'secondary' : 'primary'} onPress={onNew} />
     <Btn testID="scenario-packs" label={'Scenario packs' + (ownedPacks ? ' · ' + ownedPacks + ' owned' : '')} kind="secondary" onPress={onPacks} />
+    <Btn testID="daily-audience" label="Daily Audience" kind="secondary" onPress={onAudience} />
+    <Btn testID="conclave-party" label="Conclave party" kind="secondary" onPress={onParty} />
   </ScrollView>;
 }
 
