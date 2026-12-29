@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 import type { PapalState } from '../papal/types';
+import { ORDER_ACHIEVEMENTS as ORDERS } from '../papal/orders';
 import { legacyScore, monthlyNet } from '../papal/engine';
 import type { GameCenterDashboardState, GameCenterNative } from '../../modules/game-center';
 
@@ -103,7 +104,11 @@ const lastExtraScores = new Map<string, number>();
 const pendingExtraScores = new Map<string, number>();
 
 export function evaluateGameCenterAchievements(s: PapalState): { id: string; percent: number }[] {
-  return GAME_CENTER_ACHIEVEMENTS
+  const orderAchievements: GameCenterAchievementDef[] = ORDERS.map((a) => ({
+    id: a.id, title: a.title, points: a.points,
+    progress: (g) => g.order ? Math.min(100, Math.round((g.order.members / a.members) * 100)) : 0,
+  }));
+  return [...GAME_CENTER_ACHIEVEMENTS, ...orderAchievements]
     .map((a) => ({ id: a.id, percent: Math.max(0, Math.min(100, a.progress(s))) }))
     .filter((x) => x.percent > 0);
 }

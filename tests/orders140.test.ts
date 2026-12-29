@@ -3,6 +3,8 @@ import { readFileSync } from 'fs';
 import * as P from '../src/papal/engine';
 import * as O from '../src/papal/orders';
 import { FULL_GAME_FEATURES } from '../src/papal/upsell';
+import { evaluateGameCenterAchievements, GAME_CENTER_ACHIEVEMENTS } from '../src/ui/gameCenter';
+import * as E from '../src/papal/endings';
 import { advice } from '../src/papal/hook';
 import { FULL_UNLOCK_PRODUCT_ID } from '../src/engine/entitlements';
 
@@ -205,5 +207,20 @@ describe('Pontifex 1.4.0 religious orders', () => {
     const before = loaded.order!.members;
     month(loaded);
     expect(loaded.order!.members).toBeGreaterThan(before);
+  });
+  it('awards order achievements within the Game Center points limit', () => {
+    const s = fresh();
+    const progress = () => Object.fromEntries(evaluateGameCenterAchievements(s).filter((a) => a.id.startsWith('pontifex_order_')).map((a) => [a.id, a.percent]));
+    expect(progress()).toEqual({});
+    O.foundOrder(s, input, true);
+    expect(progress().pontifex_order_founded).toBe(100);
+    s.order!.members = 100;
+    expect(progress().pontifex_order_established).toBe(100);
+    expect(progress().pontifex_order_flourishing).toBe(50);
+    s.order!.members = 200;
+    expect(progress().pontifex_order_flourishing).toBe(100);
+    const all = [...GAME_CENTER_ACHIEVEMENTS, ...E.ENDINGS.map((e) => ({ id: e.achievement, points: e.points })), E.ALL_ENDINGS_ACHIEVEMENT, ...O.ORDER_ACHIEVEMENTS];
+    expect(new Set(all.map((a) => a.id)).size).toBe(all.length);
+    expect(all.reduce((n, a) => n + a.points, 0)).toBeLessThanOrEqual(1000);
   });
 });

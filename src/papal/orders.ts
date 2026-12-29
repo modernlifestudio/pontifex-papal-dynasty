@@ -287,3 +287,15 @@ export function orderEpilogue(s: PapalState): string {
   };
   return ' ' + o.name + ', with ' + o.members + ' members, ' + action[o.charism] + ' under the patronage of ' + PATRONS[o.patron].name + '.';
 }
+
+export const ORDER_ACHIEVEMENTS = [
+  { id: 'pontifex_order_founded', title: 'A New Community', points: 10, members: 12,
+    before: 'Found a religious order with a charism, a name and a patron.',
+    after: 'You founded a religious order.' },
+  { id: 'pontifex_order_established', title: 'Deep Roots', points: 20, members: 100,
+    before: 'Guide your religious order to 100 members.',
+    after: 'Your religious order grew to 100 members.' },
+  { id: 'pontifex_order_flourishing', title: 'A Flourishing Charism', points: 30, members: 200,
+    before: 'Guide your religious order to 200 members.',
+    after: 'Your religious order flourished with 200 members.' },
+];
