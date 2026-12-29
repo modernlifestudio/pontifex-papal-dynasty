@@ -304,6 +304,17 @@ export async function syncGameCenter(s: PapalState): Promise<void> {
   await flushGameCenter();
 }
 
+/** Queues collected ending achievements without asking the player to sign in. */
+export async function syncEndingAchievements(ids: string[]): Promise<void> {
+  await ready();
+  let changed = false;
+  for (const id of ids) {
+    if ((pendingProgress.get(id) ?? 0) < 100) { pendingProgress.set(id, 100); changed = true; }
+  }
+  if (changed) await persistPending();
+  await flushGameCenter();
+}
+
 async function flushGameCenter(): Promise<void> {
   const n = getNative();
   if (!n || !n.isAuthenticated()) return;

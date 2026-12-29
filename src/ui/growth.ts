@@ -310,6 +310,7 @@ export type DeepLinkRoute =
   | { route: 'faithful' }
   | { route: 'world'; region?: string }
   | { route: 'achievements' }
+  | { route: 'endings' }
   | { route: 'unlock' }
   | { route: 'home' };
 
@@ -330,7 +331,7 @@ export function parseDeepLink(url: string | null | undefined): DeepLinkRoute {
   if (!seg || seg.length === 0 || seg.length > 2) return { route: 'home' };
   const head = seg[0].toLowerCase(); const arg = seg[1];
   switch (head) {
-    case 'play': case 'setup': case 'desk': case 'treasury': case 'decrees': case 'faithful': case 'achievements': case 'unlock':
+    case 'play': case 'setup': case 'desk': case 'treasury': case 'decrees': case 'faithful': case 'achievements': case 'endings': case 'unlock':
       return seg.length === 1 ? { route: head } : { route: 'home' };
     case 'world': {
       if (seg.length === 1) return { route: 'world' };

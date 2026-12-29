@@ -116,8 +116,8 @@ describe('Conclave party', () => {
 describe('Pontifex 1.2.0', () => {
   it('is version 1.2.0 build 16 and links the new modes from the title screen', () => {
     const app = JSON.parse(readFileSync('app.json', 'utf8'));
-    expect(app.expo.version).toBe('1.2.0');
-    expect(app.expo.ios.buildNumber).toBe('16');
+    expect(app.expo.version).toBe('1.3.0');
+    expect(app.expo.ios.buildNumber).toBe('17');
     const src = readFileSync('App.tsx', 'utf8');
     expect(src).toContain('testID="daily-audience"');
     expect(src).toContain('testID="conclave-party"');
