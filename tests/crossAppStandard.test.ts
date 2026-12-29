@@ -236,14 +236,23 @@ describe('Pontifex: on-device analytics', () => {
     expect(app).toContain("trackGrowth('purchase', { product: 'full_unlock' })");
     expect(app).toContain("trackGrowth('share_tap', { placement: 'headline' })");
   });
-  it('stores locally only, with no analytics SDK or network call, and no privacy label change', () => {
+  it('stores growth data locally only, with no analytics SDK or tracking, and declares optional email collection', () => {
     const src = readFileSync('src/ui/growth.ts', 'utf8') + readFileSync('src/ui/growthNative.ts', 'utf8');
     expect(src).not.toMatch(/fetch\(|XMLHttpRequest|amplitude|segment\.io|firebase|mixpanel|posthog/i);
     expect(src).toContain('AsyncStorage');
     const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
     expect(Object.keys(pkg.dependencies).some((d) => /amplitude|segment\.io|firebase|mixpanel|posthog|sentry/i.test(d))).toBe(false);
     const manifest = JSON.parse(readFileSync('app.json', 'utf8')).expo.ios.privacyManifests;
-    expect(manifest.NSPrivacyCollectedDataTypes).toEqual([]);
+    expect(manifest.NSPrivacyCollectedDataTypes).toEqual([
+  {
+    "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeEmailAddress",
+    "NSPrivacyCollectedDataTypeLinked": true,
+    "NSPrivacyCollectedDataTypeTracking": false,
+    "NSPrivacyCollectedDataTypePurposes": [
+      "NSPrivacyCollectedDataTypePurposeDeveloperAdvertising"
+    ]
+  }
+]);
     expect(manifest.NSPrivacyTracking).toBe(false);
   });
   it('round-trips through local storage', async () => {

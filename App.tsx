@@ -12,13 +12,15 @@ import { themeFor } from './src/ui/theme';
 import { ThemeCtx, Card, Kicker, H, Body, Btn, Chip, FxChips, Tag, Bar, Row, Seg, Sheet, Spark, StepSlider, fmtKpi, useT } from './src/ui/kit';
 import { Icon, type IconName } from './src/ui/icons';
 import { WORLD_LAND_PATH } from './src/ui/worldmap';
-import { authenticateGameCenter, openGameCenterDashboard, setGameCenterAccessPoint, syncGameCenter } from './src/ui/gameCenter';
+import { authenticateGameCenterExplicit, authenticateGameCenterForAchievement, configureGameCenterStore, evaluateGameCenterAchievements, openGameCenterDashboard, reportPendingGameCenter, setGameCenterAccessPoint, syncGameCenter } from './src/ui/gameCenter';
+import * as EU from './modules/email-updates/emailUpdates';
+import { EmailUpdatesCard, EmailUpdatesSettings, type EmailPalette } from './modules/email-updates/EmailUpdatesUI';
 import { FREE_ENTITLEMENTS, type Entitlements } from './src/engine/entitlements';
 import { nudgeAfterMonth, markNudge, NUDGE_START, NUDGE_COPY, FULL_GAME_FEATURES, type NudgeState, type NudgeId } from './src/papal/upsell';
 import { loadEntitlements, purchaseFullUnlock, restorePurchases, fetchProduct } from './src/ui/iap';
 import { advice, pressHeadlines, newAchievements, ACHIEVEMENTS } from './src/papal/hook';
 import * as GR from './src/ui/growth';
-import { askNotificationPermission, cancelReminders, growthStore, listenForReminderTaps, notificationPermission, openCrossLinkApp, openSystemSettings, openWebLink, requestNativeReview, scheduleWeeklyReminder } from './src/ui/growthNative';
+import { askNotificationPermission, cancelReminders, growthStore, listenForReminderTaps, notificationPermission, openCrossLinkApp, openInAppBrowser, openSystemSettings, openWebLink, requestNativeReview, scheduleWeeklyReminder } from './src/ui/growthNative';
 
 const REMINDER_TITLE = 'Pontifex';
 const REMINDER_BODY = 'The Curia awaits. Return to your Papal Desk and guide the Church through another month.';
@@ -47,12 +49,19 @@ export default function App() {
   const [growthReady, setGrowthReady] = useState(false); const [moreApps, setMoreApps] = useState(false); const [reminderNote, setReminderNote] = useState<string | null>(null);
   const [offerOpen, setOfferOpen] = useState(false); const [worldRegion, setWorldRegion] = useState<{ id: RegionId | null; n: number }>({ id: null, n: 0 });
   const [reportsClosed, setReportsClosed] = useState(0); const [conclaves, setConclaves] = useState(0);
+  const [emailState, setEmailState] = useState<EU.EmailUpdatesState>(EU.defaultEmailUpdates()); const emailRef = useRef<EU.EmailUpdatesState>(EU.defaultEmailUpdates()); const [emailReady, setEmailReady] = useState(false);
+  const [emailCardOpen, setEmailCardOpen] = useState(false);
+  const updateEmail = (fn: (x: EU.EmailUpdatesState) => EU.EmailUpdatesState) => { const n = fn(emailRef.current); if (n === emailRef.current) return; emailRef.current = n; setEmailState(n); EU.saveEmailUpdates(growthStore, n); };
   const pendingLink = useRef<string | null>(null); const linkArrived = useRef(false);
   const updateGrowth = (fn: (g: GR.GrowthState) => GR.GrowthState) => { const cur = growthRef.current; if (!cur) return; const n = fn(cur); if (n === cur) return; growthRef.current = n; setGrowth(n); GR.saveGrowth(growthStore, n); };
   const trackGrowth = (name: GR.AnalyticsEventName, props?: GR.AnalyticsProps) => updateGrowth((g) => GR.track(g, name, Date.now(), props));
   const toast = useCallback((m: string) => { setToast(m); setTimeout(() => setToast(''), 2600); }, []);
   const tap = useCallback(() => { if (settings.haptics && Platform.OS !== 'web') { Haptics.selectionAsync().catch(() => undefined); } }, [settings.haptics]);
-  useEffect(() => { (async () => { try { const [g, st] = await Promise.all([AsyncStorage.getItem(SAVE_KEY), AsyncStorage.getItem(SETTINGS_KEY)]); const game = P.deserialise(g); if (game) { setS(game); setHasSave(true); } if (st) setSettings({ ...DEFAULT_SETTINGS, ...JSON.parse(st) });
+  useEffect(() => { (async () => {
+    // Load stored preferences only. Game Center sign-in is deferred: never at launch.
+    const gcConfigured = configureGameCenterStore(growthStore);
+    EU.loadEmailUpdates(growthStore).then((x) => { emailRef.current = x; setEmailState(x); }).catch(() => undefined).then(() => setEmailReady(true));
+    try { const [g, st] = await Promise.all([AsyncStorage.getItem(SAVE_KEY), AsyncStorage.getItem(SETTINGS_KEY)]); const game = P.deserialise(g); if (game) { setS(game); setHasSave(true); } if (st) setSettings({ ...DEFAULT_SETTINGS, ...JSON.parse(st) });
       const gs = await GR.loadGrowth(growthStore); const parsed = JSON.parse(st ?? 'null') as Partial<Settings> | null;
       const existing = !!game || !!st;
       const g0 = GR.startSession(gs, Date.now(), existing, false); growthRef.current = g0;
@@ -61,12 +70,34 @@ export default function App() {
       if (game && (game.turn >= 1 || (game.popes?.length ?? 0) > 0)) growthRef.current = GR.markReviewMilestone(growthRef.current);
       setGrowth(growthRef.current); GR.saveGrowth(growthStore, growthRef.current); setGrowthReady(true);
     } catch { /* fresh start */ if (!growthRef.current) { const g0 = GR.startSession(null, Date.now(), false); growthRef.current = g0; setGrowth(g0); setGrowthReady(true); } } setLoaded(true);
-    setEnt(await loadEntitlements()); fetchProduct().then((p) => setPrice(p?.price)).catch(() => undefined); authenticateGameCenter().then((ok) => { if (ok) setGameCenterAccessPoint(true); }).catch(() => undefined); })(); }, []);
+    setEnt(await loadEntitlements()); fetchProduct().then((p) => setPrice(p?.price)).catch(() => undefined); await gcConfigured; })(); }, []);
+  const gameCenterRef = useRef<{ s: PapalState | null; title: boolean }>({ s: null, title: true });
+  gameCenterRef.current = { s, title: screen === 'title' && !showSettings && !showAch && !showAim && pay === null };
+  useEffect(() => {
+    if (!showAch) return;
+    let cancelled = false;
+    (async () => {
+      const current = gameCenterRef.current.s;
+      if (current) await syncGameCenter(current).catch(() => undefined);
+      if (cancelled) return;
+      const ok = await authenticateGameCenterExplicit();
+      if (ok) setGameCenterAccessPoint(gameCenterRef.current.title);
+    })().catch(() => undefined);
+    return () => { cancelled = true; };
+  }, [showAch]);
   useEffect(() => { setGameCenterAccessPoint(screen === 'title' && !showSettings && !showAch && !showAim && pay === null); }, [screen, showSettings, showAch, showAim, pay]);
   useEffect(() => { if (s) { s.free = !ent.fullUnlock; bump(); } }, [s, ent.fullUnlock, bump]);
   const save = useCallback((g: PapalState | null) => { if (g) AsyncStorage.setItem(SAVE_KEY, P.serialise(g)).catch(() => undefined); }, []);
   const updSettings = (p: Partial<Settings>) => setSettings((prev) => { const n = { ...prev, ...p }; AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify(n)).catch(() => undefined); return n; });
-  const checkAch = (g: PapalState) => { syncGameCenter(g).catch(() => undefined); const have = settings.ach ?? []; const got = newAchievements(g, have); if (!got.length) return; updSettings({ ach: [...have, ...got.map((a) => a.id)] });
+  const checkAch = (g: PapalState) => {
+    const synced = syncGameCenter(g).catch(() => undefined);
+    const have = settings.ach ?? []; const got = newAchievements(g, have);
+    if (got.length > 0 || have.length > 0 || evaluateGameCenterAchievements(g).some((a) => a.percent >= 100)) {
+      // Let the current action and any report finish appearing before presenting Game Center.
+      synced.then(() => { setTimeout(() => { authenticateGameCenterForAchievement().then((ok) => { if (ok) setGameCenterAccessPoint(gameCenterRef.current.title); }).catch(() => undefined); }, 600); });
+    }
+    if (!got.length) return;
+    updSettings({ ach: [...have, ...got.map((a) => a.id)] });
     setTimeout(() => toast('Achievement unlocked: ' + got[0].title + (got.length > 1 ? ' (+' + (got.length - 1) + ' more)' : '')), 400); if (settings.haptics && Platform.OS !== 'web') { Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined); } };
   const act = (fn: (g: PapalState) => string | null | void, ok?: string) => { if (!s) return; const err = fn(s); if (err) { toast(err); return; } tap(); if (ok) toast(ok); save(s); checkAch(s); bump(); };
   const advance = () => { if (!s) return; const c = P.canAdvance(s, ent.fullUnlock); if (!c.ok) { if (c.reason === 'free') setPay(c.text ?? ''); else toast(c.text ?? ''); return; }
@@ -106,7 +137,7 @@ export default function App() {
     if (!loaded || !growthReady || pendingLink.current === null) return;
     const u = pendingLink.current; pendingLink.current = null; applyLink(u);
   }, [loaded, growthReady, growth]);
-  useEffect(() => { const sub = AppState.addEventListener('change', (st) => { if (st === 'active') updateGrowth((g) => GR.resumeSession(g, Date.now())); else updateGrowth((g) => GR.touch(g, Date.now())); }); return () => sub.remove(); }, []);
+  useEffect(() => { const sub = AppState.addEventListener('change', (st) => { if (st === 'active') { updateGrowth((g) => GR.resumeSession(g, Date.now())); reportPendingGameCenter().catch(() => undefined); } else updateGrowth((g) => GR.touch(g, Date.now())); }); return () => sub.remove(); }, []);
 
   // ---- Milestones. Review: first pontificate month cycle completed (first monthly report closed) or a conclave. Reminders: after the first monthly report.
   useEffect(() => { if (reportsClosed > 0) updateGrowth((g) => GR.markNotificationMilestone(GR.markReviewMilestone(g))); }, [reportsClosed]);
@@ -122,7 +153,7 @@ export default function App() {
     if (!growthReady || !growth) return;
     const id = setTimeout(() => {
       const cur = growthRef.current; if (!cur) return;
-      if (!GR.canRequestReview(cur, { now: Date.now(), onboarding: onboardingNow, purchasing: paywallOpen, busy: busyNow, notificationOfferDue: notifDue })) return;
+      if (!GR.canRequestReview(cur, { now: Date.now(), onboarding: onboardingNow, purchasing: paywallOpen, busy: busyNow || emailCardVisibleRef.current, notificationOfferDue: notifDue })) return;
       updateGrowth((g) => GR.recordReviewRequest(g, Date.now()));
       requestNativeReview().catch(() => undefined);
     }, 2500);
@@ -149,6 +180,50 @@ export default function App() {
     updateGrowth((g) => GR.recordNotificationPermission(g, ok, Date.now(), 'settings'));
     if (ok) await scheduleWeeklyReminder(REMINDER_TITLE, REMINDER_BODY, 'play'); else setReminderNote('Notifications are off for Pontifex in iPhone Settings.');
   };
+  // ---- Optional email updates: from the 3rd session, never once subscribed, 30 days after "Not now".
+  const [emailConfirmation, setEmailConfirmation] = useState(false);
+  const emailBusy = showSettings || showAch || showAim || inspect !== null || showInf || report || moreApps || showOffer || notifDue || (!!s && !!s.ended);
+  const emailContext = { sessions: growth?.sessions ?? 0, now: Date.now(), onboarding: onboardingNow, busy: emailBusy, purchasing: paywallOpen };
+  const emailEligible = loaded && growthReady && emailReady && EU.shouldShowEmailCard(emailState, emailContext);
+  const otherPromptThisSession = !!growth && growth.sessionPrompt !== 'none';
+  useEffect(() => {
+    if (!emailEligible || otherPromptThisSession || emailCardOpen) return;
+    const id = setTimeout(() => {
+      setEmailCardOpen(true);
+      updateEmail((x) => EU.recordEmailEvent(x, 'email_signup_shown', Date.now(), { placement: 'card' }));
+    }, 1500);
+    return () => clearTimeout(id);
+  }, [emailEligible, otherPromptThisSession, emailCardOpen]);
+  const showEmailCard = emailCardOpen && !onboardingNow && !paywallOpen && !emailBusy && (emailState.subscribed ? emailConfirmation : (emailConfirmation || emailState.dismissedUntil <= Date.now()));
+  const emailCardVisibleRef = useRef(false);
+  emailCardVisibleRef.current = showEmailCard || (emailEligible && !otherPromptThisSession);
+  const emailPalette: EmailPalette = { card: t.card, text: t.text, sub: t.sub, border: t.border, accent: t.accent, accentText: '#FFFFFF', field: t.bg, error: t.bad, good: t.good };
+  const emailOutcome = (outcome: EU.SubscribeOutcome) => {
+    if (outcome.kind === 'subscribed') {
+      setEmailConfirmation(true);
+      updateEmail((x) => EU.recordEmailEvent(EU.markEmailSubscribed(x, Date.now()), 'email_signup_succeeded', Date.now()));
+    } else if (outcome.kind === 'fallback') {
+      // Keep the current card open only so the player can confirm completion.
+      setEmailConfirmation(true);
+      updateEmail((x) => EU.markEmailBrowserOpened(x, Date.now()));
+    } else if (outcome.kind === 'error') {
+      updateEmail((x) => EU.recordEmailEvent(x, 'email_signup_failed', Date.now(), { result: outcome.reason }));
+    }
+  };
+  const confirmEmailSubscribed = () => {
+    setEmailConfirmation(true);
+    updateEmail((x) => EU.recordEmailEvent(EU.markEmailSubscribed(x, Date.now()), 'email_signup_succeeded', Date.now(), { result: 'browser' }));
+  };
+  const settingsEmailOutcome = (outcome: EU.SubscribeOutcome) => {
+    emailOutcome(outcome);
+    if (outcome.kind === 'subscribed' || outcome.kind === 'fallback') { setEmailCardOpen(false); setEmailConfirmation(false); }
+  };
+  const settingsConfirmEmail = () => { confirmEmailSubscribed(); setEmailCardOpen(false); setEmailConfirmation(false); };
+  const dismissEmail = () => {
+    if (!emailRef.current.subscribed) updateEmail((x) => EU.dismissEmailCard(x, Date.now()));
+    setEmailCardOpen(false); setEmailConfirmation(false);
+  };
+
   const openCrossLink = (x: GR.CrossLink) => { trackGrowth('cross_link_tap', { placement: x.id }); setMoreApps(false); if (x.kind === 'app' && x.appId) openCrossLinkApp(x.appId, x.url); else openWebLink(x.url); };
   const closeReport = () => { setReport(false); setReportsClosed((n) => n + 1); };
   useEffect(() => { if (pay !== null) trackGrowth('paywall_view', { placement: 'unlock' }); }, [pay !== null]);
@@ -176,8 +251,10 @@ export default function App() {
         <ReportSheet s={s} visible={report} onClose={closeReport} onShare={shareHeadline} />
         <InfluenceSheet s={s} visible={showInf} onClose={() => setShowInf(false)} />
       </View> : null}
-    <SettingsSheet visible={showSettings} onClose={() => setShowSettings(false)} settings={settings} upd={updSettings} full={ent.fullUnlock} onUnlock={() => { setShowSettings(false); setPay('Unlock everything Pontifex has to offer.'); }} onRestore={restore} onShare={doShare} onRate={rate} onQuick={() => { setShowSettings(false); setQs(0); }} onAim={() => { setShowSettings(false); setShowAim(true); }} counts={s ? P.discovery(s) : null} achCount={(settings.ach ?? []).length} onAch={() => { setShowSettings(false); setShowAch(true); }} onGameCenter={async () => { const ok = await openGameCenterDashboard('default'); if (!ok) toast('Sign in to Game Center in iOS Settings to view achievements and leaderboards.'); }}
+    <SettingsSheet visible={showSettings} onClose={() => setShowSettings(false)} settings={settings} upd={updSettings} full={ent.fullUnlock} onUnlock={() => { setShowSettings(false); setPay('Unlock everything Pontifex has to offer.'); }} onRestore={restore} onShare={doShare} onRate={rate} onQuick={() => { setShowSettings(false); setQs(0); }} onAim={() => { setShowSettings(false); setShowAim(true); }} counts={s ? P.discovery(s) : null} achCount={(settings.ach ?? []).length} onAch={() => { setShowSettings(false); setShowAch(true); }} onGameCenter={async () => { if (s) await syncGameCenter(s).catch(() => undefined); const ok = await openGameCenterDashboard('default'); if (!ok) toast('Sign in to Game Center in iOS Settings to view achievements and leaderboards.'); }}
       reminders={!!growth?.notif.enabled} onToggleReminders={toggleReminders} reminderNote={reminderNote} onMoreApps={() => { setShowSettings(false); setMoreApps(true); }}
+      emailContent={emailReady ? (close: () => void) => <EmailUpdatesSettings palette={emailPalette} subscribed={emailState.subscribed} browserPending={!!emailState.browserPending} openFallback={openInAppBrowser} onOutcome={settingsEmailOutcome} onConfirmSubscribed={settingsConfirmEmail} onDismiss={close} /> : null}
+      onEmailOpen={() => updateEmail((x) => EU.recordEmailEvent(x, 'email_signup_settings_opened', Date.now(), { placement: 'settings' }))}
       onNew={() => { setShowSettings(false); setScreen('setup'); }} onRenounce={() => { if (s) { P.renounce(s); save(s); bump(); setShowSettings(false); setTab('desk'); } }} inGame={screen === 'game' && !!s} />
     <Sheet visible={showAch} onClose={() => setShowAch(false)} title="Achievements" kicker={(settings.ach ?? []).length + ' of ' + ACHIEVEMENTS.length + ' earned · kept on this device'}>
       {ACHIEVEMENTS.map((a) => { const got = (settings.ach ?? []).includes(a.id); return <Row key={a.id} style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: t.border, opacity: got ? 1 : 0.55 }}><Icon name="star" size={20} color={got ? t.gold : t.border} /><View style={{ marginLeft: 10, flex: 1 }}><Body style={{ fontWeight: '800' }}>{a.title}</Body><Body sub>{a.desc}</Body></View>{got ? <Tag label="Earned" color={t.good} /> : null}</Row>; })}
@@ -208,6 +285,7 @@ export default function App() {
       <Btn testID="qs-next" label={qs >= QUICK.length - 1 ? 'Begin my pontificate' : 'Next'} onPress={() => { if (qs >= QUICK.length - 1) { setQs(-1); updSettings({ seenQuickStart: true }); updateGrowth((g) => GR.markOnboardingComplete(g, Date.now())); } else setQs(qs + 1); }} />
       {qs < QUICK.length - 1 ? <Btn testID="qs-skip" label="Skip" kind="ghost" onPress={() => { setQs(-1); updSettings({ seenQuickStart: true }); updateGrowth((g) => GR.markOnboardingComplete(g, Date.now())); }} /> : null}
     </Sheet>
+    {showEmailCard ? <EmailUpdatesCard palette={emailPalette} subscribed={emailState.subscribed} browserPending={!!emailState.browserPending} openFallback={openInAppBrowser} onOutcome={emailOutcome} onConfirmSubscribed={confirmEmailSubscribed} onDismiss={dismissEmail} /> : null}
     {showOffer ? <ReminderCard onTurnOn={turnOnReminders} onNotNow={notNowReminders} /> : null}
     <MoreAppsSheet visible={moreApps} onOpen={openCrossLink} onClose={() => setMoreApps(false)} />
     {toastMsg ? <View pointerEvents="none" style={{ position: 'absolute', bottom: 90, left: 20, right: 20, backgroundColor: t.text, borderRadius: 10, padding: 14 }}><Text style={{ color: t.bg, fontWeight: '700', textAlign: 'center' }}>{toastMsg}</Text></View> : null}
@@ -502,20 +580,22 @@ function World({ s, act, full, onPay, focus }: { s: PapalState; act: Act; full: 
   </View>;
 }
 
-function SettingsSheet(p: { counts: P.Discovery | null; visible: boolean; onClose: () => void; settings: Settings; upd: (x: Partial<Settings>) => void; full: boolean; onUnlock: () => void; onRestore: () => void; onShare: () => void; onRate: () => void; onQuick: () => void; onAim: () => void; onNew: () => void; onRenounce: () => void; inGame: boolean; achCount: number; onAch: () => void; onGameCenter: () => void; reminders: boolean; onToggleReminders: (on: boolean) => void; reminderNote: string | null; onMoreApps: () => void }) {
+function SettingsSheet(p: { counts: P.Discovery | null; visible: boolean; onClose: () => void; settings: Settings; upd: (x: Partial<Settings>) => void; full: boolean; onUnlock: () => void; onRestore: () => void; onShare: () => void; onRate: () => void; onQuick: () => void; onAim: () => void; onNew: () => void; onRenounce: () => void; inGame: boolean; achCount: number; onAch: () => void; onGameCenter: () => void; reminders: boolean; onToggleReminders: (on: boolean) => void; reminderNote: string | null; onMoreApps: () => void; emailContent: ((close: () => void) => React.ReactNode) | null; onEmailOpen: () => void }) {
   const t = useT(); const [confirm, setConfirm] = useState(false);
   const Toggle = ({ label, v, k, id }: { label: string; v: boolean; k: keyof Settings; id: string }) => <Pressable testID={id} onPress={() => p.upd({ [k]: !v } as Partial<Settings>)} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48 }}><Body>{label}</Body><View style={{ width: 50, height: 30, borderRadius: 15, backgroundColor: v ? t.good : t.border, padding: 3, alignItems: v ? 'flex-end' : 'flex-start' }}><View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: '#fff' }} /></View></Pressable>;
   const Link = ({ label, onPress, id }: { label: string; onPress: () => void; id?: string }) => <Pressable testID={id} onPress={onPress} style={{ minHeight: 48, justifyContent: 'center', borderBottomWidth: 1, borderBottomColor: t.border }}><Row style={{ justifyContent: 'space-between' }}><Body style={{ flex: 1, paddingVertical: 6 }}>{label}</Body><Text style={{ color: t.sub, fontSize: 18, marginLeft: 8 }}>›</Text></Row></Pressable>;
+  const [emailExpanded, setEmailExpanded] = useState(false);
+  useEffect(() => { if (!p.visible) setEmailExpanded(false); }, [p.visible]);
   return <Sheet visible={p.visible} onClose={p.onClose} title="Settings" kicker="Pontifex">
     <Card><Kicker>Display</Kicker><Toggle id="toggle-dark" label="Vatican Night (dark mode)" v={p.settings.dark} k="dark" /><Toggle id="toggle-haptics" label="Haptics" v={p.settings.haptics} k="haptics" /><Toggle id="toggle-motion" label="Animations" v={p.settings.motion} k="motion" /><Toggle id="toggle-advisers" label="Adviser tips on each matter" v={p.settings.advisers !== false} k="advisers" />
       <Pressable testID="toggle-reminders" accessibilityRole="switch" accessibilityState={{ checked: p.reminders }} onPress={() => p.onToggleReminders(!p.reminders)} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48 }}><Body>Weekly reminder</Body><View style={{ width: 50, height: 30, borderRadius: 15, backgroundColor: p.reminders ? t.good : t.border, padding: 3, alignItems: p.reminders ? 'flex-end' : 'flex-start' }}><View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: '#fff' }} /></View></Pressable>
       {p.reminderNote ? <><Body sub>{p.reminderNote}</Body><Btn small kind="secondary" label="Open iPhone Settings" onPress={() => { openSystemSettings(); }} /></> : null}</Card>
     <Card><Kicker>Full Game</Kicker><Body sub>{p.full ? 'Thank you. The Full Game is unlocked.' : 'Free edition: the first ' + P.FREE_MONTHS + ' months of your pontificate.'}</Body>{!p.full ? <Btn label="Unlock Full Game" onPress={p.onUnlock} /> : null}<Btn kind="secondary" label="Restore Purchases" onPress={p.onRestore} /></Card>
     {p.counts ? <Card testID="settings-counters"><Kicker>Your dynasty has discovered</Kicker><Counters counts={p.counts} showFound /></Card> : null}
-    <Card><Kicker>Play</Kicker><Link id="achievements" label={'Achievements · ' + p.achCount + ' of ' + ACHIEVEMENTS.length} onPress={p.onAch} /><Link id="game-center" label="Game Center" onPress={p.onGameCenter} /><Link id="settings-aim" label="The aim of the game" onPress={p.onAim} /><Link label="Replay quick start" onPress={p.onQuick} /><Link id="share" label="Share my pontificate" onPress={p.onShare} /><Link id="more-apps" label="More from Modern Life Studio" onPress={p.onMoreApps} /><Link label="Rate Pontifex" onPress={p.onRate} />{p.inGame ? <Link label="Renounce the papacy (elect a successor)" onPress={() => setConfirm(true)} /> : null}<Link label="Begin a new pontificate" onPress={p.onNew} /></Card>
+    <Card><Kicker>Play</Kicker><Link id="achievements" label={'Achievements · ' + p.achCount + ' of ' + ACHIEVEMENTS.length} onPress={p.onAch} /><Link id="game-center" label="Game Center" onPress={p.onGameCenter} /><Link id="settings-aim" label="The aim of the game" onPress={p.onAim} /><Link label="Replay quick start" onPress={p.onQuick} /><Link id="share" label="Share my pontificate" onPress={p.onShare} /><Link id="more-apps" label="More from Modern Life Studio" onPress={p.onMoreApps} /><Link label="Rate Pontifex" onPress={p.onRate} /><Link id="settings-email-updates" label="Email updates" onPress={() => { if (!emailExpanded) p.onEmailOpen(); setEmailExpanded(!emailExpanded); }} />{emailExpanded && p.emailContent ? p.emailContent(() => setEmailExpanded(false)) : null}{p.inGame ? <Link label="Renounce the papacy (elect a successor)" onPress={() => setConfirm(true)} /> : null}<Link label="Begin a new pontificate" onPress={p.onNew} /></Card>
     {confirm ? <Card><Body>Renounce now? Your pontificate ends and the conclave meets.</Body><Btn label="Yes, renounce" onPress={() => { setConfirm(false); p.onRenounce(); }} /><Btn kind="ghost" label="Cancel" onPress={() => setConfirm(false)} /></Card> : null}
     <Card><Kicker>Help and legal</Kicker><Link label="Privacy Policy" onPress={() => Linking.openURL(P.SUPPORT.privacyUrl)} /><Link label="Terms of Use" onPress={() => Linking.openURL(P.SUPPORT.termsUrl)} /><Link label={'Contact us · ' + P.SUPPORT.email} onPress={() => Linking.openURL('mailto:' + P.SUPPORT.email + '?subject=Pontifex')} />
-      <Body sub style={{ fontSize: 12, marginTop: 8 }}>Pontifex is a work of fiction. Popes, cardinals and events in the game are invented. No ads, no tracking, no account needed.</Body></Card>
+      <Body sub style={{ fontSize: 12, marginTop: 8 }}>Pontifex is a work of fiction. Popes, cardinals and events in the game are invented. No ads, no tracking, no account needed. Your saves and settings stay on this device. If you choose to sign up for email updates, your email address is sent to Substack and used by Modern Life to send you new prayers, games and updates. You can unsubscribe at any time using the link in any email.</Body></Card>
   </Sheet>;
 }
 

@@ -39,7 +39,7 @@ export function Sheet({ visible, onClose, title, kicker, children }: { visible: 
           <View style={{ flex: 1 }}>{kicker ? <Kicker>{kicker}</Kicker> : null}<Text style={{ fontFamily: 'Georgia', fontSize: 20, fontWeight: '700', color: t.text }}>{title}</Text></View>
           <Pressable testID="sheet-close" accessibilityLabel="Close" onPress={onClose} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 26, color: t.sub }}>×</Text></Pressable>
         </Row>
-        <ScrollView contentContainerStyle={{ padding: 16 }}>{children}</ScrollView>
+        <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets contentContainerStyle={{ padding: 16 }}>{children}</ScrollView>
       </View></View></Modal>;
 }
 /** History line (solid) with a dashed six-month trajectory. */

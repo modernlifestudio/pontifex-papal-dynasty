@@ -30,8 +30,17 @@ describe('App Store configuration', () => {
     expect(app.ios.entitlements ?? {}).not.toHaveProperty('com.apple.developer.ubiquity-kvstore-identifier');
     expect(JSON.stringify(app)).not.toContain('ubiquity');
   });
-  it('has a privacy manifest with no tracking and no collected data', () => {
-    const pm = app.ios.privacyManifests; expect(pm.NSPrivacyTracking).toBe(false); expect(pm.NSPrivacyCollectedDataTypes).toEqual([]);
+  it('has a privacy manifest with no tracking and declared optional email collection', () => {
+    const pm = app.ios.privacyManifests; expect(pm.NSPrivacyTracking).toBe(false); expect(pm.NSPrivacyCollectedDataTypes).toEqual([
+  {
+    "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeEmailAddress",
+    "NSPrivacyCollectedDataTypeLinked": true,
+    "NSPrivacyCollectedDataTypeTracking": false,
+    "NSPrivacyCollectedDataTypePurposes": [
+      "NSPrivacyCollectedDataTypePurposeDeveloperAdvertising"
+    ]
+  }
+]);
     const types = pm.NSPrivacyAccessedAPITypes.map((x: any) => x.NSPrivacyAccessedAPIType);
     expect(types).toContain('NSPrivacyAccessedAPICategoryUserDefaults'); expect(types).toContain('NSPrivacyAccessedAPICategoryFileTimestamp');
     expect(app.ios.infoPlist.ITSAppUsesNonExemptEncryption).toBe(false);

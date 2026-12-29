@@ -110,34 +110,215 @@ export function setGameCenterAccessPoint(visible: boolean): void {
   }
 }
 
+// ---------------------------------------------------------------- deferred sign-in
+// Game Center sign-in is no longer requested at launch. It is asked once, on the first achievement
+// earned, or whenever the player opens Game Center (dashboard, achievements or leaderboards).
+
+export type GameCenterTrigger = 'launch' | 'achievement' | 'dashboard';
+
+export function shouldAuthenticateGameCenter(trigger: GameCenterTrigger, alreadyTriedForAchievement: boolean): boolean {
+  if (trigger === 'launch') return false;
+  if (trigger === 'achievement') return !alreadyTriedForAchievement;
+  return true;
+}
+
+export const GAME_CENTER_TRIED_KEY = 'pontifex-gc-achievement-auth-tried-v1';
+export const GAME_CENTER_PENDING_KEY = 'pontifex-gc-pending-progress-v1';
+export const GAME_CENTER_CONNECTED_KEY = 'pontifex-gc-connected-v1';
+
+interface GameCenterStore {
+  getItem(key: string): Promise<string | null>;
+  setItem(key: string, value: string): Promise<void>;
+}
+
+let pendingStore: GameCenterStore | null = null;
+const pendingProgress = new Map<string, number>();
+let pendingLoading: Promise<void> | null = null;
+let writes: Promise<void> = Promise.resolve();
+let pendingScore = -1;
+let pendingScoreEnded = false;
+let authInFlight: Promise<boolean> | null = null;
+
+/** Lets progress earned before sign-in survive an app restart. */
+export function configureGameCenterStore(store: GameCenterStore): Promise<void> {
+  pendingStore = store;
+  if (pendingLoading) return pendingLoading;
+  pendingLoading = (async () => {
+    try {
+      const raw = await store.getItem(GAME_CENTER_PENDING_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw) as { progress?: Record<string, number>; score?: number; ended?: boolean };
+      for (const [id, v] of Object.entries(saved.progress ?? {})) {
+        if (typeof v === 'number' && Number.isFinite(v) && v > (pendingProgress.get(id) ?? 0)) pendingProgress.set(id, Math.min(100, v));
+      }
+      if (typeof saved.score === 'number' && saved.score > pendingScore) pendingScore = saved.score;
+      if (saved.ended) pendingScoreEnded = true;
+    } catch { /* ignore */ }
+  })();
+  return pendingLoading;
+}
+
+function persistPending(): Promise<void> {
+  writes = writes.then(async () => {
+    if (!pendingStore) return;
+    if (pendingLoading) await pendingLoading;
+    try {
+      await pendingStore.setItem(GAME_CENTER_PENDING_KEY, JSON.stringify({ progress: Object.fromEntries(pendingProgress), score: pendingScore, ended: pendingScoreEnded }));
+    } catch { /* ignore */ }
+  });
+  return writes;
+}
+
+async function ready(): Promise<void> { if (pendingLoading) await pendingLoading; }
+
+export function isGameCenterSignedIn(): boolean {
+  const n = getNative();
+  if (!n) return false;
+  try {
+    return n.isAuthenticated();
+  } catch {
+    return false;
+  }
+}
+
+/** True once any Game Center achievement has reached 100%. */
+export function hasEarnedGameCenterAchievement(): boolean {
+  for (const v of pendingProgress.values()) if (v >= 100) return true;
+  return false;
+}
+
+/** Shares one native sign-in request between simultaneous triggers. */
+function signIn(n: GameCenterNative): Promise<boolean> {
+  if (n.isAuthenticated()) return Promise.resolve(true);
+  if (authInFlight) return authInFlight;
+  authInFlight = (async () => {
+    try {
+      const ok = await n.authenticate();
+      if (pendingStore) {
+        await pendingStore.setItem(GAME_CENTER_TRIED_KEY, '1').catch(() => undefined);
+        await pendingStore.setItem(GAME_CENTER_CONNECTED_KEY, ok ? '1' : '0').catch(() => undefined);
+      }
+      return ok;
+    } catch {
+      return false;
+    } finally {
+      authInFlight = null;
+    }
+  })();
+  return authInFlight;
+}
+
 export async function openGameCenterDashboard(state: GameCenterDashboardState = 'default'): Promise<boolean> {
   const n = getNative();
   if (!n) return false;
   try {
-    if (!n.isAuthenticated()) {
-      const ok = await n.authenticate();
-      if (!ok) return false;
-    }
+    const ok = await signIn(n);
+    if (!ok) return false;
+    await reportPendingGameCenter();
     return await n.showDashboard(state);
   } catch {
     return false;
   }
 }
 
-export async function syncGameCenter(s: PapalState): Promise<void> {
+let achievementAuthTried = false;
+
+/**
+ * Called when an achievement is earned. Asks at most once; a declined sign-in is not asked again
+ * automatically. A player who previously signed in is reconnected once per run, during play.
+ */
+export async function authenticateGameCenterForAchievement(): Promise<boolean> {
   const n = getNative();
-  if (!n || !n.isAuthenticated()) return;
+  if (!n) return false;
+  try {
+    await ready();
+    if (n.isAuthenticated()) { await flushGameCenter(); return true; }
+    if (authInFlight) { const ok = await authInFlight; if (ok) await flushGameCenter(); return ok; }
+    if (achievementAuthTried) return false;
+    achievementAuthTried = true;
+    let tried = false;
+    let connected = false;
+    if (pendingStore) {
+      try {
+        tried = (await pendingStore.getItem(GAME_CENTER_TRIED_KEY)) === '1';
+        connected = (await pendingStore.getItem(GAME_CENTER_CONNECTED_KEY)) === '1';
+      } catch { /* treat as not tried */ }
+      if (tried && !connected) return false;
+      if (!shouldAuthenticateGameCenter('achievement', tried && !connected)) return false;
+      await pendingStore.setItem(GAME_CENTER_TRIED_KEY, '1').catch(() => undefined);
+    }
+    const ok = await signIn(n);
+    if (ok) await flushGameCenter();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+/** The player opened Achievements or Game Center: sign in if needed (may show the Game Center sheet), then report. */
+export async function authenticateGameCenterExplicit(): Promise<boolean> {
+  const n = getNative();
+  if (!n) return false;
+  try {
+    const ok = await signIn(n);
+    if (ok) { await ready(); await flushGameCenter(); }
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+/** Reports everything earned so far, including progress made before sign-in. */
+export async function reportPendingGameCenter(): Promise<void> {
+  try { await ready(); await flushGameCenter(); } catch { /* ignore */ }
+}
+
+export async function syncGameCenter(s: PapalState): Promise<void> {
+  // Remember progress even before Game Center sign-in, so it can be reported once the player signs in.
   const items = evaluateGameCenterAchievements(s);
   for (const item of items) {
-    const prev = reportedProgress.get(item.id) ?? 0;
-    if (item.percent > prev) {
-      reportedProgress.set(item.id, item.percent);
-      n.reportAchievement(item.id, item.percent).catch(() => undefined);
+    if (item.percent > (pendingProgress.get(item.id) ?? 0)) pendingProgress.set(item.id, item.percent);
+  }
+  rememberScore(s);
+  await ready();
+  await persistPending();
+  await flushGameCenter();
+}
+
+async function flushGameCenter(): Promise<void> {
+  const n = getNative();
+  if (!n || !n.isAuthenticated()) return;
+  const jobs: Promise<void>[] = [];
+  for (const [id, percent] of pendingProgress) {
+    const prev = reportedProgress.get(id) ?? 0;
+    if (percent > prev) {
+      reportedProgress.set(id, percent);
+      const failed = () => { if (reportedProgress.get(id) === percent) reportedProgress.set(id, prev); };
+      try {
+        jobs.push(n.reportAchievement(id, percent).then((ok) => { if (ok === false) failed(); }, failed));
+      } catch { failed(); }
     }
   }
+  jobs.push(flushScore(n));
+  await Promise.all(jobs);
+}
+
+function rememberScore(s: PapalState): void {
   const score = Math.max(0, Math.round(legacyScore(s)));
-  if (score > 0 && (score > lastSubmittedScore || !!s.ended)) {
+  if (score > pendingScore) pendingScore = score;
+  if (s.ended) pendingScoreEnded = true;
+}
+
+async function flushScore(n: GameCenterNative): Promise<void> {
+  if (pendingScore > 0 && (pendingScore > lastSubmittedScore || pendingScoreEnded)) {
+    const score = pendingScore;
+    const ended = pendingScoreEnded;
     lastSubmittedScore = Math.max(lastSubmittedScore, score);
-    n.submitScore(GAME_CENTER_LEADERBOARD_ID, score).catch(() => undefined);
+    pendingScoreEnded = false;
+    const failed = () => { if (lastSubmittedScore === score) lastSubmittedScore = -1; if (ended) pendingScoreEnded = true; };
+    try {
+      const ok = await n.submitScore(GAME_CENTER_LEADERBOARD_ID, score);
+      if (ok === false) failed();
+    } catch { failed(); }
   }
 }
