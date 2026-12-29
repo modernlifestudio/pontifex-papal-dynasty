@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { NativeModules, Platform } from 'react-native';
-import { FULL_UNLOCK_PRODUCT_ID, type Entitlements, FREE_ENTITLEMENTS, grantFullUnlock, grantPacks, parseEntitlements } from '../engine/entitlements';
+import { FULL_UNLOCK_PRODUCT_ID, AUDIENCE_ARCHIVE_PRODUCT_ID, type Entitlements, FREE_ENTITLEMENTS, grantFullUnlock, grantPacks, grantAudienceArchive, parseEntitlements } from '../engine/entitlements';
 import { PACKS, PACK_PRODUCT_IDS, packForProduct, type PackId } from '../papal/packs';
 
 const KEY = 'pontifex.entitlements.v1';
@@ -48,16 +48,17 @@ export async function purchaseFullUnlock(): Promise<PurchaseResult> {
 
 export async function restorePurchases(): Promise<PurchaseResult> {
   const current = await loadEntitlements();
-  const owned = () => current.fullUnlock || (current.packs ?? []).length > 0;
+  const owned = () => current.fullUnlock || (current.packs ?? []).length > 0 || !!current.audienceArchive;
   const rn = storeKit(); if (!rn || !(await connect(rn))) return { ok: owned(), entitlements: current, message: owned() ? 'Your purchases are unlocked on this device.' : 'The App Store is not available right now. Please try again later.' };
   try {
     const list: any[] = (await rn.getAvailablePurchases()) ?? [];
     const found = list.find((p) => p.productId === FULL_UNLOCK_PRODUCT_ID);
     const packs = list.map((p) => packForProduct(p.productId)?.id).filter((x): x is PackId => !!x);
-    if (!found && !packs.length) return { ok: owned(), entitlements: current, message: 'No previous purchases were found for this Apple ID.' };
+    const archive = list.some((p) => p.productId === AUDIENCE_ARCHIVE_PRODUCT_ID);
+    if (!found && !packs.length && !archive) return { ok: owned() || !!current.audienceArchive, entitlements: current, message: 'No previous purchases were found for this Apple ID.' };
     let e = found ? grantFullUnlock('restore', found.transactionId, Date.now(), current) : { ...current };
-    e = grantPacks(e, packs); await saveEntitlements(e);
-    const names = [found ? 'the Full Game' : null, ...packs.map((id) => PACKS.find((p) => p.id === id)!.title)].filter(Boolean);
+    e = grantPacks(e, packs); if (archive) e = grantAudienceArchive(e, 'restore'); await saveEntitlements(e);
+    const names = [found ? 'the Full Game' : null, ...packs.map((id) => PACKS.find((p) => p.id === id)!.title), archive ? 'the Audience Archive' : null].filter(Boolean);
     return { ok: true, entitlements: e, message: 'Purchases restored: ' + names.join(', ') + '.' };
   } catch (err: any) { return { ok: false, entitlements: current, message: 'Restore failed: ' + (err?.message ?? 'unknown error') }; }
 }
@@ -91,3 +92,27 @@ const PROFILE = 'pontifex.profile.achievements.v1';
 /** Achievements unlocked in any campaign are kept on the device profile. */
 export async function loadProfileAchievements(): Promise<string[]> { try { const j = await AsyncStorage.getItem(PROFILE); const a = j ? JSON.parse(j) : []; return Array.isArray(a) ? a.filter((x) => typeof x === 'string') : []; } catch { return []; } }
 export async function saveProfileAchievements(ids: string[]): Promise<void> { try { await AsyncStorage.setItem(PROFILE, JSON.stringify(Array.from(new Set(ids)))); } catch { /* ignore */ } }
+
+/** Localised price of the Audience Archive, when the App Store is reachable. */
+export async function fetchArchivePrice(): Promise<string | null> {
+  const rn = storeKit(); if (!rn || !(await connect(rn))) return null;
+  try { const list: any[] = (await rn.getProducts({ skus: [AUDIENCE_ARCHIVE_PRODUCT_ID] })) ?? []; return list.find((p) => p.productId === AUDIENCE_ARCHIVE_PRODUCT_ID)?.localizedPrice ?? null; } catch { return null; }
+}
+
+export async function purchaseAudienceArchive(): Promise<PurchaseResult> {
+  const current = await loadEntitlements();
+  if (current.audienceArchive) return { ok: true, entitlements: current, message: 'The Audience Archive is already yours.' };
+  const rn = storeKit(); if (!rn || !(await connect(rn))) return { ok: false, entitlements: current, message: 'The App Store is not available right now. Please try again later.' };
+  try {
+    await rn.getProducts({ skus: [AUDIENCE_ARCHIVE_PRODUCT_ID] });
+    const res = await rn.requestPurchase({ sku: AUDIENCE_ARCHIVE_PRODUCT_ID, andDangerouslyFinishTransactionAutomaticallyIOS: false });
+    const purchase = Array.isArray(res) ? res[0] : res;
+    if (!purchase || purchase.productId !== AUDIENCE_ARCHIVE_PRODUCT_ID) return { ok: false, entitlements: current, message: 'Purchase was not completed.' };
+    try { await rn.finishTransaction({ purchase, isConsumable: false }); } catch { /* will be finished on next launch */ }
+    const e = grantAudienceArchive(current, 'purchase'); await saveEntitlements(e);
+    return { ok: true, entitlements: e, message: 'Thank you! The Audience Archive is unlocked.' };
+  } catch (err: any) {
+    const cancelled = err?.code === 'E_USER_CANCELLED';
+    return { ok: false, entitlements: current, message: cancelled ? 'Purchase cancelled.' : 'Purchase failed: ' + (err?.message ?? 'unknown error') };
+  }
+}

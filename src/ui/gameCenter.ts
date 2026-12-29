@@ -8,6 +8,8 @@ export const GAME_CENTER_CHALLENGE_ID = 'pontifex_historic_campaign_challenge';
 /** 1.1.0 leaderboards. */
 export const GAME_CENTER_LONGEST_PAPACY_ID = 'pontifex_longest_papacy';
 export const GAME_CENTER_FAITHFUL_REACHED_ID = 'pontifex_faithful_reached';
+/** 1.2.0 Daily Audience leaderboard. */
+export const GAME_CENTER_DAILY_AUDIENCE_ID = 'pontifex_daily_audience';
 
 /** Longest single pontificate so far, in months (including past popes of this dynasty). */
 export function longestPapacyMonths(s: PapalState): number {
@@ -344,4 +346,34 @@ async function flushScore(n: GameCenterNative): Promise<void> {
       if (ok === false) failed();
     } catch { failed(); }
   }
+}
+
+// ---------------------------------------------------------------- 1.2.0 Daily Audience leaderboard
+const AUDIENCE_PENDING_KEY = 'pontifex-gc-audience-score-v1';
+let pendingAudienceScore = -1;
+
+/** Submits today's Daily Audience score. Kept until Game Center sign-in if the player is not signed in. */
+export async function submitAudienceScore(score: number): Promise<void> {
+  const v = Math.max(0, Math.min(100, Math.round(score)));
+  if (v > pendingAudienceScore) pendingAudienceScore = v;
+  if (pendingStore) await pendingStore.setItem(AUDIENCE_PENDING_KEY, String(pendingAudienceScore)).catch(() => undefined);
+  const n = getNative();
+  if (!n || !n.isAuthenticated()) return;
+  try {
+    const ok = await n.submitScore(GAME_CENTER_DAILY_AUDIENCE_ID, pendingAudienceScore);
+    if (ok !== false) {
+      pendingAudienceScore = -1;
+      if (pendingStore) await pendingStore.setItem(AUDIENCE_PENDING_KEY, '-1').catch(() => undefined);
+    }
+  } catch { /* retried on the next report */ }
+}
+
+export async function loadPendingAudienceScore(): Promise<void> {
+  if (!pendingStore || pendingAudienceScore >= 0) return;
+  try { const raw = await pendingStore.getItem(AUDIENCE_PENDING_KEY); const v = Number(raw); if (raw !== null && Number.isFinite(v) && v >= 0) pendingAudienceScore = v; } catch { /* ignore */ }
+}
+
+export async function flushAudienceScore(): Promise<void> {
+  await loadPendingAudienceScore();
+  if (pendingAudienceScore >= 0) await submitAudienceScore(pendingAudienceScore);
 }
