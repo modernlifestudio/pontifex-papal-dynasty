@@ -35,8 +35,8 @@ CERT_SHA256 = "6c2926bdf7d1597f3fa93a0dc9d0805b46596c491bceab11511be3596bb11659"
 # ---- per-app settings ----
 APP_NAME = "Pontifex"
 BUNDLE = "com.modernlife.pontifex"
-VERSION = "1.3.0"
-BUILD = "17"
+VERSION = "1.4.0"
+BUILD = "18"
 PROFILE_NAME = "GHA Pontifex AppStore GameCenter"
 PROFILE_UUID = "f0e21789-fbcd-4514-a379-f2eb95bb467c"
 REQUIRED_ENTITLEMENTS = ["com.apple.developer.game-center"]

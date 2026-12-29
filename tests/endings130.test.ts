@@ -205,6 +205,6 @@ describe('Pontifex 1.3.0 endings gallery', () => {
     const app = readFileSync('App.tsx', 'utf8');
     for (const id of ['title-endings', 'settings-endings', 'ending-gallery']) expect(app).toContain(id);
     const config = JSON.parse(readFileSync('app.json', 'utf8')).expo;
-    expect(config.version).toBe('1.3.0'); expect(config.ios.buildNumber).toBe('17');
+    expect(config.version).toBe('1.4.0'); expect(config.ios.buildNumber).toBe('18');
   });
 });
