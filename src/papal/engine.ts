@@ -2,6 +2,7 @@
 import type { PapalState, KpiId, GroupId, LeverId, RegionId, Fx, Difficulty, Driver, StatId, DecreeDef, ActionDef, Region, IncomeId, StreamId } from './types';
 import { DECREES, ACTIONS, WORLD_ACTIONS, EVENTS, OBJECTIVES, REGION_START } from './content';
 import { packDef, PACK_EVENTS } from './packs';
+import * as ORD from './orders';
 /** Base events plus scenario pack events. Pack events only appear inside their own pack. */
 const ALL_EVENTS = () => EVENTS.concat(PACK_EVENTS);
 export * from './types';
@@ -351,7 +352,7 @@ export function doWorld(s: PapalState, rid: RegionId, wid: string): string | nul
 }
 
 // ---------- Events ----------
-export const eventDef = (id: string) => ALL_EVENTS().find((e) => e.id === id)!;
+export const eventDef = (id: string) => ALL_EVENTS().find((e) => e.id === id) ?? ORD.ORDER_EVENTS.find((e) => e.id === id)!;
 function eligible(s: PapalState, e: (typeof EVENTS)[number]) {
   if ((e.pack ?? null) !== (s.pack ?? null) && e.pack) return false; if (!e.pack && s.pack && e.fixedTurn !== undefined) return false;
   if (e.fixedTurn !== undefined || e.chainOnly) return false; if (e.once && s.seen[e.id] !== undefined) return false;
@@ -370,7 +371,7 @@ function drawEvents(s: PapalState) {
 }
 export function resolveEvent(s: PapalState, id: string, choice: number): string | null {
   const i = s.pending.findIndex((p) => p.id === id); if (i < 0) return 'No such matter.'; const e = eventDef(id); const c = e.choices[choice]; if (!c) return 'No such choice.';
-  applyFx(s, c.fx, e.title, e.region); s.pending.splice(i, 1); if (c.follow) (s.queued ??= []).push({ id: c.follow.id, at: s.turn + c.follow.months }); log(s, e.title + ': ' + c.label + '.'); return null;
+  applyFx(s, ORD.orderEventFx(s, e, choice), e.title, e.region); ORD.applyOrderDecision(s, e, choice); s.pending.splice(i, 1); if (c.follow) (s.queued ??= []).push({ id: c.follow.id, at: s.turn + c.follow.months }); log(s, e.title + ': ' + c.label + '.'); return null;
 }
 
 // ---------- Objectives ----------
@@ -389,6 +390,9 @@ function fillObjectives(s: PapalState) {
 
 // ---------- Turn ----------
 function log(s: PapalState, line: string) { s.log.unshift(MONTHS[monthOf(s)] + ' ' + yearOf(s) + ': ' + line); s.log = s.log.slice(0, 60); }
+function recordOrderRescue(s: PapalState) {
+  for (const k of ['faith', 'unity'] as const) { const h = s.history[k]; if (h.length) h[h.length - 1] = s.kpi[k]; }
+}
 function pushHistory(s: PapalState) { for (const k of KPI_IDS) { s.history[k].push(s.kpi[k]); s.history[k] = s.history[k].slice(-48); } s.history.approval.push(approval(s)); s.history.approval = s.history.approval.slice(-48); }
 export function canAdvance(s: PapalState, fullUnlock: boolean): { ok: boolean; reason?: 'pending' | 'free' | 'ended'; text?: string } {
   if (s.ended) return { ok: false, reason: 'ended', text: s.ended.text };
@@ -410,11 +414,29 @@ export function advanceMonth(s: PapalState): { lines: string[] } {
   for (const o of [...s.objectives]) { if (objProgress(s, o).done) { const d = OBJECTIVES.find((x) => x.id === o.id)!; applyFx(s, d.reward, d.title); s.completed++; s.objectives = s.objectives.filter((x) => x !== o); lines.push('Objective complete: ' + d.title); } }
   s.turn++; if (monthOf(s) === 0) s.pope.age++;
   fillObjectives(s);
+  if (s.order) {
+    ORD.tickOrder(s, (fx, label) => {
+      for (const [k, v] of Object.entries(fx.k ?? {}) as [KpiId, number][]) add(k, v, label);
+      if (fx.g) applyFx(s, { g: fx.g }, label);
+    }, lines);
+    s.kpi.treasury = r1(s.kpi.treasury);
+    for (const k of KPI_IDS) if (k !== 'treasury') s.kpi[k] = clamp(r1(s.kpi[k]));
+  }
   const deltas: Partial<Record<KpiId, number>> = {}; for (const k of KPI_IDS) deltas[k] = r1(s.kpi[k] - before[k]);
   const top: Partial<Record<KpiId, Driver[]>> = {}; for (const k of KPI_IDS) top[k] = Object.entries(drivers[k] ?? {}).map(([label, value]) => ({ label, value: r1(value) })).filter((d) => d.value !== 0).sort((a, b) => Math.abs(b.value) - Math.abs(a.value)).slice(0, 3);
   s.report = { turn: s.turn, deltas, drivers: top, lines };
   pushHistory(s);
   // End of a pontificate
+  if (ORD.orderResilience(s) && s.order!.helpedReign !== s.popes.length) {
+    const o = s.order!;
+    if (s.kpi.faith <= 8 || s.kpi.unity <= 8) {
+      if (s.kpi.faith <= 8) s.kpi.faith = 15;
+      if (s.kpi.unity <= 8) s.kpi.unity = 15;
+      o.helpedReign = s.popes.length;
+      lines.push(o.name + ' rallied the faithful through prayer and service, helping the Church through a grave crisis.');
+      recordOrderRescue(s);
+    }
+  }
   const age = s.pope.age; const deathChance = age >= 76 ? (age - 75) * 0.0012 : 0;
   const won = trackTriumphs(s, lines); const pm = pushMonths(s); trackPressure(s, lines);
   if (won) { s.triumphs = [...(s.triumphs ?? []), won.id]; s.ended = { reason: 'triumph', text: popeTitle(s.pope) + ' has achieved a historic triumph: ' + won.title + '. ' + won.epilogue }; }
@@ -423,11 +445,12 @@ export function advanceMonth(s: PapalState): { lines: string[] } {
   else if ((s.curiaLow ?? 0) >= pm) s.ended = { reason: 'pushed', text: 'With the Curia in open revolt for ' + pm + ' months, ' + popeTitle(s.pope) + ' has been persuaded to resign.' };
   else if (s.groups.trad < 12 && s.kpi.unity < 30) s.ended = { reason: 'schism', text: 'Traditionalist bishops have broken away in schism. Heartbroken, ' + popeTitle(s.pope) + ' has resigned.' };
   else if (s.kpi.faith <= 8 || s.kpi.unity <= 8 || s.kpi.treasury < -60) s.ended = { reason: 'crisis', text: 'With the Church in crisis, ' + popeTitle(s.pope) + ' has renounced the papacy.' };
-  if (!s.ended) drawEvents(s);
+  if (s.ended && s.order) s.ended.text += ORD.orderEpilogue(s);
+  if (!s.ended) { drawEvents(s); ORD.queueOrderEvent(s); }
   return { lines };
 }
-export function renounce(s: PapalState) { s.ended = { reason: 'renounced', text: popeTitle(s.pope) + ' has freely renounced the papacy.' }; s.pending = []; }
-export function legacyScore(s: PapalState) { return Math.round((s.kpi.faith + s.kpi.unity + s.kpi.reach + s.kpi.stability + s.kpi.authority) / 5 + (s.turn - s.pope.startTurn) / 4 + s.completed * 3 + s.stats.decrees * 2 + (s.ended?.reason === 'triumph' ? 50 : 0)); }
+export function renounce(s: PapalState) { s.ended = { reason: 'renounced', text: popeTitle(s.pope) + ' has freely renounced the papacy.' + ORD.orderEpilogue(s) }; s.pending = []; }
+export function legacyScore(s: PapalState) { return Math.round((s.kpi.faith + s.kpi.unity + s.kpi.reach + s.kpi.stability + s.kpi.authority) / 5 + (s.turn - s.pope.startTurn) / 4 + s.completed * 3 + s.stats.decrees * 2 + (s.ended?.reason === 'triumph' ? 50 : 0) + ORD.orderLegacy(s)); }
 export function candidates(s: PapalState): { name: string; origin: RegionId; trait: string; age: number }[] {
   const firsts = ['Matteo', 'Kwame', 'Luis', 'Jan', 'Joseph', 'Antonio', 'Emmanuel', 'Peter', 'Miguel', 'Francis', 'Charles', 'Pietro'], lasts = ['Cardinal Rossi', 'Cardinal Mensah', 'Cardinal Ortega', 'Cardinal Nowak', 'Cardinal Tagle-Cruz', 'Cardinal Bianchi', 'Cardinal Okafor', 'Cardinal Walsh'];
   const traits = Object.keys(TRAITS); const out = []; const seed = s.rng; let x = seed;

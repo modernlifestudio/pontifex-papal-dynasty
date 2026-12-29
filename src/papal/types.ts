@@ -15,7 +15,14 @@ export interface Fx { k?: Partial<Record<KpiId, number>>; g?: Partial<Record<Gro
 export interface DecreeDef { id: string; cat: DecreeCat; kind: string; title: string; summary: string; inf: number; cost: number; months: number; fx: Fx; ongoing?: { months: number; fx: Fx }; tags: DecreeCat[]; full?: boolean }
 export interface ActionDef { id: string; kind: ActionKind; title: string; desc: string; inf: number; cost: number; cd: number; fx: Fx; months?: number[]; full?: boolean }
 export interface WorldActionDef { id: string; title: string; desc: string; inf: number; cost: number; fx: Fx; needs?: Pressure; full?: boolean }
-export interface EventDef { id: string; title: string; text: string; choices: { label: string; fx: Fx; follow?: { id: string; months: number } }[]; chainOnly?: boolean; region?: RegionId; minTurn?: number; once?: boolean; fixedTurn?: number; minKpi?: [KpiId, number]; maxKpi?: [KpiId, number]; pack?: string }
+export type CharismId = 'teaching' | 'missions' | 'poor' | 'contemplation';
+export type PatronId = 'mary' | 'joseph' | 'benedict' | 'francis' | 'catherine' | 'therese';
+export type OrderSupport = 'modest' | 'regular' | 'generous';
+export interface ReligiousOrder {
+  name: string; charism: CharismId; patron: PatronId; founder: string; founded: number; foundedYear: number;
+  members: number; houses: number; support: OrderSupport; lastErrand?: number; eventsSeen: number; helpedReign?: number;
+}
+export interface EventDef { id: string; title: string; text: string; choices: { label: string; fx: Fx; follow?: { id: string; months: number }; members?: number }[]; chainOnly?: boolean; region?: RegionId; minTurn?: number; once?: boolean; fixedTurn?: number; minKpi?: [KpiId, number]; maxKpi?: [KpiId, number]; pack?: string }
 export interface ObjectiveDef { id: string; title: string; kpi?: [KpiId, number]; group?: [GroupId, number]; stat?: [StatId, number]; regionTies?: number; reward: Fx }
 export interface Region { strength: number; ties: number; freedom: number; pressure: Pressure }
 export interface Driver { label: string; value: number }
@@ -37,4 +44,5 @@ export interface PapalState {
   /** Build 9 strategy layer. free: the free edition is active (Full Game content locked). low/curiaLow: consecutive months under the push-out lines. triumph: months each win path has been held. */
   free?: boolean; low?: number; curiaLow?: number; triumph?: Record<string, number>; triumphs?: string[]; codex?: { d: string[]; a: string[]; w: string[] };
   /** 1.1.0 scenario pack this pontificate belongs to (absent for the standard game). */ pack?: string;
+  /** 1.4.0 Full Game: a religious order founded by the Pope, continuing through the dynasty. */ order?: ReligiousOrder;
 }
