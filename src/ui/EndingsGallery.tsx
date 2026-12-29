@@ -1,5 +1,5 @@
 // Pontifex 1.3.0 endings gallery. Locked endings reveal neither their title nor their artwork.
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, Pressable, ScrollView, Linking, BackHandler, useWindowDimensions } from 'react-native';
 import Svg, { Path, Circle, Rect, Ellipse } from 'react-native-svg';
 import { Card, Kicker, H, Body, Btn, Bar, useT } from './kit';
@@ -7,7 +7,7 @@ import { ENDINGS, ENDING_SOURCES, collectedCount, type EndingDef, type EndingId,
 
 function Portrait({ e, unlocked, width }: { e: EndingDef; unlocked: boolean; width: number }) {
   const t = useT();
-  const shade = t.dark ? '#46505E' : '#C9C0B0';
+  const shade = t.dark ? '#596474' : '#9F9686';
   const robe = unlocked ? e.colour : shade;
   const skin = unlocked ? '#E8C9A8' : shade;
   const vestment = unlocked ? '#FBF7EE' : shade;
@@ -18,7 +18,7 @@ function Portrait({ e, unlocked, width }: { e: EndingDef; unlocked: boolean; wid
     <Path d="M35 150 C36 116 52 105 66 101 H94 C108 105 124 116 125 150 Z" fill={robe} />
     <Path d="M69 98 H91 V111 Q80 120 69 111 Z" fill={skin} />
     <Ellipse cx="80" cy="80" rx="21" ry="27" fill={skin} />
-    <Path d="M58 57 Q61 33 80 17 Q99 33 102 57 Z" fill={vestment} />
+    <Path d="M58 57 Q61 33 80 17 Q99 33 102 57 Z" fill={vestment} stroke={unlocked ? '#A9873D' : 'none'} strokeWidth="1.5" strokeLinejoin="round" />
     <Rect x="57" y="55" width="46" height="8" rx="2" fill={gold} />
     <Path d="M62 105 Q80 119 98 105 L104 150 H56 Z" fill={vestment} />
     <Path d="M66 106 L72 150 H62 L59 109 Z M94 106 L88 150 H98 L101 109 Z" fill={gold} />
@@ -51,13 +51,14 @@ export function EndingsGalleryScreen(p: {
   const chosen = selected && p.collection.collected[selected] ? ENDINGS.find((e) => e.id === selected) : undefined;
   const record = chosen ? p.collection.collected[chosen.id] : undefined;
   const close = p.onClose;
+  const scroll = useRef<ScrollView>(null);
 
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => { close(); return true; });
     return () => sub.remove();
   }, [close]);
 
-  return <ScrollView testID="endings-gallery" contentContainerStyle={{ padding: 16, paddingBottom: 40, width: '100%', maxWidth: 720, alignSelf: 'center' }}>
+  return <ScrollView ref={scroll} testID="endings-gallery" contentContainerStyle={{ padding: 16, paddingBottom: 40, width: '100%', maxWidth: 720, alignSelf: 'center' }}>
     <Pressable testID="endings-back" accessibilityRole="button" accessibilityLabel="Back" onPress={close} style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}>
       <Text style={{ color: t.accent, fontSize: 16, fontWeight: '700' }}>‹ Back</Text>
     </Pressable>
@@ -77,7 +78,7 @@ export function EndingsGalleryScreen(p: {
       {ENDINGS.map((e) => {
         const unlocked = !!p.collection.collected[e.id];
         return <Pressable key={e.id} testID={'ending-' + e.id} accessibilityRole="button" accessibilityState={{ disabled: !unlocked, selected: selected === e.id && unlocked }}
-          accessibilityLabel={unlocked ? e.title + ', collected' : 'Locked ending'} disabled={!unlocked} onPress={() => setSelected(e.id)}
+          accessibilityLabel={unlocked ? e.title + ', collected' : 'Locked ending'} disabled={!unlocked} onPress={() => { setSelected(e.id); scroll.current?.scrollTo({ y: 0, animated: false }); }}
           style={{ width: tile, backgroundColor: t.card, borderRadius: 10, borderWidth: selected === e.id && unlocked ? 2 : 1, borderColor: selected === e.id && unlocked ? t.gold : t.border, padding: 8, alignItems: 'center', paddingBottom: 12 }}>
           <Portrait e={e} unlocked={unlocked} width={Math.min(tile - 20, 140)} />
           <Text maxFontSizeMultiplier={1.6} style={{ marginTop: 10, textAlign: 'center', fontFamily: 'Georgia', fontSize: 16, fontWeight: '700', color: unlocked ? t.text : t.sub }}>{unlocked ? e.title : 'Locked'}</Text>
