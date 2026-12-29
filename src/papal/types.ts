@@ -45,4 +45,6 @@ export interface PapalState {
   free?: boolean; low?: number; curiaLow?: number; triumph?: Record<string, number>; triumphs?: string[]; codex?: { d: string[]; a: string[]; w: string[] };
   /** 1.1.0 scenario pack this pontificate belongs to (absent for the standard game). */ pack?: string;
   /** 1.4.0 Full Game: a religious order founded by the Pope, continuing through the dynasty. */ order?: ReligiousOrder;
+  /** 1.5.0 Full Game: the College of Cardinals, whose leanings and loyalty shape the next conclave. */ college?: import('./college').College;
+  /** 1.5.0 Full Game: causes of canonisation, continuing through the dynasty. */ causes?: import('./causes').Cause[];
 }

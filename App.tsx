@@ -27,6 +27,8 @@ import { syncEndingAchievements } from './src/ui/gameCenter';
 import { EndingsGalleryScreen } from './src/ui/EndingsGallery';
 import { ReligiousOrderCard } from './src/ui/ReligiousOrder';
 import * as ORD from './src/papal/orders';
+import { CollegeCard, CausesCard, ConclaveResult } from './src/ui/CollegeCauses';
+import * as COL from './src/papal/college';
 import { submitAudienceScore, flushAudienceScore } from './src/ui/gameCenter';
 import { advice, pressHeadlines, newAchievements, ACHIEVEMENTS } from './src/papal/hook';
 import * as GR from './src/ui/growth';
@@ -505,17 +507,18 @@ function Desk({ s, act, advance, full, onSuccessor, onBump, onConclave, goTab, a
   const t = useT(); const c = P.canAdvance(s, full); const [pickName, setPickName] = useState<string>('Gregory'); const [cand, setCand] = useState(0);
   if (s.ended) { const cs = P.candidates(s); return <View>
     <Card testID="ended" style={s.ended.reason === 'triumph' ? { borderColor: t.gold, borderWidth: 2 } : undefined}><Kicker color={s.ended.reason === 'triumph' ? t.gold : t.accent}>{s.ended.reason === 'triumph' ? 'Triumph · Sede vacante' : 'Sede vacante'}</Kicker><H>{s.ended.text}</H><Body sub>Legacy score {P.legacyScore(s)} · {s.turn - s.pope.startTurn} month{s.turn - s.pope.startTurn === 1 ? '' : 's'} · {s.completed} objective{s.completed === 1 ? '' : 's'} · {s.stats.decrees} decrees</Body><Btn testID="ending-gallery" kind="secondary" label="View endings gallery" onPress={onEndings} /></Card>
-    <Kicker>The conclave · choose the next Pope</Kicker>
-    {cs.map((x, i) => <Card key={i} testID={'cand-' + i} onPress={() => setCand(i)} style={{ borderColor: cand === i ? t.accent : t.border, borderWidth: cand === i ? 2 : 1 }}><H size={17}>{x.name}</H><Body sub>{P.REGION_INFO[x.origin].name} · age {x.age} · {P.TRAITS[x.trait].label}</Body><FxChips fx={P.TRAITS[x.trait].fx} /></Card>)}
+    {full ? <ConclaveResult s={s} /> : <><Kicker>The conclave · choose the next Pope</Kicker>
+    {cs.map((x, i) => <Card key={i} testID={'cand-' + i} onPress={() => setCand(i)} style={{ borderColor: cand === i ? t.accent : t.border, borderWidth: cand === i ? 2 : 1 }}><H size={17}>{x.name}</H><Body sub>{P.REGION_INFO[x.origin].name} · age {x.age} · {P.TRAITS[x.trait].label}</Body><FxChips fx={P.TRAITS[x.trait].fx} /></Card>)}</>}
+    <Kicker>Choose the papal name</Kicker>
     <Seg prefix="succ-" items={P.PAPAL_NAMES.map((n) => [n, n] as [string, string])} value={pickName} onChange={setPickName} />
-    <Btn testID="elect" label={'Elect as Pope ' + pickName + (full ? '' : ' 🔒')} onPress={() => { if (!onSuccessor()) return; P.successor(s, cs[cand], pickName + ' ' + ['I', 'II', 'III', 'IV', 'V', 'VI'][s.popes.length % 6]); onConclave(); onBump(); }} />
+    <Btn testID="elect" label={'Elect as Pope ' + pickName + (full ? '' : ' 🔒')} onPress={() => { if (!onSuccessor()) return; { const o = full ? COL.runConclave(s) : null; const w = o ? o.candidates.find((x) => x.id === o.winner)! : null; P.successor(s, w ? { name: w.name, origin: w.origin, trait: w.trait, age: w.age } : cs[cand], pickName + ' ' + ['I', 'II', 'III', 'IV', 'V', 'VI'][s.popes.length % 6]); } onConclave(); onBump(); }} />
   </View>; }
   return <View>
     <Pressable testID="next-month" accessibilityRole="button" onPress={advance} style={({ pressed }) => ({ backgroundColor: c.ok ? t.accent : t.card, borderWidth: c.ok ? 0 : 1, borderColor: t.border, borderRadius: 12, padding: 16, marginBottom: 14, opacity: pressed ? 0.85 : 1 })}>
       <Row><Icon name={c.ok ? 'arrow' : 'alert'} size={22} color={c.ok ? '#fff' : t.warn} /><View style={{ marginLeft: 10, flex: 1 }}><Text style={{ fontSize: 18, fontWeight: '800', color: c.ok ? '#fff' : t.text }}>{c.ok ? 'Advance Month' : c.reason === 'free' ? 'Unlock to continue' : c.text}</Text>
         <Text style={{ color: c.ok ? '#FBEFEF' : t.sub, fontSize: 13 }}>{c.ok ? 'Treasury ' + money(P.monthlyNet(s)) + ' a month · Influence +' + P.influencePerMonth(s) + (full ? '' : ' · ' + Math.max(0, P.FREE_MONTHS - s.turn) + ' free months left') : c.reason === 'pending' ? 'Choose an option on each card below' : 'Free edition complete'}</Text></View></Row></Pressable>
-    {s.pending.map((p) => { const e = ORD.displayOrderEvent(s, P.eventDef(p.id)); const adv = advisers ? advice(s, p.id) : null; return <Card key={p.id} testID={'ev-' + p.id}>
-      <Kicker color={t.accent}>{e.id.startsWith('order-') && s.order ? 'Religious order' : e.region ? P.REGION_INFO[e.region].name : 'Rome'} · Matter for decision</Kicker><H size={19}>{e.title}</H><Body>{e.text}</Body>
+    {s.pending.map((p) => { const e = ORD.displayOrderEvent(s, P.eventDef(p.id, s)); const adv = advisers ? advice(s, p.id) : null; return <Card key={p.id} testID={'ev-' + p.id}>
+      <Kicker color={t.accent}>{e.id.startsWith('cause-') ? 'Cause of canonisation' : e.id.startsWith('order-') && s.order ? 'Religious order' : e.region ? P.REGION_INFO[e.region].name : 'Rome'} · Matter for decision</Kicker><H size={19}>{e.title}</H><Body>{e.text}</Body>
       {ORD.orderHelpsEvent(e, s) ? <Body sub style={{ fontSize: 13, marginTop: 6 }}>{s.order!.name} reduces some losses in this matter.</Body> : null}
       {adv ? <View testID={'advice-' + p.id} style={{ marginTop: 10, borderLeftWidth: 3, borderLeftColor: t.gold, paddingLeft: 10 }}><Text style={{ fontSize: 12, fontWeight: '800', color: t.gold, letterSpacing: 0.5 }}>{adv.who.toUpperCase()} ADVISES</Text><Body sub>{adv.text}</Body></View> : null}
       {e.choices.map((ch, i) => <Pressable key={i} testID={'opt-' + i} onPress={() => act((g) => P.resolveEvent(g, p.id, i), 'Decision made: ' + ch.label)} style={({ pressed }) => ({ borderWidth: 1, borderColor: t.border, borderRadius: 10, padding: 12, marginTop: 10, backgroundColor: pressed ? t.pill : t.card })}>
@@ -647,6 +650,8 @@ function Faithful({ s, act, onInfluence, full, onPay }: { s: PapalState; act: Ac
       {P.GROUP_IDS.map((g) => <View key={g} style={{ marginTop: 10 }}><Row style={{ justifyContent: 'space-between' }}><Body>{P.GROUP_INFO[g].label}</Body><Text style={{ fontWeight: '800', color: s.groups[g] < 35 ? t.bad : t.text }}>{Math.round(s.groups[g])}</Text></Row><Bar value={s.groups[g]} color={s.groups[g] >= 60 ? t.good : s.groups[g] >= 40 ? t.gold : t.bad} /></View>)}
       <Body sub style={{ fontSize: 13, marginTop: 8 }}>Approval slowly pulls Moral Authority towards it. Clergy, Bishops and Traditionalists shape Curia Unity.</Body></Card>
     <ReligiousOrderCard s={s} act={act} full={full} onPay={onPay} />
+    <CollegeCard s={s} act={act} full={full} onPay={onPay} />
+    <CausesCard s={s} act={act} full={full} onPay={onPay} />
     <Card onPress={onInfluence} testID="how-earn"><Row><Icon name="star" size={20} color={t.gold} /><View style={{ marginLeft: 10, flex: 1 }}><Text style={{ fontWeight: '800', color: t.text, fontSize: 15 }}>How to earn Influence and funds</Text><Body sub style={{ fontSize: 13 }}>Influence {Math.floor(s.influence)} (+{P.influencePerMonth(s)}/month) · Funds {money(P.monthlyNet(s))}/month · see Treasury</Body></View><Text style={{ color: t.accent, fontWeight: '800' }}>›</Text></Row></Card>
     <Seg<ActionKind> prefix="kind-" value={kind} onChange={setKind} items={(Object.entries(P.ACTION_KINDS) as [ActionKind, string][]).map(([k, l]) => [k, l + ' ' + P.ACTIONS.filter((x) => x.kind === k).length] as [ActionKind, string])} />
     {P.ACTIONS.filter((a) => a.kind === kind).map((a) => { const st = P.actionStatus(s, a); return <Card key={a.id} testID={'act-card-' + a.id}>

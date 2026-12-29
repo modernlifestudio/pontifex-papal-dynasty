@@ -1,6 +1,8 @@
 import { Platform } from 'react-native';
 import type { PapalState } from '../papal/types';
 import { ORDER_ACHIEVEMENTS as ORDERS } from '../papal/orders';
+import { COLLEGE_ACHIEVEMENTS as COLLEGE } from '../papal/college';
+import { CAUSE_ACHIEVEMENTS as CAUSES } from '../papal/causes';
 import { legacyScore, monthlyNet } from '../papal/engine';
 import type { GameCenterDashboardState, GameCenterNative } from '../../modules/game-center';
 
@@ -108,7 +110,15 @@ export function evaluateGameCenterAchievements(s: PapalState): { id: string; per
     id: a.id, title: a.title, points: a.points,
     progress: (g) => g.order ? Math.min(100, Math.round((g.order.members / a.members) * 100)) : 0,
   }));
-  return [...GAME_CENTER_ACHIEVEMENTS, ...orderAchievements]
+  const collegeAchievements: GameCenterAchievementDef[] = COLLEGE.map((a) => ({
+    id: a.id, title: a.title, points: a.points,
+    progress: (g) => (a.id === 'pontifex_consistory' ? ((g.college?.consistories ?? 0) >= 1 ? 100 : 0) : Math.min(100, Math.round(((g.college?.created ?? 0) / 4) * 100))),
+  }));
+  const causeAchievements: GameCenterAchievementDef[] = CAUSES.map((a) => ({
+    id: a.id, title: a.title, points: a.points,
+    progress: (g) => (a.id === 'pontifex_cause_opened' ? ((g.causes?.length ?? 0) >= 1 ? 100 : 0) : ((g.causes ?? []).some((c) => c.stage === 'saint') ? 100 : 0)),
+  }));
+  return [...GAME_CENTER_ACHIEVEMENTS, ...orderAchievements, ...collegeAchievements, ...causeAchievements]
     .map((a) => ({ id: a.id, percent: Math.max(0, Math.min(100, a.progress(s))) }))
     .filter((x) => x.percent > 0);
 }

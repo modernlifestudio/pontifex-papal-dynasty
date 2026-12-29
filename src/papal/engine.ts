@@ -3,6 +3,8 @@ import type { PapalState, KpiId, GroupId, LeverId, RegionId, Fx, Difficulty, Dri
 import { DECREES, ACTIONS, WORLD_ACTIONS, EVENTS, OBJECTIVES, REGION_START } from './content';
 import { packDef, PACK_EVENTS } from './packs';
 import * as ORD from './orders';
+import * as COL from './college';
+import * as CAU from './causes';
 /** Base events plus scenario pack events. Pack events only appear inside their own pack. */
 const ALL_EVENTS = () => EVENTS.concat(PACK_EVENTS);
 export * from './types';
@@ -94,7 +96,7 @@ export function newGame(opts: { name: string; origin: RegionId; trait: string; d
     for (const [r, v] of Object.entries(pack.start.regions ?? {}) as [RegionId, Partial<Region>][]) Object.assign(s.regions[r], v);
     s.history = { faith: [], treasury: [], unity: [], reach: [], stability: [], authority: [], approval: [] };
   }
-  pushHistory(s); fillObjectives(s); drawEvents(s);
+  pushHistory(s); fillObjectives(s); drawEvents(s); COL.ensureCollege(s);
   return s;
 }
 
@@ -360,7 +362,7 @@ export function doWorld(s: PapalState, rid: RegionId, wid: string): string | nul
 }
 
 // ---------- Events ----------
-export const eventDef = (id: string) => ALL_EVENTS().find((e) => e.id === id) ?? ORD.ORDER_EVENTS.find((e) => e.id === id)!;
+export const eventDef = (id: string, s?: PapalState) => ALL_EVENTS().find((e) => e.id === id) ?? ORD.ORDER_EVENTS.find((e) => e.id === id) ?? (s ? CAU.causeEvent(s, id) : null) ?? CAU.causeEvent({ causes: [] } as unknown as PapalState, id) ?? ({ id, title: 'A cause of canonisation', text: 'This step of the cause has already been decided.', choices: [{ label: 'Continue', fx: {} }] });
 function eligible(s: PapalState, e: (typeof EVENTS)[number]) {
   if ((e.pack ?? null) !== (s.pack ?? null) && e.pack) return false; if (!e.pack && s.pack && e.fixedTurn !== undefined) return false;
   if (e.fixedTurn !== undefined || e.chainOnly) return false; if (e.once && s.seen[e.id] !== undefined) return false;
@@ -378,8 +380,8 @@ function drawEvents(s: PapalState) {
   if (!fixed.length && !due.length) pick(s.turn - s.pope.startTurn >= 12 && rand(s) < SECOND_MATTER ? 2 : 1);
 }
 export function resolveEvent(s: PapalState, id: string, choice: number): string | null {
-  const i = s.pending.findIndex((p) => p.id === id); if (i < 0) return 'No such matter.'; const e = eventDef(id); const c = e.choices[choice]; if (!c) return 'No such choice.';
-  applyFx(s, ORD.orderEventFx(s, e, choice), e.title, e.region); ORD.applyOrderDecision(s, e, choice); s.pending.splice(i, 1); if (c.follow) (s.queued ??= []).push({ id: c.follow.id, at: s.turn + c.follow.months }); log(s, e.title + ': ' + c.label + '.'); return null;
+  const i = s.pending.findIndex((p) => p.id === id); if (i < 0) return 'No such matter.'; const e = eventDef(id, s); const c = e.choices[choice]; if (!c) return 'No such choice.';
+  applyFx(s, ORD.orderEventFx(s, e, choice), e.title, e.region); ORD.applyOrderDecision(s, e, choice); CAU.applyCauseDecision(s, id, choice); s.pending.splice(i, 1); if (c.follow) (s.queued ??= []).push({ id: c.follow.id, at: s.turn + c.follow.months }); log(s, e.title + ': ' + c.label + '.'); return null;
 }
 
 // ---------- Objectives ----------
@@ -454,11 +456,13 @@ export function advanceMonth(s: PapalState): { lines: string[] } {
   else if (s.groups.trad < 12 && s.kpi.unity < 30) s.ended = { reason: 'schism', text: 'Traditionalist bishops have broken away in schism. Heartbroken, ' + popeTitle(s.pope) + ' has resigned.' };
   else if (s.kpi.faith <= 8 || s.kpi.unity <= 8 || s.kpi.treasury < -60) s.ended = { reason: 'crisis', text: 'With the Church in crisis, ' + popeTitle(s.pope) + ' has renounced the papacy.' };
   if (s.ended && s.order) s.ended.text += ORD.orderEpilogue(s);
-  if (!s.ended) { drawEvents(s); ORD.queueOrderEvent(s); }
+  if (s.ended) s.ended.text += CAU.causeEpilogue(s);
+  if (!s.ended) { COL.tickCollege(s, lines); CAU.tickCauses(s, lines); drawEvents(s); ORD.queueOrderEvent(s); }
+  else CAU.causesOnSuccession(s);
   return { lines };
 }
-export function renounce(s: PapalState) { s.ended = { reason: 'renounced', text: popeTitle(s.pope) + ' has freely renounced the papacy.' + ORD.orderEpilogue(s) }; s.pending = []; }
-export function legacyScore(s: PapalState) { return Math.round((s.kpi.faith + s.kpi.unity + s.kpi.reach + s.kpi.stability + s.kpi.authority) / 5 + (s.turn - s.pope.startTurn) / 4 + s.completed * 3 + s.stats.decrees * 2 + (s.ended?.reason === 'triumph' ? 50 : 0) + ORD.orderLegacy(s)); }
+export function renounce(s: PapalState) { s.ended = { reason: 'renounced', text: popeTitle(s.pope) + ' has freely renounced the papacy.' + ORD.orderEpilogue(s) }; s.pending = []; s.ended.text += CAU.causeEpilogue(s); CAU.causesOnSuccession(s); }
+export function legacyScore(s: PapalState) { return Math.round((s.kpi.faith + s.kpi.unity + s.kpi.reach + s.kpi.stability + s.kpi.authority) / 5 + (s.turn - s.pope.startTurn) / 4 + s.completed * 3 + s.stats.decrees * 2 + (s.ended?.reason === 'triumph' ? 50 : 0) + ORD.orderLegacy(s) + COL.collegeLegacy(s) + CAU.causeLegacy(s)); }
 export function candidates(s: PapalState): { name: string; origin: RegionId; trait: string; age: number }[] {
   const firsts = ['Matteo', 'Kwame', 'Luis', 'Jan', 'Joseph', 'Antonio', 'Emmanuel', 'Peter', 'Miguel', 'Francis', 'Charles', 'Pietro'], lasts = ['Cardinal Rossi', 'Cardinal Mensah', 'Cardinal Ortega', 'Cardinal Nowak', 'Cardinal Tagle-Cruz', 'Cardinal Bianchi', 'Cardinal Okafor', 'Cardinal Walsh'];
   const traits = Object.keys(TRAITS); const out = []; const seed = s.rng; let x = seed;
@@ -471,7 +475,7 @@ export function successor(s: PapalState, c: { origin: RegionId; trait: string; a
   for (const g of GROUP_IDS) s.groups[g] = r1((s.groups[g] + 55) / 2);
   for (const k of ['faith', 'unity', 'stability'] as KpiId[]) s.kpi[k] = Math.max(s.kpi[k], 25);
   if (s.kpi.treasury < 0) s.kpi.treasury = 10;
-  s.drafting = []; s.promulgated = []; s.pending = []; s.objectives = []; s.negotiation = { used: [], bonus: 0 }; s.draft = { ...s.levers }; s.incDraft = { ...s.inc };
+  s.drafting = []; s.promulgated = []; s.pending = []; COL.afterSuccession(s, (c as { name?: string }).name ?? ""); CAU.causesOnSuccession(s); s.objectives = []; s.negotiation = { used: [], bonus: 0 }; s.draft = { ...s.levers }; s.incDraft = { ...s.inc };
   applyFx(s, TRAITS[c.trait]?.fx ?? {}); fillObjectives(s); s.seen['first-blessing'] = -99; s.pending.push({ id: 'first-blessing' }); log(s, popeTitle(s.pope) + ' elected.');
 }
 export function shareCard(s: PapalState) { return { title: 'My Pontifex pontificate', text: popeTitle(s.pope) + ' · ' + dateLabel(s) + '\nFaith ' + Math.round(s.kpi.faith) + ' · Unity ' + Math.round(s.kpi.unity) + ' · Reach ' + Math.round(s.kpi.reach) + ' · Authority ' + Math.round(s.kpi.authority) + '\nLegacy score ' + legacyScore(s) + '. Can you guide the Church better? Pontifex: The Papal Dynasty on the App Store: https://apps.apple.com/app/id6846537971' }; }
@@ -485,7 +489,7 @@ export function fxList(fx: Fx): { key: string; label: string; v: number }[] {
 }
 export function serialise(s: PapalState) { return JSON.stringify(s); }
 /** Upgrades saves from Build 3 and earlier with the Build 4 finance fields. */
-export function migrate(o: PapalState): PapalState { o.inc ??= { ...INCOME_BASE }; o.incDraft ??= { ...o.inc }; o.fin ??= { bonds: [], savings: 0, jubilee: 0, feast: 0, dips: 0 }; o.queued ??= []; o.triumph ??= {}; o.triumphs ??= []; o.codex ??= { d: o.promulgated.map((p) => p.id), a: Object.keys(o.cooldowns).filter((k) => k.startsWith('a:')).map((k) => k.slice(2)), w: [...new Set(Object.keys(o.cooldowns).filter((k) => k.startsWith('w:')).map((k) => k.split(':')[2]))] }; return o; }
+export function migrate(o: PapalState): PapalState { o.inc ??= { ...INCOME_BASE }; o.incDraft ??= { ...o.inc }; o.fin ??= { bonds: [], savings: 0, jubilee: 0, feast: 0, dips: 0 }; o.queued ??= []; o.triumph ??= {}; o.triumphs ??= []; o.codex ??= { d: o.promulgated.map((p) => p.id), a: Object.keys(o.cooldowns).filter((k) => k.startsWith('a:')).map((k) => k.slice(2)), w: [...new Set(Object.keys(o.cooldowns).filter((k) => k.startsWith('w:')).map((k) => k.split(':')[2]))] }; COL.ensureCollege(o); return o; }
 export function deserialise(j: string | null): PapalState | null { if (!j) return null; try { const o = JSON.parse(j); return o && o.v === 1 && o.kpi && o.pope ? migrate(o) : null; } catch { return null; } }
 
 // ---------- Strategy layer (Build 9) ----------

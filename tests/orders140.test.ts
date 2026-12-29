@@ -20,8 +20,8 @@ const month = (s: P.PapalState) => { s.pending = []; return P.advanceMonth(s); }
 describe('Pontifex 1.4.0 religious orders', () => {
   it('is version 1.4.0, build 18, and keeps the existing Full Game Unlock', () => {
     const app = JSON.parse(readFileSync('app.json', 'utf8')).expo;
-    expect(app.version).toBe('1.4.0');
-    expect(app.ios.buildNumber).toBe('18');
+    expect(app.version).toBe('1.5.0');
+    expect(app.ios.buildNumber).toBe('19');
     expect(FULL_UNLOCK_PRODUCT_ID).toBe('com.modernlife.pontifex.fullunlock');
     expect(FULL_GAME_FEATURES.some((f) => f.title === 'Found a religious order')).toBe(true);
   });

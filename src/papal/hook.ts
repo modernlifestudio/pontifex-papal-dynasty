@@ -16,7 +16,7 @@ export function weakest(s: PapalState): KpiId {
 
 /** One line of advice per matter from the adviser responsible for your weakest measure. */
 export function advice(s: PapalState, eventId: string): { choice: number; who: string; text: string } | null {
-  const e = eventDef(eventId); if (!e || e.choices.length < 2) return null;
+  const e = eventDef(eventId, s); if (!e || e.choices.length < 2) return null;
   const w = weakest(s);
   const score = (i: number) => { const fx = e.choices[i].fx; const k = fx.k ?? {}; let v = (k[w] ?? 0) * 3; for (const x of KPI_IDS) if (x !== w) v += (k[x] ?? 0) * (x === 'treasury' ? 0.4 : 1); v += (fx.inf ?? 0) * 0.5; for (const g of Object.values(fx.g ?? {})) v += (g ?? 0) * 0.3; return v; };
   let best = 0; for (let i = 1; i < e.choices.length; i++) if (score(i) > score(best)) best = i;

@@ -44,7 +44,7 @@ function focusValue(fx: P.Fx, path?: string): number {
 
 export function playMonth(s: P.PapalState, style: Style, r: () => number, st: RunStats) {
   // Events
-  for (const p of [...s.pending]) { const e = P.eventDef(p.id); let best = 0;
+  for (const p of [...s.pending]) { const e = P.eventDef(p.id, s); let best = 0;
     if (style === 'passive') best = Math.floor(r() * e.choices.length);
     else if (style === 'casual') { if (r() < 0.45) best = Math.floor(r() * e.choices.length); else { let bv = -1e9; e.choices.forEach((c, i) => { const v = P.fxList(c.fx).reduce((a, x) => a + x.v, 0); if (v > bv) { bv = v; best = i; } }); } }
     else if (r() < (style === 'strategic' ? STRATEGIC_SLIP : THOUGHTFUL_SLIP)) best = Math.floor(r() * e.choices.length); // even careful players misjudge some matters
