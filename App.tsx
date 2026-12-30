@@ -28,6 +28,7 @@ import { EndingsGalleryScreen } from './src/ui/EndingsGallery';
 import { ReligiousOrderCard } from './src/ui/ReligiousOrder';
 import * as ORD from './src/papal/orders';
 import { CollegeCard, CausesCard, ConclaveResult } from './src/ui/CollegeCauses';
+import { ClassroomScreen } from './src/ui/Classroom';
 import * as COL from './src/papal/college';
 import { submitAudienceScore, flushAudienceScore } from './src/ui/gameCenter';
 import { advice, pressHeadlines, newAchievements, ACHIEVEMENTS } from './src/papal/hook';
@@ -54,7 +55,7 @@ const QUICK = [
 
 export default function App() {
   const [s, setS] = useState<PapalState | null>(null); const [, setTick] = useState(0); const bump = useCallback(() => setTick((x) => x + 1), []);
-  const [loaded, setLoaded] = useState(false); const [hasSave, setHasSave] = useState(false); const [screen, setScreen] = useState<'title' | 'setup' | 'game' | 'audience' | 'party' | 'endings'>('title');
+  const [loaded, setLoaded] = useState(false); const [hasSave, setHasSave] = useState(false); const [screen, setScreen] = useState<'title' | 'setup' | 'game' | 'audience' | 'party' | 'endings' | 'classroom'>('title');
   const [tab, setTab] = useState<TabId>('desk'); const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS); const [ent, setEnt] = useState<Entitlements>(FREE_ENTITLEMENTS); const [price, setPrice] = useState<string | undefined>();
   const [inspect, setInspect] = useState<KpiId | null>(null); const [showSettings, setShowSettings] = useState(false); const [pay, setPay] = useState<string | null>(null); const [qs, setQs] = useState(-1); const [showAim, setShowAim] = useState(false); const [toastMsg, setToast] = useState('');
   const [report, setReport] = useState(false); const [showAch, setShowAch] = useState(false); const [nudge, setNudge] = useState<NudgeId | null>(null); const [showInf, setShowInf] = useState(false);
@@ -202,9 +203,9 @@ export default function App() {
     return () => { sub.remove(); stopReminders(); };
   }, []);
   useEffect(() => {
-    if (!loaded || !growthReady || pendingLink.current === null) return;
+    if (!loaded || !growthReady || pendingLink.current === null || screen === 'classroom') return; // links wait while a class is using Classroom mode
     const u = pendingLink.current; pendingLink.current = null; applyLink(u);
-  }, [loaded, growthReady, growth]);
+  }, [loaded, growthReady, growth, screen]);
   useEffect(() => { const sub = AppState.addEventListener('change', (st) => { if (st === 'active') { updateGrowth((g) => GR.resumeSession(g, Date.now())); reportPendingGameCenter().catch(() => undefined); flushAudienceScore().catch(() => undefined); } else updateGrowth((g) => GR.touch(g, Date.now())); }); return () => sub.remove(); }, []);
 
   // ---- Milestones. Review: first pontificate month cycle completed (first monthly report closed) or a conclave. Reminders: after the first monthly report.
@@ -213,7 +214,7 @@ export default function App() {
 
   const paywallOpen = pay !== null || (nudge !== null && !ent.fullUnlock);
   const onboardingNow = screen !== 'game' || qs >= 0;
-  const busyNow = packsOpen || showTitles || dailyOffer || showSettings || showAch || showAim || inspect !== null || showInf || report || moreApps || !!toastMsg || (!!s && !!s.ended);
+  const busyNow = screen === 'classroom' || packsOpen || showTitles || dailyOffer || showSettings || showAch || showAim || inspect !== null || showInf || report || moreApps || !!toastMsg || (!!s && !!s.ended);
   const notifDue = !!growth && GR.shouldOfferNotifications(growth, { now: Date.now(), onboarding: onboardingNow, busy: busyNow, purchasing: paywallOpen });
 
   // ---- Native review prompt (Apple decides whether it appears). Never in onboarding or before the 3rd session.
@@ -312,7 +313,8 @@ export default function App() {
         onGameCenter={async () => { const saved = await endingStore.current!.record(s); await syncEndingAchievements(END.endingAchievementIds(saved.collection)); const ok = await openGameCenterDashboard('achievements'); if (!ok) toast('Game Center is not available right now.'); }} />
       : screen === 'audience' ? <DailyAudienceScreen state={audience} archiveOwned={!!ent.audienceArchive} archivePrice={archivePrice} onAnswer={answerAudience} onBuyArchive={buyArchive} onRestore={restore} onClose={() => setScreen('title')} />
       : screen === 'party' ? <ConclavePartyScreen onClose={() => setScreen('title')} />
-      : screen === 'title' ? <TitleScreen counts={P.discovery(hasSave ? s : null)} hasSave={hasSave && !!s} onContinue={() => { if (s?.pack && !ownsPack(ent, s.pack)) { setPacksOpen(true); setPreviewPack(s.pack as PackId); return; } setScreen('game'); }} onNew={() => { setSetupPack(null); setScreen('setup'); }} onPacks={() => setPacksOpen(true)} ownedPacks={(ent.packs ?? []).length} onAudience={() => setScreen('audience')} onParty={() => setScreen('party')} onEndings={() => openEndings()} endingsCount={END.collectedCount(endings)} />
+      : screen === 'classroom' ? <ClassroomScreen onClose={() => setScreen('title')} />
+      : screen === 'title' ? <TitleScreen counts={P.discovery(hasSave ? s : null)} hasSave={hasSave && !!s} onContinue={() => { if (s?.pack && !ownsPack(ent, s.pack)) { setPacksOpen(true); setPreviewPack(s.pack as PackId); return; } setScreen('game'); }} onNew={() => { setSetupPack(null); setScreen('setup'); }} onPacks={() => setPacksOpen(true)} ownedPacks={(ent.packs ?? []).length} onAudience={() => setScreen('audience')} onParty={() => setScreen('party')} onClassroom={() => { setPay(null); setNudge(null); setPacksOpen(false); setMoreApps(false); setScreen('classroom'); }} onEndings={() => openEndings()} endingsCount={END.collectedCount(endings)} />
       : screen === 'setup' ? <Setup pack={setupPack} full={ent.fullUnlock} onPay={(m) => setPay(m)} onBack={() => setScreen('title')} onStart={startGame} />
       : s ? <View style={{ flex: 1 }}>
         <Header s={s} onInspect={(k) => { tap(); setInspect(k); }} onSettings={() => setShowSettings(true)} onAim={() => setShowAim(true)} onInfluence={() => setShowInf(true)} />
@@ -342,7 +344,7 @@ export default function App() {
       {ACHIEVEMENTS.map((a) => { const got = (settings.ach ?? []).includes(a.id); return <Row key={a.id} style={{ paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: t.border, opacity: got ? 1 : 0.55 }}><Icon name="star" size={20} color={got ? t.gold : t.border} /><View style={{ marginLeft: 10, flex: 1 }}><Body style={{ fontWeight: '800' }}>{a.title}</Body><Body sub>{a.desc}</Body></View>{got ? <Tag label="Earned" color={t.good} /> : null}</Row>; })}
       <Btn label="Close" kind="secondary" onPress={() => setShowAch(false)} />
     </Sheet>
-    <Sheet visible={pay !== null} onClose={() => setPay(null)} title="Pontifex Full Game" kicker="One payment · no subscription · no ads">
+    <Sheet visible={pay !== null && screen !== 'classroom'} onClose={() => setPay(null)} title="Pontifex Full Game" kicker="One payment · no subscription · no ads">
       {pay ? <Body>{pay}</Body> : null}
       {s && !ent.fullUnlock ? <Body sub style={{ marginTop: 6 }}>{Math.max(0, P.FREE_MONTHS - s.turn) > 0 ? Math.max(0, P.FREE_MONTHS - s.turn) + ' of ' + P.FREE_MONTHS + ' free months left in this pontificate.' : 'You have played all ' + P.FREE_MONTHS + ' free months.'}</Body> : null}
       {FULL_GAME_FEATURES.map((f) => <Row key={f.title} style={{ marginTop: 12, alignItems: 'flex-start' }}><Icon name="check" size={18} color={t.good} /><View style={{ marginLeft: 8, flex: 1 }}><Body style={{ fontWeight: '800' }}>{f.title}</Body><Body sub>{f.body}</Body></View></Row>)}
@@ -352,7 +354,7 @@ export default function App() {
       <Btn label="Not now" kind="secondary" onPress={() => setPay(null)} />
       <Row style={{ justifyContent: 'center', marginTop: 12 }}><Text onPress={() => Linking.openURL(P.SUPPORT.privacyUrl)} style={{ color: t.sub, textDecorationLine: 'underline', marginRight: 16 }}>Privacy Policy</Text><Text onPress={() => Linking.openURL(P.SUPPORT.termsUrl)} style={{ color: t.sub, textDecorationLine: 'underline' }}>Terms of Use</Text></Row>
     </Sheet>
-    <Sheet visible={nudge !== null && pay === null && !ent.fullUnlock} onClose={() => setNudge(null)} title={nudge ? NUDGE_COPY[nudge].title : ''} kicker="Pontifex Full Game">
+    <Sheet visible={nudge !== null && pay === null && !ent.fullUnlock && screen !== 'classroom'} onClose={() => setNudge(null)} title={nudge ? NUDGE_COPY[nudge].title : ''} kicker="Pontifex Full Game">
       <Body>{nudge ? NUDGE_COPY[nudge].body : ''}</Body>
       <Btn testID="nudge-see" label="See the Full Game" onPress={() => { setNudge(null); setPay(''); }} />
       <Btn testID="nudge-later" label="Not now" kind="secondary" onPress={() => setNudge(null)} />
@@ -370,14 +372,14 @@ export default function App() {
     {showEmailCard ? <EmailUpdatesCard palette={emailPalette} subscribed={emailState.subscribed} onOutcome={emailOutcome} onDismiss={dismissEmail} /> : null}
     {showOffer ? <ReminderCard onTurnOn={turnOnReminders} onNotNow={notNowReminders} /> : null}
     {dailyOffer && !showOffer && screen === 'game' && !report ? <DailyReminderCard hour={daily.hour} onTurnOn={turnOnDaily} onNotNow={notNowDaily} /> : null}
-    <PackStoreSheet visible={packsOpen} ent={ent} prices={packPrices} preview={previewPack} onPreview={setPreviewPack} onBuy={buyPack} onStart={startPack} onRestore={restore} onClose={() => { setPacksOpen(false); setPreviewPack(null); }} />
+    <PackStoreSheet visible={packsOpen && screen !== 'classroom'} ent={ent} prices={packPrices} preview={previewPack} onPreview={setPreviewPack} onBuy={buyPack} onStart={startPack} onRestore={restore} onClose={() => { setPacksOpen(false); setPreviewPack(null); }} />
     <TitlesSheet visible={showTitles} s={s} packsPlayed={packsPlayed} bestStreak={dayLog?.bestStreak ?? 0} onClose={() => setShowTitles(false)} />
-    <MoreAppsSheet visible={moreApps} onOpen={openCrossLink} onClose={() => setMoreApps(false)} />
+    <MoreAppsSheet visible={moreApps && screen !== 'classroom'} onOpen={openCrossLink} onClose={() => setMoreApps(false)} />
     {toastMsg ? <View pointerEvents="none" style={{ position: 'absolute', bottom: 90, left: 20, right: 20, backgroundColor: t.text, borderRadius: 10, padding: 14 }}><Text style={{ color: t.bg, fontWeight: '700', textAlign: 'center' }}>{toastMsg}</Text></View> : null}
   </SafeAreaView></ThemeCtx.Provider>;
 }
 
-function TitleScreen({ hasSave, onContinue, onNew, counts, onPacks, ownedPacks, onAudience, onParty, onEndings, endingsCount }: { onEndings: () => void; endingsCount: number; onAudience: () => void; onParty: () => void; onPacks: () => void; ownedPacks: number; hasSave: boolean; onContinue: () => void; onNew: () => void; counts: P.Discovery }) {
+function TitleScreen({ hasSave, onContinue, onNew, counts, onPacks, ownedPacks, onAudience, onParty, onClassroom, onEndings, endingsCount }: { onClassroom: () => void; onEndings: () => void; endingsCount: number; onAudience: () => void; onParty: () => void; onPacks: () => void; ownedPacks: number; hasSave: boolean; onContinue: () => void; onNew: () => void; counts: P.Discovery }) {
   const t = useT();
   return <ScrollView contentContainerStyle={{ padding: 24, flexGrow: 1, justifyContent: 'center' }}>
     <View style={{ alignItems: 'center', marginBottom: 28 }}><Icon name="crest" size={64} color={t.gold} />
@@ -391,6 +393,7 @@ function TitleScreen({ hasSave, onContinue, onNew, counts, onPacks, ownedPacks, 
     <Btn testID="scenario-packs" label={'Scenario packs' + (ownedPacks ? ' · ' + ownedPacks + ' owned' : '')} kind="secondary" onPress={onPacks} />
     <Btn testID="daily-audience" label="Daily Audience" kind="secondary" onPress={onAudience} />
     <Btn testID="conclave-party" label="Conclave party" kind="secondary" onPress={onParty} />
+    <Btn testID="classroom-mode" label="Classroom mode" kind="secondary" onPress={onClassroom} />
     <Pressable testID="title-endings" accessibilityRole="button" onPress={onEndings} style={{ minHeight: 48, alignItems: 'center', justifyContent: 'center', marginTop: 8 }}>
       <Text maxFontSizeMultiplier={1.6} style={{ color: t.accent, fontSize: 15, fontWeight: '700', textAlign: 'center' }}>Endings gallery · {endingsCount} of {END.ENDINGS.length}</Text>
     </Pressable>
