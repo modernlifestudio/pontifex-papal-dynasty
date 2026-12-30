@@ -162,6 +162,6 @@ describe('daily goal, titles and leaderboards', () => {
   });
   it('is version 1.1.0 (15)', () => {
     const app = JSON.parse(readFileSync('app.json', 'utf8')).expo;
-    expect(app.version).toBe('1.5.0'); expect(app.ios.buildNumber).toBe('19');
+    expect(app.version).toBe('1.5.1'); expect(app.ios.buildNumber).toBe('20');
   });
 });

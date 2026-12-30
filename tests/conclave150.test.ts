@@ -13,10 +13,10 @@ const fresh = () => { const s = P.newGame({ name: 'Leo', origin: 'europe', trait
 const month = (s: P.PapalState) => { s.pending = s.pending.filter((p) => !p.id.startsWith('cause-')); const keep = s.pending; s.pending = []; const r = P.advanceMonth(s); void keep; return r; };
 
 describe('Pontifex 1.5.0 college of cardinals', () => {
-  it('is version 1.5.0 build 19', () => {
+  it('is version 1.5.1 build 20', () => {
     const app = JSON.parse(readFileSync('app.json', 'utf8')).expo;
-    expect(app.version).toBe('1.5.0');
-    expect(app.ios.buildNumber).toBe('19');
+    expect(app.version).toBe('1.5.1');
+    expect(app.ios.buildNumber).toBe('20');
   });
 
   it('starts with a balanced college and adds one to saves from earlier versions', () => {

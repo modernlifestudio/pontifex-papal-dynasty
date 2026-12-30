@@ -7,7 +7,7 @@ Answer from 1.0.3: **Contact Info → Email Address**, **Linked to You**, **Deve
 Evidence from the code:
 - No analytics, advertising, attribution or crash-reporting SDK in package.json.
 - Saves, settings, achievements and on-device usage events are written only to on-device AsyncStorage.
-- Optional email sign-up sends the email address to the Modern Life Substack (modernlifemagazine.substack.com), directly or through its subscription page, to send new prayers, games and updates. The app does not store the email address or write it to analytics; it stores only subscription and dismissal settings and related usage events.
+- Optional email sign-up sends the email address to Modern Life's own website (modernlife.studio) to send new prayers, games and updates. The app stores the email address on the device only to retry a failed sign-up once on the next launch, and never writes it to analytics; it also stores subscription and dismissal settings and related usage events.
 - If the player connects Game Center, achievements and scores are reported to Apple Game Center.
 - StoreKit handles the in-app purchase. Apple handles it and no purchase data is sent to us.
 - The app has no account and no tracking. `NSPrivacyTracking` is false. The privacy manifest in app.json declares `NSPrivacyCollectedDataTypeEmailAddress`, linked to the user, not used for tracking, with purpose `NSPrivacyCollectedDataTypePurposeDeveloperAdvertising`.

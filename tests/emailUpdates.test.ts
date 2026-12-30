@@ -42,25 +42,15 @@ describe('Optional email updates eligibility', () => {
     expect(E.shouldShowEmailCard(again, ctx(5, T0 + 61 * DAY))).toBe(true);
   });
 
-  it('snoozes for 30 days when the subscription page is opened without confirmation', () => {
-    const s = E.markEmailBrowserOpened(E.defaultEmailUpdates(), T0);
-    expect(s.subscribed).toBe(false);
-    expect(E.shouldShowEmailCard(s, ctx(3, T0 + 30 * DAY - 1))).toBe(false);
-    expect(E.shouldShowEmailCard(s, ctx(3, T0 + 30 * DAY))).toBe(true);
-  });
-
   it('never shows again once subscribed, including after a restart', async () => {
     const store = memory();
-    const pending = E.markEmailBrowserOpened(E.defaultEmailUpdates(), T0);
-    const subscribed = E.markEmailSubscribed(pending, T0 + 1);
-    expect(subscribed.browserPending).toBe(false);
+    const subscribed = E.markEmailSubscribed(E.defaultEmailUpdates(), T0 + 1);
     await E.saveEmailUpdates(store, subscribed);
     const s = await E.loadEmailUpdates(store);
     for (const days of [0, 30, 31, 365, 3650]) {
       expect(E.shouldShowEmailCard(s, ctx(3, T0 + days * DAY))).toBe(false);
       expect(E.shouldShowEmailCard(s, ctx(100, T0 + days * DAY))).toBe(false);
     }
-    expect(E.markEmailBrowserOpened(s, T0 + 40 * DAY)).toEqual(s);
     expect(E.markEmailSubscribed(s, T0 + 40 * DAY)).toEqual(s);
   });
 
@@ -70,7 +60,4 @@ describe('Optional email updates eligibility', () => {
     expect(await E.loadEmailUpdates(store)).toEqual(E.defaultEmailUpdates());
   });
 
-  it('builds an encoded Modern Life subscription link', () => {
-    expect(E.subscribeFallbackUrl(' Player+News@Example.com ')).toBe('https://modernlifemagazine.substack.com/subscribe?email=player%2Bnews%40example.com');
-  });
 });

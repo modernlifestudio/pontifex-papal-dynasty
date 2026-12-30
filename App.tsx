@@ -95,7 +95,14 @@ export default function App() {
   useEffect(() => { (async () => {
     // Load stored preferences only. Game Center sign-in is deferred: never at launch.
     const gcConfigured = configureGameCenterStore(growthStore);
-    EU.loadEmailUpdates(growthStore).then((x) => { emailRef.current = x; setEmailState(x); }).catch(() => undefined).then(() => setEmailReady(true));
+    EU.loadEmailUpdates(growthStore).then((x) => {
+      emailRef.current = x; setEmailState(x);
+      void EU.startEmailSignups(growthStore, x.subscribed).then((o) => {
+        if (o && (o.kind === 'pending' || o.kind === 'already_subscribed') && !emailRef.current.subscribed) {
+          updateEmail((cur) => EU.recordEmailEvent(EU.markEmailSubscribed(cur, Date.now()), 'email_signup_succeeded', Date.now(), { result: o.kind }));
+        }
+      });
+    }).catch(() => undefined).then(() => setEmailReady(true));
     try { const [g, st] = await Promise.all([AsyncStorage.getItem(SAVE_KEY), AsyncStorage.getItem(SETTINGS_KEY)]); const game = P.deserialise(g); if (game) { setS(game); setHasSave(true); }
       const savedEndings = await endingStore.current!.record(game);
       gcConfigured.then(() => syncEndingAchievements(END.endingAchievementIds(savedEndings.collection))).catch(() => undefined); if (st) setSettings({ ...DEFAULT_SETTINGS, ...JSON.parse(st) });
@@ -260,26 +267,17 @@ export default function App() {
   emailCardVisibleRef.current = showEmailCard || (emailEligible && !otherPromptThisSession);
   const emailPalette: EmailPalette = { card: t.card, text: t.text, sub: t.sub, border: t.border, accent: t.accent, accentText: '#FFFFFF', field: t.bg, error: t.bad, good: t.good };
   const emailOutcome = (outcome: EU.SubscribeOutcome) => {
-    if (outcome.kind === 'subscribed') {
+    if (outcome.kind === 'pending' || outcome.kind === 'already_subscribed') {
       setEmailConfirmation(true);
-      updateEmail((x) => EU.recordEmailEvent(EU.markEmailSubscribed(x, Date.now()), 'email_signup_succeeded', Date.now()));
-    } else if (outcome.kind === 'fallback') {
-      // Keep the current card open only so the player can confirm completion.
-      setEmailConfirmation(true);
-      updateEmail((x) => EU.markEmailBrowserOpened(x, Date.now()));
-    } else if (outcome.kind === 'error') {
-      updateEmail((x) => EU.recordEmailEvent(x, 'email_signup_failed', Date.now(), { result: outcome.reason }));
+      updateEmail((x) => EU.recordEmailEvent(EU.markEmailSubscribed(x, Date.now()), 'email_signup_succeeded', Date.now(), { result: outcome.kind }));
+    } else if (outcome.kind === 'error' || outcome.kind === 'queued' || outcome.kind === 'rate_limited') {
+      updateEmail((x) => EU.recordEmailEvent(x, 'email_signup_failed', Date.now(), { result: outcome.kind === 'error' ? outcome.reason : outcome.kind }));
     }
-  };
-  const confirmEmailSubscribed = () => {
-    setEmailConfirmation(true);
-    updateEmail((x) => EU.recordEmailEvent(EU.markEmailSubscribed(x, Date.now()), 'email_signup_succeeded', Date.now(), { result: 'browser' }));
   };
   const settingsEmailOutcome = (outcome: EU.SubscribeOutcome) => {
     emailOutcome(outcome);
-    if (outcome.kind === 'subscribed' || outcome.kind === 'fallback') { setEmailCardOpen(false); setEmailConfirmation(false); }
+    if (outcome.kind === 'pending' || outcome.kind === 'already_subscribed') { setEmailCardOpen(false); setEmailConfirmation(false); }
   };
-  const settingsConfirmEmail = () => { confirmEmailSubscribed(); setEmailCardOpen(false); setEmailConfirmation(false); };
   const dismissEmail = () => {
     if (!emailRef.current.subscribed) updateEmail((x) => EU.dismissEmailCard(x, Date.now()));
     setEmailCardOpen(false); setEmailConfirmation(false);
@@ -337,7 +335,7 @@ export default function App() {
       </View> : null}
     <SettingsSheet visible={showSettings} onClose={() => setShowSettings(false)} settings={settings} upd={updSettings} full={ent.fullUnlock} onUnlock={() => { setShowSettings(false); setPay('Unlock everything Pontifex has to offer.'); }} onRestore={restore} onShare={doShare} onRate={rate} onQuick={() => { setShowSettings(false); setQs(0); }} onAim={() => { setShowSettings(false); setShowAim(true); }} counts={s ? P.discovery(s) : null} achCount={(settings.ach ?? []).length} onAch={() => { setShowSettings(false); setShowAch(true); }} onGameCenter={async () => { if (s) await syncGameCenter(s).catch(() => undefined); const ok = await openGameCenterDashboard('default'); if (!ok) toast('Sign in to Game Center in iOS Settings to view achievements and leaderboards.'); }}
       reminders={!!growth?.notif.enabled} onToggleReminders={toggleReminders} reminderNote={reminderNote} onMoreApps={() => { setShowSettings(false); setMoreApps(true); }}
-      emailContent={emailReady ? (close: () => void) => <EmailUpdatesSettings palette={emailPalette} subscribed={emailState.subscribed} browserPending={!!emailState.browserPending} openFallback={openInAppBrowser} onOutcome={settingsEmailOutcome} onConfirmSubscribed={settingsConfirmEmail} onDismiss={close} /> : null}
+      emailContent={emailReady ? (close: () => void) => <EmailUpdatesSettings palette={emailPalette} subscribed={emailState.subscribed} onOutcome={settingsEmailOutcome} onDismiss={close} /> : null}
       onEmailOpen={() => updateEmail((x) => EU.recordEmailEvent(x, 'email_signup_settings_opened', Date.now(), { placement: 'settings' }))}
       onEndings={() => openEndings()} onPacks={() => { setShowSettings(false); setPacksOpen(true); }} dailyOn={daily.enabled} onToggleDaily={toggleDaily} onNew={() => { setShowSettings(false); setSetupPack(null); setScreen('setup'); }} onRenounce={() => { if (s) { if (!s.ended) P.renounce(s); save(s); bump(); setShowSettings(false); setTab('desk'); checkAch(s); } }} inGame={screen === 'game' && !!s} />
     <Sheet visible={showAch} onClose={() => setShowAch(false)} title="Achievements" kicker={(settings.ach ?? []).length + ' of ' + ACHIEVEMENTS.length + ' earned · kept on this device'}>
@@ -369,7 +367,7 @@ export default function App() {
       <Btn testID="qs-next" label={qs >= QUICK.length - 1 ? 'Begin my pontificate' : 'Next'} onPress={() => { if (qs >= QUICK.length - 1) { setQs(-1); updSettings({ seenQuickStart: true }); updateGrowth((g) => GR.markOnboardingComplete(g, Date.now())); } else setQs(qs + 1); }} />
       {qs < QUICK.length - 1 ? <Btn testID="qs-skip" label="Skip" kind="ghost" onPress={() => { setQs(-1); updSettings({ seenQuickStart: true }); updateGrowth((g) => GR.markOnboardingComplete(g, Date.now())); }} /> : null}
     </Sheet>
-    {showEmailCard ? <EmailUpdatesCard palette={emailPalette} subscribed={emailState.subscribed} browserPending={!!emailState.browserPending} openFallback={openInAppBrowser} onOutcome={emailOutcome} onConfirmSubscribed={confirmEmailSubscribed} onDismiss={dismissEmail} /> : null}
+    {showEmailCard ? <EmailUpdatesCard palette={emailPalette} subscribed={emailState.subscribed} onOutcome={emailOutcome} onDismiss={dismissEmail} /> : null}
     {showOffer ? <ReminderCard onTurnOn={turnOnReminders} onNotNow={notNowReminders} /> : null}
     {dailyOffer && !showOffer && screen === 'game' && !report ? <DailyReminderCard hour={daily.hour} onTurnOn={turnOnDaily} onNotNow={notNowDaily} /> : null}
     <PackStoreSheet visible={packsOpen} ent={ent} prices={packPrices} preview={previewPack} onPreview={setPreviewPack} onBuy={buyPack} onStart={startPack} onRestore={restore} onClose={() => { setPacksOpen(false); setPreviewPack(null); }} />
@@ -697,7 +695,7 @@ function SettingsSheet(p: { onEndings: () => void; counts: P.Discovery | null; v
     <Card><Kicker>Play</Kicker><Link id="achievements" label={'Achievements · ' + p.achCount + ' of ' + ACHIEVEMENTS.length} onPress={p.onAch} /><Link id="settings-endings" label="Endings gallery" onPress={p.onEndings} /><Link id="game-center" label="Game Center" onPress={p.onGameCenter} /><Link id="settings-aim" label="The aim of the game" onPress={p.onAim} /><Link label="Replay quick start" onPress={p.onQuick} /><Link id="share" label="Share my pontificate" onPress={p.onShare} /><Link id="settings-packs" label="Scenario packs" onPress={p.onPacks} /><Link id="more-apps" label="More from Modern Life Studio" onPress={p.onMoreApps} /><Link label="Rate Pontifex" onPress={p.onRate} /><Link id="settings-email-updates" label="Email updates" onPress={() => { if (!emailExpanded) p.onEmailOpen(); setEmailExpanded(!emailExpanded); }} />{emailExpanded && p.emailContent ? p.emailContent(() => setEmailExpanded(false)) : null}{p.inGame ? <Link label="Renounce the papacy (elect a successor)" onPress={() => setConfirm(true)} /> : null}<Link label="Begin a new pontificate" onPress={p.onNew} /></Card>
     {confirm ? <Card><Body>Renounce now? Your pontificate ends and the conclave meets.</Body><Btn label="Yes, renounce" onPress={() => { setConfirm(false); p.onRenounce(); }} /><Btn kind="ghost" label="Cancel" onPress={() => setConfirm(false)} /></Card> : null}
     <Card><Kicker>Help and legal</Kicker><Link label="Privacy Policy" onPress={() => Linking.openURL(P.SUPPORT.privacyUrl)} /><Link label="Terms of Use" onPress={() => Linking.openURL(P.SUPPORT.termsUrl)} /><Link label={'Contact us · ' + P.SUPPORT.email} onPress={() => Linking.openURL('mailto:' + P.SUPPORT.email + '?subject=Pontifex')} />
-      <Body sub style={{ fontSize: 12, marginTop: 8 }}>Pontifex is a work of fiction. Popes, cardinals and events in the game are invented. No ads, no tracking, no account needed. Your saves and settings stay on this device. If you choose to sign up for email updates, your email address is sent to Substack and used by Modern Life to send you new prayers, games and updates. You can unsubscribe at any time using the link in any email.</Body></Card>
+      <Body sub style={{ fontSize: 12, marginTop: 8 }}>Pontifex is a work of fiction. Popes, cardinals and events in the game are invented. No ads, no tracking, no account needed. Your saves and settings stay on this device. If you choose to sign up for email updates, your email address is sent to Modern Life's own website, modernlife.studio, and used to send you new prayers, games and updates. If the sign-up cannot be sent, the app saves your address on this device and tries once more the next time you open it. You can unsubscribe at any time using the link in any email.</Body></Card>
   </Sheet>;
 }
 

@@ -1,9 +1,9 @@
 /**
- * Optional email updates sign-up (Modern Life Substack list). Shared module: the same file is
- * copied into each app under modules/email-updates. Pure logic plus an injectable fetch, so it
- * can be unit tested without React Native. The email address is sent only to the Substack
- * subscribe endpoint; it is never stored on the device and never written to analytics.
+ * Optional email updates sign-up (Modern Life's own mailing list on modernlife.studio).
+ * Pure logic plus an injectable fetch, so it can be unit tested without React Native.
+ * The email address is stored on the device only while waiting for one retry, and is never written to analytics.
  */
+import { createSignupClient, type FetchLike, type SignupClient, type SignupOutcome } from './emailSignup';
 
 export interface KeyValueStore {
   getItem(key: string): Promise<string | null>;
@@ -12,9 +12,10 @@ export interface KeyValueStore {
 
 export const EMAIL_UPDATES_KEY = 'modernlife-email-updates-v1';
 
-export const SUBSTACK_BASE = 'https://modernlifemagazine.substack.com';
-/** Same endpoint Substack's own no-JavaScript embed form posts to. */
-export const SUBSTACK_SUBSCRIBE_URL = SUBSTACK_BASE + '/api/v1/free?nojs=true';
+export const EMAIL_SUBSCRIBE_URL = 'https://modernlife.studio/api/subscribe.php';
+export const EMAIL_LIST = 'modernlife';
+export const EMAIL_SOURCE = 'pontifex-ios';
+export const EMAIL_SIGNUP_KEY = 'pontifex-ios-email-signup-v2';
 
 export const EMAIL_MIN_SESSION = 3;
 export const EMAIL_DISMISS_DAYS = 30;
@@ -24,16 +25,18 @@ export const EMAIL_COPY = {
   title: 'Email updates',
   body: 'Get new prayers, games and updates from Modern Life by email.',
   placeholder: 'Your email address',
-  consent: 'By tapping Subscribe, you agree to receive emails from Modern Life through Substack. Unsubscribe at any time.',
+  consent: 'Modern Life saves your email address on its own website, and you can unsubscribe at any time.',
   subscribe: 'Subscribe',
   notNow: 'Not now',
   close: 'Close',
   invalid: 'Please enter a valid email address.',
-  success: 'Thank you. Please check your inbox to confirm your subscription.',
-  fallback: 'Please finish subscribing on the Modern Life page.',
+  success: 'Check your email to confirm',
+  already: "You're already subscribed",
+  queued: "We couldn't reach the server. We've saved your email address and will try once more the next time you open the app.",
+  retryFailed: "We couldn't sign you up. Please check your connection and try again.",
+  rateLimited: 'Too many attempts. Please try again later.',
+  cancel: 'Cancel saved sign-up',
   error: 'Could not subscribe just now. Please try again later.',
-  confirmed: 'I’ve subscribed',
-  reopen: 'Open subscription page',
   subscribed: 'You are subscribed to email updates. Thank you!',
 } as const;
 
@@ -60,8 +63,6 @@ export interface EmailUpdatesState {
   /** "Not now" hides the card until this time. */
   dismissedUntil: number;
   dismissals: number;
-  /** The subscription page was opened; the player confirms when they have finished. */
-  browserPending?: boolean;
   events: EmailEvent[];
 }
 
@@ -81,7 +82,6 @@ export function normaliseEmailUpdates(raw: unknown): EmailUpdatesState {
     subscribedAt: typeof r.subscribedAt === 'number' ? r.subscribedAt : null,
     dismissedUntil: typeof r.dismissedUntil === 'number' ? r.dismissedUntil : 0,
     dismissals: typeof r.dismissals === 'number' ? r.dismissals : 0,
-    ...(r.browserPending === true ? { browserPending: true } : {}),
     events: Array.isArray(r.events) ? r.events.filter((e) => e && EMAIL_EVENTS.includes(e.name)).slice(-EMAIL_EVENT_CAP) : [],
   };
 }
@@ -129,14 +129,7 @@ export function dismissEmailCard(s: EmailUpdatesState, now: number): EmailUpdate
 
 export function markEmailSubscribed(s: EmailUpdatesState, now: number): EmailUpdatesState {
   if (s.subscribed) return s;
-  return { ...s, subscribed: true, subscribedAt: s.subscribedAt ?? now, browserPending: false };
-}
-
-/** The subscription page is open. Hide later prompts for 30 days and ask the player to confirm. */
-export function markEmailBrowserOpened(s: EmailUpdatesState, now: number): EmailUpdatesState {
-  if (s.subscribed) return s;
-  const n = { ...s, browserPending: true, dismissedUntil: Math.max(s.dismissedUntil, now + EMAIL_DISMISS_DAYS * DAY_MS) };
-  return recordEmailEvent(n, 'email_signup_fallback_opened', now);
+  return { ...s, subscribed: true, subscribedAt: s.subscribedAt ?? now };
 }
 
 export function normaliseEmail(input: string): string {
@@ -149,70 +142,52 @@ export function isValidEmail(input: string): boolean {
   return /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,}$/.test(e);
 }
 
-export function subscribeFallbackUrl(email: string): string {
-  return SUBSTACK_BASE + '/subscribe?email=' + encodeURIComponent(normaliseEmail(email));
+export type { FetchLike, SignupOutcome };
+export type SubscribeOutcome = SignupOutcome;
+
+export function createEmailSignupClient(store: KeyValueStore, fetchFn?: FetchLike, timeoutMs?: number): SignupClient {
+  return createSignupClient({
+    store, key: EMAIL_SIGNUP_KEY, endpoint: EMAIL_SUBSCRIBE_URL,
+    list: EMAIL_LIST, source: EMAIL_SOURCE, isValid: isValidEmail, fetchFn, timeoutMs,
+  });
 }
 
-export type SubscribeOutcome =
-  | { kind: 'invalid' }
-  | { kind: 'subscribed' }
-  | { kind: 'fallback'; url: string; reason: string }
-  | { kind: 'error'; reason: string };
-
-export type FetchLike = (url: string, init: { method: string; headers: Record<string, string>; body: string; signal?: AbortSignal }) => Promise<{ status: number; url?: string; text(): Promise<string> }>;
-
-/** Time allowed for the optional direct request before opening the subscription page. */
-export const EMAIL_POST_TIMEOUT_MS = 3000;
-
-function acceptedSubscription(status: number, body: string, url?: string): boolean {
-  if (status < 200 || status >= 300) return false;
-  if (url && /\/error|captcha|challenge/i.test(url)) return false;
-  if (/went terribly wrong|captcha|challenge-platform|cf-chl|<title>\s*(?:error|just a moment|attention required)/i.test(body)) return false;
-  try {
-    const data = JSON.parse(body) as { success?: boolean; error?: unknown; errors?: unknown } | null;
-    if (data && typeof data === 'object' && (data.success === false || data.error || data.errors)) return false;
-  } catch { /* HTML or empty response */ }
-  return true;
+let currentClient: SignupClient | null = null;
+const configurationListeners = new Set<() => void>();
+export function getEmailSignupClient(): SignupClient | null { return currentClient; }
+export function listenEmailSignupClient(listener: () => void): () => void {
+  configurationListeners.add(listener);
+  return () => { configurationListeners.delete(listener); };
 }
 
-/**
- * Opens the subscription page in the in-app browser. An optional short direct POST is tried first;
- * any unsuccessful POST silently falls through to the browser.
- */
-export async function subscribeByEmail(input: string, fetchFn: FetchLike | undefined, openFallback: (url: string) => Promise<boolean>): Promise<SubscribeOutcome> {
-  if (!isValidEmail(input)) return { kind: 'invalid' };
-  const email = normaliseEmail(input);
-  let reason = 'no_fetch';
-  if (fetchFn) {
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const controller = typeof AbortController === 'function' ? new AbortController() : undefined;
-    try {
-      const attempt = (async () => {
-        const res = await fetchFn(SUBSTACK_SUBSCRIBE_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'text/html,application/json' },
-          body: 'email=' + encodeURIComponent(email),
-          ...(controller ? { signal: controller.signal } : {}),
-        });
-        let body = '';
-        try { body = await res.text(); } catch { body = ''; }
-        return { ok: acceptedSubscription(res.status, body, res.url), reason: res.status >= 200 && res.status < 300 ? 'error_page' : 'http_' + res.status };
-      })();
-      const timeout = new Promise<{ ok: boolean; reason: string }>((resolve) => {
-        timer = setTimeout(() => { resolve({ ok: false, reason: 'timeout' }); controller?.abort(); }, EMAIL_POST_TIMEOUT_MS);
-      });
-      const result = await Promise.race([attempt, timeout]);
-      if (result.ok) return { kind: 'subscribed' };
-      reason = result.reason;
-    } catch {
-      reason = 'network';
-    } finally {
-      if (timer !== undefined) clearTimeout(timer);
-    }
+/** Starts the single launch retry, if an earlier sign-up could not be sent. */
+export function startEmailSignups(store: KeyValueStore, legacySubscribed: boolean): Promise<SubscribeOutcome | null> {
+  if (!currentClient) {
+    currentClient = createEmailSignupClient(store);
+    for (const l of configurationListeners) l();
   }
-  const url = subscribeFallbackUrl(email);
-  try {
-    if (await openFallback(url)) return { kind: 'fallback', url, reason };
-  } catch { /* ignore */ }
-  return { kind: 'error', reason };
+  const client = currentClient;
+  return (async () => {
+    try {
+      await client.load();
+      if (legacySubscribed) {
+        await client.cancel();
+        const status = client.get()?.status;
+        return status ? { kind: status } as SubscribeOutcome : null;
+      }
+      return await client.retryOnLaunch();
+    } catch { return null; }
+  })();
+}
+
+export async function subscribeByEmail(input: string, fetchFn?: FetchLike, firstName?: string, client: SignupClient | null = currentClient): Promise<SubscribeOutcome> {
+  if (!isValidEmail(normaliseEmail(input))) return { kind: 'invalid' };
+  if (!client) return { kind: 'error', reason: 'not_ready' };
+  return client.submit(normaliseEmail(input), firstName, fetchFn);
+}
+
+export function rateLimitMessage(seconds: number | null): string {
+  if (!seconds || seconds <= 0) return EMAIL_COPY.rateLimited;
+  const minutes = Math.max(1, Math.ceil(seconds / 60));
+  return 'Too many attempts. Please try again in ' + minutes + (minutes === 1 ? ' minute.' : ' minutes.');
 }
